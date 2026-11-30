@@ -20,7 +20,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 **Anwendungsfälle:**
 - Detaillierte Informationen oder Erklärungen zu Eingabefeldern in Formularen
-- Ergänzende Inhalte, die erst auf Anforderung der Nutzer:innen angezeigt werden
+- Ergänzende Inhalte, die erst auf Anforderung der Nutzenden angezeigt werden
 - Bestätigungsmeldungen oder Feedback nach Formulareingaben (z. B. „Vielen Dank für Ihre Rückmeldung")
 - Konfiguration oder Einstellungen, die sich deutlich vom Hauptinhalt unterscheiden
 - Warnungen oder wichtige Mitteilungen, die Aufmerksamkeit erfordern
@@ -72,7 +72,7 @@ Ein mit `show()` nicht-modal geöffnetes Modal sperrt den Seiteninhalt nicht und
 Ersetzen Sie das Tag `<kol-modal>` durch `<kol-dialog>` bzw. `KolModal` durch `KolDialog`. Funktionale API-Änderungen sind nicht vorgesehen; die Properties `_label`, `_on`, `_variant` und `_width` bleiben gleich, Dialog bietet zusätzlich `_level`. Das KoliBri-Migrationswerkzeug (`@public-ui/kolibri-cli`) benennt das Tag bei der Migration auf Version 4 automatisch um. Ersetzen Sie dabei auch die veralteten Methoden `openModal()` und `closeModal()` durch `showModal()` und `close()`.
 
 **Wofür eignet sich ein Modal und wofür nicht?**  
-Verwenden Sie ein Modal, um weiterführende oder zusätzliche Informationen zu einem Thema anzuzeigen und Inhalte optisch kompakter zu gestalten, ohne Platz im Hauptbereich der Seite zu belegen. Vermeiden Sie es, kritische oder rechtliche Informationen ausschließlich in Modalen zu platzieren, wenn Nutzer:innen darauf reagieren müssen.
+Verwenden Sie ein Modal, um weiterführende oder zusätzliche Informationen zu einem Thema anzuzeigen und Inhalte optisch kompakter zu gestalten, ohne Platz im Hauptbereich der Seite zu belegen. Vermeiden Sie es, kritische oder rechtliche Informationen ausschließlich in Modalen zu platzieren, wenn Nutzende darauf reagieren müssen.
 
 **Wie biete ich eine Schließmöglichkeit an?**  
 Integrieren Sie einen gut sichtbaren Schließen-Button (z. B. oben rechts oder unten in einer Fußzeile), um das Schließen einfach zu machen. Die Card-Variante bringt einen solchen Schließen-Button bereits mit; in der Variante `blank` müssen Sie ihn selbst ergänzen und darin `close()` aufrufen.
