@@ -7,7 +7,7 @@ Die Reihenfolge ist verpflichtend. Ein Kapitel entfällt nur, wenn die Komponent
 1. `# <Komponentenname>`
    - **Synonyme:** 3–5 Suchbegriffe, die Nutzende verwenden würden (Deutsch und Englisch).
    - **Beschreibung:** Zweck der Komponente in 1–2 Sätzen, inkl. des zugrunde liegenden nativen HTML-Elements/Patterns.
-   - **Anwendungsfälle:** Liste typischer Einsatzszenarien als Absatz mit Fettdruck-Überschrift (kein Kapitel), direkt unter der Beschreibung – Bulleted List mit 3–5 Szenarien.
+   - **Anwendungsfälle:** Liste typischer Einsatzszenarien als Absatz mit Fettdruck-Überschrift (kein Kapitel), direkt unter der Beschreibung – Bulleted List mit 3–5 Szenarien. Jeder Bullet beschreibt das Szenario als schlichten Text, ohne fettes Schlagwort und ohne „Stichwort: Erklärung“-Präfix (also „Eingabe von Mengen, Stückzahlen oder Preisen“, nicht „**Datei-Uploads/Downloads**: Anzeige des Fortschritts …“).
 2. `## Beispiel`
    - Ein einleitender Satz plus ein Preview (`context="example"`), das die Standarddarstellung ohne optionale Properties zeigt.
 3. `## Barrierefreiheit`
