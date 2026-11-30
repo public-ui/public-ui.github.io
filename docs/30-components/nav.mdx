@@ -105,7 +105,7 @@ Navigation mit mehreren Ebenen durch Nutzung von `_children`. Ein Klick auf eine
 
 Wird `_links` neu gesetzt, gehen manuell geöffnete Untermenüs verloren: Geöffnet sind dann nur die Untermenüs auf dem Pfad zum [aktiven Eintrag](#aktiver-eintrag).
 
-**Hinweis:** Ein Eintrag mit `_href` und `_children` ist ein Link: Ein Klick folgt dem Link und öffnet das Untermenü nicht, obwohl das Plus-Symbol angezeigt und das Untermenü Screenreadern als geschlossen angesagt wird. Geöffnet wird es derzeit nur über `_active`. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/10241" _target="_blank" _label="GitHub Issue #10241"></kol-link>.
+Ein Eintrag mit `_href` und `_children` ist ein Link: Ein Klick folgt dem Link, sein Untermenü wird nur über `_active` geöffnet.
 
 <NavPreview
 	context="feature"
@@ -196,8 +196,6 @@ Mit `_hasIconsWhenExpanded` werden die Icons der Einträge (`_icons`) auch in de
 ### Nicht-kollabierbare Navigation
 
 Ist `_collapsible` deaktiviert, entfallen das Plus- bzw. Minus-Symbol an Einträgen mit Untermenü. Die Untermenüs lassen sich weiterhin per Klick öffnen und schließen.
-
-**Hinweis:** Bei deaktiviertem `_collapsible` wird Screenreadern derzeit nicht mitgeteilt, ob ein Untermenü geöffnet oder geschlossen ist, obwohl es sich weiterhin auf- und zuklappen lässt.
 
 <NavPreview
 	context="feature"
