@@ -27,15 +27,23 @@ Darstellung der Komponente als horizontaler Fortschrittsbalken mit Beschriftung.
 
 ## Barrierefreiheit
 
-- Screenreader erkennen die Komponente als Fortschrittsanzeige und lesen den aktuellen Fortschritt im Verhältnis zu `_max` vor. Die sichtbare Beschriftung, Zahl und Grafik werden nicht zusätzlich vorgelesen.
-- Ändert sich der Wert, sagen Screenreader den neuen Stand automatisch an, ohne die laufende Ausgabe zu unterbrechen. Die Ansage erfolgt höchstens einmal alle fünf Sekunden und enthält den Wert mit Einheit – bei der Standardeinheit `%` den gerundeten Prozentwert (z. B. „65 %“), sonst den Wert im Verhältnis zum Maximum (z. B. „8 von 12 Aufgaben“).
+- Screenreader erkennen die Komponente als Fortschrittsanzeige und geben ihren Namen sowie den aktuellen Fortschritt aus. Als Name dient `_label`. Ohne `_label` erhält die Komponente den allgemeinen Namen „Fortschritt“. Setzen Sie `_label` daher immer, besonders wenn mehrere Fortschrittsanzeigen auf einer Seite stehen.
+- Beschriftung, Grafik, Wert und Einheit sind für Screenreader ausgeblendet, damit sie nicht doppelt ausgegeben werden. Im Lesemodus kann der Wert trotzdem ein zweites Mal als Text erscheinen, weil er zugleich für die automatische Ansage bereitsteht.
+- Beim Navigieren geben Screenreader den Fortschritt in der Regel als Prozentwert aus, unabhängig von `_unit`.
+- Ändert sich `_value`, sagen Screenreader den neuen Stand automatisch an, ohne die laufende Ausgabe zu unterbrechen. Die Komponente prüft alle fünf Sekunden, ob sich der Wert geändert hat. Zwischenwerte innerhalb dieses Zeitraums werden übersprungen.
+- Die Ansage enthält den Wert mit Einheit: bei der Standardeinheit `%` den gerundeten Prozentwert (z. B. „65 %“), sonst den Wert im Verhältnis zum Maximum (z. B. „8 von 12 Aufgaben“).
+- Endet ein Vorgang innerhalb von fünf Sekunden oder wird die Komponente direkt nach Erreichen von `_max` entfernt, kann die abschließende Ansage ausbleiben. Teilen Sie den Abschluss in diesem Fall zusätzlich mit, z. B. über eine Alert-Komponente.
+- Die Animation des Füllstands berücksichtigt automatisch die Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`). Ist sie aktiviert, springt die Anzeige ohne Übergang auf den neuen Wert. Die einbindende Anwendung muss dafür nichts konfigurieren.
 - Die Komponente ist nicht interaktiv und daher nicht per Tastatur fokussierbar.
 
 ### Konkrete Designentscheidungen
 
-| Entscheidung                                                          | Begründung                                                                                 |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Werte außerhalb von `0` bis `_max` werden auf die nächste Grenze gesetzt | Dies ist intentional, um die Integrität der Visualisierung zu bewahren.                    |
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Verwendung des nativen HTML-Elements `progress` als Grundlage | Die Komponente nutzt bewusst das native Element statt eigener ARIA-Attribute. Rolle, Wert und Maximum werden dadurch standardisiert an assistive Technologien übermittelt. Da sich das native Element browserübergreifend nur eingeschränkt gestalten lässt, übernimmt eine eigene, für Screenreader ausgeblendete Grafik die Darstellung. |
+| Werte außerhalb von `0` bis `_max` werden auf die nächste Grenze gesetzt | Grafik, angezeigter Wert und der an Screenreader übermittelte Wert stimmen dadurch immer überein. Ein Füllstand über `_max` oder unter `0` kann nicht entstehen. |
+| Allgemeiner Name „Fortschritt“, wenn `_label` fehlt | Eine Fortschrittsanzeige ohne Namen können Screenreader-Nutzende nicht einordnen. Der Ersatzname stellt sicher, dass die Komponente immer benannt ist. Eine aussagekräftige Beschriftung ersetzt er nicht. |
+| Automatische Ansage im Abstand von fünf Sekunden statt bei jeder Wertänderung | Fortschrittswerte ändern sich oft in schneller Folge. Würde jede Änderung angesagt, überlagerten sich die Ansagen. Der feste Abstand begrenzt sie auf eine verständliche Häufigkeit. |
 
 ### Links und Referenzen
 

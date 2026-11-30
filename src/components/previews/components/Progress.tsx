@@ -54,9 +54,14 @@ const ProgressPreview = (props: PreviewDefaults<JSX.KolProgress>) => {
 				),
 			}}
 			componentName="KolProgress"
-			layout={PreviewLayout.CENTERED}
+			layout={PreviewLayout.DEFAULT}
 		>
-			{(componentProps) => <KolProgress {...componentProps} />}
+			{(componentProps) => (
+				// The bar is drawn with a relative width and has no intrinsic size, so it would collapse in the preview grid.
+				<div style={{ minWidth: '16rem' }}>
+					<KolProgress {...componentProps} />
+				</div>
+			)}
 		</Preview>
 	);
 };
