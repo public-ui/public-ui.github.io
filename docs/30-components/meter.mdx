@@ -86,8 +86,6 @@ Mit `_low`, `_high` und `_optimum` lassen sich Messbereiche semantisch einordnen
 
 Sobald `_low` oder `_high` gesetzt ist, zeigt die Komponente den Zustand des aktuellen Werts („Optimal“, „Suboptimal“, „Kritisch“) zusätzlich als Text neben der Beschriftung an und gibt ihn auch an Screenreader aus.
 
-**Hinweis:** Ist `_optimum` nicht gesetzt, kann der angezeigte und angesagte Zustand derzeit von der Farbe des Balkens abweichen: KoliBri wertet dann den mittleren Bereich als optimal, der Browser legt das Optimum dagegen in die Mitte zwischen `_min` und `_max`. Beispiel: `_low: 60`, `_value: 80`, `_max: 100` wird als „Optimal“ ausgegeben, aber gelb (suboptimal) dargestellt. Setzen Sie `_optimum` daher zusammen mit den Schwellenwerten. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/11523" _target="_blank" _label="GitHub Issue #11523 (Punkt 13)"></kol-link>.
-
 <MeterPreview
 	context="feature"
 	visibleProperties={['_value', '_min', '_max', '_low', '_high', '_optimum']}
@@ -97,8 +95,6 @@ Sobald `_low` oder `_high` gesetzt ist, zeigt die Komponente den Zustand des akt
 ### Vertikaler Meter
 
 Die Ausrichtung kann über `_orientation` zwischen horizontal und vertikal umgeschaltet werden.
-
-**Hinweis:** Im Hochkontrastmodus von Windows gehen bei der vertikalen Ausrichtung derzeit die Zustandsfarben verloren; Wert und – bei gesetzten Schwellenwerten – Zustand bleiben als Text erhalten. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/10214" _target="_blank" _label="GitHub Issue #10214"></kol-link>.
 
 <MeterPreview
 	context="feature"
