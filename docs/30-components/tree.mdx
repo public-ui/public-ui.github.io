@@ -53,7 +53,7 @@ Die **Tree**-Komponente wurde mit Fokus auf Barrierefreiheit und Tastaturnavigat
 ### Best Practices / Empfehlungen
 
 - Verwenden Sie die Tree-Komponente für komplexe, hierarchisch aufgebaute Datenmengen, bei denen Elemente mehrere Verschachtelungsebenen haben können.
-- Nutzen Sie `_label` auf der Tree-Komponente, um das Gesamtziel oder den Zweck des Baums zu beschreiben (z.B. "Seitenkarte", "Dateisystem", "Organisationsstruktur").
+- Nutzen Sie `_label` auf der Tree-Komponente, um das Gesamtziel oder den Zweck des Baums zu beschreiben (z.&nbsp;B. "Seitenkarte", "Dateisystem", "Organisationsstruktur").
 - Setzen Sie die Attribute `_label`, `_href` und optional `_active` auf jedem `KolTreeItem` (Kind-Komponente), um einzelne Baumeinträge zu konfigurieren.
 - Nutzen Sie `_open={true}` auf Elementen, die für Nutzende sofort sichtbar sein sollen, etwa auf der obersten Ebene oder bei primären Navigationspunkten.
 - Begrenzen Sie die initiale Tiefe der sichtbaren Ebenen, um die Übersicht zu bewahren – erlauben Sie das Ausklappen nach Bedarf.
@@ -97,7 +97,7 @@ Jeder Baumknoten wird durch eine `KolTreeItem`-Komponente dargestellt. Der Conta
 ### Verschachtelte Hierarchien
 
 Die Tree-Komponente unterstützt beliebig viele Verschachtelungsebenen durch verschachtelte `KolTreeItem`-Elemente.
-Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist und mit dem Attribut `_active`, ob ein Element markiert ist (z.B. die aktuelle Seite in einer Navigation).
+Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist und mit dem Attribut `_active`, ob ein Element markiert ist (z.&nbsp;B. die aktuelle Seite in einer Navigation).
 
 <TreePreview context="feature" visibleProperties={['_items']} />
 

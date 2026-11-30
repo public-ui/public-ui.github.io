@@ -85,10 +85,10 @@ Nein. Bis Version 4.3 bestand die Komponente zusätzlich aus einem Textfeld für
 Nein, die Komponente unterstützt weder `_required` noch `_readOnly`. Ob eine Farbauswahl verpflichtend ist, muss durch die Anwendung validiert und über `_msg` kommuniziert werden. Beschreiben Sie in der Fehlermeldung verständlich, wie Nutzende den Fehler beheben können.
 
 **Wie beschrifte ich das Farbfeld verständlich?**  
-Verwenden Sie eine aussagekräftige Beschriftung (`_label`), damit Nutzende erkennen, wofür die Farbe verwendet wird (z. B. „Primärfarbe“ oder „Hintergrundfarbe“). Verzichten Sie möglichst auf `_hideLabel`, da einige Screenreader die Beschriftung des nativen Farbfelds nicht zuverlässig ausgeben. Nutzen Sie `_hint`, um ergänzende Hinweise bereitzustellen, beispielsweise zur Verwendung der Farbe oder zu Kontrastanforderungen.
+Verwenden Sie eine aussagekräftige Beschriftung (`_label`), damit Nutzende erkennen, wofür die Farbe verwendet wird (z.&nbsp;B. „Primärfarbe“ oder „Hintergrundfarbe“). Verzichten Sie möglichst auf `_hideLabel`, da einige Screenreader die Beschriftung des nativen Farbfelds nicht zuverlässig ausgeben. Nutzen Sie `_hint`, um ergänzende Hinweise bereitzustellen, beispielsweise zur Verwendung der Farbe oder zu Kontrastanforderungen.
 
 **Wann sollte ich InputColor nicht verwenden?**  
-Ist nur eine begrenzte Anzahl an Farben zulässig, verwenden Sie stattdessen eine Auswahl vordefinierter Farben, beispielsweise mit <kol-link _href="./select" _label="Select"></kol-link> oder <kol-link _href="./input-radio" _label="InputRadio"></kol-link>. Beschreiben Sie die Farben dabei zusätzlich in Textform (z. B. „Dunkelblau“).
+Ist nur eine begrenzte Anzahl an Farben zulässig, verwenden Sie stattdessen eine Auswahl vordefinierter Farben, beispielsweise mit <kol-link _href="./select" _label="Select"></kol-link> oder <kol-link _href="./input-radio" _label="InputRadio"></kol-link>. Beschreiben Sie die Farben dabei zusätzlich in Textform (z.&nbsp;B. „Dunkelblau“).
 
 **Warum sieht der Farbwähler je nach Browser unterschiedlich aus?**  
 Die Komponente verwendet den nativen Farbwähler des Browsers. Dessen Darstellung, Bedienung und Funktionsumfang werden durch Browser und Betriebssystem bestimmt.
@@ -127,7 +127,7 @@ Die Property wird 1:1 auf das gleichnamige native HTML-Attribut des `input`-Elem
 
 ### Vorbelegter Farbwert
 
-Mit `_value` legen Sie die vorausgewählte Farbe im Format `#rrggbb` fest (z. B. `#d4fcf4`).
+Mit `_value` legen Sie die vorausgewählte Farbe im Format `#rrggbb` fest (z.&nbsp;B. `#d4fcf4`).
 
 <InputColorPreview
 	context="feature"

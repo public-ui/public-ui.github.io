@@ -12,7 +12,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 **Synonyme:** Skip-Link, Skip Navigation, Sprungnavigation, Übersprungung, Navigationssprung
 
-**Beschreibung:** Die **SkipNav**-Komponente erzeugt eine versteckte Navigation, die es Nutzenden mit Tastatur und assistiven Technologien ermöglicht, wiederholte Seitenbereiche zu überspringen und direkt zum Hauptinhalt zu navigieren. Sie wird als benannte Navigation (`nav`-Element) mit einer Liste nativer Links (`a`-Elemente) ausgegeben. Ein Link wird erst sichtbar, wenn er den Fokus erhält, z. B. beim Erreichen über die `Tab`-Taste.
+**Beschreibung:** Die **SkipNav**-Komponente erzeugt eine versteckte Navigation, die es Nutzenden mit Tastatur und assistiven Technologien ermöglicht, wiederholte Seitenbereiche zu überspringen und direkt zum Hauptinhalt zu navigieren. Sie wird als benannte Navigation (`nav`-Element) mit einer Liste nativer Links (`a`-Elemente) ausgegeben. Ein Link wird erst sichtbar, wenn er den Fokus erhält, z.&nbsp;B. beim Erreichen über die `Tab`-Taste.
 
 **Anwendungsfälle:**
 - Längere Websites mit umfangreicher Navigation am Anfang
@@ -38,7 +38,7 @@ Versteckte Navigation mit Link-Labels und Zielankern. Drücken Sie im Beispiel d
 
 | Entscheidung                                                                       | Begründung                                                                                                                                                                                                    |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_label` ist ein Pflichtfeld und benennt die Navigation                            | Auf einer Seite kann es mehrere Navigationen geben (z. B. Hauptnavigation, Breadcrumb, Pagination). Damit sie unterscheidbar sind, müssen sie eindeutig benannt sein. Im Entwicklungsmodus gibt KoliBri einen Hinweis in der Konsole aus, wenn das Label fehlt oder bereits von einer anderen Navigation verwendet wird. |
+| `_label` ist ein Pflichtfeld und benennt die Navigation                            | Auf einer Seite kann es mehrere Navigationen geben (z.&nbsp;B. Hauptnavigation, Breadcrumb, Pagination). Damit sie unterscheidbar sind, müssen sie eindeutig benannt sein. Im Entwicklungsmodus gibt KoliBri einen Hinweis in der Konsole aus, wenn das Label fehlt oder bereits von einer anderen Navigation verwendet wird. |
 | Hinweis in der Konsole (Entwicklungsmodus) bei mehr als sieben Links               | Innerhalb von Navigationsstrukturen werden höchstens sieben Einträge empfohlen (Millersche Zahl).                                                                                                            |
 
 ### Links und Referenzen
@@ -64,10 +64,10 @@ Versteckte Navigation mit Link-Labels und Zielankern. Drücken Sie im Beispiel d
 Platzieren Sie die SkipNav am Anfang der Seite, vor anderen interaktiven Elementen. Nur dann erreichen Tastatur-Nutzende ihren ersten Link mit dem ersten Druck auf die `Tab`-Taste.
 
 **Wie formuliere ich die Link-Beschriftungen?**  
-Definieren Sie prägnante und verständliche Link-Labels, die klar beschreiben, wohin Nutzende navigiert werden (z. B. „Zum Hauptinhalt", „Zur Navigation").
+Definieren Sie prägnante und verständliche Link-Labels, die klar beschreiben, wohin Nutzende navigiert werden (z.&nbsp;B. „Zum Hauptinhalt", „Zur Navigation").
 
 **Wie lege ich die Sprungziele fest?**  
-Verwenden Sie semantisch sinnvolle Zielanker als `_href` (z. B. `#main`, `#nav`, `#content`). Die entsprechenden Ziele sollten mit `id`-Attributen versehen sein (z. B. `<main id="main">`).
+Verwenden Sie semantisch sinnvolle Zielanker als `_href` (z.&nbsp;B. `#main`, `#nav`, `#content`). Die entsprechenden Ziele sollten mit `id`-Attributen versehen sein (z.&nbsp;B. `<main id="main">`).
 
 ## Funktionalitäten
 
@@ -89,7 +89,7 @@ Die `_links` (Pflichtfeld) werden als Array von Objekten mit `_label` und `_href
 ];
 ```
 
-Jeder Link zeigt sein Label an und navigiert zum entsprechenden Zielanker auf der Seite. Die Einträge sind Link-Objekte und übernehmen weitere Properties der <kol-link _label="Link-Komponente" _href="./link" />, z. B. `_target`, `_icons` oder `_ariaDescription`.
+Jeder Link zeigt sein Label an und navigiert zum entsprechenden Zielanker auf der Seite. Die Einträge sind Link-Objekte und übernehmen weitere Properties der <kol-link _label="Link-Komponente" _href="./link" />, z.&nbsp;B. `_target`, `_icons` oder `_ariaDescription`.
 
 <SkipNavPreview context="feature" visibleProperties={['_links']} />
 

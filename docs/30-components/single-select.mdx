@@ -33,7 +33,7 @@ Im Eingabefeld wird die Beschriftung (`label`) der ausgewählten Option angezeig
 **Anwendungsfälle:**
 - Auswahl von Titel, Anrede oder Geschlecht in Formularen
 - Wahl eines Landes, Bundeslandes oder einer Region
-- Auswahl einer Kategorie oder eines Status, z. B. als Filter nach einem einzigen Kriterium
+- Auswahl einer Kategorie oder eines Status, z.&nbsp;B. als Filter nach einem einzigen Kriterium
 - Auswahl eines Datums oder einer Uhrzeit aus vordefinierten Werten
 - Einzelauswahl in Einstellungen oder Konfigurationen
 
@@ -81,7 +81,7 @@ Standard-SingleSelect mit Optionsliste:
 | `Pos1`/`Ende`               | Bei geöffneter Liste Fokus auf den ersten/letzten Eintrag setzen. |
 | `Bild-Tasten (hoch/runter)` | Bei geöffneter Liste Fokus um zehn Einträge nach oben/unten verschieben. Wird das Listenende über- bzw. der Listenanfang unterschritten, springt der Fokus zum ersten bzw. letzten Eintrag. |
 | `Enter`                     | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. |
-| `Leertaste`                 | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. Ist die Liste geöffnet und kein Eintrag fokussiert (z. B. während der Texteingabe), wird ein Leerzeichen eingegeben. |
+| `Leertaste`                 | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. Ist die Liste geöffnet und kein Eintrag fokussiert (z.&nbsp;B. während der Texteingabe), wird ein Leerzeichen eingegeben. |
 | `Esc`                       | Liste ohne Auswahl schließen und Fokus in das Eingabefeld setzen. Der eingegebene Text bleibt erhalten. |
 | `Zeicheneingabe` (Fokus im Eingabefeld) | Liste entsprechend der Eingabe filtern. |
 | `Buchstabe oder Ziffer` (Fokus auf einem Eintrag) | Fokus auf den ersten Eintrag setzen, dessen Beschriftung mit dem eingegebenen Zeichen beginnt. Das Zeichen wird nicht in das Eingabefeld übernommen. Berücksichtigt werden nur die Buchstaben A–Z und Ziffern (keine Umlaute). |
@@ -125,7 +125,7 @@ Gestalten Sie die Optionsliste nicht zu lang. SingleSelect selbst unterstützt k
 Nein. KoliBri schaltet die Autovervollständigung des Browsers für das Eingabefeld ab (`autocomplete="off"`). Ein Property `_autoComplete` wie bei den Texteingabefeldern gibt es für SingleSelect nicht; es ist als <kol-link _href="https://github.com/public-ui/kolibri/issues/10498" _target="_blank" _label="Feature-Anfrage #10498"></kol-link> erfasst.
 
 **Kann ich SingleSelect in Tabellen oder scrollbaren Bereichen verwenden?**  
-Ja, beachten Sie aber: Die geöffnete Auswahlliste wird innerhalb der Seite unterhalb des Eingabefelds dargestellt und nicht über umgebende Container gelegt. In Containern mit begrenzter Höhe und `overflow`, z. B. in den letzten Zeilen einer Tabelle, wird die Liste abgeschnitten oder nur durch Scrollen des Containers erreichbar (<kol-link _href="https://github.com/public-ui/kolibri/issues/10616" _target="_blank" _label="KoliBri-Issue #10616"></kol-link>).
+Ja, beachten Sie aber: Die geöffnete Auswahlliste wird innerhalb der Seite unterhalb des Eingabefelds dargestellt und nicht über umgebende Container gelegt. In Containern mit begrenzter Höhe und `overflow`, z.&nbsp;B. in den letzten Zeilen einer Tabelle, wird die Liste abgeschnitten oder nur durch Scrollen des Containers erreichbar (<kol-link _href="https://github.com/public-ui/kolibri/issues/10616" _target="_blank" _label="KoliBri-Issue #10616"></kol-link>).
 
 **Warum ist der Öffnen-/Schließen-Pfeil nicht per Tab erreichbar?**  
 Der Öffnen-/Schließen-Pfeil dient ausschließlich als zusätzliche Unterstützung für Maus- und Touch-Nutzende. Die Auswahlliste kann vollständig über die Tastatur geöffnet und bedient werden, sodass kein zusätzlicher Tabstopp erforderlich ist.
