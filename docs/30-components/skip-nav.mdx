@@ -12,7 +12,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 **Synonyme:** Skip-Link, Skip Navigation, Sprungnavigation, Übersprungung, Navigationssprung
 
-**Beschreibung:** Die **SkipNav**-Komponente erzeugt eine versteckte Navigation, die es Nutzer:innen mit Tastatur und assistiven Technologien ermöglicht, wiederholte Seitenbereiche zu überspringen und direkt zum Hauptinhalt zu navigieren. Sie wird als benannte Navigation (`nav`-Element) mit einer Liste nativer Links (`a`-Elemente) ausgegeben. Ein Link wird erst sichtbar, wenn er den Fokus erhält, z. B. beim Erreichen über die `Tab`-Taste.
+**Beschreibung:** Die **SkipNav**-Komponente erzeugt eine versteckte Navigation, die es Nutzenden mit Tastatur und assistiven Technologien ermöglicht, wiederholte Seitenbereiche zu überspringen und direkt zum Hauptinhalt zu navigieren. Sie wird als benannte Navigation (`nav`-Element) mit einer Liste nativer Links (`a`-Elemente) ausgegeben. Ein Link wird erst sichtbar, wenn er den Fokus erhält, z. B. beim Erreichen über die `Tab`-Taste.
 
 **Anwendungsfälle:**
 - Längere Websites mit umfangreicher Navigation am Anfang
@@ -32,7 +32,7 @@ Versteckte Navigation mit Link-Labels und Zielankern. Drücken Sie im Beispiel d
 - Die Links sind für Sehende standardmäßig nicht sichtbar. Erhält ein Link den Fokus, wird genau dieser Link eingeblendet; verlässt der Fokus ihn, wird er wieder ausgeblendet.
 - Für Screenreader sind die Links jederzeit vorhanden: Sie werden auch ohne Fokus im Lesemodus vorgelesen und erscheinen in der Liste der Links bzw. Landmarks.
 - Screenreader kündigen die SkipNav als Navigation mit dem über `_label` gesetzten Namen an, die Links als Liste mit der Anzahl der Einträge. Jeder Link kann direkt angesteuert werden.
-- Sie bietet Nutzer:innen mit motorischen Einschränkungen die Möglichkeit, schnell zum Hauptinhalt zu navigieren, ohne wiederholte Navigation durchlaufen zu müssen.
+- Sie bietet Nutzenden mit motorischen Einschränkungen die Möglichkeit, schnell zum Hauptinhalt zu navigieren, ohne wiederholte Navigation durchlaufen zu müssen.
 
 ### Konkrete Designentscheidungen
 
@@ -61,10 +61,10 @@ Versteckte Navigation mit Link-Labels und Zielankern. Drücken Sie im Beispiel d
 ## FAQ
 
 **Wo platziere ich die SkipNav?**  
-Platzieren Sie die SkipNav am Anfang der Seite, vor anderen interaktiven Elementen. Nur dann erreichen Tastatur-Nutzer:innen ihren ersten Link mit dem ersten Druck auf die `Tab`-Taste.
+Platzieren Sie die SkipNav am Anfang der Seite, vor anderen interaktiven Elementen. Nur dann erreichen Tastatur-Nutzende ihren ersten Link mit dem ersten Druck auf die `Tab`-Taste.
 
 **Wie formuliere ich die Link-Beschriftungen?**  
-Definieren Sie prägnante und verständliche Link-Labels, die klar beschreiben, wohin der Nutzer navigiert wird (z. B. „Zum Hauptinhalt", „Zur Navigation").
+Definieren Sie prägnante und verständliche Link-Labels, die klar beschreiben, wohin Nutzende navigiert werden (z. B. „Zum Hauptinhalt", „Zur Navigation").
 
 **Wie lege ich die Sprungziele fest?**  
 Verwenden Sie semantisch sinnvolle Zielanker als `_href` (z. B. `#main`, `#nav`, `#content`). Die entsprechenden Ziele sollten mit `id`-Attributen versehen sein (z. B. `<main id="main">`).
