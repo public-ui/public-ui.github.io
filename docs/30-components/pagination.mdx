@@ -29,7 +29,7 @@ Darstellung einer Pagination für 100 Einträge mit 5 Einträgen pro Seite:
 
 ## Barrierefreiheit
 
-- Die Pagination ist für Screenreader als eigener Navigationsbereich auffindbar, der über `_label` benannt wird (Standard: „Paginierung“).
+- Die Pagination ist für Screenreader als eigener Navigationsbereich auffindbar, der über `_label` benannt wird. `_label` ist optional; ohne Angabe heißt der Bereich „Paginierung“.
 - Die aktuelle Seite ist visuell hervorgehoben und wird von Screenreadern als aktuelle Seite angesagt. Seitenzahlen erhalten für Screenreader zusätzlich eine Beschreibung mit der Seitennummer (z. B. „Seite 6“).
 - Die Navigationsschaltflächen (erste, vorherige, nächste, letzte Seite) zeigen nur ein Icon. Ihre Beschriftung (z. B. „Eine Seite weiter“) wird Screenreadern als Name übermittelt und als Tooltip eingeblendet.
 - Auf der ersten bzw. letzten Seite sind die Schaltflächen, die dort keine Funktion haben, deaktiviert und werden beim Navigieren mit `Tab` übersprungen.
@@ -46,8 +46,6 @@ Darstellung einer Pagination für 100 Einträge mit 5 Einträgen pro Seite:
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav" _target="_blank" _label="MDN Web Docs: Das nav-Element"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current" _target="_blank" _label="MDN Web Docs: aria-current"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html" _target="_blank" _label="WAI-ARIA APG: Navigation Landmark"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways.html" _target="_blank" _label="WCAG 2.2 – Verstehen von 2.4.5: Multiple Ways"></kol-link>
-
 ## Tastatursteuerung
 
 <NativeKeyboardIntro />
@@ -86,6 +84,9 @@ Die Pagination hebt die aktuelle Seite hervor und zeigt den aktuell angezeigten 
 
 **Was ist bei mehreren Paginierungen auf einer Seite zu beachten?**  
 Vergeben Sie jeder Pagination über `_label` eine eigene, aussagekräftige Beschriftung (z. B. „Paginierung Suchergebnisse“). Gleich beschriftete Navigationen führen zu einer Warnung in der Konsole (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
+
+**Sind die Seitenzahlen Links oder Schaltflächen?**  
+Schaltflächen. Die Pagination kennt keine Adressen der einzelnen Seiten, sondern meldet die Zielseite über `changePage`; die Anwendung zeigt daraufhin die passenden Einträge an. Soll jede Seite eine eigene URL haben (z. B. zum Teilen oder Verlinken), lesen Sie die Seite beim Laden aus der URL, setzen damit `_page` und schreiben die über `changePage` gemeldete Seite in die URL zurück.
 
 **Brauche ich für Tabellen eine eigene Pagination?**  
 Nein. Die [TableStateful](../components/table-stateful) bringt über `_pagination` eine eigene Pagination mit und übernimmt das Aufteilen der Daten auf die Seiten.
