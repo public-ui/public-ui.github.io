@@ -12,7 +12,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 **Synonyme:** Seitennummerierung, Paginierung, Blätter-Navigation, Seiten-Steuerung, Pager
 
-**Beschreibung:** Die **Pagination**-Komponente ermöglicht es Nutzenden, durch Datensätze oder Inhalte zu navigieren, die auf mehrere Seiten aufgeteilt sind. Sie besteht aus einer benannten Navigation (`nav`) mit Schaltflächen für einzelne Seiten sowie für die erste, vorherige, nächste und letzte Seite, einer Angabe des aktuell angezeigten Eintragsbereichs (z. B. „Einträge 1 bis 10 von 100“) und optional einer Auswahl der Seitengröße.
+**Beschreibung:** Die **Pagination**-Komponente ermöglicht es Nutzenden, durch Datensätze oder Inhalte zu navigieren, die auf mehrere Seiten aufgeteilt sind. Sie besteht aus einer benannten Navigation (`nav`) mit Schaltflächen für einzelne Seiten sowie für die erste, vorherige, nächste und letzte Seite, einer Angabe des aktuell angezeigten Eintragsbereichs (z.&nbsp;B. „Einträge 1 bis 10 von 100“) und optional einer Auswahl der Seitengröße.
 
 **Anwendungsfälle:**
 - Navigation durch große Ergebnismengen von Suchvorgängen
@@ -30,8 +30,8 @@ Darstellung einer Pagination für 100 Einträge mit 5 Einträgen pro Seite:
 ## Barrierefreiheit
 
 - Die Pagination ist für Screenreader als eigener Navigationsbereich auffindbar, der über `_label` benannt wird. `_label` ist optional; ohne Angabe heißt der Bereich „Paginierung“.
-- Die aktuelle Seite ist visuell hervorgehoben und wird von Screenreadern als aktuelle Seite angesagt. Seitenzahlen erhalten für Screenreader zusätzlich eine Beschreibung mit der Seitennummer (z. B. „Seite 6“).
-- Die Navigationsschaltflächen (erste, vorherige, nächste, letzte Seite) zeigen nur ein Icon. Ihre Beschriftung (z. B. „Eine Seite weiter“) wird Screenreadern als Name übermittelt und als Tooltip eingeblendet.
+- Die aktuelle Seite ist visuell hervorgehoben und wird von Screenreadern als aktuelle Seite angesagt. Seitenzahlen erhalten für Screenreader zusätzlich eine Beschreibung mit der Seitennummer (z.&nbsp;B. „Seite 6“).
+- Die Navigationsschaltflächen (erste, vorherige, nächste, letzte Seite) zeigen nur ein Icon. Ihre Beschriftung (z.&nbsp;B. „Eine Seite weiter“) wird Screenreadern als Name übermittelt und als Tooltip eingeblendet.
 - Auf der ersten bzw. letzten Seite sind die Schaltflächen, die dort keine Funktion haben, deaktiviert und werden beim Navigieren mit `Tab` übersprungen.
 - Der angezeigte Eintragsbereich („Einträge 11 bis 20 von 100“) wird nach einem Seitenwechsel von Screenreadern angesagt, ohne dass der Fokus verschoben wird.
 
@@ -39,7 +39,7 @@ Darstellung einer Pagination für 100 Einträge mit 5 Einträgen pro Seite:
 
 | Entscheidung                                                                                                                                        | Begründung                                                                                                                                                       |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| KoliBri prüft die Beschriftungen aller Navigationen einer Seite (z. B. Nav, Pagination) auf Eindeutigkeit und gibt bei Doppelungen eine Warnung in der Konsole aus. | Auf einer Seite kann es mehrere Navigationen geben (z. B. Hauptnavigation, Unternavigation, Breadcrumb, Pagination). Aus Gründen der Barrierefreiheit müssen sie eindeutig benannt sein. |
+| KoliBri prüft die Beschriftungen aller Navigationen einer Seite (z.&nbsp;B. Nav, Pagination) auf Eindeutigkeit und gibt bei Doppelungen eine Warnung in der Konsole aus. | Auf einer Seite kann es mehrere Navigationen geben (z.&nbsp;B. Hauptnavigation, Unternavigation, Breadcrumb, Pagination). Aus Gründen der Barrierefreiheit müssen sie eindeutig benannt sein. |
 
 ### Links und Referenzen
 
@@ -80,13 +80,13 @@ Nein. Begrenzen Sie die Navigationsschaltflächen mit `_hasButtons` auf die notw
 Die Pagination verändert die Scrollposition nicht. Wenn Nutzende eine neue Seite wählen, sollte die Seite zumeist nach oben scrollen, damit der neue Inhalt direkt sichtbar ist.
 
 **Wie erkennen Nutzende, wo sie sich befinden?**  
-Die Pagination hebt die aktuelle Seite hervor und zeigt den aktuell angezeigten Eintragsbereich an (z. B. „Einträge 11 bis 20 von 100“). Bei Bedarf können Sie die Orientierung mit einem zusätzlichen Text wie „Seite X von Y“ weiter erleichtern.
+Die Pagination hebt die aktuelle Seite hervor und zeigt den aktuell angezeigten Eintragsbereich an (z.&nbsp;B. „Einträge 11 bis 20 von 100“). Bei Bedarf können Sie die Orientierung mit einem zusätzlichen Text wie „Seite X von Y“ weiter erleichtern.
 
 **Was ist bei mehreren Paginierungen auf einer Seite zu beachten?**  
-Vergeben Sie jeder Pagination über `_label` eine eigene, aussagekräftige Beschriftung (z. B. „Paginierung Suchergebnisse“). Gleich beschriftete Navigationen führen zu einer Warnung in der Konsole (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
+Vergeben Sie jeder Pagination über `_label` eine eigene, aussagekräftige Beschriftung (z.&nbsp;B. „Paginierung Suchergebnisse“). Gleich beschriftete Navigationen führen zu einer Warnung in der Konsole (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
 
 **Sind die Seitenzahlen Links oder Schaltflächen?**  
-Schaltflächen. Die Pagination kennt keine Adressen der einzelnen Seiten, sondern meldet die Zielseite über `changePage`; die Anwendung zeigt daraufhin die passenden Einträge an. Soll jede Seite eine eigene URL haben (z. B. zum Teilen oder Verlinken), lesen Sie die Seite beim Laden aus der URL, setzen damit `_page` und schreiben die über `changePage` gemeldete Seite in die URL zurück.
+Schaltflächen. Die Pagination kennt keine Adressen der einzelnen Seiten, sondern meldet die Zielseite über `changePage`; die Anwendung zeigt daraufhin die passenden Einträge an. Soll jede Seite eine eigene URL haben (z.&nbsp;B. zum Teilen oder Verlinken), lesen Sie die Seite beim Laden aus der URL, setzen damit `_page` und schreiben die über `changePage` gemeldete Seite in die URL zurück.
 
 **Brauche ich für Tabellen eine eigene Pagination?**  
 Nein. Die [TableStateful](../components/table-stateful) bringt über `_pagination` eine eigene Pagination mit und übernimmt das Aufteilen der Daten auf die Seiten.
@@ -95,7 +95,7 @@ Nein. Die [TableStateful](../components/table-stateful) bringt über `_paginatio
 
 ### Basis-Pagination
 
-`_max` gibt die Gesamtanzahl der Einträge an, `_pageSize` die Anzahl der Einträge pro Seite (Standard: `1`) und `_page` die aktuelle Seite. Daraus ergibt sich die Anzahl der Seiten. Über der Navigation zeigt die Komponente den Bereich der Einträge an, die auf der aktuellen Seite liegen. Zahlen werden dabei nach der Sprache des Browsers formatiert (z. B. „1.000“).
+`_max` gibt die Gesamtanzahl der Einträge an, `_pageSize` die Anzahl der Einträge pro Seite (Standard: `1`) und `_page` die aktuelle Seite. Daraus ergibt sich die Anzahl der Seiten. Über der Navigation zeigt die Komponente den Bereich der Einträge an, die auf der aktuellen Seite liegen. Zahlen werden dabei nach der Sprache des Browsers formatiert (z.&nbsp;B. „1.000“).
 
 Ein Klick auf eine Seiten- oder Navigationsschaltfläche ändert `_page` nicht, sondern meldet die Zielseite über `click` und `changePage`. Die Anwendung setzt daraufhin `_page` – im Beispiel unten übernimmt das die Vorschau. Liegt `_page` außerhalb der vorhandenen Seiten, zeigt die Komponente die erste bzw. letzte Seite an und meldet diese über `changePage`.
 
