@@ -13,35 +13,6 @@ import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
 
-/**
- * KolPagination setzt die ausgewählte Seite nicht selbst, sondern meldet sie über `onChangePage`.
- * Wie in einer Anwendung übernimmt die Preview die gemeldete Seite in `_page`, damit ein Klick
- * die Seite sichtbar wechselt.
- */
-const PaginationWithPageState = (props: JSX.KolPagination) => {
-	const [page, setPage] = React.useState<number>(props._page);
-
-	React.useEffect(() => {
-		setPage(props._page);
-	}, [props._page]);
-
-	const on = React.useMemo<JSX.KolPagination['_on']>(
-		() => ({
-			...props._on,
-			onChangePage: (event: Event, value: number) => {
-				setPage(value);
-				const callback = props._on?.onChangePage;
-				if (typeof callback === 'function') {
-					callback(event, value);
-				}
-			},
-		}),
-		[props._on]
-	);
-
-	return <KolPagination {...props} _page={page} _on={on} />;
-};
-
 const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 	const defaultProps = React.useMemo<JSX.KolPagination>(
 		() => ({
@@ -62,6 +33,8 @@ const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 		setMaxValue(newMax);
 	};
 
+	// KolPagination setzt die Seite nicht selbst. `Preview` übernimmt die über `onChangePage`
+	// gemeldete Seite in `_page`, damit ein Klick die Seite sichtbar wechselt.
 	return (
 		<Preview<JSX.KolPagination>
 			{...getPreviewDefaults(props, defaultProps)}
@@ -88,7 +61,7 @@ const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 			componentName="KolPagination"
 			layout={PreviewLayout.DEFAULT}
 		>
-			{(componentProps) => <PaginationWithPageState {...componentProps} />}
+			{(componentProps) => <KolPagination {...componentProps} />}
 		</Preview>
 	);
 };

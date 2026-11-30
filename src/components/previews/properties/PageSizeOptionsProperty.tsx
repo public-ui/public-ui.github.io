@@ -9,12 +9,15 @@ type PageSizeOptionsPropertyProps = {
 	};
 };
 
-/** Kommagetrennte Eingabe ("10, 25, 50") → Liste positiver Ganzzahlen. */
-const parsePageSizeOptions = (text: string): number[] =>
-	text
-		.split(',')
-		.map((part) => Number(part.trim()))
-		.filter((size) => Number.isInteger(size) && size > 0);
+/** Kommagetrennte Eingabe ("10, 25, 50") → Liste positiver Ganzzahlen ohne Doppelungen. */
+const parsePageSizeOptions = (text: string): number[] => [
+	...new Set(
+		text
+			.split(',')
+			.map((part) => Number(part.trim()))
+			.filter((size) => Number.isInteger(size) && size > 0)
+	),
+];
 
 const PageSizeOptionsProperty = (props: PageSizeOptionsPropertyProps) => {
 	// Der Text wird lokal gehalten, damit beim Tippen (z. B. "10,") nichts umformatiert wird.
