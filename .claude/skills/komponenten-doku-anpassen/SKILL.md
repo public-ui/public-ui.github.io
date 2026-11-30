@@ -53,7 +53,7 @@ Follow `docs/30-components/_STRUCTURE.md` chapter by chapter, with [references/k
   - add a missing control to the preview `.tsx` when the component supports the property (follow the existing pattern, e.g. `_touched: <BooleanProperty label="Touched" />`)
   - examples must show the feature immediately via `initialProps`; if a preview keeps `_value` in state, initialise it from `props.initialProps?._value`
 - **No bug notes in the page**: don't mention or link KoliBri bugs anywhere on the page – bugs go into the report and, after confirmation, into a KoliBri issue (step 6). Existing bug notes ("Hinweis: … siehe Issue #…") on the page you are editing are removed and listed in the report. Issue links that back a design decision (e.g. a "Begründung" cell) are not bug notes and stay.
-- German prose with correct umlauts, camelCase property names, tabs in JSX, single quotes. No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`.
+- German prose with correct umlauts, camelCase property names, tabs in JSX, single quotes. No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`. Multi-part abbreviations get a non-breaking space written as entity (`z.&nbsp;B.`, `d.&nbsp;h.`) – not in inline code, code blocks or JSX props.
 
 ## 4. Check
 
