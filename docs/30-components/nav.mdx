@@ -40,7 +40,7 @@ Darstellung einer Navigation mit aktivem Eintrag und aufklappbaren Untermenüs o
 
 | Entscheidung | Begründung |
 | ------------ | ---------- |
-| Die Beschriftung `_label` ist Pflicht. Fehlt sie oder trägt eine weitere Navigation auf der Seite dieselbe Beschriftung, weist KoliBri im Entwicklungsmodus in der Konsole darauf hin. | Eine Seite kann mehrere Navigationen enthalten (z. B. Haupt- und Unternavigation, Breadcrumb, Pagination). Damit Nutzende assistiver Technologien sie unterscheiden können, muss jede Navigation eindeutig beschriftet sein. |
+| Die Beschriftung `_label` ist Pflicht. Fehlt sie oder trägt eine weitere Navigation auf der Seite dieselbe Beschriftung, weist KoliBri im Entwicklungsmodus in der Konsole darauf hin. | Eine Seite kann mehrere Navigationen enthalten (z.&nbsp;B. Haupt- und Unternavigation, Breadcrumb, Pagination). Damit Nutzende assistiver Technologien sie unterscheiden können, muss jede Navigation eindeutig beschriftet sein. |
 | Bei mehr als sieben Einträgen auf der obersten Ebene gibt KoliBri im Entwicklungsmodus einen UI/UX-Hinweis in der Konsole aus. | Innerhalb von Navigationsstrukturen wird empfohlen, nicht mehr als sieben Menüpunkte zu verwenden (<kol-link _href="https://de.wikipedia.org/wiki/Millersche_Zahl" _target="_blank" _label="Millersche Zahl"></kol-link>). |
 
 ### Links und Referenzen
@@ -76,7 +76,7 @@ Unbegrenzt viele Ebenen sind theoretisch möglich, aber praktisch sollten es max
 Nutzen Sie aussagekräftige, prägnante Labels, die das Ziel oder den Inhalt klar beschreiben. Verwenden Sie Icons nur ergänzend zu Labels – nie als Ersatz. Für die [kompakte Darstellung](#kompakter-modus-mit-button) sollte jeder Eintrag ein passendes Icon über `_icons` erhalten: Einträge ohne Icon zeigen dort alle dasselbe Standard-Icon.
 
 **Wie kann ich die Navigationsbreite ändern?**  
-Nutzen Sie `_hasCompactButton`, um einen Button unterhalb der Navigation anzuzeigen, der zwischen normaler und kompakter Darstellung (nur Icons) umschaltet – das spart insbesondere bei Navigationen mit vielen Einträgen Platz. Mit `_hideLabel` startet die Navigation direkt in der kompakten Darstellung, z. B. für eine kompakte Seiten-Navigation. Siehe [Kompakter Modus mit Button](#kompakter-modus-mit-button) und [Kompakte Darstellung](#kompakte-darstellung).
+Nutzen Sie `_hasCompactButton`, um einen Button unterhalb der Navigation anzuzeigen, der zwischen normaler und kompakter Darstellung (nur Icons) umschaltet – das spart insbesondere bei Navigationen mit vielen Einträgen Platz. Mit `_hideLabel` startet die Navigation direkt in der kompakten Darstellung, z.&nbsp;B. für eine kompakte Seiten-Navigation. Siehe [Kompakter Modus mit Button](#kompakter-modus-mit-button) und [Kompakte Darstellung](#kompakte-darstellung).
 
 **Wann deaktiviere ich `_collapsible`?**  
 `_collapsible` steuert nicht, ob Untermenüs auf- und zugeklappt werden können, sondern nur, ob der Zustand angezeigt und Screenreadern mitgeteilt wird (siehe [Nicht-kollabierbare Navigation](#nicht-kollabierbare-navigation)). Lassen Sie `_collapsible` aktiv, sobald Einträge Untermenüs haben.
@@ -131,7 +131,7 @@ Ein Eintrag mit `_href` und `_children` ist ein Link: Ein Klick folgt dem Link, 
 
 Mit `_active: true` wird ein Eintrag als aktiv hervorgehoben. Beim Laden sind das Untermenü des aktiven Eintrags und alle Untermenüs auf dem Pfad zu ihm geöffnet.
 
-`_active` wirkt nur visuell. Damit Screenreader einen Link-Eintrag als aktuelle Seite ansagen, setzen Sie am Eintrag `_ariaCurrentValue` (z. B. `'page'`) und teilen KoliBri die aktuelle Seite über den <kol-link _href="./link#aria-current-service" _label="aria-current-Service"></kol-link> mit. Stimmt die übergebene Location exakt mit dem `_href` des Eintrags überein, wird er als aktuell gekennzeichnet.
+`_active` wirkt nur visuell. Damit Screenreader einen Link-Eintrag als aktuelle Seite ansagen, setzen Sie am Eintrag `_ariaCurrentValue` (z.&nbsp;B. `'page'`) und teilen KoliBri die aktuelle Seite über den <kol-link _href="./link#aria-current-service" _label="aria-current-Service"></kol-link> mit. Stimmt die übergebene Location exakt mit dem `_href` des Eintrags überein, wird er als aktuell gekennzeichnet.
 
 <NavPreview
 	context="feature"
