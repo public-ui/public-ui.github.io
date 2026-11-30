@@ -31,8 +31,8 @@ Darstellung der Komponente als horizontaler Fortschrittsbalken mit Beschriftung.
 - Beschriftung, Grafik, Wert und Einheit sind für Screenreader ausgeblendet, damit sie nicht doppelt ausgegeben werden. Im Lesemodus kann der Wert trotzdem ein zweites Mal als Text erscheinen, weil er zugleich für die automatische Ansage bereitsteht.
 - Beim Navigieren geben Screenreader den Fortschritt in der Regel als Prozentwert aus, unabhängig von `_unit`.
 - Ändert sich `_value`, sagen Screenreader den neuen Stand automatisch an, ohne die laufende Ausgabe zu unterbrechen. Die Komponente prüft alle fünf Sekunden, ob sich der Wert geändert hat. Zwischenwerte innerhalb dieses Zeitraums werden übersprungen.
-- Die Ansage enthält den Wert mit Einheit: bei der Standardeinheit `%` den gerundeten Prozentwert (z. B. „65 %“), sonst den Wert im Verhältnis zum Maximum (z. B. „8 von 12 Aufgaben“).
-- Endet ein Vorgang innerhalb von fünf Sekunden oder wird die Komponente direkt nach Erreichen von `_max` entfernt, kann die abschließende Ansage ausbleiben. Teilen Sie den Abschluss in diesem Fall zusätzlich mit, z. B. über eine Alert-Komponente.
+- Die Ansage enthält den Wert mit Einheit: bei der Standardeinheit `%` den gerundeten Prozentwert (z.&nbsp;B. „65 %“), sonst den Wert im Verhältnis zum Maximum (z.&nbsp;B. „8 von 12 Aufgaben“).
+- Endet ein Vorgang innerhalb von fünf Sekunden oder wird die Komponente direkt nach Erreichen von `_max` entfernt, kann die abschließende Ansage ausbleiben. Teilen Sie den Abschluss in diesem Fall zusätzlich mit, z.&nbsp;B. über eine Alert-Komponente.
 - Die Animation des Füllstands berücksichtigt automatisch die Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`). Ist sie aktiviert, springt die Anzeige ohne Übergang auf den neuen Wert. Die einbindende Anwendung muss dafür nichts konfigurieren.
 - Die Komponente ist nicht interaktiv und daher nicht per Tastatur fokussierbar.
 
@@ -64,7 +64,7 @@ Wählen Sie `_max` basierend auf der tatsächlichen Aufgabe. Zum Beispiel könne
 Nutzen Sie `_variant="bar"` für horizontale Kontexte und längere Prozesse, `_variant="cycle"` für kompakte Darstellungen und schnelle oder räumlich begrenzte Vorgänge.
 
 **Wie formuliere ich eine gute Beschriftung?**  
-Verwenden Sie bei `_label` klare Beschreibungen, die vermitteln, welche Aufgabe oder welcher Prozess gerade lädt (z. B. „Datei wird hochgeladen“ statt nur „Upload“).
+Verwenden Sie bei `_label` klare Beschreibungen, die vermitteln, welche Aufgabe oder welcher Prozess gerade lädt (z.&nbsp;B. „Datei wird hochgeladen“ statt nur „Upload“).
 
 **Wird `_unit` angezeigt?**  
 Ja. Die Einheit wird neben dem Wert angezeigt und in der Ansage für Screenreader mitgelesen (siehe [Einheit und Wertanzeige](#einheit-und-wertanzeige)). Wählen Sie eine Einheit, die ohne weiteren Kontext verständlich ist, oder machen Sie ihre Bedeutung über `_label` klar.
@@ -109,7 +109,7 @@ Mit `_label` beschreiben Sie, welcher Prozess dargestellt wird. Die Beschriftung
 `_unit` legt die Einheit des Werts fest (Standard: `%`).
 
 - Mit `%` wird der Wert als gerundeter Prozentanteil von `_max` angezeigt und angesagt – `_value` 250 bei `_max` 500 erscheint als „50 %“.
-- Mit jeder anderen Einheit wird `_value` unverändert mit der Einheit angezeigt (z. B. „250 MB“). Screenreader hören zusätzlich das Maximum („250 von 500 MB“).
+- Mit jeder anderen Einheit wird `_value` unverändert mit der Einheit angezeigt (z.&nbsp;B. „250 MB“). Screenreader hören zusätzlich das Maximum („250 von 500 MB“).
 
 <ProgressPreview
 	context="feature"
