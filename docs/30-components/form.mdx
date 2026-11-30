@@ -26,7 +26,7 @@ Die **Form**-Komponente unterstützt barrierefreie Formularstrukturen nach moder
 - **Pflichtfeld-Hinweis**: Mit `_requiredText` wird ein global sichtbarer und von assistiven Technologien interpretierbarer Hinweis auf Pflichtfelder angezeigt.
 - **Fehlerbehandlung**: Die `_errorList`-Eigenschaft ermöglicht strukturierte Fehlerausgaben, die mit der Methode `focusErrorList()` angesteuert werden – ideal für Barrierefreiheit.
 - **Event-Weitergabe**: Die Komponente leitet native `submit`- und `reset`-Events korrekt weiter, was notwendig für Frameworks und Validierungsbibliotheken ist.
-- **Fokus-Management**: Über die Methode `focusErrorList()` können Nutzer:innen mit Tastatur und Screenreader direkt zu Fehlern navigiert werden.
+- **Fokus-Management**: Über die Methode `focusErrorList()` können Nutzende mit Tastatur und Screenreader direkt zu Fehlern navigiert werden.
 
 ### Links und Referenzen
 
@@ -40,7 +40,7 @@ Die **Form**-Komponente unterstützt barrierefreie Formularstrukturen nach moder
 
 - **Alle Eingabefelder einschließen**: Umschließen Sie jeden zusammenhängenden Satz von Eingabefeldern mit einer Form-Komponente.
 - **Pflichtfelder kennzeichnen**: Nutzen Sie `_requiredText` um transparent zu machen, welche Felder erforderlich sind.
-- **Fehler strukturiert behandeln**: Setzen Sie die `_errorList` mit Objekten, die Message und Selector enthalten, und nutzen Sie `focusErrorList()` um Nutzer:innen zu fehlerhaften Feldern zu navigieren.
+- **Fehler strukturiert behandeln**: Setzen Sie die `_errorList` mit Objekten, die Message und Selector enthalten, und nutzen Sie `focusErrorList()` um Nutzende zu fehlerhaften Feldern zu navigieren.
 - **Submit und Reset Events**: Der Einfachheit halber: nutzen Sie die Standard-Button-Type `submit` und `reset` und handeln Sie die Form-Events über die `_on`-Callbacks ab.
 - **Nicht verschachteln**: Forms sollten nicht verschachtelt werden. Falls mehrere Formularbereiche notwendig sind, nutzen Sie `<fieldset>` und `<legend>` zur Strukturierung innerhalb einer Form.
 - **Mit responsivem Layout**: Die Form selbst hat keine Größe – sie passt sich ihrem Container an. Nutzen Sie CSS-Grid oder Flexbox für die innere Anordnung.

@@ -10,7 +10,7 @@ import SpinPreview from '@site/src/components/previews/components/Spin';
 
 **Synonyme:** Ladeindikator, Spinner, Ladeanzeige, Warteanimation
 
-**Beschreibung:** Die **Spin**-Komponente ist ein visueller Ladeindikator, der Nutzer:innen darüber informiert, dass ein Prozess im Hintergrund lädt oder läuft. Sie unterstützt mehrere Animationsvarianten und kann mit einem semantischen Label versehen werden, um die Barrierefreiheit zu gewährleisten.
+**Beschreibung:** Die **Spin**-Komponente ist ein visueller Ladeindikator, der Nutzende darüber informiert, dass ein Prozess im Hintergrund lädt oder läuft. Sie unterstützt mehrere Animationsvarianten und kann mit einem semantischen Label versehen werden, um die Barrierefreiheit zu gewährleisten.
 
 ## Beispiel
 
@@ -20,10 +20,10 @@ Standard-Ladeindikator mit der Standardvariante:
 
 ## Barrierefreiheit
 
-- Die Komponente benötigt ein semantisches Label über `_label`, das den Ladezustand beschreibt (z. B. „Inhalte werden geladen"). Dies wird von Screenreadern vorgelesen und informiert Nutzer:innen über den Status.
-- Animationen können für Nutzer:innen mit vestibulären oder neurologischen Beeinträchtigungen problematisch sein. Berücksichtigen Sie die Systemeinstellung `prefers-reduced-motion` und reduzieren Sie die Animationsgeschwindigkeit entsprechend.
+- Die Komponente benötigt ein semantisches Label über `_label`, das den Ladezustand beschreibt (z. B. „Inhalte werden geladen"). Dies wird von Screenreadern vorgelesen und informiert Nutzende über den Status.
+- Animationen können für Nutzende mit vestibulären oder neurologischen Beeinträchtigungen problematisch sein. Berücksichtigen Sie die Systemeinstellung `prefers-reduced-motion` und reduzieren Sie die Animationsgeschwindigkeit entsprechend.
 - Die Komponente sollte nur dann angezeigt werden, wenn tatsächlich ein Prozess läuft. Verwenden Sie `_show` zum sicheren Aus- und Einblenden.
-- Achten Sie darauf, dass Nutzer:innen nicht unbegrenzt auf ein Laden warten. Setzen Sie Timeouts und zeigen Sie entsprechende Fehlermeldungen an, falls der Prozess fehlschlägt.
+- Achten Sie darauf, dass Nutzende nicht unbegrenzt auf ein Laden warten. Setzen Sie Timeouts und zeigen Sie entsprechende Fehlermeldungen an, falls der Prozess fehlschlägt.
 
 ### Links und Referenzen
 
@@ -35,12 +35,12 @@ Standard-Ladeindikator mit der Standardvariante:
 
 ### Best Practices / Empfehlungen
 
-- Verwenden Sie die Spin-Komponente, um Nutzer:innen über laufende Prozesse zu informieren und Verwirrung zu vermeiden.
+- Verwenden Sie die Spin-Komponente, um Nutzende über laufende Prozesse zu informieren und Verwirrung zu vermeiden.
 - Platzieren Sie Ladeindikatoren an konsistenten Stellen in der Benutzeroberfläche, um die User Experience zu verbessern.
 - Vermeiden Sie mehrere gleichzeitige Ladeindikatoren, da dies die Benutzeroberfläche überlasten kann.
-- Kombinieren Sie den Ladeindikator mit informativem Text, um Nutzer:innen mitzuteilen, was gerade geladen wird (z. B. „Suchergebnisse werden geladen…").
+- Kombinieren Sie den Ladeindikator mit informativem Text, um Nutzenden mitzuteilen, was gerade geladen wird (z. B. „Suchergebnisse werden geladen…").
 - Respektieren Sie die Systemeinstellung `prefers-reduced-motion`, indem Sie Animationen verlangsamen oder deaktivieren, falls die Nutzer:in dies bevorzugt.
-- Setzen Sie sinnvolle Timeouts und informieren Sie Nutzer:innen, wenn ein Prozess unerwartet lange dauert.
+- Setzen Sie sinnvolle Timeouts und informieren Sie Nutzende, wenn ein Prozess unerwartet lange dauert.
 
 ### Anwendungsfälle
 

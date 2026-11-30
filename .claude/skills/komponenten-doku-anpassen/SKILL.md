@@ -53,7 +53,7 @@ Follow `docs/30-components/_STRUCTURE.md` chapter by chapter, with [references/k
   - add a missing control to the preview `.tsx` when the component supports the property (follow the existing pattern, e.g. `_touched: <BooleanProperty label="Touched" />`)
   - examples must show the feature immediately via `initialProps`; if a preview keeps `_value` in state, initialise it from `props.initialProps?._value`
 - **Known KoliBri bugs**: short note with issue link next to the affected feature, never under "Barrierefreiheit".
-- German prose with correct umlauts, camelCase property names, tabs in JSX, single quotes.
+- German prose with correct umlauts, camelCase property names, tabs in JSX, single quotes. No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`.
 
 ## 4. Check
 

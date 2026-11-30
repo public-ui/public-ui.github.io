@@ -17,7 +17,7 @@ Docusaurus v3 documentation site for the KoliBri web component library (`@public
 - Prettier: 120 characters, single quotes, tabs. `.md` files use spaces (`.editorconfig`).
 - File names in English (they become the URL). No `slug` in frontmatter (only `docs/00-welcome.mdx` has one), no `tags`.
 - Translations: use the `translate()` function, not the `<Translate>` component. Keys are English kebab-case, the default `message` is German. No custom descriptions.
-- Doc prose is German with correct umlauts; code, property names and technical terms stay English. Write property names in camelCase (`_hideMsg`, not `_hide-msg`).
+- Doc prose is German with correct umlauts; code, property names and technical terms stay English. Write property names in camelCase (`_hideMsg`, not `_hide-msg`). No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`.
 
 ## Component documentation (`docs/30-components/`)
 
