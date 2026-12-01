@@ -21,7 +21,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 **Anwendungsfälle:**
 - Detaillierte Informationen oder Erklärungen zu Eingabefeldern in Formularen
 - Ergänzende Inhalte, die erst auf Anforderung der Nutzenden angezeigt werden
-- Bestätigungsmeldungen oder Feedback nach Formulareingaben (z. B. „Vielen Dank für Ihre Rückmeldung")
+- Bestätigungsmeldungen oder Feedback nach Formulareingaben (z.&nbsp;B. „Vielen Dank für Ihre Rückmeldung")
 - Konfiguration oder Einstellungen, die sich deutlich vom Hauptinhalt unterscheiden
 - Warnungen oder wichtige Mitteilungen, die Aufmerksamkeit erfordern
 
@@ -34,10 +34,10 @@ Die Schaltfläche öffnet ein Modal in der Standardvariante `blank`. Der Inhalts
 ## Barrierefreiheit
 
 - Beim Öffnen mit `showModal()` wird der Fokus in das Modal verschoben. Elemente außerhalb des Modals sind nicht mehr fokussierbar und für Screenreader nicht erreichbar, bis das Modal geschlossen wird.
-- Nach dem Schließen kehrt der Fokus zu dem Element zurück, das vor dem Öffnen fokussiert war, z. B. zur auslösenden Schaltfläche.
+- Nach dem Schließen kehrt der Fokus zu dem Element zurück, das vor dem Öffnen fokussiert war, z.&nbsp;B. zur auslösenden Schaltfläche.
 - Screenreader kündigen das Modal als Dialog mit der Beschriftung aus `_label` an. `_label` ist daher ein Pflichtfeld und sollte den Zweck des Modals sinnvoll beschreiben.
 - Es gibt immer nur ein aktives Modal: Werden mehrere Modals übereinander geöffnet, ist nur das zuletzt geöffnete bedienbar.
-- Die Bedienelemente des Browsers (z. B. Adressleiste und Menü) bleiben erreichbar, gesperrt wird nur der Seiteninhalt.
+- Die Bedienelemente des Browsers (z.&nbsp;B. Adressleiste und Menü) bleiben erreichbar, gesperrt wird nur der Seiteninhalt.
 
 ### Konkrete Designentscheidungen
 
@@ -45,7 +45,7 @@ Die Schaltfläche öffnet ein Modal in der Standardvariante `blank`. Der Inhalts
 | ------------ | ---------- |
 | Umsetzung mit dem nativen HTML-Element `dialog` | Die Komponente entspricht damit der HTML-Spezifikation für Dialoge. Methoden wie `show()` folgen deshalb der nativen Semantik: `show()` öffnet standardmäßig nicht-modal, `showModal()` modal. |
 | Der Seitenhintergrund kann bei modal geöffnetem Modal nicht gescrollt werden | Das native `showModal()` sperrt zwar die Bedienung des Hintergrunds, verhindert aber nicht, dass das Dokument dahinter gescrollt wird. |
-| `Escape` schließt bei geöffnetem Tooltip zuerst nur das Tooltip | Tooltips innerhalb eines Modals (z. B. am Schließen-Button der Card-Variante) müssen sich per `Escape` schließen lassen, ohne dass dabei gleichzeitig das Modal geschlossen wird ([public-ui/kolibri#8443](https://github.com/public-ui/kolibri/issues/8443)). |
+| `Escape` schließt bei geöffnetem Tooltip zuerst nur das Tooltip | Tooltips innerhalb eines Modals (z.&nbsp;B. am Schließen-Button der Card-Variante) müssen sich per `Escape` schließen lassen, ohne dass dabei gleichzeitig das Modal geschlossen wird ([public-ui/kolibri#8443](https://github.com/public-ui/kolibri/issues/8443)). |
 | Keine Property `_level`: Die Beschriftung der Card-Variante wird als fett dargestellter Text statt als Überschrift ausgegeben | Die Komponente ist veraltet, ihre öffentliche API wird nicht mehr erweitert. Wird eine Überschriftenebene benötigt, verwenden Sie die [Dialog-Komponente](./dialog.mdx) mit `_level`. |
 
 ### Links und Referenzen
@@ -75,10 +75,10 @@ Ersetzen Sie das Tag `<kol-modal>` durch `<kol-dialog>` bzw. `KolModal` durch `K
 Verwenden Sie ein Modal, um weiterführende oder zusätzliche Informationen zu einem Thema anzuzeigen und Inhalte optisch kompakter zu gestalten, ohne Platz im Hauptbereich der Seite zu belegen. Vermeiden Sie es, kritische oder rechtliche Informationen ausschließlich in Modalen zu platzieren, wenn Nutzende darauf reagieren müssen.
 
 **Wie biete ich eine Schließmöglichkeit an?**  
-Integrieren Sie einen gut sichtbaren Schließen-Button (z. B. oben rechts oder unten in einer Fußzeile), um das Schließen einfach zu machen. Die Card-Variante bringt einen solchen Schließen-Button bereits mit; in der Variante `blank` müssen Sie ihn selbst ergänzen und darin `close()` aufrufen.
+Integrieren Sie einen gut sichtbaren Schließen-Button (z.&nbsp;B. oben rechts oder unten in einer Fußzeile), um das Schließen einfach zu machen. Die Card-Variante bringt einen solchen Schließen-Button bereits mit; in der Variante `blank` müssen Sie ihn selbst ergänzen und darin `close()` aufrufen.
 
 **Welche Breite sollte ich wählen?**  
-Setzen Sie `_width` auf einen für den Inhalt sinnvollen Wert (z. B. `500px` oder `80%`). Das Modal wird immer zentriert angezeigt (siehe [Breite des Modals](#breite-des-modals)).
+Setzen Sie `_width` auf einen für den Inhalt sinnvollen Wert (z.&nbsp;B. `500px` oder `80%`). Das Modal wird immer zentriert angezeigt (siehe [Breite des Modals](#breite-des-modals)).
 
 ## Funktionalitäten
 

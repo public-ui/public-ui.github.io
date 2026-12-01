@@ -33,7 +33,7 @@ Darstellung der Komponente mit Standard-Label und ohne optional gesetzte Felder.
 - Die sichtbare Beschriftung ist zugleich der zugängliche Name der Schaltfläche. Screenreader geben damit denselben Text aus, den sehende Nutzende lesen; dekorative Icons und der Hinweis auf ein Tastenkürzel werden dabei nicht mitgelesen.
 - Die Schaltfläche ist unabhängig von der Länge ihrer Beschriftung mindestens 44 × 44 Pixel groß und erfüllt damit die Zielgröße nach WCAG 2.5.5.
 - Die Komponente stellt einen sichtbaren Fokuszustand bereit.
-- Im Kontrastmodus des Betriebssystems (z. B. „Kontrastdesigns“ unter Windows) werden Schaltfläche, Fokusrahmen und deaktivierter Zustand in den Systemfarben dargestellt und bleiben dadurch unterscheidbar.
+- Im Kontrastmodus des Betriebssystems (z.&nbsp;B. „Kontrastdesigns“ unter Windows) werden Schaltfläche, Fokusrahmen und deaktivierter Zustand in den Systemfarben dargestellt und bleiben dadurch unterscheidbar.
 
 ### Konkrete Designentscheidungen
 
@@ -69,7 +69,7 @@ Deaktivierte Schaltflächen (`_disabled`) sind nicht Teil der Tab-Reihenfolge.
 ## FAQ
 
 **Wann verwende ich Button, Link oder LinkButton?**  
-Die Wahl richtet sich nach der Funktion und nicht nach dem visuellen Erscheinungsbild. Buttons lösen Aktionen innerhalb der aktuellen Seite oder Anwendung aus, z. B. Speichern, Löschen, Absenden oder einen Dialog öffnen. Schaltflächen sollten immer eine konkrete Aktion ausführen und keine reine Navigation übernehmen. Links dienen der Navigation zu anderen Seiten, Ansichten oder Ressourcen. Soll eine Navigation wie eine Schaltfläche aussehen, verwenden Sie die LinkButton-Komponente.
+Die Wahl richtet sich nach der Funktion und nicht nach dem visuellen Erscheinungsbild. Buttons lösen Aktionen innerhalb der aktuellen Seite oder Anwendung aus, z.&nbsp;B. Speichern, Löschen, Absenden oder einen Dialog öffnen. Schaltflächen sollten immer eine konkrete Aktion ausführen und keine reine Navigation übernehmen. Links dienen der Navigation zu anderen Seiten, Ansichten oder Ressourcen. Soll eine Navigation wie eine Schaltfläche aussehen, verwenden Sie die LinkButton-Komponente.
 
 **Wie formuliere ich die Beschriftung?**  
 Die Beschriftung (`_label`) muss die auszuführende Aktion möglichst eindeutig beschreiben. Verwenden Sie Verben wie „Speichern“, „Absenden“ oder „Löschen“ statt allgemeiner Bezeichnungen wie „OK“ oder „Weiter“. Die Property ist verpflichtend, weil sie den zugänglichen Namen der Schaltfläche bereitstellt, der von Screenreadern ausgegeben wird – so entstehen keine unbeschrifteten und damit schwer verständlichen Schaltflächen.
@@ -130,7 +130,7 @@ Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varia
 
 ### Icons
 
-Icons können über `_icons` hinzugefügt werden. Als String übergeben Sie die Icon-Klasse (z. B. `kolicon-house`), das Icon wird links vom Text angezeigt:
+Icons können über `_icons` hinzugefügt werden. Als String übergeben Sie die Icon-Klasse (z.&nbsp;B. `kolicon-house`), das Icon wird links vom Text angezeigt:
 
 <ButtonPreview
 	context="feature"
@@ -205,7 +205,7 @@ Darüber hinaus unterstützt der Button folgende Attribute:
 | `_ariaControls`    | Definiert, welche Elemente durch diesen Button gesteuert werden (`aria-controls`)                                               |
 | `_ariaDescription` | Ergänzende Beschreibung, die Screenreader zusätzlich zur Beschriftung ausgeben; sie wird nicht sichtbar dargestellt             |
 | `_ariaExpanded`    | Gibt an, ob der Button ein erweitertes Element steuert (`aria-expanded`)                                                        |
-| `_ariaSelected`    | Gibt an, ob das interaktive Element ausgewählt ist, z. B. bei `role="tab"` (`aria-selected`)                                    |
+| `_ariaSelected`    | Gibt an, ob das interaktive Element ausgewählt ist, z.&nbsp;B. bei `role="tab"` (`aria-selected`)                                    |
 
 <ButtonPreview
 	context="feature"

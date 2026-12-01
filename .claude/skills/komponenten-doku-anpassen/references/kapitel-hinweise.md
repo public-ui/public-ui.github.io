@@ -45,6 +45,8 @@ Synonyme, Beschreibung and Anwendungsfälle are paragraphs with a bold lead-in, 
 - Eingabe von Mengen, Stückzahlen oder Preisen
 ```
 
+Each Anwendungsfälle bullet describes the scenario as plain text – no bold keyword and no "Keyword: explanation" prefix (not `- **Datei-Uploads/Downloads**: Anzeige des Fortschritts …`).
+
 FAQ entries: the question in bold with two trailing spaces (hard line break), the answer on the next line, a blank line between entries – no headings and no `<details>`:
 
 ```mdx

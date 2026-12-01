@@ -10,7 +10,7 @@ import BreadcrumbPreview from '@site/src/components/previews/components/Breadcru
 
 **Synonyme:** Navigations-Pfad, Brotkrümel-Navigations-Pfad
 
-**Beschreibung:** Die **Breadcrumb**-Komponente visualisiert den Navigations-Pfad zur aktuellen Position innerhalb einer hierarchischen Seitenstruktur. Sie ermöglicht es Nutzer:innen, ihre genaue Position zu sehen und schnell zu übergeordneten Seiten zurückzukehren.
+**Beschreibung:** Die **Breadcrumb**-Komponente visualisiert den Navigations-Pfad zur aktuellen Position innerhalb einer hierarchischen Seitenstruktur. Sie ermöglicht es Nutzenden, ihre genaue Position zu sehen und schnell zu übergeordneten Seiten zurückzukehren.
 
 ## Beispiel
 
@@ -21,7 +21,7 @@ Darstellung der Komponente mit den grundlegenden Eigenschaften und navigierbaren
 ## Barrierefreiheit
 
 - Die **Breadcrumb**-Komponente ist ein wichtiges Element für die Suchmaschinenoptimierung und die Navigation auf Ihrer Webseite.
-- Das Attribut `_label` muss korrekt gesetzt werden und beschreibt den Zweck der Navigations-Komponente für Screenreader-Nutzer:innen.
+- Das Attribut `_label` muss korrekt gesetzt werden und beschreibt den Zweck der Navigations-Komponente für Screenreader-Nutzende.
 - Das letzte Element in der Breadcrumb-Navigation stellt die aktuelle Seite dar und ist nicht mit einem Link versehen.
 - Alle vorherigen Elemente bieten navigierbare Links zu übergeordneten Seiten.
 - Das letzte Element kann dennoch mittels Tab-Taste erreicht werden, um es von Screenreadern vorlesbbar zu machen.
@@ -43,19 +43,19 @@ Darstellung der Komponente mit den grundlegenden Eigenschaften und navigierbaren
 
 ### Best Practices / Empfehlungen
 
-- Positionieren Sie die **Breadcrumb**-Komponente weit oben auf der Seite, damit sie von Suchmaschinen und Nutzer:innen leicht erkannt wird.
+- Positionieren Sie die **Breadcrumb**-Komponente weit oben auf der Seite, damit sie von Suchmaschinen und Nutzenden leicht erkannt wird.
 - Nutzen Sie die Breadcrumb-Navigation konsistent auf allen Inhaltsseiten Ihrer Webseite – dies verbessert die Orientierung.
 - Vermeiden Sie die Breadcrumb-Navigation auf Ihrer Startseite, da dort keine hierarchische Position vorhanden ist.
 - Verwenden Sie aussagekräftige Beschriftungen (`_label`) für jedes Element, die die Position in der Struktur deutlich machen.
-- Nutzen Sie optional Icons (z.B. ein Haus-Icon für „Startseite"), um die Navigation intuitiver zu gestalten. Kombinieren Sie Icons immer mit Text-Labels außer für sehr gebräuchliche Symbole.
+- Nutzen Sie optional Icons (z.&nbsp;B. ein Haus-Icon für „Startseite"), um die Navigation intuitiver zu gestalten. Kombinieren Sie Icons immer mit Text-Labels außer für sehr gebräuchliche Symbole.
 - Stellen Sie sicher, dass beim Einsatz von `_hide-label: true` dennoch eine zugängliche Beschreibung vorhanden ist.
 - Auf mobilen Geräten gilt: Eine Breadcrumb-Navigation bietet nur Mehrwert, wenn ausreichend Platz vorhanden ist und die Links tastbar sind.
 
 ### Anwendungsfälle
 
-- **News-Archive oder Blogs**: Darstellung von Kategorie-Hierarchien (z.B. Blog → Kategorie → Artikel)
-- **E-Commerce**: Navigation durch Produkt-Kategorien (z.B. Startseite → Kategorie → Unterkategorie → Produkt)
-- **Dokumentations-Websites**: Aufbau von Dokumentations-Strukturen (z.B. Dokumentation → Kapitel → Unterkapitel)
+- **News-Archive oder Blogs**: Darstellung von Kategorie-Hierarchien (z.&nbsp;B. Blog → Kategorie → Artikel)
+- **E-Commerce**: Navigation durch Produkt-Kategorien (z.&nbsp;B. Startseite → Kategorie → Unterkategorie → Produkt)
+- **Dokumentations-Websites**: Aufbau von Dokumentations-Strukturen (z.&nbsp;B. Dokumentation → Kapitel → Unterkapitel)
 - **Informationsportale**: Orientierung innerhalb umfangreicher Inhaltsstrukturen
 - **mehrstufige Formulare oder Workflows**: Anzeige des Fortschritts durch verschiedene Schritte einer Anwendung
 
@@ -77,7 +77,7 @@ Die Breadcrumb-Navigation wird über das Attribut `_links` als Array von Link-Ob
 | ------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
 | `_href`       | `string`  | Die URL oder der Link-Ziel für dieses Element (außer beim letzten Element).                                   |
 | `_label`      | `string`  | Der sichtbare Text-Label des Elements.                                                                        |
-| `_icons`      | `string`  | (Optional) Der Name eines verfügbaren Icons (z.B. `kolicon-house` oder Font Awesome Symbole).                 |
+| `_icons`      | `string`  | (Optional) Der Name eines verfügbaren Icons (z.&nbsp;B. `kolicon-house` oder Font Awesome Symbole).                 |
 | `_hide-label` | `boolean` | (Optional) Wenn `true`, wird nur das Icon angezeigt und der Text verborgen. Erfordert das Setzen von `_icon`. |
 
 ### Icons in der Breadcrumb

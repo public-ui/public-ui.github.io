@@ -62,7 +62,7 @@ Standard-Schieberegler mit Beschriftung und Zahlenfeld:
 - Nutzen Sie `_min` und `_max`, um den Wertebereich festzulegen. Ohne Angabe gilt der Bereich von `0` bis `100`.
 - Verwenden Sie `_step`, um die Schrittweite festzulegen. Ohne Angabe gilt die native Schrittweite von `1`.
 - Der über die Events `input` und `change` sowie über `getValue()` gemeldete Wert wird auf `_min` bzw. `_max` begrenzt.
-- Wurde `_value` als Zeichenkette übergeben (z. B. `'50'`), liefern Events und `getValue()` den Wert ebenfalls als Zeichenkette, andernfalls als Zahl.
+- Wurde `_value` als Zeichenkette übergeben (z.&nbsp;B. `'50'`), liefern Events und `getValue()` den Wert ebenfalls als Zeichenkette, andernfalls als Zahl.
 
 **Hinweis:** Im Zahlenfeld können manuell auch Werte außerhalb des Bereichs bzw. Schrittmaßes eingegeben werden. Die Validierung der eingegebenen Werte muss auf Anwendungsebene erfolgen.
 
@@ -85,7 +85,7 @@ Die vom nativen Schieberegler bekannten Tasten (`Pfeil-Tasten (links/rechts)`, `
 
 - Verwenden Sie eine aussagekräftige Beschriftung (`_label`), um den Zweck des Schiebereglers deutlich zu machen.
 - Wählen Sie `_min`, `_max` und `_step` so, dass sie den fachlichen Anforderungen entsprechen, beispielsweise `_step` = `5` für Fünferschritte.
-- Nennen Sie Einheiten (z. B. %, €) und die Bedeutung von Minimal- und Maximalwert in `_label` oder `_hint`, da das Zahlenfeld nur den reinen Zahlenwert anzeigt.
+- Nennen Sie Einheiten (z.&nbsp;B. %, €) und die Bedeutung von Minimal- und Maximalwert in `_label` oder `_hint`, da das Zahlenfeld nur den reinen Zahlenwert anzeigt.
 - Verwenden Sie InputRange für Werte, bei denen eine ungefähre, visuelle Auswahl sinnvoll ist. Für die reine Eingabe exakter Zahlen eignet sich <kol-link _href="./input-number" _label="InputNumber"></kol-link> besser.
 - Setzen Sie `_name`, damit der Wert beim Absenden des Formulars übermittelt wird.
 
