@@ -148,7 +148,7 @@ const config = {
 								to: '/docs/legal-notice',
 							},
 							{
-								label: 'EZB',
+								label: 'Erklärung zur Barrierefreiheit',
 								to: '/docs/ezb',
 							},
 						],
