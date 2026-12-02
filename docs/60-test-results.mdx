@@ -1,75 +1,66 @@
 ---
 title: Testergebnisse
-description: Die Testergebnisse aus den BITV-Tests zu allen Komponenten und vom ITZBund gepflegten Themes werden hier veröffentlicht.
+description: Die aktuellen Ergebnisse der Barrierefreiheitstests aller KoliBri-Komponenten, geprüft nach WCAG und EN 301 549.
 ---
-
-import { BitvTestResults } from '@site/src/components/BitvTestResults';
 
 # Testergebnisse
 
-Auf dieser Seite werden regelmäßig die Testergebnisse der Komponenten und Themes veröffentlicht, die durch das ITZBund gepflegt werden. Die Tests werden mit dem [BITV-Test] durchgeführt.
+Auf dieser Seite veröffentlichen wir die aktuellen Testergebnisse unserer Komponenten. Für die Prüfung haben wir ein eigenes Testverfahren entwickelt, das sich an den Anforderungen der WCAG und der EN 301 549 orientiert.
 
-## BITV-Test
+## Testvorgehen
 
-Der [BITV-Test] ist ein Prüfverfahren zur Überprüfung der Barrierefreiheit von Websites gemäß der Barrierefreie-Informationstechnik-Verordnung (BITV) in Deutschland. Dabei werden verschiedene Kriterien und Richtlinien berücksichtigt, um sicherzustellen, dass Menschen mit Behinderungen die Website problemlos nutzen können. Der Test umfasst Aspekte wie die Zugänglichkeit von Inhalten für Screenreader, die Anpassungsfähigkeit der Website für verschiedene Geräte und Bildschirmgrößen, die Verwendung geeigneter Farbkontraste für Menschen mit Sehbehinderungen, die Bereitstellung alternativer Texte für Bilder und die Vermeidung von Technologien, die Zugänglichkeitsprobleme verursachen können. Durch den [BITV-Test] können Website-Betreiber sicherstellen, dass ihre Websites den gesetzlichen Anforderungen an Barrierefreiheit entsprechen und eine gleichberechtigte Nutzung für alle Benutzer ermöglichen.
+Grundlage der Prüfung sind die Anforderungen der WCAG und der EN 301 549. Daraus haben wir ein Testverfahren abgeleitet, das sich auf das konzentriert, was an einer einzelnen Komponente prüfbar ist. Ein externes, unabhängiges Testteam wendet dieses Verfahren auf jede Komponente im Default-Theme an. Getestet wird in Chrome, Firefox und Edge, ergänzend auch in Safari. Als Screenreader kommt vor allem NVDA zum Einsatz, daneben auch JAWS und VoiceOver. Festgestellte Mängel werden unmittelbar als Issues auf GitHub dokumentiert.
 
-## Ergebnisse
+## Test 2026
 
-### Test 2026
+Barrierefreiheit muss überprüfbar sein. Deshalb haben wir 2026 jede einzelne Komponente erneut testen lassen, und zwar von einem externen Testteam, das unabhängig von der Entwicklung arbeitet. Die Ergebnisse veröffentlichen wir vollständig, auch dort, wo Anforderungen noch nicht erfüllt sind. So können Sie für jede Komponente nachvollziehen, wie es um ihre Barrierefreiheit steht und wie weit die Umsetzung der Befunde fortgeschritten ist.
 
-Komponente	Stand Test	Status
-abbr	abgeschlossen	erfüllt
-accordion	abgeschlossen	erfüllt
-alert	abgeschlossen	nicht erfüllt
-avatar	abgeschlossen	erfüllt
-badge	abgeschlossen	erfüllt
-breadcrumb	abgeschlossen	erfüllt
-button-link	abgeschlossen	erfüllt
-button	abgeschlossen	erfüllt
-card	abgeschlossen	erfüllt
-combobox	abgeschlossen	erfüllt
-details	abgeschlossen	erfüllt
-dialog	abgeschlossen	erfüllt
-drawer	abgeschlossen	nicht erfüllt
-form	abgeschlossen	erfüllt
-heading	abgeschlossen	erfüllt
-icon	abgeschlossen	erfüllt
-image	abgeschlossen	erfüllt
-input-checkbox	abgeschlossen	erfüllt
-input-color	abgeschlossen	erfüllt
-input-date	abgeschlossen	eher erfüllt
-input-email	abgeschlossen	eher erfüllt
-input-file	abgeschlossen	erfüllt
-input-number	abgeschlossen	erfüllt
-input-password	abgeschlossen	erfüllt
-input-radio	abgeschlossen	eher erfüllt
-input-range	abgeschlossen	eher erfüllt
-input-text	abgeschlossen	erfüllt
-kolibri	abgeschlossen	erfüllt
-link-button	abgeschlossen	erfüllt
-link	abgeschlossen	erfüllt
-meter	abgeschlossen	eher erfüllt
-nav	abgeschlossen	nicht erfüllt
-pagination	abgeschlossen	erfüllt
-popover-button	abgeschlossen	erfüllt
-progress	abgeschlossen	teilweise erfüllt
-quote	abgeschlossen	teilweise erfüllt
-select	abgeschlossen	nicht erfüllt
-skip-nav	abgeschlossen	erfüllt
-spin	abgeschlossen	nicht erfüllt
-single-select	abgeschlossen	nicht erfüllt
-split-button	abgeschlossen	teilweise erfüllt
-table	abgeschlossen	nicht erfüllt
-tabs	abgeschlossen	teilweise erfüllt
-textarea	abgeschlossen	teilweise erfüllt
-toolbar	abgeschlossen	teilweise erfüllt
-tree	abgeschlossen	eher erfüllt
-version	abgeschlossen	erfüllt
-
-
-In der folgenden Tabelle sind die Testergebnisse der Komponenten und Themes aufgelistet, die durch das ITZBund gepflegt werden. Die Ergebnisse werden regelmäßig aktualisiert.
-
-<BitvTestResults />
-
-[BITV-Test]: https://www.bitvtest.de/bitv_test.html
-[WCAG-Test]: https://www.bitvtest.de/wcag_test.html
+| Komponente     | Stand Test    | Status            |
+| -------------- | ------------- | ----------------- |
+| abbr           | abgeschlossen | erfüllt           |
+| accordion      | abgeschlossen | erfüllt           |
+| alert          | abgeschlossen | in Umsetzung      |
+| avatar         | abgeschlossen | erfüllt           |
+| badge          | abgeschlossen | erfüllt           |
+| breadcrumb     | abgeschlossen | erfüllt           |
+| button-link    | abgeschlossen | erfüllt           |
+| button         | abgeschlossen | erfüllt           |
+| card           | abgeschlossen | erfüllt           |
+| combobox       | abgeschlossen | erfüllt           |
+| details        | abgeschlossen | erfüllt           |
+| dialog         | abgeschlossen | erfüllt           |
+| drawer         | abgeschlossen | in Umsetzung      |
+| form           | abgeschlossen | erfüllt           |
+| heading        | abgeschlossen | erfüllt           |
+| icon           | abgeschlossen | erfüllt           |
+| image          | abgeschlossen | erfüllt           |
+| input-checkbox | abgeschlossen | erfüllt           |
+| input-color    | abgeschlossen | erfüllt           |
+| input-date     | abgeschlossen | erfüllt           |
+| input-email    | abgeschlossen | erfüllt           |
+| input-file     | abgeschlossen | erfüllt           |
+| input-number   | abgeschlossen | erfüllt           |
+| input-password | abgeschlossen | erfüllt           |
+| input-radio    | abgeschlossen | erfüllt           |
+| input-range    | abgeschlossen | erfüllt           |
+| input-text     | abgeschlossen | erfüllt           |
+| kolibri        | abgeschlossen | erfüllt           |
+| link-button    | abgeschlossen | erfüllt           |
+| link           | abgeschlossen | erfüllt           |
+| meter          | abgeschlossen | erfüllt           |
+| nav            | abgeschlossen | in Umsetzung      |
+| pagination     | abgeschlossen | erfüllt           |
+| popover-button | abgeschlossen | erfüllt           |
+| progress       | abgeschlossen | teilweise erfüllt |
+| quote          | abgeschlossen | teilweise erfüllt |
+| select         | abgeschlossen | in Umsetzung      |
+| skip-nav       | abgeschlossen | erfüllt           |
+| spin           | abgeschlossen | in Umsetzung      |
+| single-select  | abgeschlossen | in Umsetzung      |
+| split-button   | abgeschlossen | teilweise erfüllt |
+| table          | abgeschlossen | in Umsetzung      |
+| tabs           | abgeschlossen | teilweise erfüllt |
+| textarea       | abgeschlossen | teilweise erfüllt |
+| toolbar        | abgeschlossen | teilweise erfüllt |
+| tree           | abgeschlossen | erfüllt           |
+| version        | abgeschlossen | erfüllt           |
