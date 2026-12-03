@@ -1,0 +1,50 @@
+---
+title: Mehrsprachige Labels
+description: Labels können in einzelne Segmente geteilt werden um wechsel in der Sprache anzuzeigen
+tags:
+  - Architektur
+  - arc42
+  - Konzept
+---
+
+import { KolButton } from '@public-ui/react-v19';
+
+## Motivation
+
+<p>
+	Fast alle <strong>KoliBri</strong> Komponenten haben ein _label. Damit diese auch mehrsprachigen Inhalt korrekt auszeichnen, kann das Label in einzelnen Segmenten mit Sprachauszeichnung angegeben werden.
+</p>
+
+<i> Warum ist das wichtig? A11y erklärung?</i>
+
+## Beispiel
+
+<p>
+	Label kann als string oder als ein Array an LabelSegments angegeben werden.
+</p>
+
+<KolButton _label="Ich bin ein Schalter"></KolButton>
+<br />
+<br />
+
+```tsx
+<KolButton _label="Ich bin ein Schalter"></KolButton>
+```
+
+<p>Wenn mehrere Sprachen in einem Label vorkommen, dann nutzt man die LabelSegments:</p>
+
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+<br />
+<br />
+
+```tsx
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+```
+
+<p>Dadurch wird das Label intern in einzelne span mit lang-Attribut aufgeteilt:</p>
+
+```html
+<span class="kol-span__label">
+	<span lang="de">Ich bin ein </span><span lang="en">Button</span>
+</span>
+```
