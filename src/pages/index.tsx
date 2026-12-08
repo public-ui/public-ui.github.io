@@ -224,6 +224,8 @@ const ImagefilmSection: FunctionComponent = () => {
 							id: 'custom.imagefilm-narrated-download',
 							message: 'Ihr Browser kann dieses Video nicht wiedergeben.',
 						})}{' '}
+						{/* Plain <a> for a file download – Docusaurus <Link> is for SPA navigation only. */}
+						{/* eslint-disable-next-line @docusaurus/no-html-links */}
 						<a href={narratedVideoUrl}>
 							{translate({
 								id: 'custom.imagefilm-narrated-download-label',
@@ -232,6 +234,8 @@ const ImagefilmSection: FunctionComponent = () => {
 						</a>
 					</video>
 					<p className="m-0 mt-3 text-sm">
+						{/* Plain <a> for a file download – Docusaurus <Link> is for SPA navigation only. */}
+						{/* eslint-disable-next-line @docusaurus/no-html-links */}
 						<a href={narratedTrackUrl}>
 							{translate({
 								id: 'custom.imagefilm-narrated-captions-download',
