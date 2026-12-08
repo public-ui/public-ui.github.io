@@ -16,7 +16,24 @@ import { ExampleLink } from '@site/src/components/ExampleLink';
 	Fast alle <strong>KoliBri</strong> Komponenten haben ein _label. Damit diese auch mehrsprachigen Inhalt korrekt auszeichnen, kann das Label in einzelnen Segmenten mit Sprachauszeichnung angegeben werden.
 </p>
 
-<i> Warum ist das wichtig? A11y erklärung?</i>
+## Warum ist das wichtig?
+
+<p>
+	Screenreader lesen Texte mit den Ausspracheregeln der Seitensprache vor.
+	Ein englisches Wort wie „Button“ klingt auf einer deutschen Seite falsch,
+	solange es nicht mit seiner Sprache ausgezeichnet ist. Dieselbe
+	Auszeichnung nutzen auch Braillezeilen für die passende
+	Übersetzungstabelle sowie Übersetzungstools, Rechtschreibprüfung und
+	Silbentrennung.
+</p>
+
+<p>
+	Die Sprachauszeichnung einzelner Textteile ist deshalb eine Anforderung von
+	<a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html">
+		WCAG 3.1.2 „Sprache von Teilen“
+	</a>
+	(Stufe AA, auch Teil der BITV 2.0).
+</p>
 
 ## Beispiel
 
