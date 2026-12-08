@@ -7,7 +7,7 @@ tags:
   - Konzept
 ---
 
-import { KolButton } from '@public-ui/react-v19';
+import { KolButton, KolLink } from '@public-ui/react-v19';
 import { ExampleLink } from '@site/src/components/ExampleLink';
 
 ## Motivation
@@ -28,10 +28,12 @@ import { ExampleLink } from '@site/src/components/ExampleLink';
 </p>
 
 <p>
-	Die Sprachauszeichnung einzelner Textteile ist deshalb eine Anforderung von
-	<a href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html">
-		WCAG 3.1.2 „Sprache von Teilen“
-	</a>
+	Die Sprachauszeichnung einzelner Textteile ist deshalb eine Anforderung von{' '}
+	<KolLink
+		_label="WCAG 3.1.2 „Sprache von Teilen“"
+		_href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html"
+		_target="_blank"
+	/>{' '}
 	(Stufe AA, auch Teil der BITV 2.0).
 </p>
 
