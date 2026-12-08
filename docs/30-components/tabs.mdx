@@ -5,12 +5,23 @@ description: Beschreibung, Spezifikation und Beispiele für die Tabs-Komponente.
 
 import Readme from '@site/readmes/tabs/readme.md';
 import TabsPreview from '@site/src/components/previews/components/Tabs';
+import EventsIntro from './_shared/api/events-intro.md';
+import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
 
 # Tabs
 
-**Synonyme:** Navigation, Registerkartenleiste, Tab-Navigation
+**Synonyme:** Navigation, Registerkartenleiste, Tab-Navigation, Reiter, Tabbed Interface
 
 **Beschreibung:** Die **Tabs**-Komponente organisiert verwandte Inhalte auf derselben Seite in separaten Registerkarten. Sie ermöglicht es Nutzenden, zwischen verschiedenen Inhaltsabschnitten zu wechseln, ohne die Seite zu verlassen. Dies ist besonders nützlich für datenaufwändige Seiten oder zur Gliederung logisch zusammenhängender Informationen.
+
+Die Komponente orientiert sich am **WAI-ARIA Tabs Pattern**: Jeder Tab ist ein natives `button`-Element in einer gemeinsamen Tab-Leiste, die Inhalte werden als Kindelemente übergeben und jeweils einem Tab zugeordnet. Es ist immer genau ein Inhaltsbereich sichtbar.
+
+**Anwendungsfälle:**
+- Gliederung von Benutzerprofilen in verschiedene Abschnitte (z.&nbsp;B. persönliche Informationen, Termine, aktive Services)
+- Kategorisierung von Dienstleistungen oder Vorteilen in verschiedene Gruppen
+- Strukturierung von FAQ-Seiten in thematische Kategorien
+- Multi-Tab-Dashboards mit verschiedenen Datenansichten
+- Organisation von Formularen in mehrschrittigen Prozessen (wenn kein Wizard erforderlich ist)
 
 ## Beispiel
 
@@ -20,90 +31,105 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 	context="example"
 	initialProps={{
 		_label: 'Meine Tabs',
-		_tabs: [
-			{ _label: 'Tab 1' },
-			{ _label: 'Tab 2' },
-			{ _label: 'Tab 3' }
-		]
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
 	}}
 />
 
 ## Barrierefreiheit
 
-- **Fokus und Navigation:** Nur ein Tab pro Gruppe kann durch Tastaturnavigation fokussiert werden. Mit den Pfeiltasten können Nutzende zwischen den Tabs wechseln, um die Navigations-Usability zu verbessern.
-- **Label-Pflicht:** Jeder Tab benötigt ein Label (über `_label` in der Tab-Definition), um den Zweck deutlich zu machen.
-- **Screenreader-Unterstützung:** Screenreader geben das Label des fokussierten und selektierten Tabs aus. Bei `_behavior="select-automatic"` kann dies zu einer Doppelausgabe führen (Focus + Select), diese wird aber von den getesteten Screenreadern nur einmal gesprochen.
-- **Verhaltensoptionen:** Der `_behavior`-Modus bietet zwei Optionen, um nutzende mit unterschiedlichen Vorlieben zu unterstützen.
+- Die Tab-Leiste ist mit `Tab` als ein einziger Halt erreichbar: Der Fokus landet auf dem ausgewählten Tab. Mit den Pfeiltasten können Nutzende zwischen den Tabs wechseln, um die Navigations-Usability zu verbessern.
+- Screenreader kündigen die Tab-Leiste mit der Beschriftung aus `_label` an und jeden Tab mit seinem Label und dem Zustand „ausgewählt“. Jeder Tab benötigt ein Label (über `_label` in der Tab-Definition), um den Zweck deutlich zu machen. Das `_label` der Komponente selbst wird nicht sichtbar angezeigt.
+- Screenreader geben das Label des fokussierten und selektierten Tabs aus. Bei `_behavior="select-automatic"` kann dies zu einer Doppelausgabe führen (Focus + Select), diese wird aber von den getesteten Screenreadern nur einmal gesprochen.
+- Der sichtbare Inhaltsbereich ist für Screenreader als eigener Bereich navigierbar, der nach seinem Tab benannt ist. Die Inhalte der nicht ausgewählten Tabs sind weder für Screenreader noch per `Tab` erreichbar.
+- Der ausgewählte Tab ist auch bei erzwungenen Farben (z.&nbsp;B. Kontrastmodus von Windows) durch einen Rahmen erkennbar.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Der Create-Button steht neben der Tab-Leiste und wird mit `Tab` erreicht, nicht mit den Pfeiltasten | Eine Tab-Leiste darf nach WAI-ARIA ausschließlich Tabs enthalten, und die Pfeiltasten wechseln nur zwischen den Tabs. |
+| Der Inhaltsbereich selbst ist nicht fokussierbar, auch wenn er keine fokussierbaren Elemente enthält | Ein fokussierbarer Inhaltsbereich war kurzzeitig im Rahmen eines Bugfixes hinzugekommen. Nach einer Recherche (WAI-ARIA APG, GOV.UK Design System, React Aria) wurde er wieder entfernt, um das bekannte Verhalten wiederherzustellen (<kol-link _href="https://github.com/public-ui/kolibri/issues/9874" _target="_blank" _label="Issue #9874"></kol-link>). |
 
 ### Links und Referenzen
 
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" _target="_blank" _label="W3C WAI-ARIA Authoring Practices Guide (APG) – Tabs Pattern"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-manual.html" _target="_blank" _label="W3C APG: Tabs (Manual activation)"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-automatic.html" _target="_blank" _label="W3C APG: Tabs (Automatic activation)"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tab_role" _target="_blank" _label="MDN: tab role"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html" _target="_blank" _label="WCAG 2.1: Name, Role, Value"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+<CustomKeyboardIntro />
 
-| Taste                            | Funktion                                                                        |
-| -------------------------------- | ------------------------------------------------------------------------------- |
-| `Tab`                            | Fokussiert die Tab-Navigationsleiste (nur ein Tab ist fokussierbar).            |
-| `Pfeil-Tasten (links / rechts)`  | Wechselt zwischen den Tabs.                                                     |
-| `Enter / Leertaste` (bei `select-manual`) | Selektiert den fokussierten Tab.                                        |
+| Taste                         | Funktion                                                                                                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                         | Setzt den Fokus auf den ausgewählten Tab (nur ein Tab ist fokussierbar) bzw. von dort auf das nächste fokussierbare Element, z.&nbsp;B. den Create-Button oder ein Element im Inhaltsbereich. |
+| `Shift+Tab`                   | Setzt den Fokus auf das vorherige fokussierbare Element.                                                                                                                                       |
+| `Pfeil-Tasten (links/rechts)` | Wechselt zum vorherigen bzw. nächsten Tab. Bei `select-automatic` wird der Tab dabei ausgewählt, bei `select-manual` nur fokussiert.                                                          |
+| `Enter`/`Space`               | Wählt den fokussierten Tab aus (relevant bei `select-manual`).                                                                                                                                 |
 
-### Best Practices / Empfehlungen
+Vom letzten Tab springen die Pfeiltasten zum ersten und umgekehrt. Deaktivierte Tabs werden übersprungen und sind nicht fokussierbar.
 
-- Verwenden Sie Tabs, um verwandte Inhalte logisch zu organisieren und zu gruppieren, sodass Nutzende die Seite nicht verlassen müssen.
-- Positionieren Sie Tabs in einer einzelnen, bei Bedarf scrollbaren Zeile über dem Inhalt, auf den sie sich beziehen.
-- Nutzen Sie klare, prägnante Tab-Labels, um den Inhalt deutlich zu beschreiben und zwischen den Abschnitten zu unterscheiden.
-- Verwenden Sie Tabs **nicht** zur Darstellung einer sequenziellen oder zeitlichen Abfolge (nutzen Sie hierzu Stepper oder Wizard).
-- Verwenden Sie Tabs **nicht** für Inhaltsvergleiche (z.&nbsp;B. unterschiedliche Spezifikationen Seite an Seite).
-- Berücksichtigen Sie die Anzahl der Tabs: Bei zu vielen Tabs (5+) sollten Sie Inhalte weiter unterteilen oder ein alternatives Navigationsmuster verwenden.
-- Bei der Auswahl zwischen `_behavior="select-automatic"` und `_behavior="select-manual"`: Automatic ist die Standardvariante und wird von der WAI-ARIA definitioniert; Manual ermöglicht präzisere Nutzerkontrolle, erfordert aber zusätzliche Interaktion.
+Die Pfeiltasten (links/rechts) gelten auch bei seitlicher Anordnung der Tabs (`_align` `left` oder `right`); die im WAI-ARIA Tabs Pattern für senkrechte Tab-Leisten vorgesehenen `Pfeil-Tasten (oben/unten)` werden nicht unterstützt, ebenso wenig die optionalen Tasten `Pos1` und `Ende`.
 
-### Anwendungsfälle
+## FAQ
 
-- Gliederung von Benutzerprofilen in verschiedene Abschnitte (z.&nbsp;B. persönliche Informationen, Termine, aktive Services).
-- Kategorisierung von Dienstleistungen oder Vorteilen in verschiedene Gruppen.
-- Strukturierung von FAQ-Seiten in thematische Kategorien.
-- Multi-Tab-Dashboards mit verschiedenen Datenansichten.
-- Organiserung von Formularen in mehrschrittigen Prozessen (wenn kein Wizard erforderlich ist).
+**Wann sollte ich Tabs verwenden und wann nicht?**  
+Verwenden Sie Tabs, um verwandte Inhalte logisch zu organisieren und zu gruppieren, sodass Nutzende die Seite nicht verlassen müssen. Verwenden Sie Tabs **nicht**:
+- zur Darstellung einer sequenziellen oder zeitlichen Abfolge (nutzen Sie hierzu Stepper oder Wizard)
+- für Inhaltsvergleiche (z.&nbsp;B. unterschiedliche Spezifikationen Seite an Seite)
 
-### FAQ
+Berücksichtigen Sie die Anzahl der Tabs: Bei zu vielen Tabs (5+) sollten Sie Inhalte weiter unterteilen oder ein alternatives Navigationsmuster verwenden.
+
+**Wie gestalte ich die Tab-Leiste?**  
+Nutzen Sie klare, prägnante Tab-Labels, um den Inhalt deutlich zu beschreiben und zwischen den Abschnitten zu unterscheiden. Positionieren Sie Tabs in einer einzelnen Zeile über dem Inhalt, auf den sie sich beziehen. Die Tab-Leiste scrollt nicht: Reicht der Platz nicht aus, bricht sie in mehrere Zeilen um oder ordnet die Tabs – je nach Theme – untereinander an.
+
+**Wie ordne ich die Inhalte den Tabs zu?**  
+Über die Reihenfolge: Das erste Kindelement von `KolTabs` ist der Inhalt des ersten Tabs, das zweite der des zweiten Tabs usw. Übergeben Sie daher genau ein Kindelement pro Eintrag in `_tabs`.
 
 **Wie wird die aktive Registerkarte bestimmt?**  
-Beim initiale Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv. Sie können die aktive Registerkarte mit dem Attribut `_selected` manuell festlegen oder über den `select`-Event gesteuert werden.
+Beim initialen Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv. Sie können die aktive Registerkarte mit dem Attribut `_selected` festlegen (siehe [Aktiven Tab auswählen](#aktiven-tab-auswählen)). Wählen Nutzende einen anderen Tab aus, aktualisiert die Komponente `_selected` und löst das `select`-Event aus, über das Sie auf den Wechsel reagieren können. Setzt die Anwendung `_selected`, wird kein Event ausgelöst.
 
 **Kann ein Tab deaktiviert werden?**  
-Ja, indem Sie in der Tab-Definition das Attribut `_disabled` auf `true` setzen.
+Ja, indem Sie in der Tab-Definition das Attribut `_disabled` auf `true` setzen (siehe [Tab-Definition](#tab-definition)).
 
-**Welche Verhaltensweisen (`_behavior`) sind möglich?**  
-`"select-automatic"` (Standard): Pfeiltasten wechseln Fokus und Selektion gleichzeitig.  
-`"select-manual"`: Pfeiltasten wechseln nur den Fokus, die Selektion erfolgt per `Enter` / Leertaste.
-
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften der Tabs-Komponente:
-
-<TabsPreview context="playground" />
+**Welches Verhalten (`_behavior`) sollte ich wählen?**  
+`select-automatic` ist die Standardvariante; beide Varianten sind im WAI-ARIA Tabs Pattern beschrieben. `select-manual` ermöglicht präzisere Nutzerkontrolle, erfordert aber zusätzliche Interaktion. Details siehe [Verhalten: Automatische vs. manuelle Selektion](#verhalten-automatische-vs-manuelle-selektion).
 
 ## Funktionalitäten
 
 ### Basis-Tabs
 
-Die einfachste Verwendung mit mehreren Registerkarten:
+Die einfachste Verwendung mit mehreren Registerkarten. `_label` beschriftet die Tab-Leiste für assistive Technologien, `_tabs` definiert die Tabs mit ihren Labels.
 
 <TabsPreview
 	context="feature"
 	visibleProperties={['_label', '_tabs']}
 	initialProps={{
 		_label: 'Navigation',
+		_tabs: [{ _label: 'Übersicht' }, { _label: 'Details' }, { _label: 'Einstellungen' }],
+	}}
+/>
+
+### Tab-Definition
+
+Jeder Eintrag in `_tabs` benötigt ein `_label`. Optional lassen sich einzelne Tabs anpassen:
+
+- `_disabled`: deaktiviert den Tab. Er ist nicht auswählbar, nicht fokussierbar und wird bei der Bedienung mit den Pfeiltasten übersprungen.
+- `_icons`: ergänzt den Tab um Icons.
+- `_hideLabel`: blendet das Label visuell aus. Es bleibt als zugänglicher Name erhalten und erscheint bei Maus-Hover und Tastaturfokus als Tooltip; dessen Position steuert `_tooltipAlign`.
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_tabs']}
+	initialProps={{
+		_label: 'Tab-Definition',
 		_tabs: [
-			{ _label: 'Übersicht' },
-			{ _label: 'Details' },
-			{ _label: 'Einstellungen' }
-		]
+			{ _label: 'Start', _icons: 'kolicon-house' },
+			{ _label: 'Archiv', _disabled: true },
+			{ _label: 'Einstellungen', _icons: 'kolicon-cogwheel', _hideLabel: true },
+		],
 	}}
 />
 
@@ -116,12 +142,8 @@ Die Tabs können an verschiedenen Positionen ausgerichtet werden:
 	visibleProperties={['_align']}
 	initialProps={{
 		_label: 'Ausgerichtete Tabs',
-		_tabs: [
-			{ _label: 'Tab 1' },
-			{ _label: 'Tab 2' },
-			{ _label: 'Tab 3' }
-		],
-		_align: 'top'
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_align: 'left',
 	}}
 />
 
@@ -133,43 +155,37 @@ Die Tabs können an verschiedenen Positionen ausgerichtet werden:
 
 ### Verhalten: Automatische vs. manuelle Selektion
 
-Der `_behavior`-Parameter steuert, wie Nutzende zwischen Tabs wechseln:
+Der `_behavior`-Parameter steuert, wie Nutzende per Tastatur zwischen Tabs wechseln. Der `_behavior`-Modus bietet zwei Optionen, um Nutzende mit unterschiedlichen Vorlieben zu unterstützen.
 
 <TabsPreview
 	context="feature"
 	visibleProperties={['_behavior']}
 	initialProps={{
 		_label: 'Verhalten',
-		_tabs: [
-			{ _label: 'Automatisch' },
-			{ _label: 'Manuell' }
-		],
-		_behavior: 'select-automatic'
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_behavior: 'select-manual',
 	}}
 />
 
 **Verhaltensoptionen:**
-- `"select-automatic"`: Pfeiltasten wechseln direkt zum nächsten Tab (W3C Standard).
-- `"select-manual"`: Pfeiltasten setzen Fokus, `Enter` / Leertaste wählen den Tab aus.
+- `"select-automatic"` (Standard): Pfeiltasten wechseln direkt zum nächsten Tab und zeigen dessen Inhalt an.
+- `"select-manual"`: Pfeiltasten setzen nur den Fokus, `Enter` / Leertaste wählen den Tab aus.
 
 ### Create-Button
 
-Ein zusätzlicher Button am Ende der Tab-Leiste zum dynamischen Hinzufügen neuer Tabs:
+Ein zusätzlicher Button „Neu …“ neben der Tab-Leiste zum dynamischen Hinzufügen neuer Tabs:
 
 <TabsPreview
 	context="feature"
 	visibleProperties={['_hasCreateButton']}
 	initialProps={{
 		_label: 'Mit Create-Button',
-		_tabs: [
-			{ _label: 'Tab 1' },
-			{ _label: 'Tab 2' }
-		],
-		_hasCreateButton: true
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }],
+		_hasCreateButton: true,
 	}}
 />
 
-Der `_hasCreateButton`-Button erzeugt das `create`-Event, wenn angeklickt.
+Der Button löst beim Anklicken das `create`-Event aus. Die Komponente legt selbst keinen Tab an – die Anwendung ergänzt dazu `_tabs` und den zugehörigen Inhalt.
 
 ### Aktiven Tab auswählen
 
@@ -180,27 +196,29 @@ Steuern Sie den aktiven Tab programmgesteuert mit `_selected`:
 	visibleProperties={['_selected']}
 	initialProps={{
 		_label: 'Aktiver Tab',
-		_tabs: [
-			{ _label: 'Tab 1' },
-			{ _label: 'Tab 2' },
-			{ _label: 'Tab 3' }
-		],
-		_selected: 1
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_selected: 1,
 	}}
 />
 
-Der Wert ist der Index des Tabs (0-basiert).
+Der Wert ist der Index des Tabs (0-basiert). Verweist er auf einen deaktivierten Tab, wird der nächste nicht deaktivierte Tab ausgewählt.
+
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften der Tabs-Komponente:
+
+<TabsPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event    | Auslöser                       | Value                        |
-|----------|--------------------------------|------------------------------|
-| `select` | Ein Tab wurde ausgewählt       | Index des ausgewählten Tabs  |
-| `create` | Create-Button wurde angeklickt | -                            |
-
-## API
+| Event    | Auslöser                                                                                         | Value                                  |
+| -------- | ------------------------------------------------------------------------------------------------ | -------------------------------------- |
+| `select` | Ein Tab wird per Klick, `Enter`/`Space` oder Pfeiltaste (bei `select-automatic`) ausgewählt      | Index des ausgewählten Tabs (`number`) |
+| `create` | Create-Button wird angeklickt                                                                    | –                                      |
 
 <div lang="en">
 <Readme />
