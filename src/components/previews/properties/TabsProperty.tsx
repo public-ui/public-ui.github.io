@@ -40,7 +40,7 @@ const TabsProperty = (props: {
 
 	useEffect(() => {
 		props._on?.onInput?.(new Event('input'), currentTabs);
-	}, [tabs, tabCount, props._on]);
+	}, [tabs, tabCount]);
 
     const handleCountChange = (_event: Event, value: unknown) => {
         const count = Math.min(Math.max(Number(value) || 1, 1), MAX_TAB_COUNT);
