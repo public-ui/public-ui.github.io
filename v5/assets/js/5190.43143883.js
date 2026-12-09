@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[5190],{45190:(s,_,c)=>{c.r(_),c.d(_,{default:()=>l});c(92990);var e=c(49375),u=c(94686);const l=()=>(0,u.jsx)(e.I0,{_src:"/assets/samples/tooltip.png",_alt:"",_sizes:"20vw"})}}]);

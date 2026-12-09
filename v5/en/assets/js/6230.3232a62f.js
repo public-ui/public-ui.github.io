@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[6230],{36230:(e,l,s)=>{s.r(l),s.d(l,{default:()=>a});s(92990);var _=s(89357),u=s(94686);const a=()=>(0,u.jsx)(_.su,{_icons:{left:"fa-solid fa-palette"},_hideLabel:!0,_label:"Color",_value:"#f08080"})}}]);
