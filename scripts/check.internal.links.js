@@ -7,7 +7,7 @@
  * `version.config.js`), die englische Fassung zusätzlich unter `en/`. Docusaurus schreibt nur
  * Markdown-Links und `<Link>` um, nicht aber `_href` von KoliBri-Komponenten. Ein root-absolutes
  * `_href="/docs/…"` führt daher in `/v5/` auf eine andere Major und auf englischen Seiten auf die
- * deutsche Fassung. Ebenso darf die Sample-App nicht fest verlinkt werden, da sie je Major unter
+ * deutsche Fassung. Für `src`/`_src` von Bildern gilt dasselbe. Ebenso darf die Sample-App nicht fest verlinkt werden, da sie je Major unter
  * einer anderen URL liegt (`sampleAppUrl`).
  *
  * Erlaubt sind Markdown-Links (`[Text](/docs/…)`), `<InternalLink to="…" />` und
@@ -26,6 +26,10 @@ const RULES = [
 	{
 		pattern: /_href\s*=\s*\{?\s*["'`]\/(?!\/)/g,
 		message: 'root-absolutes _href – Markdown-Link oder <InternalLink to="…" /> verwenden',
+	},
+	{
+		pattern: /(?:\b|_)src(?:set)?\s*=\s*\{?\s*["'`]\/(?!\/)/g,
+		message: 'root-absoluter Bildpfad – Markdown-Bild (`![Alt](/assets/…)`) oder useBaseUrl verwenden',
 	},
 	{
 		pattern: /https:\/\/[a-z0-9-]+--kolibri-public-ui\.netlify\.app/g,
