@@ -1,6 +1,8 @@
 import type { FunctionComponent, PropsWithChildren } from 'react';
 import React, { useEffect } from 'react';
 
+import { defineKolibriElements } from '../shares/kolibri-elements';
+
 /**
  * BF-Web-Test: Das Such-Plugin versieht jeden Treffer-Link mit dem unsagenden
  * aria-label „Link to the result", das den sichtbaren Treffertext für Screenreader
@@ -26,6 +28,8 @@ const unmaskSearchResults = (root: Node): void => {
 
 export const Root: FunctionComponent<PropsWithChildren> = (props) => {
 	useEffect(() => {
+		defineKolibriElements();
+
 		unmaskSearchResults(document.body);
 		const observer = new MutationObserver((mutations) => {
 			for (const mutation of mutations) {
