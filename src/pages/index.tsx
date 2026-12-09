@@ -8,6 +8,7 @@ import type { FunctionComponent, ReactElement } from 'react';
 import React from 'react';
 import { KoliBriAbbr } from '../components/KoliBriAbbr';
 import { ITZLogo } from '@site/src/components/ITZLogo';
+import { useDocsVersion } from '@site/src/shares/version';
 
 /*
  * Bauplan-Motiv „Linien für Raum und Zeit": rein dekorativ, daher aria-hidden.
@@ -139,6 +140,7 @@ const HomepageHeader: FunctionComponent = () => (
 const HomepageButtons: FunctionComponent = () => {
 	const docsHref = useBaseUrl('/docs');
 	const firstStepsHref = useBaseUrl('/docs/get-started/first-steps');
+	const { sampleAppUrl } = useDocsVersion();
 
 	return (
 		<div className="grid gap-4 justify-center sm:flex">
@@ -165,7 +167,7 @@ const HomepageButtons: FunctionComponent = () => {
 			></KolLinkButton>
 			<KolLinkButton
 				className="w-72"
-				_href="https://develop--kolibri-public-ui.netlify.app"
+				_href={sampleAppUrl}
 				_label={translate({
 					id: 'custom.sample-app-button',
 				})}

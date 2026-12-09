@@ -25,19 +25,39 @@ $ npm run build
 
 This command generates static content into the `build` directory and can be served using any static contents hosting service.
 
-## Tagging new versions
+## Versions & branches
 
-Whenever a new KoliBri version is ready, the current state of the docs describing that version should be persisted with the following command:
+Every KoliBri major version has its own branch and its own build, because a build can only contain one installed KoliBri version (live previews, generated readmes, assets). Docusaurus' built-in docs versioning is therefore not used.
 
-```sh
-npm run docusaurus docs:version $version_number
-``` 
+| Branch      | KoliBri | URL                               |
+| ----------- | ------- | --------------------------------- |
+| `main`      | v4      | https://public-ui.github.io/      |
+| `next`      | v5      | https://public-ui.github.io/v5/   |
+| `release/3` | v3      | https://public-ui.github.io/v3/   |
+| `release/2` | v2      | https://public-ui.github.io/v2/   |
 
-The changed files have to be committed.
+`.github/workflows/update.yml` deploys each branch into its folder on `gh-pages`. A new folder needs both an entry in the branch mapping and in `clean-exclude` of the root deploy – otherwise the next deploy of `main` deletes it. Everything version-specific (base URL, version dropdown, preview/archive hint, `noindex`, asset URLs, sample app link) is derived from [`version.config.js`](version.config.js). `VERSIONS` is identical on all branches; the branches only differ in `CURRENT_MAJOR`.
 
-Afterwards, the new version will be available to select in the version-dropdown in the header of the website. 
+Internal links must respect the base URL: use Markdown links (`[Text](/docs/…)`) or `useBaseUrl` in components. Root-absolute `_href="/docs/…"` on `KolLink` always points to the root site, i.e. to another major in `/v5/` or `/v4/`.
 
-For further reading, consult the [Docusaurus docs regarding versioning](https://docusaurus.io/docs/versioning#tagging-a-new-version). 
+### Working on two majors in parallel
+
+- Changes that apply to the current **and** the next major: pull request against `main`.
+- Changes that only apply to the next major: pull request against `next`.
+- Merge `main` into `next` regularly (merge, no rebase) so `next` keeps all shared changes.
+- Never merge `next` into `main` before the release switch.
+
+### Switching to a new major (e.g. v5 becomes the entry page)
+
+Every push to `main` or `next` deploys immediately. The order below makes sure that the root and `/v5/` never receive a build with the swapped `VERSIONS`, except through the final merge.
+
+1. Merge `main` into `next` one last time and set `@public-ui/*` on `next` to the final release. From now on, no more changes to `main`.
+2. Create `release/4` from `main`. On `release/4` only, change `VERSIONS`: v5 gets `path: '/'` and loses the "(Beta)" label, v4 gets `path: '/v4/'`. `CURRENT_MAJOR` stays `4`, so the branch builds as archived version. Push it – `update.yml` already deploys `release/4` to `/v4/`.
+3. Create a switch branch from `next` (e.g. `chore/switch-to-v5`, do **not** push it to `next`) and make the same `VERSIONS` change there. In the same branch update `auto-dependency-updater.yml` (main = v5, release/4 = v4, remove `next`) and `dependabot.yml` (`release/4` instead of `next`).
+4. Open a pull request from the switch branch into `main` and merge it. The merge deploys v5 to the root.
+5. Delete the `next` branch and remove the outdated `v5/` folder from `gh-pages`.
+6. Update the hard-coded version dropdowns on `release/3` and `release/2` (Version 4 → `/v4/`, Version 5 → `/`).
+7. For the following major: first change `update.yml` on `main` (`next` → `v6`, add `v6/` to `clean-exclude`) and add v6 to `VERSIONS`, then create `next` from `main` with `CURRENT_MAJOR = 6`.
 
 ## Translation
 

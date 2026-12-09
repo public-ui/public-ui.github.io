@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - next
       - release/1
       - release/2
       - release/3
+      - release/4
   workflow_dispatch:
 
 concurrency:
@@ -23,14 +25,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Die Zuordnung muss zu `path` in version.config.js passen.
+      # `next` ist die Vorschau auf die nächste Major (aktuell v5).
+      # Jeder Unterordner muss außerdem in `clean-exclude` des Root-Deploys stehen,
+      # sonst löscht der nächste Deploy von main ihn.
       - name: Resolve deploy target
         id: target
         run: |
           case "${{ github.ref_name }}" in
             main)       echo "folder=" >> $GITHUB_OUTPUT ;;
+            next)       echo "folder=v5" >> $GITHUB_OUTPUT ;;
             release/1)  echo "folder=v1" >> $GITHUB_OUTPUT ;;
             release/2)  echo "folder=v2" >> $GITHUB_OUTPUT ;;
             release/3)  echo "folder=v3" >> $GITHUB_OUTPUT ;;
+            release/4)  echo "folder=v4" >> $GITHUB_OUTPUT ;;
+            *)          echo "::error::Kein Deploy-Ziel für Branch ${{ github.ref_name }}"; exit 1 ;;
           esac
 
       - name: Build Artifacts
@@ -52,6 +61,8 @@ jobs:
             v1/
             v2/
             v3/
+            v4/
+            v5/
             pr-*/
 
       - name: Deploy to gh-pages subfolder
