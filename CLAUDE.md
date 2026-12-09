@@ -13,7 +13,7 @@ Docusaurus v3 documentation site for the KoliBri web component library (`@public
 
 ## Versions
 
-Each KoliBri major has its own branch: `main` = v4 (site root), `next` = v5 preview (`/v5/`), `release/N` = archived majors (`/vN/`). Changes for both majors go to `main` (then `main` is merged into `next`), v5-only changes go to `next`. Version-specific settings live only in `version.config.js` – don't hard-code base URLs, version labels or asset URLs elsewhere. Internal links must respect the base URL: Markdown links or `useBaseUrl`, no new root-absolute `_href="/docs/…"`. Details and the switch checklist: README.md, section "Versions & branches".
+Each KoliBri major has its own branch: `main` = the latest released major (site root), `next` = preview of the following major (its own `/vN/` folder), `release/N` = older majors (`/vN/`). Changes for both majors go to `main` (then `main` is merged into `next`), changes that only concern the upcoming major go to `next`. The current mapping of branches to versions is in `version.config.js` and `.github/workflows/update.yml`. Version-specific settings live only in `version.config.js` – don't hard-code base URLs, version labels or asset URLs elsewhere. Internal links must respect the base URL: Markdown links or `useBaseUrl`, no new root-absolute `_href="/docs/…"`. Details and the switch checklist: README.md, section "Versions & branches".
 
 ## Conventions
 
