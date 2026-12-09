@@ -175,12 +175,6 @@ Dies ist eine Einschränkung in der ARIA-Implementierung von Firefox. Bis das Pr
 [🐞 GitHub Issue #7076](https://github.com/public-ui/kolibri/issues/7076),
 [🐞 GitHub Issue #7119](https://github.com/public-ui/kolibri/issues/7119)
 
-### Toaster
-
-Toasts werden in einem Container gerendert, der als erstes Element in `<body>` eingefügt und mit einem hohen `z-index` versehen wird.
-
-Bei der Verwendung von [modalen Dialogen](https://developer.mozilla.org/de/docs/Web/HTML/Element/dialog) werden diese über Toasts auf der [Top Layer](https://developer.mozilla.org/en-US/docs/Glossary/Top_layer) gerendert. Daher werden Toast-Nachrichten immer von Modalen blockiert. Wir empfehlen, Toasts in Modalen komplett zu vermeiden und Rückmeldungen direkt im Modal zu geben.
-
 ### kol-dialog
 
 KoliBri verwendet das native <code>&lt;dialog&gt;</code>-Element. Deswegen muss folgendes beachtet werden:
