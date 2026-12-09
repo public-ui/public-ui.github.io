@@ -18,7 +18,7 @@ Basale Tabelle mit horizontalen Spaltenüberschriften:
 ```jsx
 <kol-table-stateless
 	_label="Beispielhafte Datentabelle"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'name', label: 'Name' },
@@ -74,7 +74,7 @@ Interaktive Beispiele für die wesentlichen Funktionalitäten von TableStateless
 ```jsx
 <kol-table-stateless
 	_label="Mitarbeiter Übersicht"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'id', label: 'ID', sortDirection: 'ASC' },
@@ -102,7 +102,7 @@ Standard-Tabelle mit horizontalen Spaltenüberschriften:
 ```jsx
 <kol-table-stateless
 	_label="Produktliste"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'sku', label: 'SKU' },
@@ -126,7 +126,7 @@ Tabelle mit vertikalen Zeilenüberschriften (transponiertes Layout):
 ```jsx
 <kol-table-stateless
 	_label="Jahresbericht"
-	_headerCells={{
+	_headers={{
 		vertical: [
 			[
 				{ key: 'metriken', label: 'Metriken' },
@@ -150,7 +150,7 @@ Aktivierung der Sortierbarkeit durch `sortDirection` auf Spalten:
 ```jsx
 <kol-table-stateless
 	_label="Sortierbare Personen-Tabelle"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'name', label: 'Name', sortDirection: 'ASC' },
@@ -178,7 +178,7 @@ Aktivierung von Checkboxen zur Zeilenauswahl:
 ```jsx
 <kol-table-stateless
 	_label="Auswählbare Datensätze"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'id', label: 'ID' },
@@ -212,7 +212,7 @@ Aktivierung des Einstellungsmenüs für Spaltenmanagement:
 ```jsx
 <kol-table-stateless
 	_label="Tabelle mit Spalteneinstellungen"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'name', label: 'Name' },
@@ -228,7 +228,7 @@ Aktivierung des Einstellungsmenüs für Spaltenmanagement:
 	]}
 	_hasSettingsMenu={true}
 	_on={{
-		onChangeHeaderCells: (_: Event, headerCells: TableHeaderCells) => {
+		onChangeHeaderCells: (_: Event, headerCells: KoliBriTableHeaders) => {
 			console.log('Spalten aktualisiert:', headerCells);
 		},
 	}}
@@ -242,7 +242,7 @@ Daten in der Tabellenzeile mit `_dataFoot`:
 ```jsx
 <kol-table-stateless
 	_label="Verkaufsdaten mit Summen"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'produkt', label: 'Produkt' },
@@ -268,7 +268,7 @@ Fixierung von Spalten am Anfang und Ende mit `_fixedCols`:
 ```jsx
 <kol-table-stateless
 	_label="Tabelle mit fixierten Spalten"
-	_headerCells={{
+	_headers={{
 		horizontal: [
 			[
 				{ key: 'id', label: 'ID' },
@@ -301,7 +301,7 @@ Umgang mit Tabelleninteraktionen und Events, die von TableStateless ausgelöst w
 | ----- | -------- | ----- |
 | `sort` | Eine Spalte wurde zum Sortieren angeklickt. | Objekt mit `key` (Spaltenschlüssel) und `currentSortDirection` ('ASC', 'DESC', 'NONE'). |
 | `selectionChange` | Nutzer hat eine oder mehrere Zeilen ausgewählt/abgewählt. | Array von Zeilen-Keys (oder einzelner Key bei Einfachauswahl). |
-| `changeHeaderCells` | Nutzer hat Spalteneinstellungen im Menü geändert. | Callback `onChangeHeaderCells`: aktualisierte Kopfzeilendaten als `TableHeaderCells`; DOM-Event `changeheadercells`: `KoliBriTableHeaderCell[][]`. |
+| `changeHeaderCells` | Nutzer hat Spalteneinstellungen im Menü geändert. | Callback `onChangeHeaderCells`: aktualisierte Kopfzeilendaten als `KoliBriTableHeaders`; DOM-Event `changeheadercells`: `KoliBriTableHeaderCell[][]`. |
 
 ## API
 

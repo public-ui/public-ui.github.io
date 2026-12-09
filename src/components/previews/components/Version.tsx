@@ -1,4 +1,5 @@
 import React from 'react';
+import BrowserOnly from '@docusaurus/BrowserOnly';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolVersion } from '@public-ui/react-v19';
@@ -14,6 +15,10 @@ const VersionPreview: React.FC<PreviewDefaults<JSX.KolVersion>> = (props) => {
 		[]
 	);
 
+	/*
+	 * KolVersion nur im Browser rendern: Beim Hydrieren wird das vorgerenderte Element definiert, bevor
+	 * React die Props setzt. kol-version rendert dann ohne _label und wirft.
+	 */
 	return (
 		<Preview<JSX.KolVersion>
 			{...getPreviewDefaults(props, defaultProps)}
@@ -23,7 +28,7 @@ const VersionPreview: React.FC<PreviewDefaults<JSX.KolVersion>> = (props) => {
 			componentName="KolVersion"
 			layout={PreviewLayout.CENTERED}
 		>
-			{(componentProps) => <KolVersion {...componentProps} />}
+			{(componentProps) => <BrowserOnly>{() => <KolVersion {...componentProps} />}</BrowserOnly>}
 		</Preview>
 	);
 };
