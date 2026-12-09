@@ -17,8 +17,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      # Netlify liefert den Build in der Domain-Root aus, unabhängig von der Version
+      # (z. B. /v5/ auf dem Branch next), siehe version.config.js.
       - name: Build Artifacts
         uses: ./.github/actions/build-artifacts
+        env:
+          DOCS_BASE_URL: /
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

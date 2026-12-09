@@ -12,9 +12,11 @@ export const LanguageSwitch: FC = () => {
 	// siteConfig.baseUrl enthält das Locale-Präfix (z. B. `/v5/en/`), die Wurzel der Version nicht.
 	const localePrefix = i18n.currentLocale === i18n.defaultLocale ? '' : `${i18n.currentLocale}/`;
 	const versionBaseUrl = siteConfig.baseUrl.slice(0, siteConfig.baseUrl.length - localePrefix.length);
-	const pagePath = location.pathname.startsWith(siteConfig.baseUrl)
-		? location.pathname.slice(siteConfig.baseUrl.length)
-		: location.pathname.replace(/^\//, '');
+	// Startseite ohne abschließenden Slash (z. B. `/v5/en`) wie `/v5/en/` behandeln.
+	const pathname = `${location.pathname}/` === siteConfig.baseUrl ? siteConfig.baseUrl : location.pathname;
+	const pagePath = pathname.startsWith(siteConfig.baseUrl)
+		? pathname.slice(siteConfig.baseUrl.length)
+		: pathname.replace(/^\//, '');
 
 	return (
 		<div>

@@ -11,7 +11,7 @@
  * ausschließlich in `CURRENT_MAJOR`. baseUrl, Versions-Dropdown, Versionshinweis,
  * Suchmaschinen-Indexierung und Asset-URLs werden daraus abgeleitet.
  *
- * Ablauf beim Wechsel auf eine neue Major: siehe README.md, Abschnitt „Versionen & Branches“.
+ * Ablauf beim Wechsel auf eine neue Major: siehe README.md, Abschnitt „Versions & branches“.
  */
 
 /**
@@ -50,6 +50,15 @@ if (!released) {
 const status = current === released ? 'current' : current.major > released.major ? 'preview' : 'archived';
 
 /**
+ * Builds, die nicht nach https://public-ui.github.io deployt werden (z. B. Netlify-Drafts
+ * in der Root einer eigenen Domain), überschreiben die baseUrl per `DOCS_BASE_URL`.
+ */
+const baseUrl = process.env.DOCS_BASE_URL || current.path;
+if (!baseUrl.startsWith('/') || !baseUrl.endsWith('/')) {
+	throw new Error(`version.config.js: baseUrl "${baseUrl}" muss mit "/" beginnen und enden.`);
+}
+
+/**
  * @param {DocsVersion} version
  * @returns {string}
  */
@@ -61,7 +70,7 @@ module.exports = {
 	getLabel,
 	current,
 	major: current.major,
-	baseUrl: current.path,
+	baseUrl,
 	status,
 	/** Vorschau-Versionen sollen nicht in Suchmaschinen auftauchen. */
 	noIndex: status === 'preview',
