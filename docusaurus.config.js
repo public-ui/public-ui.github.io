@@ -2,15 +2,57 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 const { themes } = require('prism-react-renderer');
+const docsVersion = require('./version.config.js');
 
-const PUBLIC_BASE_URL = 'https://public-ui.github.io';
+const { PUBLIC_BASE_URL, baseUrl } = docsVersion;
+
+/**
+ * Versions-Dropdown in der Navbar. Die eigene Version ist hervorgehoben,
+ * Versionen ohne Pfad sind nicht mehr online und werden ausgegraut.
+ * @type {Record<string, string>[]}
+ */
+const versionDropdownItems = [];
+for (const version of docsVersion.VERSIONS) {
+	const label = docsVersion.getLabel(version);
+	if (version.major === docsVersion.major) {
+		versionDropdownItems.push({
+			type: 'html',
+			className: 'dropdown-archived-versions',
+			value: `<strong class="dropdown__link">${label}</strong>`,
+		});
+	} else if (version.path === null) {
+		versionDropdownItems.push(
+			{
+				type: 'html',
+				value: '<hr class="dropdown-separator">',
+			},
+			{
+				type: 'html',
+				className: 'dropdown-archived-versions',
+				value: `<span class="dropdown__link">${label}</span>`,
+			}
+		);
+	} else {
+		versionDropdownItems.push({ to: `${PUBLIC_BASE_URL}${version.path}`, label });
+	}
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
 	title: 'KoliBri - Public UI',
 	tagline: 'The accessible Web Component Library',
 	url: PUBLIC_BASE_URL,
-	baseUrl: '/',
+	baseUrl,
+	noIndex: docsVersion.noIndex,
+	customFields: {
+		version: {
+			major: docsVersion.major,
+			status: docsVersion.status,
+			currentReleaseUrl: docsVersion.currentReleaseUrl,
+			sampleAppUrl: docsVersion.sampleAppUrl,
+		},
+	},
+	stylesheets: [`${baseUrl}assets/fontawesome-free/css/all.min.css`, `${baseUrl}assets/kolicons/style.css`],
 	onBrokenLinks: 'throw',
 	trailingSlash: false,
 	favicon: 'assets/favicon.ico',
@@ -92,26 +134,9 @@ const config = {
 				},
 				items: [
 					{
-						label: 'Version 4',
+						label: docsVersion.getLabel(docsVersion.current),
 						position: 'right',
-						items: [
-							{
-								type: 'html',
-								className: 'dropdown-archived-versions',
-								value: '<strong class="dropdown__link">Version 4</strong>',
-							},
-							{ to: `${PUBLIC_BASE_URL}/v3/`, label: 'Version 3' },
-							{ to: `${PUBLIC_BASE_URL}/v2/`, label: 'Version 2' },
-							{
-								type: 'html',
-								value: '<hr class="dropdown-separator">',
-							},
-							{
-								type: 'html',
-								className: 'dropdown-archived-versions',
-								value: '<span class="dropdown__link">Version 1</span>',
-							},
-						],
+						items: versionDropdownItems,
 					},
 					{
 						label: 'Dokumentation',
