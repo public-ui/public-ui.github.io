@@ -24,11 +24,11 @@ const EXTENSIONS = /\.(md|mdx|tsx?|jsx?)$/;
 
 const RULES = [
 	{
-		pattern: /_href\s*=\s*\{?\s*["'`]\/(?!\/)/,
+		pattern: /_href\s*=\s*\{?\s*["'`]\/(?!\/)/g,
 		message: 'root-absolutes _href – Markdown-Link oder <InternalLink to="…" /> verwenden',
 	},
 	{
-		pattern: /https:\/\/[a-z0-9-]+--kolibri-public-ui\.netlify\.app/,
+		pattern: /https:\/\/[a-z0-9-]+--kolibri-public-ui\.netlify\.app/g,
 		message: 'fest verlinkte Sample-App – <SampleAppLink route="…" /> oder useDocsVersion().sampleAppUrl verwenden',
 	},
 ];
@@ -45,25 +45,40 @@ function* walk(dir) {
 	}
 }
 
+/**
+ * Leert die Zeilen von Code-Blöcken, ohne die Zeilennummern zu verschieben. Ein Block endet erst
+ * an einem Zaun aus demselben Zeichen mit mindestens gleicher Länge (CommonMark), auch in Zitaten.
+ * @param {string[]} lines
+ * @returns {string[]}
+ */
+function blankCodeBlocks(lines) {
+	/** @type {string | null} */
+	let fence = null;
+	return lines.map((line) => {
+		const match = /^(?:\s*>)*\s*(`{3,}|~{3,})(.*)$/.exec(line);
+		if (fence === null) {
+			if (match) fence = match[1];
+			return fence === null ? line : '';
+		}
+		const closes = match && match[1][0] === fence[0] && match[1].length >= fence.length && match[2].trim() === '';
+		if (closes) fence = null;
+		return '';
+	});
+}
+
 const errors = [];
 for (const dir of DIRS) {
 	for (const file of walk(path.join(ROOT, dir))) {
-		const isMarkdown = /\.mdx?$/.test(file);
-		let inCodeBlock = false;
-		fs.readFileSync(file, 'utf8')
-			.split(/\r?\n/)
-			.forEach((line, index) => {
-				if (isMarkdown && /^\s*(```|~~~)/.test(line)) {
-					inCodeBlock = !inCodeBlock;
-					return;
-				}
-				if (inCodeBlock) return;
-				for (const rule of RULES) {
-					if (rule.pattern.test(line)) {
-						errors.push(`${path.relative(ROOT, file).split(path.sep).join('/')}:${index + 1}: ${rule.message}`);
-					}
-				}
-			});
+		let lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+		if (/\.mdx?$/.test(file)) lines = blankCodeBlocks(lines);
+		// Über den ganzen Text suchen, damit auch `_href=` mit dem Wert in der nächsten Zeile auffällt.
+		const text = lines.join('\n');
+		for (const rule of RULES) {
+			for (const match of text.matchAll(rule.pattern)) {
+				const line = text.slice(0, match.index).split('\n').length;
+				errors.push(`${path.relative(ROOT, file).split(path.sep).join('/')}:${line}: ${rule.message}`);
+			}
+		}
 	}
 }
 
