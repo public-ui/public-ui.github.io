@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[6288],{36288:(c,e,i)=>{i.r(e),i.d(e,{default:()=>o});i(92990);var _=i(49375),l=i(94686);const o=()=>(0,l.jsx)(_.Q7,{_min:0,_max:50,_hideLabel:!0,_label:"Label",_icons:{left:{icon:"kolicon-chevron-left"},right:{icon:"kolicon-chevron-right"}},_touched:!0})}}]);

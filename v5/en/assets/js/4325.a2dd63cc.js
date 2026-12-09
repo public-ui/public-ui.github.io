@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[4325],{39087:(_,u,s)=>{s.r(u),s.d(u,{default:()=>e});s(92990);var a=s(49375),c=s(94686);const e=()=>(0,c.jsx)(a.lO,{_href:"#",_label:"LinkButton",_variant:"primary"})}}]);

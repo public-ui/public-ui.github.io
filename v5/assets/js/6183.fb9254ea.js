@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[6183],{6183:(e,_,l)=>{l.r(_),l.d(_,{default:()=>a});l(92990);var u=l(49375),s=l(94686);const a=()=>(0,s.jsx)(u.x,{_required:!0,_value:"test@mail.com",_hideLabel:!0,_label:"Email"})}}]);

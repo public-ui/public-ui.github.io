@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[1118],{11118:(_,u,a)=>{a.r(u),a.d(u,{default:()=>e});a(92990);var s=a(49375),c=a(94686);const e=()=>(0,c.jsx)(s.Ov,{_variant:"bar",_max:100,_value:50})}}]);

@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[3285],{73285:(e,_,l)=>{l.r(_),l.d(_,{default:()=>i});l(92990);var c=l(49375),a=l(94686);const i=()=>(0,a.jsx)(c.Jg,{_label:"Title",_level:5,_type:"warning",_variant:"card",children:"Content"})}}]);

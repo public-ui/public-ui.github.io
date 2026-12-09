@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[2696],{62696:(u,_,s)=>{s.r(_),s.d(_,{default:()=>c});s(92990);var l=s(49375),a=s(94686);const c=()=>(0,a.jsx)(l.Cv,{_label:"Auslastung",_max:100,_value:65,_unit:"%"})}}]);
