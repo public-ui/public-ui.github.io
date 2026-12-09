@@ -1,2 +1,0 @@
-/*! For license information please see 2215.29e2957c.js.LICENSE.txt */
-"use strict";(self.webpackChunk_public_ui_docs_v4=self.webpackChunk_public_ui_docs_v4||[]).push([[2215,4596],{52215:(s,c,t)=>{t.r(c),t.d(c,{test_component:()=>u});var e=t(73469);t(8993);const u=class{constructor(s){new.target===u&&(0,e.r)(this,s)}}}}]);
