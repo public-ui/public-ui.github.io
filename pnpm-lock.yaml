@@ -29,6 +29,9 @@ importers:
       '@docusaurus/theme-translations':
         specifier: 3.10.2
         version: 3.10.2
+      '@fortawesome/fontawesome-free':
+        specifier: 6.7.2
+        version: 6.7.2
       '@leanup/form':
         specifier: 1.3.54
         version: 1.3.54
@@ -46,7 +49,7 @@ importers:
         version: 5.0.0-beta.6(@public-ui/components@5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3))(@stencil/core@4.45.6)(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@public-ui/theme-default':
         specifier: 5.0.0-beta.6
-        version: 5.0.0-beta.6(@public-ui/components@5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3))
+        version: 5.0.0-beta.6(@fortawesome/fontawesome-free@6.7.2)(@public-ui/components@5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3))
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -1396,6 +1399,10 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fortawesome/fontawesome-free@6.7.2':
+    resolution: {integrity: sha512-JUOtgFW6k9u4Y+xeIaEiLr3+cjoUPiAuLXoyKOJSia6Duzb7pq+A76P9ZdPDoAoxHdHzq6gE9/jKBGXlZT8FbA==}
+    engines: {node: '>=6'}
 
   '@hapi/hoek@9.3.0':
     resolution: {integrity: sha512-/c6rf4UJlmHlC9b5BaNvzAcFv7HZ2QHaV0D4/HNlBdvFnvQq8RI4kYdhyPCl7Xj+oWvTWQ8ujhqS53LIgAe6KQ==}
@@ -9718,6 +9725,8 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@fortawesome/fontawesome-free@6.7.2': {}
+
   '@hapi/hoek@9.3.0': {}
 
   '@hapi/topo@5.1.0':
@@ -10126,9 +10135,11 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/theme-default@5.0.0-beta.6(@public-ui/components@5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3))':
+  '@public-ui/theme-default@5.0.0-beta.6(@fortawesome/fontawesome-free@6.7.2)(@public-ui/components@5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3))':
     dependencies:
       '@public-ui/components': 5.0.0-beta.6(adopted-style-sheets@1.2.0-rc.3)
+    optionalDependencies:
+      '@fortawesome/fontawesome-free': 6.7.2
 
   '@rollup/plugin-babel@5.3.1(@babel/core@7.26.0(supports-color@9.4.0))(rollup@2.79.2)(supports-color@9.4.0)':
     dependencies:

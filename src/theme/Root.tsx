@@ -1,7 +1,3 @@
-import { register } from '@public-ui/components';
-import { defineCustomElements } from '@public-ui/components/loader';
-import { DEFAULT } from '@public-ui/theme-default';
-import type { LoaderCallback } from 'adopted-style-sheets';
 import type { FunctionComponent, PropsWithChildren } from 'react';
 import React, { useEffect } from 'react';
 
@@ -30,9 +26,6 @@ const unmaskSearchResults = (root: Node): void => {
 
 export const Root: FunctionComponent<PropsWithChildren> = (props) => {
 	useEffect(() => {
-		const loader = defineCustomElements as unknown as LoaderCallback;
-		register(DEFAULT, loader).catch(console.warn);
-
 		unmaskSearchResults(document.body);
 		const observer = new MutationObserver((mutations) => {
 			for (const mutation of mutations) {
