@@ -6,14 +6,14 @@ Docusaurus v3 documentation site for the KoliBri web component library (`@public
 
 - Package manager is **pnpm** (`pnpm install`). The postinstall copies assets from `@public-ui/*` into `static/assets`.
 - `pnpm run startonly` starts the dev server on http://localhost:3000 without regenerating the API readmes; `npm start` runs `gen:doc` first.
-- `pnpm run lint` = `tsc` + ESLint on `src` + `scripts/check.preview.context.js`. MDX is covered by neither `tsc` nor ESLint – the context check is the only automated MDX check, so also open changed pages in the dev server.
+- `pnpm run lint` = `tsc` + ESLint on `src` + `scripts/check.preview.context.js` + `scripts/check.internal.links.js`. MDX is covered by neither `tsc` nor ESLint – these two checks are the only automated MDX checks, so also open changed pages in the dev server.
 - `pnpm run format` checks Prettier for `blog`, `docs`, `src`.
 - `pnpm run build` is slow (several minutes). Run it before merging, not for every edit.
 - `readmes/` is generated from `node_modules/@public-ui/components/doc` by `gen:doc` and is git-ignored. It reflects the **installed** KoliBri version – after bumping `@public-ui/*` in `package.json`, run `pnpm install` and `pnpm run gen:doc`.
 
 ## Versions
 
-Each KoliBri major has its own branch: `main` = the latest released major (site root), `next` = preview of the following major (its own `/vN/` folder), `release/N` = older majors (`/vN/`). Changes for both majors go to `main` (then `main` is merged into `next`), changes that only concern the upcoming major go to `next`. The current mapping of branches to versions is in `version.config.js` and `.github/workflows/update.yml`. Version-specific settings live only in `version.config.js` – don't hard-code base URLs, version labels or asset URLs elsewhere. Internal links must respect the base URL: Markdown links or `useBaseUrl`, no new root-absolute `_href="/docs/…"`. Details and the switch checklist: README.md, section "Versions & branches".
+Each KoliBri major has its own branch: `main` = the latest released major (site root), `next` = preview of the following major (its own `/vN/` folder), `release/N` = older majors (`/vN/`). Changes for both majors go to `main` (then `main` is merged into `next`), changes that only concern the upcoming major go to `next`. The current mapping of branches to versions is in `version.config.js` and `.github/workflows/update.yml`. Version-specific settings live only in `version.config.js` – don't hard-code base URLs, version labels or asset URLs elsewhere. Internal links must respect the base URL and locale: Markdown links (`[Text](/docs/…)`), `<InternalLink to="…" />` inside JSX or `useBaseUrl` in components – no root-absolute `_href="/docs/…"`. Sample app links use `<SampleAppLink route="…" />`, never a hard-coded `*.netlify.app` URL. Details and the switch checklist: README.md, section "Versions & branches".
 
 ## Conventions
 
