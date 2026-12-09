@@ -83,16 +83,16 @@ Beispiele für Icon-Klassennamen:
 
 ### CSS-Einbindung erforderlich
 
-Wichtig: Die CSS-Dateien der verwendeten Icon-Font-Bibliotheken müssen in der `index.html` oder einer globalen Stylesheet eingebunden sein. Ohne diese Einbindung werden die Icons nicht angezeigt.
+Wichtig: Die Glyph-Klassen bringt das Theme mit, die Schriftdateien der verwendeten Icon-Fonts muss die Anwendung aber einmal auf Dokumentebene einbinden. Ohne diese Einbindung werden die Icons nicht angezeigt. KolIcons gehören zu `@public-ui/components`, Font Awesome 6 ist eine Peer-Dependency von `@public-ui/theme-default`.
 
-Beispiel für die Einbindung in `index.html`:
+Beispiel für die Einbindung im Einstiegspunkt der Anwendung:
 
-```html
-<!-- Kolicons -->
-<link rel="stylesheet" href="path/to/kolicons.css" />
+```ts
+// KolIcons
+import '@public-ui/components/assets/kolicons/style.css';
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+// Font Awesome
+import '@fortawesome/fontawesome-free/css/all.min.css';
 ```
 
 ## API

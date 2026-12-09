@@ -73,36 +73,49 @@ Available templates can be found in the <KolLink _label="template repository" _h
 ## Register theme
 
 KoliBri ships components **without fixed styling**. The visual appearance is determined by a **theme**
-passed during registration. The `@public-ui/themes` package contains several pre-built themes:
+passed during registration. Each pre-built theme is available as a package of its own:
 
-| Theme       | Export       | Description                                        |
-| ----------- | ------------ | --------------------------------------------------- |
-| Default     | `DEFAULT`    | The standard theme of KoliBri                      |
-| BWSt        | `BWSt`       | Federal Waterways and Shipping Administration; <KolLink _label="Styleguide" _href="https://wsv.bund.de" _target="_blank" /> |
-| Desy        | `DesyV11`    | Customs Design System (General Customs Directorate); <KolLink _label="Styleguide" _href="https://desy.zoll-portal.de" _target="_blank" /> |
-| ECL (EC)    | `ECL_EC`     | European Commission Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/ec" _target="_blank" /> |
-| ECL (EU)    | `ECL_EU`     | European Union Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/eu" _target="_blank" /> |
-| KERN        | `KERN_V2`    | KERN-UX Standard Design System; <KolLink _label="Styleguide" _href="https://www.kern-ux.de" _target="_blank" /> |
+| Theme       | Package                    | Export       | Description                                        |
+| ----------- | -------------------------- | ------------ | --------------------------------------------------- |
+| Default     | `@public-ui/theme-default` | `DEFAULT`    | The standard theme of KoliBri                      |
+| BWSt        | `@public-ui/theme-bwst`    | `BWSt`       | Federal Waterways and Shipping Administration; <KolLink _label="Styleguide" _href="https://wsv.bund.de" _target="_blank" /> |
+| Desy        | `@public-ui/theme-desy`    | `DesyV11`    | Customs Design System (General Customs Directorate); <KolLink _label="Styleguide" _href="https://desy.zoll-portal.de" _target="_blank" /> |
+| ECL (EC)    | `@public-ui/theme-ecl`     | `ECL_EC`     | European Commission Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/ec" _target="_blank" /> |
+| ECL (EU)    | `@public-ui/theme-ecl`     | `ECL_EU`     | European Union Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/eu" _target="_blank" /> |
+| KERN        | `@public-ui/theme-kern`    | `KERN_V2`    | KERN-UX Standard Design System; <KolLink _label="Styleguide" _href="https://www.kern-ux.de" _target="_blank" /> |
 
 ### Register theme
 
 The theme is passed as the first parameter when calling `register()`.
 
 ```ts
-import { register } from '@public-ui/components@4.2.1';
-import { defineCustomElements } from '@public-ui/components@4.2.1/loader';
+import { register } from '@public-ui/components';
+import { defineCustomElements } from '@public-ui/components/loader';
 import { DEFAULT } from '@public-ui/theme-default';
 
 // Register theme
 await register(DEFAULT, defineCustomElements);
 ```
 
+With the React adapters, the components define their elements themselves. There, an empty list is passed instead of the loader, see [Frameworks](./5-frameworks.mdx#usage).
+
 > 💡 **Tip:** You can easily change the theme by importing the corresponding theme package, e.g.:
 > ```ts
 > import { BWSt } from '@public-ui/theme-bwst';
 > register(BWSt, defineCustomElements).catch(console.warn);
 > ```
-> Available themes: `@public-ui/theme-default`, `@public-ui/theme-bwst`, `@public-ui/theme-desy`, `@public-ui/theme-ecl-ec`, `@public-ui/theme-ecl-eu`, `@public-ui/theme-kern`
+> Available themes: `@public-ui/theme-default`, `@public-ui/theme-bwst`, `@public-ui/theme-desy`, `@public-ui/theme-ecl`, `@public-ui/theme-kern`
+
+### Include icon fonts
+
+The theme brings the glyphs of the icons, the application includes the font files once at document level. KolIcons ship with `@public-ui/components`. Further icon fonts are peer dependencies of the themes, Font Awesome 6 for the default theme:
+
+```ts
+import '@public-ui/components/assets/kolicons/style.css';
+import '@fortawesome/fontawesome-free/css/all.min.css';
+```
+
+Which fonts the individual themes use is described in the guide <KolLink _label="HOWTO_ICON_FONTS.md" _href="https://github.com/public-ui/kolibri/blob/develop/docs/HOWTO_ICON_FONTS.md" _target="_blank" />.
 
 ### Create custom theme
 
