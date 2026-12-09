@@ -23,7 +23,7 @@
  */
 
 /** Major, die dieser Branch dokumentiert. */
-const CURRENT_MAJOR = 4;
+const CURRENT_MAJOR = 5;
 
 /** @type {DocsVersion[]} */
 const VERSIONS = [
