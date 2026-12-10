@@ -64,6 +64,8 @@ const SplitButtonPreview: React.FC<PreviewDefaults<JSX.KolSplitButton>> = (props
 				_variant: <VariantProperty label="Variant" defaultValue="normal" variantOptions={variantButtonOptions} />,
 				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
 				_icons: <IconsProperty label="Icons" />,
+				_accessKey: <KolInputText _label="Access Key" />,
+				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
 			}}
