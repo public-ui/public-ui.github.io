@@ -1,12 +1,13 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { AlignProperty, BooleanProperty, TabBehaviorProperty } from '../properties';
+import { AlignProperty, BooleanProperty, TabBehaviorProperty, VariantProperty } from '../properties';
 import TabsProperty from '../properties/TabsProperty';
 import type { JSX } from '@public-ui/components';
 import { KolInputNumber, KolInputText, KolTabs } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
-import type { PreviewDefaults} from '../utils';
+import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults, TabDefault } from '../utils';
+import { variantTabsOptions } from '../properties/VariantProperty';
 
 const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 	const defaultProps: JSX.KolTabs = React.useMemo(
@@ -28,6 +29,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 				_behavior: <TabBehaviorProperty label="Behavior" />,
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
 				_selected: <KolInputNumber _label="Selected Tab" _min={0} />,
+				_variant: <VariantProperty _label="Variant" defaultValue="" variantOptions={variantTabsOptions} />,
 			}}
 			componentName="KolTabs"
 			layout={PreviewLayout.DEFAULT}

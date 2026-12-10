@@ -71,6 +71,7 @@ type PreviewProps<TProps> = {
 	slotKey?: keyof TProps;
 	sourceFormatter?: (props: TProps) => string | undefined;
 	hiddenPropsInCode?: string[] | undefined;
+	maxHeight?: string | undefined;
 };
 
 const Preview = <TProps,>({
@@ -84,6 +85,7 @@ const Preview = <TProps,>({
 	slotKey,
 	sourceFormatter,
 	hiddenPropsInCode,
+	maxHeight,
 }: PreviewProps<TProps>) => {
 	const contextConfig = PREVIEW_CONTEXT_CONFIG[context];
 	if (!contextConfig) {
@@ -307,15 +309,16 @@ const Preview = <TProps,>({
 					layout === PreviewLayout.FULL_SIZE ? 'h-98' : ''
 				}`}
 			>
-				<span
+				<div
 					className={`${
 						layout === PreviewLayout.FULL_SIZE
 							? 'w-full h-full'
 							: `px-4 py-2 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
 					}`}
+					style={{ 'max-height': maxHeight, overflow: 'auto' }}
 				>
 					{children(enhancePropsWithEventHandlers(currentProps))}
-				</span>
+				</div>
 			</div>
 			{hasProp && renderPropertyComponents(propertyEntries)}
 			<KolDetails

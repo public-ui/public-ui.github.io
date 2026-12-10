@@ -72,14 +72,14 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 
 ### FAQ
 
-**Wie wird die aktive Registerkarte bestimmt?**  
+**Wie wird die aktive Registerkarte bestimmt?**
 Beim initiale Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv. Sie können die aktive Registerkarte mit dem Attribut `_selected` manuell festlegen oder über den `select`-Event gesteuert werden.
 
-**Kann ein Tab deaktiviert werden?**  
+**Kann ein Tab deaktiviert werden?**
 Ja, indem Sie in der Tab-Definition das Attribut `_disabled` auf `true` setzen.
 
-**Welche Verhaltensweisen (`_behavior`) sind möglich?**  
-`"select-automatic"` (Standard): Pfeiltasten wechseln Fokus und Selektion gleichzeitig.  
+**Welche Verhaltensweisen (`_behavior`) sind möglich?**
+`"select-automatic"` (Standard): Pfeiltasten wechseln Fokus und Selektion gleichzeitig.
 `"select-manual"`: Pfeiltasten wechseln nur den Fokus, die Selektion erfolgt per `Enter` / Leertaste.
 
 ## Playground
@@ -190,6 +190,23 @@ Steuern Sie den aktiven Tab programmgesteuert mit `_selected`:
 />
 
 Der Wert ist der Index des Tabs (0-basiert).
+
+### Varianten
+
+Auch Tabs können in verschiedenen Varianten dargestellt werden, darunter "sticky" (also mitscrollend):
+
+<TabsPreview
+	context="feature"
+	maxHeight="400px"
+	visibleProperties={['_variant']}
+	initialProps={{
+		_tabs: [
+			{ _label: 'Tab 1' },
+			{ _label: 'Tab 2' }
+		],
+		_variant: 'sticky'
+	}}
+/>
 
 ### Events
 
