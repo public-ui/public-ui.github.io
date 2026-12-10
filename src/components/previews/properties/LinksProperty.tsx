@@ -11,6 +11,7 @@ import {
 import React, { useEffect, useState } from 'react';
 import { PREDEFINED_ICONS } from './IconsProperty';
 import { translate } from '@docusaurus/Translate';
+import { labelToString } from '../utils';
 
 const LINKS_POOL = [
 	{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-house', _hideLabel: true },
@@ -33,7 +34,7 @@ const LinksProperty = (props: {
 
 	useEffect(() => {
 		props._on?.onInput?.(new Event('input'), currentLinks);
-	}, [links, linkCount, props._on]);
+	}, [links, linkCount]);
 
 	const handleCountChange = (_event: Event, value: unknown) => {
 		const count = Math.min(Math.max(Number(value) || 1, 1), links.length);
@@ -81,7 +82,7 @@ const LinksProperty = (props: {
 							<div className="flex flex-col gap-2">
 								<KolInputText
 									_label="Label"
-									_value={link._label}
+									_value={labelToString(link._label)}
 									_on={{
 										onInput: (e: Event) => {
 											const target = e.target as HTMLInputElement;

@@ -3,6 +3,7 @@ import { translate } from '@docusaurus/Translate';
 import React, { useEffect, useState } from 'react';
 import type { InternalButtonProps, LinkProps } from '@public-ui/components';
 import type { ToolbarItemPropType } from '@public-ui/components/dist/types/schema';
+import { labelToString } from '../utils';
 
 type ToolbarItemsPropertyProps = {
 	label: string;
@@ -77,7 +78,7 @@ const ToolbarItemsEditor: React.FC<{
 					<>
 						<KolInputText
 							_label="Label"
-							_value={item._label ?? item.type}
+							_value={labelToString(item._label ?? item.type)}
 							_on={{
 								onInput: (e: Event) => {
 									handleFieldChange('_label', (e.target as HTMLInputElement).value);
