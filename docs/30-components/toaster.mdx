@@ -9,12 +9,12 @@ description: Beschreibung, Spezifikation und Beispiele für die Toaster-Komponen
 	Wir von KoliBri werden die Toaster-Komponente und den ToasterService mit Version 5 entfernt, da sie mit den bestehenden Barrierefreiheitsvorgaben nicht vereinbar ist.
 	Statt noch mehr Ressourcen in ein wahrscheinlich nie barrierefreies Konzept zu investieren, möchten wir die Energie in die Entwicklung und Dokumentation robuster, barrierefreier Alternativen lenken. <br/>
 	Siehe dazu auch <kol-link _href="https://github.com/public-ui/kolibri/issues/8372" _target="_blank" _label="die Diskussion in unserem Github #8372"></kol-link>. <br/>
-	In den kommenden Wochen werden wir unsere Beispiele und Dokumentation auf empfehlenswerte Alternativen umstellen, z. B. Inline-Feedback, ARIA-konforme Statusmeldungen, Dialoge für kritische Informationen.
+	In den kommenden Wochen werden wir unsere Beispiele und Dokumentation auf empfehlenswerte Alternativen umstellen, z.&nbsp;B. Inline-Feedback, ARIA-konforme Statusmeldungen, Dialoge für kritische Informationen.
 </kol-alert>
 
 **Synonyme:** Notification, Snackbar
 
-**Beschreibung:** Der **Toaster**-Service bietet eine Möglichkeit, optische Rückmeldungen an Nutzer:innen zu geben. Toasts werden am oberen Rand des Browserfensters angezeigt und können geschlossen werden. Werden mehrere Toasts hintereinander angezeigt, ohne dass die vorherigen geschlossen wurden, werden sie untereinander dargestellt.
+**Beschreibung:** Der **Toaster**-Service bietet eine Möglichkeit, optische Rückmeldungen an Nutzende zu geben. Toasts werden am oberen Rand des Browserfensters angezeigt und können geschlossen werden. Werden mehrere Toasts hintereinander angezeigt, ohne dass die vorherigen geschlossen wurden, werden sie untereinander dargestellt.
 
 ## Beispiel
 
@@ -40,7 +40,7 @@ toaster.enqueue({
 
 Die Komponente erfüllt nicht die Standards für barrierefreie Benachrichtigungen:
 - Toasts werden oft nicht von Screenreadern angekündigt
-- Es gibt keine zuverlässige Möglichkeit, Nutzer:innen von Screenreadern auf neue Toasts hinzuweisen
+- Es gibt keine zuverlässige Möglichkeit, Screenreader-Nutzende auf neue Toasts hinzuweisen
 - Die zeitgesteuerte Anzeige und automatische Ausblendung können für Menschen mit vestibülren Störungen problematisch sein
 
 ### Links und Referenzen

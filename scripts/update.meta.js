@@ -2,6 +2,9 @@
 
 const fs = require('fs');
 const path = require('path');
+const { PUBLIC_BASE_URL, baseUrl, noIndex } = require('../version.config.js');
+
+const ROBOTS = noIndex ? 'noindex, nofollow' : 'index, follow';
 
 function filterFiles(dir, regExp) {
 	let files = [];
@@ -24,7 +27,7 @@ FILES.forEach((file) => {
 		'</head>',
 		`<!-- https://www.vioma.de/de/wiki/online-marketing/seo/meta-tags/ -->
 	<meta charset="UTF-8" />
-	<meta name="robots" content="index, follow" />
+	<meta name="robots" content="${ROBOTS}" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
 	<!-- https://ogp.me/ -->
@@ -32,7 +35,7 @@ FILES.forEach((file) => {
 	<meta property="og:site_name" content="Informationstechnikzentrum Bund" />
 	<meta property="og:title" content="KoliBri - The accessible HTML-Standard" />
 	<meta property="og:description" content="KoliBri ist die barrierefreie Web Component-Bibliothek für alle webbasierten Projekte und Design Systeme." />
-	<meta property="og:url" content="https://public-ui.github.io/" />
+	<meta property="og:url" content="${PUBLIC_BASE_URL}${baseUrl}" />
 	<meta property="og:image" content="https://avatars.githubusercontent.com/u/109126739?u=a57a37d20d60090bf572668d907ed093f6dbda85" />
 	<meta property="og:image:alt" content="Logo von KoliBri - The accessible HTML-Standard" />
 

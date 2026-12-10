@@ -5,6 +5,7 @@ description: Beschreibung, Spezifikation und Beispiele für die Icon-Komponente.
 
 import Readme from '@site/readmes/icon/readme.md';
 import IconPreview from '@site/src/components/previews/components/Icon';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Icon
 
@@ -20,10 +21,10 @@ Darstellung eines Icons mit beschreibendem Label:
 
 ## Barrierefreiheit
 
-Icons erfordern eine barrierefreie Beschreibung für Nutzer:innen mit Seheinschränkungen und assistiven Technologien:
+Icons erfordern eine barrierefreie Beschreibung für Nutzende mit Seheinschränkungen und assistiven Technologien:
 
 - **Label erforderlich**: Jedes Icon muss über das Attribut `_label` eine aussagekräftige, kontextbezogene Beschreibung erhalten. Das Label wird von Screenreadern vorgelesen.
-- **Vermeidung von reinen Bildbeschreibungen**: Das Label sollte die Funktion oder Bedeutung des Icons beschreiben, nicht die grafische Darstellung (z. B. „Startseite" statt „Haus-Symbol").
+- **Vermeidung von reinen Bildbeschreibungen**: Das Label sollte die Funktion oder Bedeutung des Icons beschreiben, nicht die grafische Darstellung (z.&nbsp;B. „Startseite" statt „Haus-Symbol").
 - **Sprechende Beschreibungen**: Nutzen Sie prägnante Texte, die den Nutzungskontext vermitteln.
 - **Icon-Fonts in HTML laden**: Die verwendeten Icon-Font-CSS-Dateien müssen in der `index.html` eingebunden sein, damit die Icons korrekt dargestellt werden.
 
@@ -36,17 +37,17 @@ Icons erfordern eine barrierefreie Beschreibung für Nutzer:innen mit Seheinschr
 ## Best Practices / Empfehlungen
 
 - **Icons dekoverativ zurück zu Labels**: Icons funktionieren am besten, wenn sie neben Text stehen oder ein aussagekräftiges Label haben.
-- **Sinnvolle Icon-Wahl**: Nutzen Sie Icons, deren Bedeutung intuitiv verständlich ist oder die eine etablierte Konvention folgen (z. B. Lupe für Suche).
-- **Kontextbetrachtung**: Stellen Sie sicher, dass das Icon auch für Nutzer:innen ohne weitere Kontextinformationen verständlich ist.
+- **Sinnvolle Icon-Wahl**: Nutzen Sie Icons, deren Bedeutung intuitiv verständlich ist oder die eine etablierte Konvention folgen (z.&nbsp;B. Lupe für Suche).
+- **Kontextbetrachtung**: Stellen Sie sicher, dass das Icon auch für Nutzende ohne weitere Kontextinformationen verständlich ist.
 - **Icon-Fonts sichern**: Nutzen Sie nur ausgetestete Icon-Font-Bibliotheken wie Kolicons oder Font Awesome.
 - **Konsistente Styling**: Verwenden Sie für themenübergreifend dieselben Icon-Fonts und Größen, um ein konsistentes Bild zu wahren.
 - **Fallbacks vorsehen**: Sollte ein Icon nicht laden, sollte das Label aussagekräftig genug sein, um die Funktion zu vermitteln.
 
 ## Anwendungsfälle
 
-- Navigation und Menüs (z. B. Häuser-Icon für „Startseite")
-- Status- und Zustandsanzeigen (z. B. Häkchen für Erfolg)
-- Schaltflächen mit Symbolen (z. B. Lupe für Suche, Zahnrad für Einstellungen)
+- Navigation und Menüs (z.&nbsp;B. Häuser-Icon für „Startseite")
+- Status- und Zustandsanzeigen (z.&nbsp;B. Häkchen für Erfolg)
+- Schaltflächen mit Symbolen (z.&nbsp;B. Lupe für Suche, Zahnrad für Einstellungen)
 - Visuelle Hervorhebungen in Listen und Tabellen
 - Inhaltsstrukturierung und Gliederung
 - Interaktive Elemente wie Favoriten-Stern oder Benachrichtigungsglocke
@@ -73,7 +74,7 @@ Das Icon wird über die Property `_icons` mit Klassenamen definiert. Das Label w
 
 Aktuell werden folgende Icon-Font-Systeme unterstützt:
 
-- **Kolicons**: <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/icon/all-kolicons" _target="_blank" _label="Übersicht aller verfügbaren Kolicons"></kol-link>
+- **Kolicons**: <SampleAppLink route="icon/all-kolicons" _label="Übersicht aller verfügbaren Kolicons" />
 - **Font Awesome**: <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome Icon Library"></kol-link>
 - **IcoFont**: <kol-link _href="https://icofont.com" _target="_blank" _label="IcoFont Icon Library"></kol-link>
 

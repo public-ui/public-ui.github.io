@@ -26,7 +26,7 @@ import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 Die Komponente basiert auf dem nativen HTML5-Eingabetyp `checkbox` und profitiert dadurch von dessen Semantik sowie der standardisierten Unterstützung durch Browser und assistive Technologien.
 
 **Anwendungsfälle:**
-- Binäre, voneinander unabhängige Ja/Nein-Entscheidungen, z. B. die Zustimmung zu Datenschutzbestimmungen, Nutzungsbedingungen oder Einwilligungen
+- Binäre, voneinander unabhängige Ja/Nein-Entscheidungen, z.&nbsp;B. die Zustimmung zu Datenschutzbestimmungen, Nutzungsbedingungen oder Einwilligungen
 - Mehrfachauswahl aus mehreren unabhängigen Optionen, beispielsweise Interessen, Kategorien oder Filter – im Gegensatz zu InputRadio, das eine exklusive Auswahl erzwingt
 - Aktivieren oder Deaktivieren einzelner Einstellungen, die unabhängig voneinander gewählt werden können
 - „Alle auswählen“-Funktion mit Indeterminate-Zustand, wenn eine Checkbox den Auswahlstatus einer Gruppe untergeordneter Checkboxen repräsentiert
@@ -91,7 +91,7 @@ Gruppieren Sie zusammengehörige Checkboxen logisch und versehen Sie Gruppen mit
 **Ändert `_variant="switch"` die Ansage für Screenreader?**  
 Nein. Alle drei Varianten (`default`, `switch` und `button`) bleiben technisch eine Checkbox. Screenreader geben unabhängig von der gewählten Variante eine Checkbox aus und keinen Schalter. Wählen Sie die visuelle Variante daher ausschließlich nach gestalterischen Anforderungen aus. Ergänzen Sie keine zusätzlichen ARIA-Rollen oder ARIA-Attribute, um das Verhalten nativer Checkboxen zu verändern.
 
-**Wie kennzeichne ich eine teilweise Auswahl, z. B. bei „Alle auswählen“?**  
+**Wie kennzeichne ich eine teilweise Auswahl, z.&nbsp;B. bei „Alle auswählen“?**  
 Verwenden Sie den Zustand `_indeterminate`, wenn bei einer „Alle auswählen“-Funktion nur ein Teil der untergeordneten Optionen ausgewählt ist. Der Zustand kann ausschließlich programmatisch über `_indeterminate` gesetzt werden, nicht per Tastatur oder Klick. Eine Interaktion durch Nutzende setzt ihn zurück und schaltet den Auswahlzustand um (siehe [Zustände](#zustände)).
 
 **Welchen Wert liefert die Checkbox?**  

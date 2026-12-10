@@ -9,7 +9,7 @@ import Readme from '@site/readmes/table-stateless/readme.md';
 
 **Synonyme:** Data Table, Datentabelle, stateless Tabelle, einfache Tabelle
 
-**Beschreibung:** Die **TableStateless**-Komponente ermöglicht die reine, statusfreie Darstellung von tabellarischen Daten. Im Gegensatz zu TableStateful verwaltet diese Komponente keine Sortierung oder Paginierung automatisch. Sie bietet sich besonders bei großen Datenmengen an, wenn Sortierung und Paginierung vom Client (z.B. via Backend) kontrolliert werden müssen.
+**Beschreibung:** Die **TableStateless**-Komponente ermöglicht die reine, statusfreie Darstellung von tabellarischen Daten. Im Gegensatz zu TableStateful verwaltet diese Komponente keine Sortierung oder Paginierung automatisch. Sie bietet sich besonders bei großen Datenmengen an, wenn Sortierung und Paginierung vom Client (z.&nbsp;B. via Backend) kontrolliert werden müssen.
 
 ## Beispiel
 
@@ -53,7 +53,7 @@ Basale Tabelle mit horizontalen Spaltenüberschriften:
 
 ### Best Practices / Empfehlungen
 
-- **Wann TableStateless einsetzen:** Nutzen Sie TableStateless, wenn Sie Sortierung, Paginierung oder Filterung manuell (z.B. via Backend-API) verwalten möchten.
+- **Wann TableStateless einsetzen:** Nutzen Sie TableStateless, wenn Sie Sortierung, Paginierung oder Filterung manuell (z.&nbsp;B. via Backend-API) verwalten möchten.
 - **Datenmengen**: Besonders geeignet für sehr große Datenmengen, die paginiert oder lazy-loaded werden.
 - **Kontrolle behalten**: Diese Komponente gibt Ihnen volle Kontrolle über Datenverwaltung und Benutzerinteraktionen.
 - **Vergleich mit TableStateful**: Verwenden Sie <kol-link _href="table-stateful" _label="TableStateful"></kol-link>, wenn die Komponente automatisch Sortierung und Paginierung übernehmen soll.
@@ -287,7 +287,7 @@ Fixierung von Spalten am Anfang und Ende mit `_fixedCols`:
 ```
 #### Beschriftung über externe Elemente (aria-labelledby)
 
-Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z. B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
+Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z.&nbsp;B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
 
 ...
 

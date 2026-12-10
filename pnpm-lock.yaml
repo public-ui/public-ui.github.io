@@ -39,14 +39,14 @@ importers:
         specifier: 4.7.0
         version: 4.7.0(monaco-editor@0.52.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@public-ui/components':
-        specifier: 4.5.0
-        version: 4.5.0(adopted-style-sheets@1.1.9-rc.25)
+        specifier: 4.6.0
+        version: 4.6.0(adopted-style-sheets@1.2.0-rc.3)
       '@public-ui/react-v19':
-        specifier: 4.5.0
-        version: 4.5.0(@public-ui/components@4.5.0(adopted-style-sheets@1.1.9-rc.25))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        specifier: 4.6.0
+        version: 4.6.0(@public-ui/components@4.6.0(adopted-style-sheets@1.2.0-rc.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@public-ui/theme-default':
-        specifier: 4.5.0
-        version: 4.5.0(@public-ui/components@4.5.0(adopted-style-sheets@1.1.9-rc.25))
+        specifier: 4.6.0
+        version: 4.6.0(@public-ui/components@4.6.0(adopted-style-sheets@1.2.0-rc.3))
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -121,8 +121,8 @@ importers:
         specifier: 8.71.1
         version: 8.71.1(eslint@9.39.5(jiti@2.6.1))(typescript@5.9.3)
       adopted-style-sheets:
-        specifier: 1.1.9-rc.25
-        version: 1.1.9-rc.25
+        specifier: 1.2.0-rc.3
+        version: 1.2.0-rc.3
       autoprefixer:
         specifier: 10.6.1
         version: 10.6.1(postcss@8.5.29)
@@ -1607,41 +1607,49 @@ packages:
     resolution: {integrity: sha512-heV2+jmXyYnUrpUXSPugqWDRpnsQcDm2AX4wzTuvgdlZfoNYO0O3W2AVpJYaDn9AG4JdM6Kxom8+foE7/BcSig==}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-resolver/binding-linux-arm64-musl@11.19.1':
     resolution: {integrity: sha512-jvo2Pjs1c9KPxMuMPIeQsgu0mOJF9rEb3y3TdpsrqwxRM+AN6/nDDwv45n5ZrUnQMsdBy5gIabioMKnQfWo9ew==}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@oxc-resolver/binding-linux-ppc64-gnu@11.19.1':
     resolution: {integrity: sha512-vLmdNxWCdN7Uo5suays6A/+ywBby2PWBBPXctWPg5V0+eVuzsJxgAn6MMB4mPlshskYbppjpN2Zg83ArHze9gQ==}
     cpu: [ppc64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-resolver/binding-linux-riscv64-gnu@11.19.1':
     resolution: {integrity: sha512-/b+WgR+VTSBxzgOhDO7TlMXC1ufPIMR6Vj1zN+/x+MnyXGW7prTLzU9eW85Aj7Th7CCEG9ArCbTeqxCzFWdg2w==}
     cpu: [riscv64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-resolver/binding-linux-riscv64-musl@11.19.1':
     resolution: {integrity: sha512-YlRdeWb9j42p29ROh+h4eg/OQ3dTJlpHSa+84pUM9+p6i3djtPz1q55yLJhgW9XfDch7FN1pQ/Vd6YP+xfRIuw==}
     cpu: [riscv64]
     os: [linux]
+    libc: [musl]
 
   '@oxc-resolver/binding-linux-s390x-gnu@11.19.1':
     resolution: {integrity: sha512-EDpafVOQWF8/MJynsjOGFThcqhRHy417sRyLfQmeiamJ8qVhSKAn2Dn2VVKUGCjVB9C46VGjhNo7nOPUi1x6uA==}
     cpu: [s390x]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-resolver/binding-linux-x64-gnu@11.19.1':
     resolution: {integrity: sha512-NxjZe+rqWhr+RT8/Ik+5ptA3oz7tUw361Wa5RWQXKnfqwSSHdHyrw6IdcTfYuml9dM856AlKWZIUXDmA9kkiBQ==}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@oxc-resolver/binding-linux-x64-musl@11.19.1':
     resolution: {integrity: sha512-cM/hQwsO3ReJg5kR+SpI69DMfvNCp+A/eVR4b4YClE5bVZwz8rh2Nh05InhwI5HR/9cArbEkzMjcKgTHS6UaNw==}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@oxc-resolver/binding-openharmony-arm64@11.19.1':
     resolution: {integrity: sha512-QF080IowFB0+9Rh6RcD19bdgh49BpQHUW5TajG1qvWHvmrQznTZZjYlgE2ltLXyKY+qs4F/v5xuX1XS7Is+3qA==}
@@ -1697,36 +1705,42 @@ packages:
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm-musl@2.5.0':
     resolution: {integrity: sha512-6uHywSIzz8+vi2lAzFeltnYbdHsDm3iIB57d4g5oaB9vKwjb6N6dRIgZMujw4nm5r6v9/BQH0noq6DzHrqr2pA==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-arm64-glibc@2.5.0':
     resolution: {integrity: sha512-BfNjXwZKxBy4WibDb/LDCriWSKLz+jJRL3cM/DllnHH5QUyoiUNEp3GmL80ZqxeumoADfCCP19+qiYiC8gUBjA==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-arm64-musl@2.5.0':
     resolution: {integrity: sha512-S1qARKOphxfiBEkwLUbHjCY9BWPdWnW9j7f7Hb2jPplu8UZ3nes7zpPOW9bkLbHRvWM0WDTsjdOTUgW0xLBN1Q==}
     engines: {node: '>= 10.0.0'}
     cpu: [arm64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-linux-x64-glibc@2.5.0':
     resolution: {integrity: sha512-d9AOkusyXARkFD66S6zlGXyzx5RvY+chTP9Jp0ypSTC9d4lzyRs9ovGf/80VCxjKddcUvnsGwCHWuF2EoPgWjw==}
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [glibc]
 
   '@parcel/watcher-linux-x64-musl@2.5.0':
     resolution: {integrity: sha512-iqOC+GoTDoFyk/VYSFHwjHhYrk8bljW6zOhPuhi5t9ulqiYq1togGJB5e3PwYVFFfeVgc6pbz3JdQyDoBszVaA==}
     engines: {node: '>= 10.0.0'}
     cpu: [x64]
     os: [linux]
+    libc: [musl]
 
   '@parcel/watcher-win32-arm64@2.5.0':
     resolution: {integrity: sha512-twtft1d+JRNkM5YbmexfcH/N4znDtjgysFaV9zvZmmJezQsKpkfLYJ+JFV3uygugK6AtIM2oADPkB2AdhBrNig==}
@@ -1773,23 +1787,23 @@ packages:
   '@polka/url@1.0.0-next.28':
     resolution: {integrity: sha512-8LduaNlMZGwdZ6qWrKlfa+2M4gahzFkprZiAt2TF8uS0qQgBizKXpXURqvTJ4WtmupWxaLqjRb2UCTe72mu+Aw==}
 
-  '@public-ui/components@4.5.0':
-    resolution: {integrity: sha512-9JthqS6nWjVLldl6XHb3t+DkkMqQYtVMrkE6PLVfOHLKmpfzYIrO9c6hRJZBHp9TDuN+yp/Cy/JeqBm73m3g4w==}
+  '@public-ui/components@4.6.0':
+    resolution: {integrity: sha512-YpmBQV6pO+1qMGSAQtLG/2GQLAYiTiJLJnZ9itOOIqrdjTR/0YjbfGCUpw7mC0RdDOJ0nAuGypRxsNeEJwPHzQ==}
     hasBin: true
     peerDependencies:
-      adopted-style-sheets: 1.1.9-rc.25
+      adopted-style-sheets: 1.2.0-rc.3
 
-  '@public-ui/react-v19@4.5.0':
-    resolution: {integrity: sha512-hLOJdJT7EpTy8K/ZVkOypmTtBtCDX8GAFGyW/YQFAVaAPvSfw+GwJ5W25O3+ZxJrrtvE6Bs/d1HSM4I562aiHw==}
+  '@public-ui/react-v19@4.6.0':
+    resolution: {integrity: sha512-r3pM3H6vZUZqG9C4a9zvqwPcDWKtSZuLuWS0vMg4UK9sQLAKyJuQ9AohoNDFViVa66iLEgoGBq0b37YuZ7WwFw==}
     peerDependencies:
-      '@public-ui/components': 4.5.0
+      '@public-ui/components': 4.6.0
       react: 19.x
       react-dom: 19.x
 
-  '@public-ui/theme-default@4.5.0':
-    resolution: {integrity: sha512-rw60iit1jyUWnMh0bsr3e9DS99IlLMROV8R1nBrpeeY5ozqGRsSip0jBK1f9DQnaWKyasApwhgNO8AKksHxZ8g==}
+  '@public-ui/theme-default@4.6.0':
+    resolution: {integrity: sha512-1nm+bBAbo2WdX4i6tbpvR6yz2p8634YkVFEsnVca66kMZBt19lOz9jZr/5e5SsGcQzZ27Qnz3wMSG5yVEzvBoA==}
     peerDependencies:
-      '@public-ui/components': 4.5.0
+      '@public-ui/components': 4.6.0
 
   '@rollup/plugin-babel@5.3.1':
     resolution: {integrity: sha512-WFfdLWU/xVWKeRQnKmIAQULUI7Il0gZnBIH/ZFO069wYIfPu+8zrfp/KMW0atmELoRDq8FbiP3VCss9MhCut7Q==}
@@ -2421,8 +2435,8 @@ packages:
     resolution: {integrity: sha512-XNAb/a6TCqou+TufU8/u11HCu9x1gYvOoxLwtlXgIqmkrYQADVv6ljyW2zwiPhHz9R1gItAWpuDrdJMmrOBFEA==}
     engines: {node: '>= 16.0.0'}
 
-  adopted-style-sheets@1.1.9-rc.25:
-    resolution: {integrity: sha512-YTAJ3i7V3e3azDb6uktTcslbLRd+JCvIuOtGtJOI7YWja8EQ0uQdDX+ZRCDpUML3R47h+pMhhTNFWoUVPbo5dA==}
+  adopted-style-sheets@1.2.0-rc.3:
+    resolution: {integrity: sha512-KgJAqhLusbB6E7qql4WAiHknJ/SyRnA88GcHWPiBdxT2G0+C+iJmrMlBlVSWWN1dGxoCCvUWt+uyz+yLeIJP5g==}
 
   aggregate-error@3.1.0:
     resolution: {integrity: sha512-4I7Td01quW/RpocfNayFdFVk1qSuoh0E7JrbRJ16nH01HhKFQ88INq9Sd+nd72zqRySlr9BmDA8xlEJ6vJMrYA==}
@@ -4877,8 +4891,8 @@ packages:
     resolution: {integrity: sha512-o5vL7aDWatOTX8LzaS1WMoaoxIiLRQJuIKKe2wAw6IeULDHaqbiqiggmx+pKvZDb1Sj+pE46Sn1T7lCqfFtg1Q==}
     engines: {node: '>=16'}
 
-  markdown-it@14.3.2:
-    resolution: {integrity: sha512-sHHjZ5fJKlgrG4qns2YwVcdNep35h5fERrfkD2YNsb9UFk0UIHarbiTaHKVMlPuWAoiilyK8Fv/jAm11slsY7Q==}
+  markdown-it@14.3.3:
+    resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
     hasBin: true
 
   markdown-table@3.0.4:
@@ -9986,27 +10000,27 @@ snapshots:
 
   '@polka/url@1.0.0-next.28': {}
 
-  '@public-ui/components@4.5.0(adopted-style-sheets@1.1.9-rc.25)':
+  '@public-ui/components@4.6.0(adopted-style-sheets@1.2.0-rc.3)':
     dependencies:
       '@floating-ui/dom': 1.8.0
-      adopted-style-sheets: 1.1.9-rc.25
+      adopted-style-sheets: 1.2.0-rc.3
       color-convert: 3.1.3
       color-rgba: 2.4.0
       lodash-es: 4.18.1
-      markdown-it: 14.3.2
+      markdown-it: 14.3.3
       rgba-convert: 0.3.0
       typed-bem: 1.0.2
       wcag-contrast: 3.0.0
 
-  '@public-ui/react-v19@4.5.0(@public-ui/components@4.5.0(adopted-style-sheets@1.1.9-rc.25))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@public-ui/react-v19@4.6.0(@public-ui/components@4.6.0(adopted-style-sheets@1.2.0-rc.3))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@public-ui/components': 4.5.0(adopted-style-sheets@1.1.9-rc.25)
+      '@public-ui/components': 4.6.0(adopted-style-sheets@1.2.0-rc.3)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
 
-  '@public-ui/theme-default@4.5.0(@public-ui/components@4.5.0(adopted-style-sheets@1.1.9-rc.25))':
+  '@public-ui/theme-default@4.6.0(@public-ui/components@4.6.0(adopted-style-sheets@1.2.0-rc.3))':
     dependencies:
-      '@public-ui/components': 4.5.0(adopted-style-sheets@1.1.9-rc.25)
+      '@public-ui/components': 4.6.0(adopted-style-sheets@1.2.0-rc.3)
 
   '@rollup/plugin-babel@5.3.1(@babel/core@7.26.0)(rollup@2.79.2)':
     dependencies:
@@ -10762,7 +10776,7 @@ snapshots:
 
   address@2.0.3: {}
 
-  adopted-style-sheets@1.1.9-rc.25:
+  adopted-style-sheets@1.2.0-rc.3:
     dependencies:
       loglevel: 1.9.2
 
@@ -13542,7 +13556,7 @@ snapshots:
 
   markdown-extensions@2.0.0: {}
 
-  markdown-it@14.3.2:
+  markdown-it@14.3.3:
     dependencies:
       argparse: 2.0.1
       entities: 4.5.0

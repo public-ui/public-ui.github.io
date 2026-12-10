@@ -16,9 +16,9 @@ native HTML-Element `meter`, ergänzt um eine sichtbare Beschriftung, die Anzeig
 textuelle Zustandsangabe.
 
 **Anwendungsfälle:**
-- Systemauslastung (z. B. CPU, RAM, Speicher)
+- Systemauslastung (z.&nbsp;B. CPU, RAM, Speicher)
 - Batteriestand oder Füllstände
-- Messwerte mit Grenzbereichen (z. B. Temperatur, Luftfeuchte)
+- Messwerte mit Grenzbereichen (z.&nbsp;B. Temperatur, Luftfeuchte)
 - Qualitäts- oder Gesundheitsindikatoren mit Optimalbereich
 
 ## Beispiel
@@ -41,7 +41,7 @@ Das Beispiel zeigt eine Meter-Anzeige mit definiertem Wertebereich, Schwellenwer
 | Entscheidung | Begründung |
 | ------------ | ---------- |
 | Verwendung des nativen `meter`-Elements | Ein Ansatz, bei dem ein eigenes Element die Rolle der Messanzeige übernahm und das native Element vor assistiven Technologien verborgen war, wurde verworfen, um die native Semantik des `meter`-Elements zu erhalten. |
-| Screenreader-Ansage mit Wert, Maximum und Einheit | Screenreader rechnen den Wert des nativen `meter`-Elements unabhängig von der tatsächlichen Einheit in einen Prozentwert um (z. B. „50 Prozent“ statt „21 von 42 kg“). KoliBri gibt deshalb einen eigenen Ansagetext mit Einheit vor: Wert, Maximum und Einheit (z. B. „512 von 1024 MB“), bei der Einheit `%` den Prozentwert (z. B. „65 %“), jeweils ergänzt um den Zustand, sofern Schwellenwerte gesetzt sind. |
+| Screenreader-Ansage mit Wert, Maximum und Einheit | Screenreader rechnen den Wert des nativen `meter`-Elements unabhängig von der tatsächlichen Einheit in einen Prozentwert um (z.&nbsp;B. „50 Prozent“ statt „21 von 42 kg“). KoliBri gibt deshalb einen eigenen Ansagetext mit Einheit vor: Wert, Maximum und Einheit (z.&nbsp;B. „512 von 1024 MB“), bei der Einheit `%` den Prozentwert (z.&nbsp;B. „65 %“), jeweils ergänzt um den Zustand, sofern Schwellenwerte gesetzt sind. |
 | Keine automatische Ansage bei Wertänderungen | Meter ist eine Messanzeige und kein Fortschrittsindikator. Screenreader geben den aktuellen Wert aus, sobald Nutzende die Anzeige ansteuern; eine Ansage bei jeder Wertänderung ist nicht vorgesehen. |
 
 ### Links und Referenzen
@@ -58,7 +58,7 @@ Das Beispiel zeigt eine Meter-Anzeige mit definiertem Wertebereich, Schwellenwer
 Nutzen Sie Meter für Status- und Messanzeigen. Für editierbare Eingaben ist eine Input-Komponente geeignet. Um den Fortschritt eines Vorgangs anzuzeigen, verwenden Sie die <kol-link _href="./progress" _label="Progress"></kol-link>-Komponente.
 
 **Wie beschrifte ich die Anzeige verständlich?**  
-Verwenden Sie ein präzises `_label`, das den Messkontext beschreibt (z. B. Auslastung, Füllstand, Temperatur). Geben Sie mit `_unit` eine eindeutige Einheit an, wenn der Wert ohne Einheit missverständlich wäre. Ohne `_unit` wird `%` verwendet und der Wert als Prozentanteil des Wertebereichs angezeigt (siehe [Wertebereich und Einheit](#wertebereich-und-einheit)).
+Verwenden Sie ein präzises `_label`, das den Messkontext beschreibt (z.&nbsp;B. Auslastung, Füllstand, Temperatur). Geben Sie mit `_unit` eine eindeutige Einheit an, wenn der Wert ohne Einheit missverständlich wäre. Ohne `_unit` wird `%` verwendet und der Wert als Prozentanteil des Wertebereichs angezeigt (siehe [Wertebereich und Einheit](#wertebereich-und-einheit)).
 
 **Wie lege ich Wertebereich und Schwellen fest?**  
 Setzen Sie `_min` und `_max` fachlich korrekt, damit die Einordnung des Werts nachvollziehbar ist. Wie beim nativen Element gelten ohne Angabe `_min = 0` und `_max = 1`. Nutzen Sie `_low`, `_high` und `_optimum`, um den Messwert in sinnvolle Bereiche einzuordnen (siehe [Meter mit Zustandsbereichen](#meter-mit-zustandsbereichen)).

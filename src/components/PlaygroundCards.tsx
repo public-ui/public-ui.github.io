@@ -2,6 +2,7 @@ import { KolLinkButton } from '@public-ui/react-v19';
 import React from 'react';
 import type { FC } from 'react';
 import Heading from '@theme/Heading';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 
 import type { Locale } from '../shares/language';
 import { MESSAGES } from '../shares/language';
@@ -13,7 +14,7 @@ const PlaygroundCard: FC<
 		lang: Locale;
 	}
 > = ({ lang, name, image, url }) => {
-	const imagePath = `${lang === 'en' ? '/en' : ''}/assets/playgrounds/${image}`;
+	const imagePath = useBaseUrl(`/assets/playgrounds/${image}`);
 
 	return (
 		<div className="grid gap-2">

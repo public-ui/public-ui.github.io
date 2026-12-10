@@ -19,6 +19,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # kolibri-dist-tag: update @public-ui/* to this npm dist-tag instead of `ncu -t minor`.
+          # Needed while a major is in prerelease: `-t minor` would pick unrelated prereleases
+          # (e.g. 5.1.0-rc.0) instead of the current beta.
+          - base: next
+            version: v5
+            kolibri-dist-tag: beta
           - base: main
             version: v4
           - base: release/3
@@ -58,10 +64,20 @@ jobs:
       - name: Install
         run: pnpm i --no-frozen-lockfile
       - name: Update dependencies (minor)
+        if: ${{ !matrix.kolibri-dist-tag }}
         run: |
           pnpm ncu:minor
           # Run the recursive update twice so peer and dev dependency bumps align after the first pass adjusts peer ranges.
           pnpm ncu:minor
+      - name: Update dependencies (minor, KoliBri via dist-tag)
+        if: ${{ matrix.kolibri-dist-tag }}
+        env:
+          KOLIBRI_DIST_TAG: ${{ matrix.kolibri-dist-tag }}
+        run: |
+          pnpm ncu:minor --reject '@public-ui/*'
+          # Run the recursive update twice so peer and dev dependency bumps align after the first pass adjusts peer ranges.
+          pnpm ncu:minor --reject '@public-ui/*'
+          pnpm exec ncu --filter '@public-ui/*' --target "@$KOLIBRI_DIST_TAG" -u
       - name: Reinstall dependencies
         run: pnpm i --no-frozen-lockfile
       # - name: Fix format

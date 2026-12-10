@@ -33,7 +33,7 @@ Im Eingabefeld wird die Beschriftung (`label`) der ausgewählten Option angezeig
 **Anwendungsfälle:**
 - Auswahl von Titel, Anrede oder Geschlecht in Formularen
 - Wahl eines Landes, Bundeslandes oder einer Region
-- Auswahl einer Kategorie oder eines Status, z. B. als Filter nach einem einzigen Kriterium
+- Auswahl einer Kategorie oder eines Status, z.&nbsp;B. als Filter nach einem einzigen Kriterium
 - Auswahl eines Datums oder einer Uhrzeit aus vordefinierten Werten
 - Einzelauswahl in Einstellungen oder Konfigurationen
 
@@ -81,7 +81,7 @@ Standard-SingleSelect mit Optionsliste:
 | `Pos1`/`Ende`               | Bei geöffneter Liste Fokus auf den ersten/letzten Eintrag setzen. |
 | `Bild-Tasten (hoch/runter)` | Bei geöffneter Liste Fokus um zehn Einträge nach oben/unten verschieben. Wird das Listenende über- bzw. der Listenanfang unterschritten, springt der Fokus zum ersten bzw. letzten Eintrag. |
 | `Enter`                     | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. |
-| `Leertaste`                 | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. Ist die Liste geöffnet und kein Eintrag fokussiert (z. B. während der Texteingabe), wird ein Leerzeichen eingegeben. |
+| `Leertaste`                 | Ist eine Option fokussiert, wird sie ausgewählt, die Auswahlliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet; eine bereits ausgewählte Option erhält dabei den Fokus. Liegt der Fokus auf dem Clear-Button, wird die Auswahl entfernt. Ist die Liste geöffnet und kein Eintrag fokussiert (z.&nbsp;B. während der Texteingabe), wird ein Leerzeichen eingegeben. |
 | `Esc`                       | Liste ohne Auswahl schließen und Fokus in das Eingabefeld setzen. Der eingegebene Text bleibt erhalten. |
 | `Zeicheneingabe` (Fokus im Eingabefeld) | Liste entsprechend der Eingabe filtern. |
 | `Buchstabe oder Ziffer` (Fokus auf einem Eintrag) | Fokus auf den ersten Eintrag setzen, dessen Beschriftung mit dem eingegebenen Zeichen beginnt. Das Zeichen wird nicht in das Eingabefeld übernommen. Berücksichtigt werden nur die Buchstaben A–Z und Ziffern (keine Umlaute). |
@@ -112,8 +112,6 @@ Ja. Die Texteingabe dient ausschließlich dem Filtern der Optionen. Das Leeren d
 **Wie werden die Optionen gefiltert?**  
 Ein Klick in das Eingabefeld oder auf den Pfeil öffnet bzw. schließt die Auswahlliste. Während der Eingabe werden die Optionen über eine **Substring-Suche** ohne Beachtung der Groß-/Kleinschreibung gefiltert, und der Suchbegriff wird in den passenden Optionen hervorgehoben. Passt keine Option zur Eingabe, wird „Keine Ergebnisse gefunden.“ angezeigt und von Screenreadern unmittelbar angesagt. Verlässt der Fokus das Feld und entspricht der eingegebene Text exakt der Beschriftung einer Option (ohne Beachtung der Groß-/Kleinschreibung), wird diese Option automatisch ausgewählt.
 
-**Hinweis:** Ist bereits eine Option ausgewählt, setzt KoliBri 4.5.0 die Filterung zurück, sobald der Fokus in die Liste wechselt – etwa per `Pfeil-Taste unten` oder beim Überfahren der Optionen mit der Maus. Die Liste zeigt dann wieder alle Optionen (<kol-link _href="https://github.com/public-ui/kolibri/issues/10501" _target="_blank" _label="KoliBri-Issue #10501"></kol-link>, <kol-link _href="https://github.com/public-ui/kolibri/issues/10617" _target="_blank" _label="#10617"></kol-link>).
-
 **Wie formuliere ich Beschriftung, Optionen und Placeholder?**  
 Verwenden Sie klare, verständliche Beschriftungen (`_label`), die den Zweck der Auswahl deutlich machen. Formulieren Sie die Beschriftungen der Optionen eindeutig und gut unterscheidbar – sie werden sowohl für die Filterung als auch für die Zeichensuche verwendet. Nutzen Sie den Placeholder (`_placeholder`) nur als ergänzende Hilfe, nicht als Ersatz für Beschriftung oder Hinweis.
 
@@ -127,7 +125,7 @@ Gestalten Sie die Optionsliste nicht zu lang. SingleSelect selbst unterstützt k
 Nein. KoliBri schaltet die Autovervollständigung des Browsers für das Eingabefeld ab (`autocomplete="off"`). Ein Property `_autoComplete` wie bei den Texteingabefeldern gibt es für SingleSelect nicht; es ist als <kol-link _href="https://github.com/public-ui/kolibri/issues/10498" _target="_blank" _label="Feature-Anfrage #10498"></kol-link> erfasst.
 
 **Kann ich SingleSelect in Tabellen oder scrollbaren Bereichen verwenden?**  
-Ja, beachten Sie aber: Die geöffnete Auswahlliste wird innerhalb der Seite unterhalb des Eingabefelds dargestellt und nicht über umgebende Container gelegt. In Containern mit begrenzter Höhe und `overflow`, z. B. in den letzten Zeilen einer Tabelle, wird die Liste abgeschnitten oder nur durch Scrollen des Containers erreichbar (<kol-link _href="https://github.com/public-ui/kolibri/issues/10616" _target="_blank" _label="KoliBri-Issue #10616"></kol-link>).
+Ja, beachten Sie aber: Die geöffnete Auswahlliste wird innerhalb der Seite unterhalb des Eingabefelds dargestellt und nicht über umgebende Container gelegt. In Containern mit begrenzter Höhe und `overflow`, z.&nbsp;B. in den letzten Zeilen einer Tabelle, wird die Liste abgeschnitten oder nur durch Scrollen des Containers erreichbar (<kol-link _href="https://github.com/public-ui/kolibri/issues/10616" _target="_blank" _label="KoliBri-Issue #10616"></kol-link>).
 
 **Warum ist der Öffnen-/Schließen-Pfeil nicht per Tab erreichbar?**  
 Der Öffnen-/Schließen-Pfeil dient ausschließlich als zusätzliche Unterstützung für Maus- und Touch-Nutzende. Die Auswahlliste kann vollständig über die Tastatur geöffnet und bedient werden, sodass kein zusätzlicher Tabstopp erforderlich ist.
@@ -240,8 +238,6 @@ Einzelne Optionen deaktivieren Sie über `disabled: true` im jeweiligen Options-
 <ClearButtonFeature />
 
 Nach dem Entfernen der Auswahl wird die Auswahlliste geöffnet und der Fokus in das Eingabefeld gesetzt, sodass direkt eine neue Option gewählt werden kann. Dabei werden die Events `input` und `change` ausgelöst.
-
-**Hinweis:** In KoliBri 4.5.0 liefern die Events `input` und `change` beim Entfernen der Auswahl nicht `null`, sondern das Objekt `{ value: null }` (<kol-link _href="https://github.com/public-ui/kolibri/issues/11205" _target="_blank" _label="KoliBri-Issue #11205"></kol-link>). `_value` und `getValue()` sind dagegen `null`.
 
 <SingleSelectPreview
 	context="feature"
