@@ -8,6 +8,7 @@ import LinkButtonPreview from '@site/src/components/previews/components/LinkButt
 import { ExampleLink } from '@site/src/components/ExampleLink';
 import EventsIntro from './_shared/api/events-intro.md';
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # LinkButton
 
@@ -19,7 +20,7 @@ import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 - Navigation zu primären oder hervorgehobenen Bereichen einer Anwendung
 - Call-to-Action-Links, die visuell als Buttons prominenter erscheinen sollen
 - Navigation in Footern oder Sidebars mit Button-ähnlichem Styling
-- Kontextuelle Navigation mit Button-Styling (z. B. „Weitere Informationen“)
+- Kontextuelle Navigation mit Button-Styling (z.&nbsp;B. „Weitere Informationen“)
 - Rückwärts-Navigation oder ähnliche primäre Navigationsziele
 
 ## Beispiel
@@ -33,7 +34,7 @@ Darstellung der Komponente ohne optional gesetzte Felder:
 - Die Komponente behält die **semantische Rolle des Links**: Screenreader kündigen sie unabhängig vom Button-Erscheinungsbild als Link an und führen sie in der Linkliste auf.
 - Die sichtbare Beschriftung (`_label`) ist zugleich der zugängliche Name. Screenreader geben damit denselben Text aus, den sehende Nutzende lesen; dekorative Icons und der Hinweis auf ein Tastenkürzel werden dabei nicht mitgelesen. Ist `_label` nicht gesetzt, wird das Linkziel (`_href`) als Beschriftung angezeigt und vorgelesen.
 - Der LinkButton ist unabhängig von der Länge seiner Beschriftung mindestens 44 Pixel hoch und erfüllt damit in der Höhe die Zielgröße nach WCAG 2.5.5.
-- Die Komponente stellt einen sichtbaren Fokuszustand bereit. Im Kontrastmodus des Betriebssystems (z. B. „Kontrastdesigns“ unter Windows) werden Fokusrahmen und deaktivierter Zustand in den Systemfarben dargestellt und bleiben dadurch unterscheidbar.
+- Die Komponente stellt einen sichtbaren Fokuszustand bereit. Im Kontrastmodus des Betriebssystems (z.&nbsp;B. „Kontrastdesigns“ unter Windows) werden Fokusrahmen und deaktivierter Zustand in den Systemfarben dargestellt und bleiben dadurch unterscheidbar.
 
 ### Konkrete Designentscheidungen
 
@@ -71,13 +72,13 @@ Deaktivierte LinkButtons (`_disabled`) sind nicht Teil der Tab-Reihenfolge.
 ## FAQ
 
 **Wann sollte ich LinkButton statt Button verwenden?**  
-Die Wahl richtet sich nach der Funktion, nicht nach dem Erscheinungsbild. Verwenden Sie LinkButton nur, wenn Sie semantisch einen Link benötigen (Navigation), die Nutzenden aber eine Button-ähnliche Darstellung erwarten bzw. der Link mit Button-Styling betont werden soll. Für echte Aktionen (z. B. Speichern, Löschen oder Formularabsendung) verwenden Sie einen <kol-link _href="../components/button" _label="Button"></kol-link>.
+Die Wahl richtet sich nach der Funktion, nicht nach dem Erscheinungsbild. Verwenden Sie LinkButton nur, wenn Sie semantisch einen Link benötigen (Navigation), die Nutzenden aber eine Button-ähnliche Darstellung erwarten bzw. der Link mit Button-Styling betont werden soll. Für echte Aktionen (z.&nbsp;B. Speichern, Löschen oder Formularabsendung) verwenden Sie einen <kol-link _href="../components/button" _label="Button"></kol-link>.
 
 **Was ist der Unterschied zu ButtonLink?**  
 LinkButton ist semantisch ein Link mit Button-Styling. <kol-link _href="../components/button-link" _label="ButtonLink"></kol-link> ist dagegen semantisch ein Button mit Link-Styling.
 
 **Wie formuliere ich die Beschriftung?**  
-Der Link-Text sollte das Ziel oder den Kontext der Navigation deutlich machen (z. B. „Zur Startseite“ statt „Hier“).
+Der Link-Text sollte das Ziel oder den Kontext der Navigation deutlich machen (z.&nbsp;B. „Zur Startseite“ statt „Hier“).
 
 **Wie kennzeichne ich externe Links und Links, die sich in einem neuen Tab öffnen?**  
 Verwenden Sie `_target="_blank"` nur, wenn sich der Link tatsächlich in einem neuen Tab öffnen soll. KoliBri ergänzt dafür nur einen Hinweis für Screenreader, kein sichtbares Icon (siehe [Zielverhalten](#zielverhalten)) – kommunizieren Sie das Öffnen in einem neuen Tab daher deutlich in der Beschriftung. Nutzen Sie Icons oder klare Beschriftungen, um externe Links von internen zu unterscheiden.
@@ -99,7 +100,7 @@ Die sichtbare Beschriftung wird über `_label` gesetzt, das Linkziel über `_hre
 
 ### Varianten
 
-Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/button/variants?theme=default" _target="_blank" _label="die anderen Themes und ihre jeweiligen Varianten"></kol-link> zu sehen. Im Folgenden zeigen wir nur das Default Theme.
+Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <SampleAppLink route="button/variants?theme=default" _label="die anderen Themes und ihre jeweiligen Varianten" /> zu sehen. Im Folgenden zeigen wir nur das Default Theme.
 
 <LinkButtonPreview
 	context="feature"
@@ -109,7 +110,7 @@ Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varia
 
 ### Icons
 
-Icons können über `_icons` hinzugefügt werden. Als String übergeben Sie die Icon-Klasse (z. B. `kolicon-house`), das Icon wird links vom Text angezeigt:
+Icons können über `_icons` hinzugefügt werden. Als String übergeben Sie die Icon-Klasse (z.&nbsp;B. `kolicon-house`), das Icon wird links vom Text angezeigt:
 
 <LinkButtonPreview
 	context="feature"
@@ -150,7 +151,7 @@ Der Tooltip erscheint nach kurzer Verzögerung, sobald der LinkButton mit der Ma
 - `_self` – Der Link wird im aktuellen Tab geöffnet (Standard)
 - `_blank` – Der Link wird in einem neuen Tab geöffnet
 
-Daneben sind die übrigen Werte des nativen `target`-Attributs möglich (z. B. `_parent`, `_top` oder ein Fenstername).
+Daneben sind die übrigen Werte des nativen `target`-Attributs möglich (z.&nbsp;B. `_parent`, `_top` oder ein Fenstername).
 
 Bei jedem Wert außer `_self` geben Screenreader zusätzlich den Hinweis „Öffnet in neuem Tab.“ aus. Ein sichtbarer Hinweis wird beim LinkButton nicht angezeigt (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
 
@@ -189,7 +190,7 @@ Mit `_accessKey` und `_shortKey` weisen Sie auf ein Tastenkürzel hin. Beide wer
 
 ### Aktuelle Seite
 
-Mit `_ariaCurrentValue` (z. B. `page`) kennzeichnen Sie den LinkButton als Verweis auf die aktuelle Seite bzw. den aktuellen Schritt; Screenreader kündigen ihn dann entsprechend an. Die Kennzeichnung wird nur gesetzt, solange `_href` dem aktuellen Ort entspricht. Diesen teilt die Anwendung KoliBri über die Funktion `setCurrentLocation` aus `@public-ui/components` mit (z. B. bei jedem Routenwechsel); ohne diesen Aufruf bleibt `_ariaCurrentValue` wirkungslos.
+Mit `_ariaCurrentValue` (z.&nbsp;B. `page`) kennzeichnen Sie den LinkButton als Verweis auf die aktuelle Seite bzw. den aktuellen Schritt; Screenreader kündigen ihn dann entsprechend an. Die Kennzeichnung wird nur gesetzt, solange `_href` dem aktuellen Ort entspricht. Diesen teilt die Anwendung KoliBri über die Funktion `setCurrentLocation` aus `@public-ui/components` mit (z.&nbsp;B. bei jedem Routenwechsel); ohne diesen Aufruf bleibt `_ariaCurrentValue` wirkungslos.
 
 <LinkButtonPreview
 	context="feature"

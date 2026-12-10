@@ -57,7 +57,7 @@ Standard-Eingabefeld für Texte ohne optional gesetzte Felder:
 | ------------ | ---------- |
 | Verwendung des nativen HTML5-Elements `input` | Die Komponente nutzt bewusst das native HTML5-Element und profitiert dadurch von dessen standardisierter Unterstützung durch Browser und assistive Technologien. |
 | Beschränkung von `_type` auf `text`, `search`, `url` und `tel` | Für E-Mail-Adressen, Passwörter und Zahlen stehen die spezialisierten Komponenten InputEmail, InputPassword und InputNumber bereit. |
-| Keine automatische Übernahme der nativen Formatprüfung | Ergebnisse der nativen Formatprüfung (z. B. über `_pattern`, `_required` oder den Eingabetyp `url`) werden nicht als Fehlermeldung am Feld angezeigt. Der Fehlerzustand wird ausschließlich über `_msg` in Verbindung mit `_touched` gesteuert. |
+| Keine automatische Übernahme der nativen Formatprüfung | Ergebnisse der nativen Formatprüfung (z.&nbsp;B. über `_pattern`, `_required` oder den Eingabetyp `url`) werden nicht als Fehlermeldung am Feld angezeigt. Der Fehlerzustand wird ausschließlich über `_msg` in Verbindung mit `_touched` gesteuert. |
 
 ### Links und Referenzen
 
@@ -106,7 +106,7 @@ Ja, über `_suggestions` können Vorschlagswerte bereitgestellt werden, siehe [V
 Mit `_maxLength` wird die maximale Anzahl an Zeichen festgelegt. `_maxLengthBehavior` steuert, ob die Eingabe nativ begrenzt wird (`'hard'`, Standard – auch ohne Zeichenzähler) oder weitere Eingaben zugelassen werden und der Zähler die Überschreitung anzeigt (`'soft'`). Wählen Sie das zum Anwendungsfall passende Verhalten; die Ausgabevarianten des Zählers finden Sie unter [Zeichenbegrenzung und Zeichenzähler](#zeichenbegrenzung-und-zeichenzähler).
 
 **Warum schlägt der Browser keine gespeicherten Werte vor?**  
-`_autoComplete` ist standardmäßig auf `'off'` gesetzt. Soll der Browser gespeicherte Werte vorschlagen, muss `_autoComplete` explizit gesetzt werden – idealerweise mit einem passenden Autocomplete-Token. Verwenden Sie für Angaben zur Person passende Autocomplete-Tokens (z. B. `name`, `street-address`, `tel`), damit Browser und assistive Technologien die Eingabe unterstützen können.
+`_autoComplete` ist standardmäßig auf `'off'` gesetzt. Soll der Browser gespeicherte Werte vorschlagen, muss `_autoComplete` explizit gesetzt werden – idealerweise mit einem passenden Autocomplete-Token. Verwenden Sie für Angaben zur Person passende Autocomplete-Tokens (z.&nbsp;B. `name`, `street-address`, `tel`), damit Browser und assistive Technologien die Eingabe unterstützen können.
 
 **Sollte ich die Rechtschreibprüfung aktivieren?**  
 Aktivieren oder deaktivieren Sie `_spellCheck` abhängig vom Anwendungsfall, beispielsweise für Freitextfelder oder technische Eingaben.

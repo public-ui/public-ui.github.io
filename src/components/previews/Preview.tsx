@@ -279,6 +279,8 @@ const Preview = <TProps,>({
 						// Get the current value for this property
 						const currentValue = currentProps[key];
 
+						// `_on` ist bei jedem Render ein neues Objekt. Property-Editoren dürfen es deshalb nicht in die
+						// Abhängigkeiten eines Effects aufnehmen, der `onInput` aufruft, sonst entsteht eine Endlosschleife.
 						return cloneElement(component, {
 							...component.props,
 							key: key as string,

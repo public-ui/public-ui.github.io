@@ -53,9 +53,9 @@ Die **Tree**-Komponente wurde mit Fokus auf Barrierefreiheit und Tastaturnavigat
 ### Best Practices / Empfehlungen
 
 - Verwenden Sie die Tree-Komponente für komplexe, hierarchisch aufgebaute Datenmengen, bei denen Elemente mehrere Verschachtelungsebenen haben können.
-- Nutzen Sie `_label` auf der Tree-Komponente, um das Gesamtziel oder den Zweck des Baums zu beschreiben (z.B. "Seitenkarte", "Dateisystem", "Organisationsstruktur").
+- Nutzen Sie `_label` auf der Tree-Komponente, um das Gesamtziel oder den Zweck des Baums zu beschreiben (z.&nbsp;B. "Seitenkarte", "Dateisystem", "Organisationsstruktur").
 - Setzen Sie die Attribute `_label`, `_href` und optional `_active` auf jedem `KolTreeItem` (Kind-Komponente), um einzelne Baumeinträge zu konfigurieren.
-- Nutzen Sie `_open={true}` auf Elementen, die Nutzer:innen sofort sehen sollen, etwa auf der obersten Ebene oder bei primären Navigationspunkten.
+- Nutzen Sie `_open={true}` auf Elementen, die für Nutzende sofort sichtbar sein sollen, etwa auf der obersten Ebene oder bei primären Navigationspunkten.
 - Begrenzen Sie die initiale Tiefe der sichtbaren Ebenen, um die Übersicht zu bewahren – erlauben Sie das Ausklappen nach Bedarf.
 - Verwenden Sie `_active` nur zur Markierung des aktuellen Standortes oder der Selektion, nicht zur visuellen Dekoration.
 - Vermeiden Sie sehr lange `_label`-Texte, um die Lesbarkeit und das Responsive-Verhalten zu gewährleisten.
@@ -75,7 +75,7 @@ Die **Tree**-Komponente wurde mit Fokus auf Barrierefreiheit und Tastaturnavigat
 Die KoliBri Tree-Komponente selbst hat kein eingebautes Lazy-Loading. Sie können dieses Verhalten jedoch über JavaScript implementieren, indem Sie Items bei Bedarf hinzufügen oder entfernen, wenn ein Nutzer ein Element expandiert.
 
 **Wie viele Ebenen kann die Tree-Komponente verschachteln?**  
-Technisch sind beliebig viele Ebenen möglich. Es wird jedoch empfohlen, die initiale Tiefe begrenzt zu halten, um Nutzer:innen nicht zu überlasten. Die Übersicht sollte bewahrt bleiben.
+Technisch sind beliebig viele Ebenen möglich. Es wird jedoch empfohlen, die initiale Tiefe begrenzt zu halten, um Nutzende nicht zu überlasten. Die Übersicht sollte bewahrt bleiben.
 
 **Kann ich die Tree-Komponente mit einem Filter verwenden?**  
 Ja, Sie können Items dynamisch filtern und nur die gefilterten Items anzeigen – dies erfolgt jedoch auf Anwendungsebene durch Manipulation der übergebenen Daten.
@@ -97,7 +97,7 @@ Jeder Baumknoten wird durch eine `KolTreeItem`-Komponente dargestellt. Der Conta
 ### Verschachtelte Hierarchien
 
 Die Tree-Komponente unterstützt beliebig viele Verschachtelungsebenen durch verschachtelte `KolTreeItem`-Elemente.
-Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist und mit dem Attribut `_active`, ob ein Element markiert ist (z.B. die aktuelle Seite in einer Navigation).
+Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist und mit dem Attribut `_active`, ob ein Element markiert ist (z.&nbsp;B. die aktuelle Seite in einer Navigation).
 
 <TreePreview context="feature" visibleProperties={['_items']} />
 

@@ -16,9 +16,9 @@ Vorhandene UI-Bibliotheken waren sehr Design-getrieben und Framework-spezifisch 
 
 Für uns war es für die Entscheidung wichtig, so unabhängig und souverän wie möglich aufgestellt zu sein. Mit dem Durchbruch des Web-Component-Standards können wir eine Single-Source-Strategie umsetzen und alle Komponenten von Grund auf mit den Leitlinien des W3C, der WCAG und der BITV aufbauen und kontinuierlich verbessern.
 
-Die freie Gestaltbarkeit kommt erst zum Schluss und partizipiert von den in sich geschlossenen barrierefreien Basis-Komponenten. Dadurch, dass die UI/UX Designer:innen sich mit den restriktiven Komponenten auseinandersetzen müssen, haben Sie die Barrierefreiheit und technische Seite stets im Blick.
+Die freie Gestaltbarkeit kommt erst zum Schluss und partizipiert von den in sich geschlossenen barrierefreien Basis-Komponenten. Dadurch, dass sich alle, die UI/UX gestalten, mit den restriktiven Komponenten auseinandersetzen müssen, haben sie die Barrierefreiheit und technische Seite stets im Blick.
 
-Mit KoliBri als Standard schaffen wir auch einen Ort, an dem sich alle "reiben" können, egal ob Entwickler:innen, Designer:innen oder Tester:innen. **Das Wissen, die Erfahrung und das Feedback aller trägt zu Verbesserung des Standards bei.**
+Mit KoliBri als Standard schaffen wir auch einen Ort, an dem sich alle "reiben" können, egal ob aus Entwicklung, Design oder Test. **Das Wissen, die Erfahrung und das Feedback aller trägt zu Verbesserung des Standards bei.**
 
 ## Prototyp `Q3/2020`
 

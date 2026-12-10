@@ -6,6 +6,7 @@ description: Beschreibung, Spezifikation und Beispiele für die Link-Komponente.
 import Readme from '@site/readmes/link/readme.md';
 import LinkPreview from '@site/src/components/previews/components/Link';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 import EventsIntro from './_shared/api/events-intro.md';
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
@@ -70,13 +71,13 @@ Deaktivierte Links (`_disabled`) sind nicht Teil der Tab-Reihenfolge.
 Die Wahl richtet sich nach der Funktion und nicht nach dem visuellen Erscheinungsbild. Links dienen der Navigation zu anderen Seiten, Ansichten oder Ressourcen, Buttons lösen Aktionen innerhalb der aktuellen Seite oder Anwendung aus. Soll eine Navigation wie eine Schaltfläche aussehen, verwenden Sie die [LinkButton](./link-button)-Komponente; soll eine Aktion wie ein Link aussehen, die [ButtonLink](./button-link)-Komponente.
 
 **Wie formuliere ich die Beschriftung?**  
-Verwenden Sie beschreibende Link-Texte wie „Weitere Informationen zur Antragstellung“ statt „Hier klicken“. Links sollten auch außerhalb ihres Kontexts verständlich sein, z. B. für Screenreader-Nutzende, die sich eine Liste aller Links einer Seite ausgeben lassen.
+Verwenden Sie beschreibende Link-Texte wie „Weitere Informationen zur Antragstellung“ statt „Hier klicken“. Links sollten auch außerhalb ihres Kontexts verständlich sein, z.&nbsp;B. für Screenreader-Nutzende, die sich eine Liste aller Links einer Seite ausgeben lassen.
 
 **Wann setze ich `_inline` auf `false`?**  
 Nutzen Sie `_inline: true` (Standard) für Links im Fließtext. Verwenden Sie `_inline: false` für Links, die als eigenständige Blöcke dargestellt werden sollen (siehe [Darstellung im Fließtext oder eigenständig](#darstellung-im-fließtext-oder-eigenständig)).
 
 **Wie setze ich Icons sinnvoll ein?**  
-Icons sollten den Link-Zweck verdeutlichen, z. B. ein Download-Icon bei Dateilinks. Die Beschriftung bleibt das Primäre. Einheitliche Icon-Konventionen helfen Nutzenden, z. B. externe von internen Links zu unterscheiden.
+Icons sollten den Link-Zweck verdeutlichen, z.&nbsp;B. ein Download-Icon bei Dateilinks. Die Beschriftung bleibt das Primäre. Einheitliche Icon-Konventionen helfen Nutzenden, z.&nbsp;B. externe von internen Links zu unterscheiden.
 
 **Kann ich mehrere Icons anzeigen?**  
 Ja. Übergeben Sie `_icons` als Objekt mit den Positionen `top`, `right`, `bottom` und `left`; je Position wird ein Icon angezeigt (siehe [Icons](#icons)).
@@ -107,7 +108,7 @@ Die sichtbare Beschriftung wird über `_label`, das Linkziel über `_href` (Pfli
 
 ### Linkziel
 
-Mit `_target` legen Sie fest, wo das Linkziel geöffnet wird (z. B. `_blank` für einen neuen Tab); der Wert wird auf das native `target`-Attribut übertragen. Ist `_target` gesetzt und nicht `_self`, zeigt KoliBri hinter der Beschriftung ein Icon an und ergänzt für Screenreader den Hinweis „Öffnet in neuem Tab.“. Der Link erhält dann zusätzlich `rel="noopener"`, sodass die geöffnete Seite keinen Zugriff auf die aufrufende Seite erhält.
+Mit `_target` legen Sie fest, wo das Linkziel geöffnet wird (z.&nbsp;B. `_blank` für einen neuen Tab); der Wert wird auf das native `target`-Attribut übertragen. Ist `_target` gesetzt und nicht `_self`, zeigt KoliBri hinter der Beschriftung ein Icon an und ergänzt für Screenreader den Hinweis „Öffnet in neuem Tab.“. Der Link erhält dann zusätzlich `rel="noopener"`, sodass die geöffnete Seite keinen Zugriff auf die aufrufende Seite erhält.
 
 <LinkPreview
 	context="feature"
@@ -117,7 +118,7 @@ Mit `_target` legen Sie fest, wo das Linkziel geöffnet wird (z. B. `_blank` fü
 
 ### Varianten
 
-Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/link/link-variant?theme=desy-v11" _target="_blank" _label="die anderen Themes und ihre jeweiligen Varianten"></kol-link> zu sehen. Im Folgenden zeigen wir nur das Default Theme; dort unterscheiden sich die Varianten `normal` und `small` des Links nicht in der Darstellung.
+Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <SampleAppLink route="link/link-variant?theme=desy-v11" _label="die anderen Themes und ihre jeweiligen Varianten" /> zu sehen. Im Folgenden zeigen wir nur das Default Theme; dort unterscheiden sich die Varianten `normal` und `small` des Links nicht in der Darstellung.
 
 <LinkPreview
 	context="feature"
@@ -137,7 +138,7 @@ Mit `_inline` (Standard: `true`) wird der Link für den Fließtext dargestellt, 
 
 ### Icons
 
-Icons können über `_icons` hinzugefügt werden und verdeutlichen visuell den Linkzweck. Als String übergeben Sie die Icon-Klasse (z. B. `kolicon-house`), das Icon wird links vom Text angezeigt:
+Icons können über `_icons` hinzugefügt werden und verdeutlichen visuell den Linkzweck. Als String übergeben Sie die Icon-Klasse (z.&nbsp;B. `kolicon-house`), das Icon wird links vom Text angezeigt:
 
 <LinkPreview
 	context="feature"
@@ -175,7 +176,7 @@ Mit `_disabled` wird der Link deaktiviert. Deaktivierte Links sind nicht Teil de
 
 ### Download-Link
 
-Mit `_download` signalisieren Sie dem Browser, dass das Linkziel eine Datei ist, die heruntergeladen werden soll. Der Wert wird als Dateiname vorgeschlagen (z. B. `_download="dateiname.pdf"`); ein leerer String löst den Download ohne vorgeschlagenen Dateinamen aus.
+Mit `_download` signalisieren Sie dem Browser, dass das Linkziel eine Datei ist, die heruntergeladen werden soll. Der Wert wird als Dateiname vorgeschlagen (z.&nbsp;B. `_download="dateiname.pdf"`); ein leerer String löst den Download ohne vorgeschlagenen Dateinamen aus.
 
 <LinkPreview
 	context="feature"

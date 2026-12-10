@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import React from 'react';
 import { KolIcon, KolLink, KolLinkButton } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Heading from '@theme/Heading';
 
 type FeatureItem = {
@@ -25,6 +26,9 @@ function Feature({ title, icon, description, button }: FeatureItem) {
 }
 
 export default function HomepageFeatures(): ReactElement {
+	const themingHref = useBaseUrl('/docs/concepts/styling/theming');
+	const frameworksHref = useBaseUrl('/docs/get-started/frameworks');
+	const componentsHref = useBaseUrl('/docs/components');
 	const FeatureList: FeatureItem[] = [
 		{
 			icon: 'fa-solid fa-palette',
@@ -49,13 +53,7 @@ export default function HomepageFeatures(): ReactElement {
 					</p>
 				</>
 			),
-			button: (
-				<KolLinkButton
-					className="w-72"
-					_href="/docs/concepts/styling/theming"
-					_label="Styling & Design"
-				></KolLinkButton>
-			),
+			button: <KolLinkButton className="w-72" _href={themingHref} _label="Styling & Design"></KolLinkButton>,
 		},
 		{
 			icon: 'fa-solid fa-code',
@@ -71,7 +69,7 @@ export default function HomepageFeatures(): ReactElement {
 					</p>
 				</>
 			),
-			button: <KolLinkButton className="w-72" _href="/docs/get-started/frameworks" _label="Frameworks"></KolLinkButton>,
+			button: <KolLinkButton className="w-72" _href={frameworksHref} _label="Frameworks"></KolLinkButton>,
 		},
 		{
 			icon: 'fa-solid fa-layer-group',
@@ -93,7 +91,7 @@ export default function HomepageFeatures(): ReactElement {
 			button: (
 				<KolLinkButton
 					className="w-72"
-					_href="/docs/components"
+					_href={componentsHref}
 					_label={translate({
 						id: 'custom.components',
 						message: 'Components',
