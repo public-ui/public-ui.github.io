@@ -41,15 +41,15 @@ Darstellung einer Navigation mit aktivem Eintrag und aufklappbaren Untermenüs o
 | Entscheidung | Begründung |
 | ------------ | ---------- |
 | Die Beschriftung `_label` ist Pflicht. Fehlt sie oder trägt eine weitere Navigation auf der Seite dieselbe Beschriftung, weist KoliBri im Entwicklungsmodus in der Konsole darauf hin. | Eine Seite kann mehrere Navigationen enthalten (z.&nbsp;B. Haupt- und Unternavigation, Breadcrumb, Pagination). Damit Nutzende assistiver Technologien sie unterscheiden können, muss jede Navigation eindeutig beschriftet sein. |
-| Bei mehr als sieben Einträgen auf der obersten Ebene gibt KoliBri im Entwicklungsmodus einen UI/UX-Hinweis in der Konsole aus. | Innerhalb von Navigationsstrukturen wird empfohlen, nicht mehr als sieben Menüpunkte zu verwenden (<kol-link _href="https://de.wikipedia.org/wiki/Millersche_Zahl" _target="_blank" _label="Millersche Zahl"></kol-link>). |
+| Bei mehr als sieben Einträgen auf der obersten Ebene gibt KoliBri im Entwicklungsmodus einen UI/UX-Hinweis in der Konsole aus. | Innerhalb von Navigationsstrukturen wird empfohlen, nicht mehr als sieben Menüpunkte zu verwenden ([Millersche Zahl](https://de.wikipedia.org/wiki/Millersche_Zahl)). |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html" _target="_blank" _label="WAI-ARIA APG – Navigation Landmark"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/" _target="_blank" _label="WAI-ARIA APG – Disclosure Navigation Menu"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/navigable.html" _target="_blank" _label="WCAG 2.2 – Guideline 2.4 Navigable"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/nav" _target="_blank" _label="MDN Web Docs – nav-Element"></kol-link>
-- <kol-link _href="https://html.spec.whatwg.org/multipage/sections.html#the-nav-element" _target="_blank" _label="HTML Living Standard – The nav element"></kol-link>
+- [WAI-ARIA APG – Navigation Landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html)
+- [WAI-ARIA APG – Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+- [WCAG 2.2 – Guideline 2.4 Navigable](https://www.w3.org/WAI/WCAG22/Understanding/navigable.html)
+- [MDN Web Docs – nav-Element](https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/nav)
+- [HTML Living Standard – The nav element](https://html.spec.whatwg.org/multipage/sections.html#the-nav-element)
 
 ## Tastatursteuerung
 
@@ -131,7 +131,7 @@ Ein Eintrag mit `_href` und `_children` ist ein Link: Ein Klick folgt dem Link, 
 
 Mit `_active: true` wird ein Eintrag als aktiv hervorgehoben. Beim Laden sind das Untermenü des aktiven Eintrags und alle Untermenüs auf dem Pfad zu ihm geöffnet.
 
-`_active` wirkt nur visuell. Damit Screenreader einen Link-Eintrag als aktuelle Seite ansagen, setzen Sie am Eintrag `_ariaCurrentValue` (z.&nbsp;B. `'page'`) und teilen KoliBri die aktuelle Seite über den <kol-link _href="./link#aria-current-service" _label="aria-current-Service"></kol-link> mit. Stimmt die übergebene Location exakt mit dem `_href` des Eintrags überein, wird er als aktuell gekennzeichnet.
+`_active` wirkt nur visuell. Damit Screenreader einen Link-Eintrag als aktuelle Seite ansagen, setzen Sie am Eintrag `_ariaCurrentValue` (z.&nbsp;B. `'page'`) und teilen KoliBri die aktuelle Seite über den [aria-current-Service](./link.mdx#aktuelle-seite-kennzeichnen) mit. Stimmt die übergebene Location exakt mit dem `_href` des Eintrags überein, wird er als aktuell gekennzeichnet.
 
 <NavPreview
 	context="feature"
