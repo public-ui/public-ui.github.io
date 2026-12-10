@@ -36,7 +36,7 @@ Every KoliBri major version has its own branch and its own build, because a buil
 | `release/3` | v3      | https://public-ui.github.io/v3/   |
 | `release/2` | v2      | https://public-ui.github.io/v2/   |
 
-`.github/workflows/update.yml` deploys each branch into its folder on `gh-pages`. A new folder needs both an entry in the branch mapping and in `clean-exclude` of the root deploy – otherwise the next deploy of `main` deletes it. Everything version-specific (base URL, version dropdown, preview/archive hint, `noindex`, asset URLs, sample app link) is derived from [`version.config.js`](version.config.js). `VERSIONS` is identical on all branches; the branches only differ in `CURRENT_MAJOR`.
+`.github/workflows/update.yml` deploys each branch into its folder on `gh-pages`. A new folder needs both an entry in the branch mapping and in `clean-exclude` of the root deploy – otherwise the next deploy of `main` deletes it. Everything else on `gh-pages` outside the excluded folders is removed by the next deploy of `main`. PR previews are only deployed to Netlify (`.github/workflows/draft-deploy.yml`), not to `gh-pages`. Everything version-specific (base URL, version dropdown, preview/archive hint, `noindex`, asset URLs, sample app link) is derived from [`version.config.js`](version.config.js). `VERSIONS` is identical on all branches; the branches only differ in `CURRENT_MAJOR`.
 
 Internal links must respect the base URL: use Markdown links (`[Text](/docs/…)`) or `useBaseUrl` in components. Root-absolute `_href="/docs/…"` on `KolLink` always points to the root site, i.e. to another major in `/v5/` or `/v4/`.
 

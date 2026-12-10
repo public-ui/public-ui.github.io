@@ -28,7 +28,8 @@ jobs:
       # Die Zuordnung muss zu `path` in version.config.js passen.
       # `next` ist die Vorschau auf die nächste Major (aktuell v5).
       # Jeder Unterordner muss außerdem in `clean-exclude` des Root-Deploys stehen,
-      # sonst löscht der nächste Deploy von main ihn.
+      # sonst löscht der nächste Deploy von main ihn. Alles andere (z. B. alte
+      # pr-*-Vorschauordner) räumt der Deploy von main bewusst weg.
       - name: Resolve deploy target
         id: target
         run: |
@@ -57,13 +58,15 @@ jobs:
           folder: build
           branch: gh-pages
           clean: true
+          # Kein Force-Push: Deploys verschiedener Branches laufen parallel und
+          # würden sich sonst gegenseitig überschreiben. Bei Konflikt wird rebased.
+          force: false
           clean-exclude: |
             v1/
             v2/
             v3/
             v4/
             v5/
-            pr-*/
 
       - name: Deploy to gh-pages subfolder
         if: github.ref_name != 'main'
@@ -73,3 +76,6 @@ jobs:
           target-folder: ${{ steps.target.outputs.folder }}
           branch: gh-pages
           clean: true
+          # Kein Force-Push: Deploys verschiedener Branches laufen parallel und
+          # würden sich sonst gegenseitig überschreiben. Bei Konflikt wird rebased.
+          force: false
