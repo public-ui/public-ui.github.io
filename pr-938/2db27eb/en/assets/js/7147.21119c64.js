@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[7147],{7147:(_,u,a)=>{a.r(u),a.d(u,{default:()=>i});a(92990);var n=a(89357),s=a(94686);const i=()=>(0,s.jsx)(n.Lp,{_max:14,_page:14,_siblingCount:1,_boundaryCount:2,_label:"Pagination",_on:{}})}}]);
