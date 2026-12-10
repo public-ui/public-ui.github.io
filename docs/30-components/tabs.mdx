@@ -10,7 +10,7 @@ import TabsPreview from '@site/src/components/previews/components/Tabs';
 
 **Synonyme:** Navigation, Registerkartenleiste, Tab-Navigation
 
-**Beschreibung:** Die **Tabs**-Komponente organisiert verwandte Inhalte auf derselben Seite in separaten Registerkarten. Sie ermöglicht es Nutzer:innen, zwischen verschiedenen Inhaltsabschnitten zu wechseln, ohne die Seite zu verlassen. Dies ist besonders nützlich für datenaufwändige Seiten oder zur Gliederung logisch zusammenhängender Informationen.
+**Beschreibung:** Die **Tabs**-Komponente organisiert verwandte Inhalte auf derselben Seite in separaten Registerkarten. Sie ermöglicht es Nutzenden, zwischen verschiedenen Inhaltsabschnitten zu wechseln, ohne die Seite zu verlassen. Dies ist besonders nützlich für datenaufwändige Seiten oder zur Gliederung logisch zusammenhängender Informationen.
 
 ## Beispiel
 
@@ -30,7 +30,7 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 
 ## Barrierefreiheit
 
-- **Fokus und Navigation:** Nur ein Tab pro Gruppe kann durch Tastaturnavigation fokussiert werden. Mit den Pfeiltasten können Nutzer:innen zwischen den Tabs wechseln, um die Navigations-Usability zu verbessern.
+- **Fokus und Navigation:** Nur ein Tab pro Gruppe kann durch Tastaturnavigation fokussiert werden. Mit den Pfeiltasten können Nutzende zwischen den Tabs wechseln, um die Navigations-Usability zu verbessern.
 - **Label-Pflicht:** Jeder Tab benötigt ein Label (über `_label` in der Tab-Definition), um den Zweck deutlich zu machen.
 - **Screenreader-Unterstützung:** Screenreader geben das Label des fokussierten und selektierten Tabs aus. Bei `_behavior="select-automatic"` kann dies zu einer Doppelausgabe führen (Focus + Select), diese wird aber von den getesteten Screenreadern nur einmal gesprochen.
 - **Verhaltensoptionen:** Der `_behavior`-Modus bietet zwei Optionen, um nutzende mit unterschiedlichen Vorlieben zu unterstützen.
@@ -54,17 +54,17 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 
 ### Best Practices / Empfehlungen
 
-- Verwenden Sie Tabs, um verwandte Inhalte logisch zu organisieren und zu gruppieren, sodass Nutzer:innen die Seite nicht verlassen müssen.
+- Verwenden Sie Tabs, um verwandte Inhalte logisch zu organisieren und zu gruppieren, sodass Nutzende die Seite nicht verlassen müssen.
 - Positionieren Sie Tabs in einer einzelnen, bei Bedarf scrollbaren Zeile über dem Inhalt, auf den sie sich beziehen.
 - Nutzen Sie klare, prägnante Tab-Labels, um den Inhalt deutlich zu beschreiben und zwischen den Abschnitten zu unterscheiden.
 - Verwenden Sie Tabs **nicht** zur Darstellung einer sequenziellen oder zeitlichen Abfolge (nutzen Sie hierzu Stepper oder Wizard).
-- Verwenden Sie Tabs **nicht** für Inhaltsvergleiche (z. B. unterschiedliche Spezifikationen Seite an Seite).
+- Verwenden Sie Tabs **nicht** für Inhaltsvergleiche (z.&nbsp;B. unterschiedliche Spezifikationen Seite an Seite).
 - Berücksichtigen Sie die Anzahl der Tabs: Bei zu vielen Tabs (5+) sollten Sie Inhalte weiter unterteilen oder ein alternatives Navigationsmuster verwenden.
 - Bei der Auswahl zwischen `_behavior="select-automatic"` und `_behavior="select-manual"`: Automatic ist die Standardvariante und wird von der WAI-ARIA definitioniert; Manual ermöglicht präzisere Nutzerkontrolle, erfordert aber zusätzliche Interaktion.
 
 ### Anwendungsfälle
 
-- Gliederung von Benutzerprofilen in verschiedene Abschnitte (z. B. persönliche Informationen, Termine, aktive Services).
+- Gliederung von Benutzerprofilen in verschiedene Abschnitte (z.&nbsp;B. persönliche Informationen, Termine, aktive Services).
 - Kategorisierung von Dienstleistungen oder Vorteilen in verschiedene Gruppen.
 - Strukturierung von FAQ-Seiten in thematische Kategorien.
 - Multi-Tab-Dashboards mit verschiedenen Datenansichten.
@@ -133,7 +133,7 @@ Die Tabs können an verschiedenen Positionen ausgerichtet werden:
 
 ### Verhalten: Automatische vs. manuelle Selektion
 
-Der `_behavior`-Parameter steuert, wie Nutzer:innen zwischen Tabs wechseln:
+Der `_behavior`-Parameter steuert, wie Nutzende zwischen Tabs wechseln:
 
 <TabsPreview
 	context="feature"
@@ -202,4 +202,6 @@ Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="
 
 ## API
 
+<div lang="en">
 <Readme />
+</div>

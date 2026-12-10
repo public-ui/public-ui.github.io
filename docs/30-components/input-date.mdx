@@ -73,7 +73,7 @@ Standard-Datumsfeld mit dem Typ `date`:
 | ------------------------------ | --------------------------------------------------------------------------------------------- |
 | `Tab`                          | Fokus auf das Eingabefeld, das nächste Segment bzw. das nächste fokussierbare Element setzen. |
 | `Shift+Tab`                    | Fokus auf das vorherige Segment bzw. das vorherige fokussierbare Element setzen.              |
-| `Pfeil-Tasten (links/rechts)`  | Zwischen den Segmenten des Werts (z. B. Tag, Monat, Jahr) wechseln.                           |
+| `Pfeil-Tasten (links/rechts)`  | Zwischen den Segmenten des Werts (z.&nbsp;B. Tag, Monat, Jahr) wechseln.                           |
 | `Pfeil-Tasten (oben/unten)`    | Wert des fokussierten Segments erhöhen bzw. verringern.                                       |
 | `Enter` / `Leertaste`          | Im geöffneten Auswahldialog die Auswahl bestätigen.                                           |
 | `Esc`                          | Geöffneten Auswahldialog schließen.                                                           |
@@ -82,8 +82,6 @@ Standard-Datumsfeld mit dem Typ `date`:
 <SubmitOnEnterNote />
 
 Ist das Kalender-Symbol des Browsers fokussiert, wird das Formular nicht abgesendet, damit die Eingabetaste dort weiterhin den Auswahldialog bedient (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)). Bei `_readOnly` hat die `Leertaste` keine Funktion.
-
-**Hinweis:** In Firefox sendet `Enter` auf dem Kalender-Symbol das Formular derzeit trotzdem ab. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/11254" _target="_blank" _label="GitHub Issue #11254"></kol-link>.
 
 ## FAQ
 
@@ -104,8 +102,6 @@ Vermutlich passt das Format nicht zum gewählten `_type`, beispielsweise ein vol
 **Kann ich `Date`-Objekte übergeben?**  
 `Date`-Objekte werden für `_value`, `_min` und `_max` weiterhin akzeptiert und passend zum `_type` in eine ISO-8601-Zeichenkette umgewandelt. Diese Variante ist jedoch veraltet (deprecated) und sollte nicht mehr verwendet werden – übergeben Sie Werte stattdessen als ISO-8601-Zeichenkette. Wurde `_value` als `Date` übergeben, liefern Events und `getValue()` ebenfalls ein `Date`, andernfalls eine Zeichenkette.
 
-**Hinweis:** Bei den Typen `time` und `week` ist das zurückgelieferte `Date` derzeit ungültig (`Invalid Date`). Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/6926" _target="_blank" _label="GitHub Issue #6926"></kol-link>.
-
 **Wie kann InputDate geleert werden?**  
 Setzen Sie `_value` auf `null` oder `undefined` oder rufen Sie die Methode `reset()` auf. `reset()` leert das Eingabefeld und den Formularwert, die Property `_value` behält dabei ihren bisherigen Wert. Ein leeres Feld liefert in Events und bei `getValue()` den Wert `null`.
 
@@ -125,7 +121,7 @@ Nein. Ergänzen Sie keine zusätzlichen ARIA-Rollen oder ARIA-Attribute, um das 
 Die Komponente nutzt die nativen HTML5-Eingabetypen des Browsers. Darstellung und Bedienung der Auswahldialoge werden daher vom jeweiligen Browser und Betriebssystem bestimmt. Berücksichtigen Sie, dass sie sich je nach Browser, Betriebssystem und Endgerät unterscheiden.
 
 **Wird eine automatische Korrektur einer ungültigen Eingabe angekündigt?**  
-Nein. Gibt jemand beispielsweise beim Typ `date` einen ungültigen Tageswert ein (z. B. „33“ statt „03“), korrigiert der Browser diesen Wert nativ, ohne dass KoliBri diese Änderung derzeit per Sprachausgabe ankündigt. Screenreader-Nutzende können die stille Korrektur dadurch leicht übersehen. Validieren Sie eingegebene Werte daher zusätzlich auf Anwendungsebene. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/10542" _target="_blank" _label="GitHub Issue #10542"></kol-link>.
+Nein. Gibt jemand beispielsweise beim Typ `date` einen ungültigen Tageswert ein (z.&nbsp;B. „33“ statt „03“), korrigiert der Browser diesen Wert nativ, ohne dass KoliBri diese Änderung derzeit per Sprachausgabe ankündigt. Screenreader-Nutzende können die stille Korrektur dadurch leicht übersehen. Validieren Sie eingegebene Werte daher zusätzlich auf Anwendungsebene. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/10542" _target="_blank" _label="GitHub Issue #10542"></kol-link>.
 
 ## Funktionalitäten
 
@@ -313,4 +309,6 @@ Testen Sie die verschiedenen Eigenschaften des InputDate-Feldes:
 | `input`   | Wert wird durch Eingabe oder Auswahl geändert | Aktueller Wert als ISO-8601-Zeichenkette (bzw. `Date`); `null` bei leerem Feld |
 | `change`  | Eingabe wurde abgeschlossen                   | Aktueller Wert als ISO-8601-Zeichenkette (bzw. `Date`); `null` bei leerem Feld |
 
+<div lang="en">
 <Readme />
+</div>

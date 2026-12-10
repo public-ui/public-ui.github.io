@@ -72,7 +72,7 @@ Standard-Auswahlliste ohne optional gesetzte Felder:
 | `Pos1` / `Ende`             | Zur ersten bzw. letzten Option springen.                                                                   |
 | Buchstabentasten            | Zur nächsten Option springen, deren Beschriftung mit dem eingegebenen Zeichen beginnt.                     |
 | `Leertaste` / `Enter`       | Auswahlliste öffnen bzw. die hervorgehobene Option übernehmen und die Auswahlliste schließen.              |
-| `Alt+Pfeil-Taste unten`     | Auswahlliste öffnen (u. a. unter Windows).                                                                 |
+| `Alt+Pfeil-Taste unten`     | Auswahlliste öffnen (u.&nbsp;a. unter Windows).                                                                 |
 | `Esc`                       | Geöffnete Auswahlliste schließen.                                                                          |
 
 ### Bei Mehrfachauswahl (`_multiple`)
@@ -110,12 +110,12 @@ Stellen Sie die Optionen über `_options` als Array mit `label` und `value` bere
 Das hängt davon ab, ob es einen sinnvollen Standardwert gibt:
 
 - Gibt es **einen sinnvollen, unstrittigen Standardwert**, wählen Sie ihn über `_value` vor und verzichten Sie auf eine Leer-Option. Das spart Zeit und Klicks und vermeidet Mehrdeutigkeit.
-- Gibt es **keinen sinnvollen Standardwert** oder hat die **Auswahl rechtliche bzw. finanzielle Konsequenzen**, stellen Sie eine explizite, **klar beschriftete Leer-Option** (z. B. „Bitte auswählen“) bereit. So treffen Nutzende eine bewusste Entscheidung, werden nicht beeinflusst und können ihre Eingabe zurücksetzen.
+- Gibt es **keinen sinnvollen Standardwert** oder hat die **Auswahl rechtliche bzw. finanzielle Konsequenzen**, stellen Sie eine explizite, **klar beschriftete Leer-Option** (z.&nbsp;B. „Bitte auswählen“) bereit. So treffen Nutzende eine bewusste Entscheidung, werden nicht beeinflusst und können ihre Eingabe zurücksetzen.
 
-Treffen Sie keine automatische Vorauswahl personenbezogener Optionen (z. B. Anreden), sofern diese nicht fachlich begründet ist. Verwenden Sie stattdessen eine neutrale Option, damit Nutzende ihre Auswahl bewusst treffen, oder eine **Radio Group**.
+Treffen Sie keine automatische Vorauswahl personenbezogener Optionen (z.&nbsp;B. Anreden), sofern diese nicht fachlich begründet ist. Verwenden Sie stattdessen eine neutrale Option, damit Nutzende ihre Auswahl bewusst treffen, oder eine **Radio Group**.
 
 **Wie setze ich eine Leer-Option um und wie verhält sie sich mit `_required`?**  
-Legen Sie die Leer-Option als erste Option in `_options` an, z. B. `{ label: 'Bitte auswählen', value: '' }`. Ohne gültigen `_value` wählt die Komponente bei der Einfachauswahl die erste nicht deaktivierte Option aus, also die Leer-Option; `getValue()` und die Events liefern dann deren `value`. Deaktivieren Sie die Leer-Option nicht – sonst wird sie übersprungen und die erste fachliche Option ist vorausgewählt. Auch die Leer-Option braucht ein nicht leeres `label`; eine Option mit leerem `label` macht die gesamte Optionsliste ungültig.
+Legen Sie die Leer-Option als erste Option in `_options` an, z.&nbsp;B. `{ label: 'Bitte auswählen', value: '' }`. Ohne gültigen `_value` wählt die Komponente bei der Einfachauswahl die erste nicht deaktivierte Option aus, also die Leer-Option; `getValue()` und die Events liefern dann deren `value`. Deaktivieren Sie die Leer-Option nicht – sonst wird sie übersprungen und die erste fachliche Option ist vorausgewählt. Auch die Leer-Option braucht ein nicht leeres `label`; eine Option mit leerem `label` macht die gesamte Optionsliste ungültig.
 
 Setzen Sie `_required`, wenn eine Auswahl zwingend erforderlich ist. `_required` kennzeichnet das Feld als Pflichtfeld, prüft die Auswahl aber nicht: Ist die Leer-Option ausgewählt, zeigt die Komponente keine Fehlermeldung an. Prüfen Sie daher in der Anwendung, ob noch der Wert der Leer-Option ausgewählt ist, und zeigen Sie in diesem Fall über `_msg` eine Fehlermeldung an (siehe [Hinweistexte und Fehlermeldungen](#hinweistexte-und-fehlermeldungen)).
 
@@ -129,7 +129,7 @@ Ja, siehe [Optionsgruppen](#optionsgruppen).
 `_rows` wird nur in Verbindung mit `_multiple` ausgewertet. Bei der Einfachauswahl bleibt die Komponente ein aufklappbares Auswahlfeld.
 
 **Warum verwendet die Komponente das native HTML-Element `<select>`?**  
-Das native HTML-Element `<select>` stellt die erforderliche Semantik sowie die Unterstützung für Tastaturbedienung, Fokusverwaltung und Screenreader bereits bereit. Die KoliBri-Komponente ergänzt daher keine eigenen ARIA-Rollen und nutzt bewusst das standardisierte Verhalten des Browsers. Zusätzliche ARIA-Rollen (z. B. `role="combobox"` oder `role="listbox"`) sind nicht erforderlich und sollten nicht ergänzt werden.
+Das native HTML-Element `<select>` stellt die erforderliche Semantik sowie die Unterstützung für Tastaturbedienung, Fokusverwaltung und Screenreader bereits bereit. Die KoliBri-Komponente ergänzt daher keine eigenen ARIA-Rollen und nutzt bewusst das standardisierte Verhalten des Browsers. Zusätzliche ARIA-Rollen (z.&nbsp;B. `role="combobox"` oder `role="listbox"`) sind nicht erforderlich und sollten nicht ergänzt werden.
 
 ## Funktionalitäten
 
@@ -294,4 +294,6 @@ Testen Sie die verschiedenen Eigenschaften der Select-Komponente:
 | `input`   | Auswahl wird geändert                 | Wert der ausgewählten Option (bei `_multiple`: Array der ausgewählten Werte) |
 | `change`  | Auswahl wurde abgeschlossen           | Wert der ausgewählten Option (bei `_multiple`: Array der ausgewählten Werte) |
 
+<div lang="en">
 <Readme />
+</div>

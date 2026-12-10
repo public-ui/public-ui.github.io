@@ -9,6 +9,7 @@ tags:
 
 
 import {KolAlert, KolKolibri, KolLink,} from '@public-ui/react-v19';
+import { InternalLink } from '@site/src/components/InternalLink';
 import {ITZLogo} from '@site/src/components/ITZLogo';
 import {KoliBri} from '@site/src/components/KoliBri';
 import {KoliBriAbbr} from '@site/src/components/KoliBriAbbr';
@@ -32,7 +33,7 @@ import {WelcomeQualityTable, WelcomeSupportTable} from '@site/src/components/doc
 </div>
 
 <KolAlert _type="info" _variant="card">
-	<KolLink _label="Erfahren Sie hier, wieso KoliBri so hilfreich ist." _href="/docs/concepts/styling/theming" />
+	<InternalLink _label="Erfahren Sie hier, wieso KoliBri so hilfreich ist." to="/docs/concepts/styling/theming" />
 </KolAlert>
 
 <br />
@@ -72,7 +73,7 @@ import {WelcomeQualityTable, WelcomeSupportTable} from '@site/src/components/doc
 
 <p>
 	Der <strong>Fokus</strong> von <KoliBri /> liegt auf <strong>kleinen</strong> (atomaren), sehr{' '}
-	<strong>flexiblen</strong> und gut <strong>wiederverwendbaren</strong> HTML-Kompositionen (z.B. Button). Wir bieten
+	<strong>flexiblen</strong> und gut <strong>wiederverwendbaren</strong> HTML-Kompositionen (z.&nbsp;B. Button). Wir bieten
 	eine barrierefreie, semantische und valide Standard-Implementierung solcher Komponenten an, die für jede höherwertige
 	HTML-Struktur oder Komponente (Molekül, Organismus oder Template) wiederverwendet werden können.
 </p>
@@ -179,7 +180,7 @@ import {WelcomeQualityTable, WelcomeSupportTable} from '@site/src/components/doc
 	<strong>Aufbau</strong> einer Version:
 	<ul>
 		<li>
-			Sie besteht in der Regel aus 3 Teilen (z. B. 1.0.2)
+			Sie besteht in der Regel aus 3 Teilen (z.&nbsp;B. 1.0.2)
 			<ul>
 				<li>
 					Major, hier die <i>1</i>
@@ -193,7 +194,7 @@ import {WelcomeQualityTable, WelcomeSupportTable} from '@site/src/components/doc
 			</ul>
 		</li>
 		<li>
-			Für die Releasephase einer Version kann man zusätzlich Labels verwenden (z. B. 1.0.3-rc.2)
+			Für die Releasephase einer Version kann man zusätzlich Labels verwenden (z.&nbsp;B. 1.0.3-rc.2)
 			<ul>
 				<li>
 					Label, hier die <i>rc.2</i>
