@@ -64,7 +64,7 @@ export const NavbarWrapper: FunctionComponent<PropsWithChildren> = (props) => {
 						</li>
 						{/* <div>
 							<KolLinkButton
-								_href="/cheat-sheet/"
+								_href={useBaseUrl('/cheat-sheet/')}
 								_icons={'fa-solid fa-key'}
 								_hideLabel
 								_label="Cheat-Sheet öffnen"
@@ -75,7 +75,7 @@ export const NavbarWrapper: FunctionComponent<PropsWithChildren> = (props) => {
 						</div>
 						<div>
 							<KolLinkButton
-								_href="/designer/"
+								_href={useBaseUrl('/designer/')}
 								_icons={'fa-solid fa-paint-roller'}
 								_hideLabel
 								_label="Designer öffnen"

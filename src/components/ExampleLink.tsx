@@ -1,22 +1,19 @@
 import type { FC } from 'react';
 import React from 'react';
-import { KolLink } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
-import { useDocsVersion } from '@site/src/shares/version';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 interface ComponentProps {
 	component: string;
 }
 export const ExampleLink: FC<ComponentProps> = ({ component }) => {
-	const { sampleAppUrl } = useDocsVersion();
 	return (
 		<span>
-			<KolLink
-				_href={`${sampleAppUrl}/#/${component}`}
+			<SampleAppLink
+				route={component}
 				_label={translate({
 					id: 'custom.view-component-example',
 				})}
-				_target="_blank"
 			/>
 		</span>
 	);
