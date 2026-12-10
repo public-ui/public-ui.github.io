@@ -1,6 +1,6 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BooleanProperty, LevelProperty, MultiLineTextProperty } from '../properties';
+import { BooleanProperty, ImageProperty, LevelProperty, MultiLineTextProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolCard } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -26,9 +26,11 @@ const CardPreview = (props: PreviewDefaults<CardPreviewProps>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_hasCloser: <BooleanProperty label="Closable" />,
-				_level: <LevelProperty label="Level" defaultValue={0} />,
 				_slot: <MultiLineTextProperty label="Content" />,
+				_level: <LevelProperty label="Level" defaultValue={0} />,
+				_hasCloser: <BooleanProperty label="Closable" />,
+				_image: <ImageProperty label="Image" />,
+				_href: <KolInputText _label="Href" />,
 			}}
 			componentName="KolCard"
 			layout={PreviewLayout.CENTERED}
