@@ -3,6 +3,7 @@ import { KolInputNumber, KolInputText, KolButton, KolDrawer, KolCard, KolInputCh
 import React, { useEffect, useState } from 'react';
 import { translate } from '@docusaurus/Translate';
 import { PREDEFINED_ICONS } from './IconsProperty';
+import { labelToString } from '../utils';
 
 const TOOLTIP_ALIGN_OPTIONS = [
     { label: 'None', value: '' },
@@ -40,7 +41,7 @@ const TabsProperty = (props: {
 
 	useEffect(() => {
 		props._on?.onInput?.(new Event('input'), currentTabs);
-	}, [tabs, tabCount, props._on]);
+	}, [tabs, tabCount]);
 
     const handleCountChange = (_event: Event, value: unknown) => {
         const count = Math.min(Math.max(Number(value) || 1, 1), MAX_TAB_COUNT);
@@ -85,7 +86,7 @@ const TabsProperty = (props: {
                             <div className="flex flex-col gap-2">
                                 <KolInputText
                                     _label="Label"
-                                    _value={tab._label}
+                                    _value={labelToString(tab._label)}
                                     _on={{
                                         onInput: (_e: Event, value: unknown) => {
                                             handleTabFieldChange(index, '_label', value);
