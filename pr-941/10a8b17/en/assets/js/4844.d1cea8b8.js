@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[4844],{94844:(c,e,u)=>{u.d(e,{createArchitectureServices:()=>s.S});var s=u(35827);u(29697)}}]);

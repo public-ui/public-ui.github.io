@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[6293],{81331:e=>{e.exports=JSON.parse('{"metadata":{"permalink":"/v5/en/blog/page/2","page":2,"postsPerPage":3,"totalPages":6,"totalCount":18,"previousPage":"/v5/en/blog","nextPage":"/v5/en/blog/page/3","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);

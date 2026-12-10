@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[862],{10862:(e,l,_)=>{_.r(l),_.d(l,{default:()=>s});_(92990);var c=_(89357),a=_(94686);const s=()=>(0,a.jsx)(c.qC,{_placeholder:"Placeholder",_label:"Label",_hideLabel:!0,_type:"search"})}}]);

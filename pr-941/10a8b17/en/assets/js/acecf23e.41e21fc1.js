@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[1903],{1912:s=>{s.exports=JSON.parse('{"blogBasePath":"/v5/en/blog","blogTitle":"Blog","authorsListPath":"/v5/en/blog/authors"}')}}]);

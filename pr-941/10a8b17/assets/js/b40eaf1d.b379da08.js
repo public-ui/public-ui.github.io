@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[9338],{62414:s=>{s.exports=JSON.parse('{"tag":{"label":"FAQ","permalink":"/v5/docs/tags/faq","allTagsPath":"/v5/docs/tags","count":1,"items":[{"id":"faq","title":"FAQ","description":"H\xe4ufig gestellte Fragen zu KoliBri","permalink":"/v5/docs/faq"}],"unlisted":false}}')}}]);
