@@ -7,6 +7,7 @@ export { default as VariantProperty } from './VariantProperty';
 export { default as ClampedNumberProperty } from './ClampedNumberProperty';
 export { default as CustomCssProperty } from './CustomCssProperty';
 export { default as IconsProperty } from './IconsProperty';
+export { default as ImageProperty } from './ImageProperty';
 export { default as LevelProperty } from './LevelProperty';
 export { default as LinksProperty } from './LinksProperty';
 export { default as MsgProperty } from './MsgProperty';
