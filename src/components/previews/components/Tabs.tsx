@@ -42,7 +42,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 							{tabs.map((_, index) => (
 								<div key={index} slot={`tab-${index}`}>
 									<p>{`${translate({ id: 'preview.component.tabs.tab-content' })} ${index + 1}`}</p>
-									<KolImage _alt="Beispielbild" _loading="lazy" _src="/assets/sample-image.png" />
+									{index === 0 ? <KolImage _alt="Beispielbild" _loading="lazy" _src="/assets/sample-image.png" /> : ''}
 								</div>
 							))}
 						</KolTabs>
