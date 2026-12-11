@@ -23,7 +23,7 @@ export type PlantRecord = {
 	origin: string;
 };
 
-const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+export const usePlantData = (): PlantRecord[] => {
 	const plantData = React.useMemo<PlantRecord[]>(
 		() => [
 			{
@@ -183,6 +183,11 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 		],
 		[]
 	);
+	return plantData;
+};
+
+const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+	const plantData = usePlantData();
 
 	const defaultProps = React.useMemo<JSX.KolTableStateful>(
 		() => ({
@@ -241,6 +246,7 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 					></KolSelect>
 				),
 				_hasSettingsMenu: <KolInputCheckbox _label="HasSettingsMenu"></KolInputCheckbox>,
+				_loading: <KolInputCheckbox _label="Loading" />,
 				_ariaLabelledby: <KolInputText _label="AriaLabelledby" />,
 			}}
 			componentName="KolTableStateful"
