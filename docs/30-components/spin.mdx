@@ -29,17 +29,16 @@ Standard-Ladeindikator mit der Standardvariante:
 
 ## Barrierefreiheit
 
-- Die Komponente ist nicht interaktiv und nicht per Tastatur fokussierbar. Die Animation selbst wird von Screenreadern nicht ausgegeben – sie erfahren den Ladezustand ausschließlich über die Statusmeldungen.
-- Wird `_show` auf `true` gesetzt, erhalten Screenreader die Meldung, dass ein Vorgang läuft; wird `_show` auf `false` gesetzt, eine Abschlussmeldung. Der Fokus bleibt dabei unverändert.
-- Der Text der Meldungen stammt aus `_label` (z.&nbsp;B. „Inhalte werden geladen“). Ohne `_label` verwendet KoliBri die Standardtexte „Aktion wird ausgeführt...“ und „Aktion abgeschlossen“. Ist `_label` gesetzt, wird dieser Text in beiden Zuständen verwendet. Das Label ist nicht sichtbar.
+- Die Komponente selbst ist nicht interaktiv und nicht per Tastatur fokussierbar. Die Animationen `dot` und `cycle` werden von Screenreadern nicht ausgegeben – sie erfahren den Ladezustand über die Statusmeldungen. Bei `_variant="none"` gilt das für den Inhalt des `expert`-Slots nicht: Er wird so ausgegeben und bedient, wie die Anwendung ihn gestaltet.
+- Der Text der Meldungen stammt aus `_label` (z.&nbsp;B. „Inhalte werden geladen“). Ohne `_label` verwendet KoliBri in der deutschen Sprachfassung die Standardtexte „Aktion wird ausgeführt...“ und „Aktion abgeschlossen“. Ist `_label` gesetzt, wird dieser Text in beiden Zuständen verwendet.
 - Die Abschlussmeldung entsteht nur, solange die Komponente im DOM bleibt. Blenden Sie den Ladeindikator daher über `_show` aus, statt die Komponente zu entfernen.
 
 ### Konkrete Designentscheidungen
 
 | Entscheidung | Begründung |
 | ------------ | ---------- |
-| Beginn und Ende des Ladevorgangs werden Screenreadern als Statusmeldung mitgeteilt | Nach WCAG 4.1.3 (Statusmeldungen) müssen sowohl der Ladezustand als auch der Abschluss des Vorgangs assistiven Technologien mitgeteilt werden, ohne dass Nutzende den Fokus dorthin bewegen müssen. |
-| Die eingebauten Animationen `dot` und `cycle` laufen bei aktivierter Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`) langsamer | Die Animationen berücksichtigen damit WCAG 2.3.3 (Animation aus Interaktionen); die Animation wird nach der MDN-Empfehlung abgeschwächt („toning down“). Die Verlangsamung greift auch dann, wenn ein Theme eigene Animationsstile setzt. Für eigene Animationen mit `_variant="none"` ist die einbindende Anwendung verantwortlich. |
+| Beim Einblenden über `_show` übermittelt die Komponente Screenreadern eine Meldung, dass ein Vorgang läuft, beim Ausblenden eine Abschlussmeldung; der Fokus bleibt dabei unverändert | KoliBri behandelt Beginn und Abschluss des Ladevorgangs als Statusmeldungen im Sinne von WCAG 4.1.3 (Statusmeldungen): Sie werden assistiven Technologien mitgeteilt, ohne dass sie den Fokus erhalten. |
+| Die eingebauten Animationen `dot` und `cycle` laufen bei aktivierter Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`) langsamer | Die Animationen berücksichtigen damit WCAG 2.3.3 (Animation aus Interaktionen); die Animation wird nach der MDN-Empfehlung abgeschwächt („toning down“). Die Verlangsamung greift auch dann, wenn ein Theme eigene Animationsstile setzt. |
 
 ### Links und Referenzen
 
@@ -62,19 +61,19 @@ Achten Sie darauf, dass Nutzende nicht unbegrenzt auf ein Laden warten. Setzen S
 Ja, mit der Variante `_variant="none"` können Sie eine eigene Animation über den `expert`-Slot einbinden. Dies ermöglicht volle Kontrolle über das Animationsdesign (siehe [Benutzerdefinierte Animationen](#benutzerdefinierte-animationen)).
 
 **Wie respektiere ich die Einstellung „Bewegung reduzieren“ (`prefers-reduced-motion`)?**  
-Für die Varianten `dot` und `cycle` müssen Sie nichts tun: Sie laufen automatisch langsamer, wenn die Einstellung aktiv ist. Bei einer eigenen Animation mit `_variant="none"` verwenden Sie CSS Media-Queries, um die Animationsdauer zu erhöhen oder Animationen zu deaktivieren, wenn `prefers-reduced-motion` aktiv ist.
+Animationen können für Nutzende mit vestibulären oder neurologischen Beeinträchtigungen problematisch sein. Für die Varianten `dot` und `cycle` müssen Sie nichts tun: Sie laufen automatisch langsamer, wenn die Einstellung aktiv ist. Bei einer eigenen Animation mit `_variant="none"` verwenden Sie CSS Media-Queries, um die Animationsdauer zu erhöhen oder Animationen zu deaktivieren, wenn `prefers-reduced-motion` aktiv ist.
 
 ## Funktionalitäten
 
 ### Sichtbarkeitskontrolle
 
-Das Attribut `_show` bestimmt, ob der Ladeindikator angezeigt wird. Standardmäßig ist er ausgeblendet. Mit dem Umschalten von `_show` werden die Statusmeldungen für Beginn und Abschluss des Vorgangs ausgelöst (siehe [Barrierefreiheit](#barrierefreiheit)).
+Das Attribut `_show` bestimmt, ob der Ladeindikator angezeigt wird. Standardmäßig ist er ausgeblendet. Mit dem Umschalten von `_show` werden die Statusmeldungen für Beginn und Abschluss des Vorgangs ausgelöst (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
 
 <SpinPreview context="feature" visibleProperties={['_show']} />
 
 ### Animationsvarianten
 
-Die verfügbaren Varianten können über `_variant` ausgewählt werden: `dot` (Standard), `cycle` oder `none` (für benutzerdefinierte Animationen). Die Variante ändert nur die Darstellung, nicht die Meldungen an Screenreader.
+Die verfügbaren Varianten können über `_variant` ausgewählt werden: `dot` (Standard), `cycle` oder `none` (für benutzerdefinierte Animationen). Bei `dot` und `cycle` ändert die Variante nur die Darstellung, nicht die Meldungen an Screenreader. Bei `none` zeigt die Komponente ausschließlich den Inhalt des `expert`-Slots an; ohne eigenen Inhalt bleibt die Fläche leer (siehe [Benutzerdefinierte Animationen](#benutzerdefinierte-animationen)).
 
 <SpinPreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'cycle' }} />
 
