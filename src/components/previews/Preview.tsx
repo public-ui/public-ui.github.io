@@ -117,6 +117,7 @@ const Preview = <TProps,>({
 			onInput: '_value', // For input components (text, number, range, etc.)
 			onToggle: '_open', // For accordion, details, drawer
 			onChange: '_checked', // For checkbox, radio (fallback)
+			onChangePage: '_page', // For pagination: it reports the target page instead of setting `_page` itself
 		};
 
 		// Create enhanced _on object with auto-updating handlers

@@ -1,6 +1,12 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BoundedNumberProperty, ClampedNumberProperty, PaginationHasButtonsProperty } from '../properties';
+import {
+	AlignProperty,
+	BoundedNumberProperty,
+	ClampedNumberProperty,
+	PaginationHasButtonsProperty,
+} from '../properties';
+import PageSizeOptionsProperty from '../properties/PageSizeOptionsProperty';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolPagination } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -27,6 +33,8 @@ const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 		setMaxValue(newMax);
 	};
 
+	// KolPagination setzt die Seite nicht selbst. `Preview` übernimmt die über `onChangePage`
+	// gemeldete Seite in `_page`, damit ein Klick die Seite sichtbar wechselt.
 	return (
 		<Preview<JSX.KolPagination>
 			{...getPreviewDefaults(props, defaultProps)}
@@ -44,9 +52,11 @@ const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 					/>
 				),
 				_pageSize: <BoundedNumberProperty label="Page Size" min={1} max={100} />,
+				_pageSizeOptions: <PageSizeOptionsProperty label="Page Size Options" />,
 				_siblingCount: <BoundedNumberProperty label="Sibling Count" min={0} max={10} />,
 				_boundaryCount: <BoundedNumberProperty label="Boundary Count" min={0} max={10} />,
 				_hasButtons: <PaginationHasButtonsProperty label="Has Buttons" />,
+				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
 			}}
 			componentName="KolPagination"
 			layout={PreviewLayout.DEFAULT}
