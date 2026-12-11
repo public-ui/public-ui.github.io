@@ -15,12 +15,12 @@ import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputRadio
 
-**Synonyme:** Optionsfeld, Radiobutton, Radio Buttons, Radio Group, Auswahlgruppe, Choice Group
+**Synonyme:** Optionsfeld, Radiobutton, Radio Group, Auswahlgruppe, Choice Group
 
 **Beschreibung:** Mit **InputRadio** wählen Nutzende genau eine Option aus einer Gruppe sich gegenseitig ausschließender Optionen aus. Die Komponente basiert auf dem nativen HTML5-Eingabetyp `radio`, fasst die Optionen in einem nativen `fieldset` zusammen und profitiert dadurch von deren Semantik sowie der standardisierten Unterstützung durch Browser und assistive Technologien.
 
 **Anwendungsfälle:**
-- Angaben zur Person, beispielsweise Anrede, Geschlechtsangabe oder die Kundenart bei der Registrierung (Privatperson oder Unternehmen)
+- Angaben bei der Registrierung, beispielsweise Anrede, Geschlechtsangabe oder Kundenart (Privatperson oder Unternehmen)
 - Wahl zwischen Zahlungsmethoden, beispielsweise Kreditkarte, Überweisung oder PayPal
 - Auswahl von Lieferoptionen, beispielsweise Express, Standard oder Economy
 - Beantwortung von Einfachauswahl-Fragen in Umfragen
@@ -58,7 +58,7 @@ Standard-Auswahlgruppe mit drei Optionen ohne optional gesetzte Felder:
 | Native Tastaturbedienung | Die Bedienung mit Tab- und Pfeiltasten übernimmt der Browser: Die Gruppe bildet einen einzelnen Tab-Stopp, die Pfeiltasten wechseln die Auswahl. KoliBri ergänzt lediglich das Absenden des Formulars per `Enter`. |
 | Gruppenbeschriftung bleibt sichtbar | Die Beschriftung der Gruppe wird auch bei `_hideLabel` nicht ausgeblendet. `_hideLabel` wirkt ausschließlich auf die Beschriftungen der einzelnen Optionen. |
 | Hinweis- und Fehlertexte an der Gruppe | Hinweise und Fehlermeldungen beziehen sich auf die Gruppe als Ganzes und werden beim Betreten der Gruppe ausgegeben. Im Fehlerfall wird jeder Radio-Button als ungültig ausgegeben. |
-| Fokus auf die ausgewählte Option | Die Methode `focus()` setzt den Fokus auf die ausgewählte Option bzw. – falls keine Option ausgewählt ist – auf die erste nicht deaktivierte Option. Das entspricht dem Einstiegspunkt, den auch die Tab-Taste wählt. Die Methode `click()` wirkt auf dieselbe Option und wählt damit ohne bestehende Auswahl die erste nicht deaktivierte Option aus. |
+| Fokus auf die ausgewählte Option | Die Methode `focus()` setzt den Fokus auf die ausgewählte Option bzw. – falls keine oder eine deaktivierte Option ausgewählt ist – auf die erste nicht deaktivierte Option. Das entspricht dem Einstiegspunkt, den auch die Tab-Taste wählt. Die Methode `click()` wirkt auf dieselbe Option und wählt damit ohne bestehende Auswahl die erste nicht deaktivierte Option aus. |
 
 ### Links und Referenzen
 
@@ -73,8 +73,8 @@ Standard-Auswahlgruppe mit drei Optionen ohne optional gesetzte Felder:
 
 | Taste          | Funktion                                                                                                                                  |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`          | Fokus in die Gruppe setzen – auf die ausgewählte Option bzw. die erste Option, wenn noch keine ausgewählt ist – oder die Gruppe verlassen. |
-| `Shift+Tab`    | Fokus auf das vorherige fokussierbare Element setzen.                                                                                     |
+| `Tab`          | Fokus in die Gruppe setzen – auf die ausgewählte Option bzw. die erste nicht deaktivierte Option, wenn noch keine ausgewählt ist – oder die Gruppe verlassen. |
+| `Shift+Tab`    | Fokus auf das vorherige fokussierbare Element setzen. Von hinten gelangt der Fokus auf die ausgewählte Option bzw. ohne Auswahl auf die letzte nicht deaktivierte Option. |
 | `Pfeil-Tasten` | Fokus auf die nächste bzw. vorherige Option setzen und diese auswählen – unabhängig von `_orientation`.                                   |
 | `Leertaste`    | Fokussierte Option auswählen, falls sie noch nicht ausgewählt ist.                                                                        |
 | `Enter`        | Sendet das umgebende Formular ab (KoliBri-Ergänzung, siehe Hinweis).                                                                      |
@@ -91,7 +91,7 @@ Die Auswahl wird dabei nicht verändert.
 Verwenden Sie InputRadio, wenn genau eine von mehreren Optionen ausgewählt werden muss. Für unabhängig voneinander wählbare Optionen nutzen Sie die Komponente [InputCheckbox](/docs/components/input-checkbox). Begrenzen Sie die Anzahl der Optionen auf etwa 3–7. Für umfangreichere Auswahllisten sind die Komponenten [Select](/docs/components/select) oder [SingleSelect](/docs/components/single-select) besser geeignet.
 
 **Wie lege ich die ausgewählte Option fest?**  
-Steuern Sie die ausgewählte Option über `_value`. Der Wert muss dem `value` einer Option aus `_options` entsprechen.
+Steuern Sie die ausgewählte Option über `_value`. Der Wert muss dem `value` einer Option aus `_options` strikt gleichen (Vergleich mit `===`): Eine Zahl wählt keine Option mit gleichlautendem String-Wert aus, und bei Objekten muss es dasselbe Objekt sein, nicht nur ein gleich aufgebautes.
 
 **Sollte ich eine Option vorauswählen?**  
 Wählen Sie eine Option nur dann vor, wenn es einen fachlich sinnvollen Standardwert gibt; ein solcher Standardwert unterstützt die Benutzerführung. Bei Pflichtangaben, die bewusst getroffen werden sollen, verzichten Sie auf eine Vorauswahl.
@@ -184,7 +184,7 @@ Mit `_hint` und `_msg` geben Sie Nutzenden zusätzliche Orientierung zur Auswahl
 
 **Hinweis:** `_msg` wird erst dann eingeblendet, wenn `_touched` auf `true` gesetzt ist. So werden Validierungsfehler nicht bereits beim ersten Rendern, sondern erst nach einer Interaktion angezeigt. Handelt es sich um eine Fehlermeldung, werden zusätzlich alle Radio-Buttons der Gruppe über `aria-invalid` als ungültig gekennzeichnet.
 
-**Wichtig:** `_hideMsg` blendet die Fehlermeldung nur visuell aus. Für assistive Technologien bleibt sie über `aria-describedby` mit der Gruppe verknüpft, wird aber nicht als Alert angekündigt; die Kennzeichnung über `aria-invalid` bleibt erhalten. Stellen Sie daher sicher, dass die Fehlermeldung auf Anwendungsebene auch für sehende Nutzende wahrnehmbar ist.
+**Wichtig:** `_hideMsg` blendet die Fehlermeldung nur visuell aus. Für assistive Technologien bleibt sie über `aria-describedby` mit der Gruppe verknüpft, wird aber nicht als Alert angekündigt; die Kennzeichnung über `aria-invalid` bleibt erhalten. Stellen Sie daher sicher, dass die Fehlermeldung auf Anwendungsebene für alle Nutzenden wahrnehmbar ist – sichtbar und, da die Gruppe sie nicht mehr als Alert ankündigt, auch für Nutzende assistiver Technologien.
 
 <InputRadioPreview
 	context="feature"
