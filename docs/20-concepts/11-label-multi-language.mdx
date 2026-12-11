@@ -1,0 +1,72 @@
+---
+title: Mehrsprachige Labels
+description: Labels können in einzelne Segmente geteilt werden um Wechsel in der Sprache anzuzeigen.
+tags:
+  - Architektur
+  - arc42
+  - Konzept
+---
+
+import { KolButton, KolLink } from '@public-ui/react-v19';
+import { ExampleLink } from '@site/src/components/ExampleLink';
+
+## Motivation
+
+<p>
+	Fast alle <strong>KoliBri</strong> Komponenten haben ein _label. Damit diese auch mehrsprachigen Inhalt korrekt auszeichnen, kann das Label in einzelnen Segmenten mit Sprachauszeichnung angegeben werden.
+</p>
+
+## Warum ist das wichtig?
+
+<p>
+	Screenreader lesen Texte mit den Ausspracheregeln der Seitensprache vor.
+	Ein englisches Wort wie „Button“ klingt auf einer deutschen Seite falsch,
+	solange es nicht mit seiner Sprache ausgezeichnet ist. Dieselbe
+	Auszeichnung nutzen auch Braillezeilen für die passende
+	Übersetzungstabelle sowie Übersetzungstools, Rechtschreibprüfung und
+	Silbentrennung.
+</p>
+
+<p>
+	Die Sprachauszeichnung einzelner Textteile ist deshalb eine Anforderung von{' '}
+	<KolLink
+		_label="WCAG 3.1.2 „Sprache von Teilen“"
+		_href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html"
+		_target="_blank"
+	/>{' '}
+	(Stufe AA, auch Teil der BITV 2.0).
+</p>
+
+## Beispiel
+
+<p>
+	Label kann als string oder als ein Array an LabelSegments angegeben werden.
+</p>
+
+<KolButton _label="Ich bin ein Schalter"></KolButton>
+<br />
+<br />
+
+```tsx
+<KolButton _label="Ich bin ein Schalter"></KolButton>
+```
+
+<p>Wenn mehrere Sprachen in einem Label vorkommen, dann nutzt man die LabelSegments:</p>
+
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+<br />
+<br />
+
+```tsx
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+```
+
+<p>Dadurch wird das Label intern in einzelne span mit lang-Attribut aufgeteilt:</p>
+
+```html
+<span class="kol-span__label">
+	<span lang="de">Ich bin ein </span><span lang="en">Button</span>
+</span>
+```
+
+<ExampleLink component="scenarios/label-lang" />

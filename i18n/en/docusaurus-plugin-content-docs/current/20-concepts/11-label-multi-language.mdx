@@ -1,0 +1,70 @@
+---
+title: Multilingual Labels
+description: Labels can be split into individual segments to indicate language changes
+tags:
+  - Architecture
+  - arc42
+  - Concept
+---
+import { KolButton, KolLink } from '@public-ui/react-v19';
+import { ExampleLink } from '@site/src/components/ExampleLink';
+
+## Motivation
+
+<p>
+Almost all <strong>KoliBri</strong> components have a _label. To ensure that multilingual content is marked up correctly as well, the label can be defined in individual segments with language annotations.
+</p>
+
+## Why is this important?
+
+<p>
+	Screen readers read text using the pronunciation rules of the page language.
+	A German word like “Schalter” sounds wrong on an English page unless it is
+	marked up with its language. Braille displays use the same markup to pick
+	the right translation table, as do translation tools, spell checkers and
+	hyphenation.
+</p>
+
+<p>
+	Marking up the language of individual text parts is therefore required by{' '}
+	<KolLink
+		_label="WCAG 3.1.2 “Language of Parts”"
+		_href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html"
+		_target="_blank"
+	/>{' '}
+	(Level AA).
+</p>
+
+## Example
+
+<p>
+A label can be provided either as a string or as an array of LabelSegments.
+</p>
+
+<KolButton _label="I am a button"></KolButton>
+<br />
+<br />
+
+```tsx
+<KolButton _label="I am a button"></KolButton>
+```
+
+<p>If multiple languages occur within a label, LabelSegments are used:</p>
+
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+<br />
+<br />
+
+```tsx
+<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+```
+
+<p>This causes the label to be internally split into individual spans with lang attributes:</p>
+
+```html
+<span class="kol-span__label">
+	<span lang="de">Ich bin ein </span><span lang="en">Button</span>
+</span>
+```
+
+<ExampleLink component="scenarios/label-lang" />
