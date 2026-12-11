@@ -5,12 +5,22 @@ description: Beschreibung, Spezifikation und Beispiele für die TableStateful-Ko
 
 import Readme from '@site/readmes/table-stateful/readme.md';
 import TableStatefulPreview from '@site/src/components/previews/components/TableStateful';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # TableStateful
 
 **Synonyme:** Data Table, Datentabelle, Datenrepräsentation, Details-Liste
 
 **Beschreibung:** Die **TableStateful**-Komponente dient der strukturierten und übersichtlichen Darstellung von Datenmengen. Sie bestimmt automatisch alle datenbezogenen Werte (wie Sortierung oder Pagination) und aktualisiert die Tabellenansicht entsprechend. Dies macht sie ideal für die Präsentation größerer Datenmengen, bei denen interaktive Funktionen wie Spaltensortierung oder Seitennummerierung erforderlich sind.
+
+Die Komponente gibt ein natives `table`-Element mit Beschriftung (`caption`) und Kopfzellen (`th`) aus. Im Unterschied zu [TableStateless](/docs/components/table-stateless) sortiert und paginiert sie die übergebenen Daten selbst.
+
+**Anwendungsfälle:**
+- Darstellung von Produktkatalogen, Benutzer- oder Transaktionslisten
+- Verwaltungsoberflächen mit Sortier- und Filter-Anforderungen
+- Datenabfragen mit Pagination für übersichtliche Navigation
+- Kombinierte Darstellung strukturierter Daten (vertikal und horizontal)
+- Berichte mit Zusammenfassungszeilen (Footer)
 
 ## Beispiel
 
@@ -20,58 +30,59 @@ Darstellung einer einfachen Datentabelle mit automatischen Funktionalitäten:
 
 ## Barrierefreiheit
 
-Die **TableStateful**-Komponente implementiert automatisch eine vollständige Accessibility-Struktur:
+- Screenreader erkennen die Komponente als Datentabelle. Die Beschriftung aus `_label` steht sichtbar über der Tabelle und wird als Name der Tabelle angesagt; `_label` ist daher ein Pflichtattribut.
+- Spalten- und Zeilenüberschriften sind ihren Datenzellen zugeordnet. Screenreader lesen beim Navigieren durch die Zellen die passende Überschrift mit, auch bei Überschriften, die mehrere Spalten zusammenfassen (`colSpan`).
+- Ist die Tabelle breiter als der verfügbare Platz, kann sie per `Tab` fokussiert und anschließend mit den Pfeiltasten gescrollt werden. Der Fokusrahmen liegt dabei um die gesamte Tabelle.
+- Enthält `_data` keine Einträge, zeigt die Tabelle den Hinweis „Es sind keine Einträge vorhanden.“. Erscheint der Hinweis nachträglich, z.&nbsp;B. weil die Daten geleert wurden, wird er von Screenreadern angesagt.
 
-- **Automatische ARIA-Attribute**: Die Komponente verwaltet automatisch `role`, `scope` und `aria-*` Attribute für optimale Unterstützung durch Screenreader.
-- **Spaltenüberschriften**: Überschriften erhalten automatisch die Rolle `colheader` oder `rowheader`, je nach Kontext.
-- **Scope-Management**: Der Scope wird automatisch auf `col`, `colgroup`, `row` oder `rowgroup` gesetzt, um die Tabellenstruktur semantisch korrekt zu beschreiben.
-- **Focusable Region**: Die Tabelle hat einen Tabindex, um als fokussierbare Region erkannt zu werden (scrollbare Bereiche sollten fokussierbar sein).
-- **Label-Pflicht**: Das Attribut `_label` definiert die semantische oder sichtbare Beschriftung der Tabelle und wird an Screenreader übermittelt.
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Scrollbare Tabellen sind per Tastatur fokussierbar | Scrollbare Bereiche müssen per Tastatur erreichbar sein, damit sie ohne Maus gescrollt werden können. Firefox macht scrollbare Bereiche automatisch fokussierbar; KoliBri setzt dieses Verhalten browserübergreifend um. Fokussiert wird die Beschriftung der Tabelle, damit es nur einen zusätzlichen Tab-Stopp gibt. |
+| Keine Sortierung, wenn horizontale und vertikale Kopfzeilen gleichzeitig definiert sind | Beim Sortieren würden nur die Datenzeilen umsortiert, die vertikalen Kopfzellen blieben stehen und passten nicht mehr zu ihren Zeilen ([public-ui/kolibri#2372](https://github.com/public-ui/kolibri/issues/2372)). Im Entwicklungsmodus weist KoliBri in der Konsole darauf hin. |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/WAI/tutorials/tables/" _target="_blank" _label="WAI Web Accessibility Tutorials - Tables"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html" _target="_blank" _label="WCAG 2.1 - Info and Relationships"></kol-link>
-- <kol-link _href="https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable" _target="_blank" _label="Scrollable Region Focusable"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort" _target="_blank" _label="MDN - ARIA Sort"></kol-link>
+- [WAI Web Accessibility Tutorials – Tables](https://www.w3.org/WAI/tutorials/tables/)
+- [WCAG 2.1 – Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+- [Scrollable Region Focusable](https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable)
+- [MDN – ARIA Sort](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort)
+- [MDN Web Docs – table-Element](https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/table)
 
-## Verwendung
+## Tastatursteuerung
 
-### Best Practices / Empfehlungen
+Die Tabelle besteht aus nativen Bedienelementen – Sortier-Schaltflächen, Auswahlfeldern, Aktionen, dem Einstellungsmenü und der Seitennummerierung. Deren Tastaturbedienung liefert der Browser, daher können sich einzelne Funktionen je nach Browser und Endgerät unterscheiden. KoliBri ergänzt die Pfeiltasten für den Wechsel zwischen den Auswahl-Checkboxen.
 
-- **Angemessene Datenmenge**: Verwenden Sie TableStateful für größere Datenmengen. Für sehr große Datenmengen (> 1000 Zeilen) erwägen Sie die Verwendung von <kol-link _href="table-stateless" _label="TableStateless"></kol-link> mit Backend-Pagination.
-- **Spaltenanzahl**: Limit Sie die Anzahl der Spalten auf das Wesentliche – zu viele Spalten beeinträchtigen die Lesbarkeit.
-- **Aussagekräftige Header**: Verwenden Sie prägnante, verständliche Spaltenüberschriften.
-- **Sortierung**: Aktivieren Sie Sortierung nur für Spalten mit Bedeutung (z.B. nicht für Aktions-Spalten).
-- **Multi-Sort nutzen**: Die `_allowMultiSort` Option ermöglicht Sortierung nach mehreren Spalten gleichzeitig – sinnvoll bei komplexen Datensätzen.
-- **Pagination anpassen**: Wählen Sie `_pageSize` und `_pageSizeOptions` basierend auf dem Nutzungskontext.
-- **Render-Funktionen**: Verwenden Sie Render-Funktionen für komplexe Zelldarstellungen (z.B. Links, Icons, benutzerdefinierte Formatierungen).
-- **Responsivität**: Bei kleinen Bildschirmen erwägen Sie alternative Darstellungsformen oder reduzieren Sie die sichtbaren Spalten.
+| Taste                       | Funktion                                                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Tab`                       | Springt zum nächsten fokussierbaren Element, z.&nbsp;B. zur nächsten Sortier-Schaltfläche, Checkbox oder Aktion. Eine scrollbare Tabelle erhält zusätzlich selbst den Fokus.   |
+| `Shift+Tab`                 | Springt zum vorherigen fokussierbaren Element.                                                                                                                                 |
+| `Enter`/`Space`             | Löst die fokussierte Schaltfläche aus, z.&nbsp;B. wechselt die Sortierung der Spalte. `Space` schaltet zusätzlich die fokussierte Checkbox um.                                  |
+| `Pfeil-Tasten (oben/unten)` | Bei Mehrfachauswahl: Setzt den Fokus auf die vorherige bzw. nächste Auswahl-Checkbox (einschließlich „Alle auswählen“), ohne die Auswahl zu ändern. Nach der letzten Checkbox geht es mit der ersten weiter. Bei Einfachauswahl: Wählt die vorherige bzw. nächste Zeile aus. |
 
-### Anwendungsfälle
+## FAQ
 
-- Darstellung von Produktkatalogen, Benutzer- oder Transaktionslisten
-- Verwaltungsoberflächen mit Sortier- und Filter-Anforderungen
-- Datenabfragen mit Pagination für übersichtliche Navigation
-- Kombinierte Darstellung strukturierter Daten (vertikal und horizontal)
-- Berichte mit Zusammenfassungszeilen (Footer)
+**Wann verwende ich TableStateful und wann TableStateless?**  
+Verwenden Sie TableStateful für größere Datenmengen, die vollständig im Browser vorliegen. Für sehr große Datenmengen (> 1000 Zeilen) erwägen Sie die Verwendung von [TableStateless](/docs/components/table-stateless) mit Backend-Pagination: Dort befüllen Sie die Tabelle seitenweise und implementieren Sortierung und Pagination selbst.
 
-### FAQ
+**Wie gestalte ich Spalten und Überschriften?**  
+Begrenzen Sie die Anzahl der Spalten auf das Wesentliche – zu viele Spalten beeinträchtigen die Lesbarkeit. Verwenden Sie prägnante, verständliche Spaltenüberschriften. Bei kleinen Bildschirmen erwägen Sie alternative Darstellungsformen oder reduzieren Sie die sichtbaren Spalten.
 
-**Wie verwende ich Backend-Pagination?**
-Für sehr große Datenmengen verwenden Sie <kol-link _href="table-stateless" _label="TableStateless"></kol-link> mit manueller Pagination. Sie können die Tabelle seitenweise befüllen und externe Sortierung implementieren.
+**Welche Spalten sollten sortierbar sein?**  
+Aktivieren Sie die Sortierung nur für Spalten, bei denen sie eine Bedeutung hat (z.&nbsp;B. nicht für Aktions-Spalten). Die Option `_allowMultiSort` ermöglicht die Sortierung nach mehreren Spalten gleichzeitig – sinnvoll bei komplexen Datensätzen. Siehe [Sortierung](#sortierung).
 
-**Kann ich komplexe Inhalte in Zellen rendern?**
-Ja, über Render-Funktionen in den Header-Definitionen können Sie beliebige Inhalte darstellen – Strings, DOM-Manipulationen oder sogar React-Komponenten.
+**Wie wähle ich die Seitengröße?**  
+Wählen Sie `_pageSize` und `_pageSizeOptions` in `_pagination` basierend auf dem Nutzungskontext. Ohne Angabe zeigt die Tabelle 10 Zeilen pro Seite und bietet die Seitengrößen 10, 20, 50 und 100 an. Siehe [Pagination](#pagination).
 
-**Unterstützt die Komponente Zeilenauswahl?**
-Das Attribut `_selection` ermöglicht die Auswahl von Zeilen (einfach oder mehrfach). Die Auswahl wird über das `selectionChange` Event übermittelt.
+**Kann ich komplexe Inhalte in Zellen rendern?**  
+Ja, über Render-Funktionen in den Header-Definitionen können Sie beliebige Inhalte darstellen – Strings, DOM-Manipulationen oder sogar React-Komponenten. Siehe [Daten und Zellendarstellung](#daten-und-zellendarstellung).
 
-## Playground
+**Unterstützt die Komponente Zeilenauswahl?**  
+Ja, das Attribut `_selection` ermöglicht die Auswahl von Zeilen (einfach oder mehrfach). Die Auswahl wird über das `selectionChange` Event übermittelt. Siehe [Zeilenauswahl](#zeilenauswahl).
 
-Testen Sie alle Funktionalitäten der TableStateful-Komponente interaktiv:
-
-<TableStatefulPreview context="playground" />
+**Wie lese ich die Auswahl aus oder setze die Sortierung zurück?**  
+Die Methode `getSelection()` liefert die aktuell ausgewählten Zeilen. Die Methode `resetSort()` stellt die Sortierung wieder her, die in `_headers` über `sortDirection` festgelegt ist.
 
 ## Funktionalitäten
 
@@ -90,36 +101,60 @@ Titel werden über das Attribut `_headers` definiert. Es werden horizontale und 
 **Header-Struktur:**
 - `horizontal`: Array von Spaltenüberschriften
 - `vertical`: Array von Zeilenüberschriften
-- Pro Header können Eigenschaften wie `label`, `key`, `colsSpan`, `rowSpan`, `render` und `compareFn` definiert werden
+- Pro Header können Eigenschaften wie `label`, `key`, `colSpan`, `rowSpan`, `width`, `textAlign`, `render` und `compareFn` definiert werden
+
+Die Kopfzellen mit `key` (oder `render`-Funktion) legen die Datenspalten fest. Sind horizontale und vertikale Header gleichzeitig definiert, gelten dafür die horizontalen Kopfzellen.
 
 ### Sortierung
 
-Die Komponente unterstützt automatische Sortierung pro Spalte über die `compareFn` Funktion in den Header-Definitionen:
+Die Komponente unterstützt automatische Sortierung pro Spalte über die `compareFn` Funktion in den Header-Definitionen. Mit `sortDirection` (`'ASC'` oder `'DESC'`) wird eine Spalte bereits beim Laden sortiert:
 
-<TableStatefulPreview context="feature" visibleProperties={['_headers', '_allowMultiSort']} initialProps={{}} />
+<TableStatefulPreview
+	context="feature"
+	visibleProperties={['_allowMultiSort']}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name', compareFn: (a, b) => a.name.localeCompare(b.name), sortDirection: 'ASC' },
+					{ key: 'family', label: 'Familie', compareFn: (a, b) => a.family.localeCompare(b.family) },
+					{ key: 'type', label: 'Typ', compareFn: (a, b) => a.type.localeCompare(b.type) },
+					{ key: 'origin', label: 'Herkunft' },
+				],
+			],
+		},
+	}}
+/>
 
 **Erklärung zur compareFn:**
-Stencil gibt die zu vergleichenden Objekte nicht mit ihrem Ursprünglichen Type (hier PlantRecord) zurück. Deswegen muss für eine saubere Typisierung der Umweg über unknown gegangen werden:
+Die `compareFn` erhält die zu vergleichenden Zeilen mit dem allgemeinen Typ `KoliBriTableDataType` (`Record<string, unknown>`) und nicht mit ihrem ursprünglichen Typ (hier `PlantRecord`). Deswegen muss für eine saubere Typisierung der Umweg über `unknown` gegangen werden:
 ```jsx
 compareFn: (a, b) => (a as unknown as PlantRecord).name.localeCompare((b as unknown as PlantRecord).name)
 ```
 
-**Sortierungs-Verhalten:**
-- Einzelsortierung (Standard): Es wird nur eine Spalte auf einmal sortiert. Beim Sortieren einer neuen Spalte wird die Sortierung der vorherigen aufgehoben.
-- Multi-Sort mit `_allowMultiSort`: Der Benutzer kann mehrere Spalten gleichzeitig sortieren. Die Sortierrichtung wechselt zwischen aufsteigend, absteigend und keine Sortierung.
+Die `compareFn` vergleicht immer aufsteigend; für die absteigende Sortierung kehrt die Tabelle das Ergebnis selbst um. Sortiert werden alle Zeilen aus `_data`, nicht nur die der aktuellen Seite.
 
-**Hinweis zu mehrdimensionalen Headern:** Bei horizontalen und vertikalen Headern gleichzeitig wird empfohlen, die Render-Funktion nur in den horizontalen Headern zu definieren.
+**Sortierungs-Verhalten:**
+- Jeder Klick auf die Sortier-Schaltfläche einer Spalte wechselt zwischen aufsteigend, absteigend und keiner Sortierung.
+- Einzelsortierung (Standard): Es wird nur eine Spalte auf einmal sortiert. Beim Sortieren einer neuen Spalte wird die Sortierung der vorherigen aufgehoben.
+- Multi-Sort mit `_allowMultiSort`: Nutzende können mehrere Spalten gleichzeitig sortieren. Die Reihenfolge der Klicks bestimmt die Priorität, die neben der Spaltenüberschrift angezeigt wird.
+
+Sortierbare Spaltenüberschriften sind Schaltflächen. Screenreader sagen die Spalte, den Hinweis „sortieren“ und die aktuelle Sortierrichtung an, bei Multi-Sort zusätzlich die Priorität der Spalte.
+
+**Hinweis zu mehrdimensionalen Headern:** Bei horizontalen und vertikalen Headern gleichzeitig wird empfohlen, die Render-Funktion nur in den horizontalen Headern zu definieren. Eine Sortierung ist in diesem Fall nicht möglich (siehe [Konkrete Designentscheidungen](#konkrete-designentscheidungen)).
 
 ### Pagination
 
-Die `_pagination` Eigenschaft aktiviert automatische Seitennummerierung und bietet verschiedene Konfigurationsoptionen:
+Die `_pagination` Eigenschaft aktiviert automatische Seitennummerierung und bietet verschiedene Konfigurationsoptionen. Mit `true` wird sie mit den Standardwerten aktiviert, alternativ wird ein Objekt mit den Optionen übergeben:
 
-<TableStatefulPreview context="feature" visibleProperties={['_paginationPosition']} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={['_paginationPosition']} initialProps={{ _paginationPosition: 'both' }} />
 
 **Konfigurierbare Optionen:**
-Siehe <kol-link _href="../pagination" _label="Pagination-Komponente"></kol-link>
+Siehe [Pagination-Komponente](/docs/components/pagination)
 
 **Positionierung:** Mit `_paginationPosition` kann die Position der Pagination gesteuert werden (oben, unten, oder beides).
+
+Die Seitennummerierung wird für Screenreader nach der Tabelle benannt, z.&nbsp;B. „Paginierung für die Tabelle Pflanzenliste (unten)“. Bei `_paginationPosition="both"` lassen sich die obere und die untere Seitennummerierung so unterscheiden.
 
 ### Spezialspalten: Action & State
 
@@ -128,35 +163,37 @@ Es können Spezialspalten definiert werden um Actions (Button, Link) oder State 
 <TableStatefulPreview
 	context="feature"
 	visibleProperties={[]}
-  initialProps={{
-    _headers: {
-      horizontal: [[
-        {
-          key: "name",
-          label: "Name",
-        },
-				{
-					type: 'state',
-					key: 'plantStates',
-					label: 'States',
-				},
-        {
-          type: "action",
-          key: "actions",
-          label: "Actions",
-					textAlign: 'right',
-          actions: (row) => {
-            return [
-              {
-                type: "button",
-                _label: "Edit",
-              },
-            ];
-          },
-        },
-      ]],
-    },
-  }}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{
+						key: 'name',
+						label: 'Name',
+					},
+					{
+						type: 'state',
+						key: 'plantStates',
+						label: 'States',
+					},
+					{
+						type: 'action',
+						key: 'actions',
+						label: 'Actions',
+						textAlign: 'right',
+						actions: (row) => {
+							return [
+								{
+									type: 'button',
+									_label: 'Edit',
+								},
+							];
+						},
+					},
+				],
+			],
+		},
+	}}
 />
 
 **Hinweis:** Die Art des States wird im Data Object für jeden Datensatz definiert. Im gezeigten Beispiel entspricht das:
@@ -172,7 +209,25 @@ plantStates: [
 
 ### Daten und Zellendarstellung
 
-Die `_data` Eigenschaft enthält die Tabellenzeilen. Zellinhalte können über Render-Funktionen individuell formatiert werden:
+Die `_data` Eigenschaft enthält die Tabellenzeilen. Zellinhalte können über Render-Funktionen individuell formatiert werden. Im Beispiel kombiniert die Render-Funktion der Spalte „Name“ zwei Felder des Datensatzes:
+
+<TableStatefulPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name (Herkunft)', render: (_el, _cell, row) => `${row.name} (${row.origin})` },
+					{ key: 'family', label: 'Familie' },
+					{ key: 'type', label: 'Typ' },
+				],
+			],
+		},
+	}}
+/>
+
+Die Render-Funktion erhält das Zellelement, die Zelle, den Datensatz der Zeile und die angezeigten Datensätze. Gibt sie einen String zurück, wird er als Text in die Zelle geschrieben.
 
 **Render-Funktionen – Implementierungsvarianten:**
 
@@ -237,39 +292,63 @@ Das Attribut `_selection` aktiviert die Zeilenauswahl (einfach oder mehrfach). D
 <TableStatefulPreview context="feature" visibleProperties={['_selection']} initialProps={{}} />
 
 **Konfigurierbare Optionen:**
-- `multiple`: Einfachauswahl (default) oder mehrfache Auswahl
+- `multiple`: Mehrfache Auswahl über Checkboxen (Standard) oder mit `false` Einfachauswahl über Radiobuttons
 - `label`: Funktion zur Generierung von Labels für jede Zeile
 - `selectedKeys`: Aktuell ausgewählte Zeilenidentifizierer
 - `disabledKeys`: Deaktivierte Zeilenidentifizierer
-- `keyPropertyName`: Property-Name zur Identifikation von Zeilen (z.B. `id`)
+- `keyPropertyName`: Property-Name zur Identifikation von Zeilen (Standard: `id`)
+
+Das von `label` erzeugte Label wird Screenreadern als Name des Auswahlfelds angesagt und erscheint als Tooltip. Bei Mehrfachauswahl enthält die Kopfzeile eine Checkbox, deren Label den Zustand beschreibt („Alle auswählen“, „Alle abwählen“ bzw. „Alle auswählen bei teilweiser Auswahl“); Zeilen aus `disabledKeys` werden dabei nicht verändert. Die Auswahl bleibt beim Sortieren und beim Blättern zwischen den Seiten erhalten.
 
 ### Einstellungsmenü
 
-Mit `_hasSettingsMenu` wird ein Menü aktiviert, über das Benutzer Tabelleneinstellungen anpassen können (z.B. sichtbare Spalten). Die Tabelle wendet die Änderungen selbst an und behält die angepassten Kopfzellen (Reihenfolge, Sichtbarkeit, Breite) auch bei einem Neuaufbau der Tabelle bei; ein eigener Callback für Einstellungsänderungen existiert nicht.
+Mit `_hasSettingsMenu` wird ein Menü aktiviert, über das Nutzende Tabelleneinstellungen anpassen können (z.&nbsp;B. sichtbare Spalten). Die Tabelle wendet die Änderungen selbst an und behält die angepassten Kopfzellen (Reihenfolge, Sichtbarkeit, Breite) auch bei einem Neuaufbau der Tabelle bei; ein eigener Callback für Einstellungsänderungen existiert nicht.
 
-<TableStatefulPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{ _hasSettingsMenu: true }} />
+
+Im Menü lassen sich Spalten ein- und ausblenden, in der Breite (in Pixeln) ändern und in der Reihenfolge verschieben. Mindestens eine Spalte muss sichtbar bleiben, sonst zeigt das Menü eine Fehlermeldung. Pro Kopfzelle lässt sich das einschränken: `hidable: false` verhindert das Ausblenden, `resizable: false` das Ändern der Breite und `sortable: false` das Verschieben. Werden über `_headers` Spalten mit anderen Schlüsseln (`key`) gesetzt, verwirft die Tabelle die Anpassungen.
 
 ### Fixierte Spalten
 
-Das Attribut `_fixedCols` definiert Spalten, die beim horizontalen Scrollen sichtbar bleiben – Angabe als `[start, end]`:
+Das Attribut `_fixedCols` definiert Spalten, die beim horizontalen Scrollen sichtbar bleiben – Angabe als `[start, end]`, also die Anzahl der fixierten Spalten am Anfang und am Ende:
 
-<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{ _fixedCols: [1, 1] }} />
+
+Würden die fixierten Spalten den gesamten sichtbaren Bereich ausfüllen, hebt die Tabelle die Fixierung auf, damit die übrigen Spalten erreichbar bleiben.
+
+### Ladezustand
+
+Mit `_loading` zeigt die Tabelle einen Ladeindikator. Screenreadern wird angesagt, dass die Daten für die Tabelle geladen werden bzw. geladen wurden.
+
+<TableStatefulPreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: true }} />
 
 ### Beschriftung über externe Elemente (aria-labelledby)
 
-Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z. B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
+Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z.&nbsp;B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
 
 <TableStatefulPreview context="feature" visibleProperties={['_ariaLabelledby']} initialProps={{ _ariaLabelledby: 'table-stateful-heading' }} />
 
-## Events
+Die Beschriftung über das externe Element werten Desktop-Screenreader (NVDA, JAWS mit Chrome oder Firefox) aus, VoiceOver und TalkBack dagegen nicht. Ist das externe Element gefunden, entfällt die interne Beschriftung der Tabelle.
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+## Playground
 
-| Event | Auslöser | Value |
-| ----- | -------- | ----- |
-| `selectionChange` | Die Auswahl von Tabellenzeilen hat sich geändert | Array von ausgewählten Zeilen (oder einzelne Zeile bei Einfachauswahl) |
+Testen Sie alle Funktionalitäten der TableStateful-Komponente interaktiv:
+
+<TableStatefulPreview context="playground" />
 
 ## API
+
+### Events
+
+<EventsIntro />
+
+| Event               | Auslöser                                                  | Value                                                                                                              |
+| ------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `selectionChange`   | Die Auswahl von Tabellenzeilen hat sich geändert          | Array der ausgewählten Zeilen (auch bei Einfachauswahl), über alle Seiten hinweg in sortierter Reihenfolge          |
+| `sort`              | Eine Sortier-Schaltfläche wurde angeklickt                | Objekt mit `key` (Spaltenschlüssel) und `currentSortDirection` (Sortierrichtung vor dem Klick: `'ASC'`, `'DESC'` oder `'NOS'`) |
+| `changeHeaderCells` | Im Einstellungsmenü wurden Änderungen übernommen          | Angepasste horizontale Kopfzellen als `KoliBriTableHeaderCell[][]`                                                 |
+
+Über `_on` steht nur `onSelectionChange` als Callback zur Verfügung. `sort` und `changeheadercells` werden ausschließlich als DOM-Events am Element ausgelöst. Die Events der Seitennummerierung (`click`, `changePage`, `changePageSize`) werden über die Callbacks in `_pagination._on` und als DOM-Events am Element gemeldet, siehe [Pagination](/docs/components/pagination).
 
 <div lang="en">
 <Readme />

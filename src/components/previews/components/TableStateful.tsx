@@ -241,6 +241,7 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 					></KolSelect>
 				),
 				_hasSettingsMenu: <KolInputCheckbox _label="HasSettingsMenu"></KolInputCheckbox>,
+				_loading: <KolInputCheckbox _label="Loading" />,
 				_ariaLabelledby: <KolInputText _label="AriaLabelledby" />,
 			}}
 			componentName="KolTableStateful"
