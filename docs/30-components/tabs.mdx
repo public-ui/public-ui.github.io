@@ -6,7 +6,6 @@ description: Beschreibung, Spezifikation und Beispiele für die Tabs-Komponente.
 import Readme from '@site/readmes/tabs/readme.md';
 import TabsPreview from '@site/src/components/previews/components/Tabs';
 import EventsIntro from './_shared/api/events-intro.md';
-import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
 
 # Tabs
 
@@ -38,9 +37,9 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 ## Barrierefreiheit
 
 - Die Tab-Leiste ist mit `Tab` als ein einziger Halt erreichbar: Der Fokus landet auf dem ausgewählten Tab. Mit den Pfeiltasten können Nutzende zwischen den Tabs wechseln, um die Navigations-Usability zu verbessern.
-- Screenreader kündigen die Tab-Leiste mit der Beschriftung aus `_label` an und jeden Tab mit seinem Label und dem Zustand „ausgewählt“. Jeder Tab benötigt ein Label (über `_label` in der Tab-Definition), um den Zweck deutlich zu machen. Das `_label` der Komponente selbst wird nicht sichtbar angezeigt.
-- Screenreader geben das Label des fokussierten und selektierten Tabs aus. Bei `_behavior="select-automatic"` kann dies zu einer Doppelausgabe führen (Focus + Select), diese wird aber von den getesteten Screenreadern nur einmal gesprochen.
-- Der sichtbare Inhaltsbereich ist für Screenreader als eigener Bereich navigierbar, der nach seinem Tab benannt ist. Die Inhalte der nicht ausgewählten Tabs sind weder für Screenreader noch per `Tab` erreichbar.
+- Screenreader kündigen die Tab-Leiste mit der Beschriftung aus `_label` an. Jeder Tab benötigt ein Label (über `_label` in der Tab-Definition), um den Zweck deutlich zu machen. Das `_label` der Komponente selbst wird nicht sichtbar angezeigt.
+- Screenreader geben das Label des fokussierten und selektierten Tabs samt dem Zustand „ausgewählt“ aus. Bei `_behavior="select-automatic"` kann dies zu einer Doppelausgabe führen (Focus + Select), diese wird aber von den getesteten Screenreadern nur einmal gesprochen.
+- Der sichtbare Inhaltsbereich trägt für Screenreader den Namen seines Tabs. Die Inhalte der nicht ausgewählten Tabs sind weder für Screenreader noch per `Tab` erreichbar.
 - Der ausgewählte Tab ist auch bei erzwungenen Farben (z.&nbsp;B. Kontrastmodus von Windows) durch einen Rahmen erkennbar.
 
 ### Konkrete Designentscheidungen
@@ -53,18 +52,18 @@ Standard-Tabs mit mehreren Registerkarten und wählbarem Inhalt:
 ### Links und Referenzen
 
 - [W3C WAI-ARIA Authoring Practices Guide (APG) – Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
-- [W3C APG: Tabs (Manual activation)](https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-manual.html)
-- [W3C APG: Tabs (Automatic activation)](https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-automatic.html)
-- [MDN: tab role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tab_role)
+- [W3C APG: Tabs (Manual activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/)
+- [W3C APG: Tabs (Automatic activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/)
+- [MDN: tab role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role)
 - [WCAG 2.1: Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html)
 
 ## Tastatursteuerung
 
-<CustomKeyboardIntro />
+Die Pfeiltasten setzt KoliBri selbst um; `Tab`, `Shift+Tab` sowie `Enter`/`Space` übernimmt der Browser über die nativen Buttons der Tabs.
 
 | Taste                         | Funktion                                                                                                                                                                                       |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`                         | Setzt den Fokus auf den ausgewählten Tab (nur ein Tab ist fokussierbar) bzw. von dort auf das nächste fokussierbare Element, z.&nbsp;B. den Create-Button oder ein Element im Inhaltsbereich. |
+| `Tab`                         | Setzt den Fokus auf den ausgewählten Tab (nur er ist per `Tab` erreichbar) bzw. von dort auf das nächste fokussierbare Element, z.&nbsp;B. den Create-Button oder ein Element im Inhaltsbereich. |
 | `Shift+Tab`                   | Setzt den Fokus auf das vorherige fokussierbare Element.                                                                                                                                       |
 | `Pfeil-Tasten (links/rechts)` | Wechselt zum vorherigen bzw. nächsten Tab. Bei `select-automatic` wird der Tab dabei ausgewählt, bei `select-manual` nur fokussiert.                                                          |
 | `Enter`/`Space`               | Wählt den fokussierten Tab aus (relevant bei `select-manual`).                                                                                                                                 |
@@ -89,7 +88,7 @@ Nutzen Sie klare, prägnante Tab-Labels, um den Inhalt deutlich zu beschreiben u
 Über die Reihenfolge: Das erste Kindelement von `KolTabs` ist der Inhalt des ersten Tabs, das zweite der des zweiten Tabs usw. Übergeben Sie daher genau ein Kindelement pro Eintrag in `_tabs`.
 
 **Wie wird die aktive Registerkarte bestimmt?**  
-Beim initialen Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv. Sie können die aktive Registerkarte mit dem Attribut `_selected` festlegen (siehe [Aktiven Tab auswählen](#aktiven-tab-auswählen)). Wählen Nutzende einen anderen Tab aus, aktualisiert die Komponente `_selected` und löst das `select`-Event aus, über das Sie auf den Wechsel reagieren können. Setzt die Anwendung `_selected`, wird kein Event ausgelöst.
+Beim initialen Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv – ist sie deaktiviert, die erste nicht deaktivierte. Sie können die aktive Registerkarte mit dem Attribut `_selected` festlegen (siehe [Aktiven Tab auswählen](#aktiven-tab-auswählen)). Wählen Nutzende einen anderen Tab aus, aktualisiert die Komponente `_selected` und löst das `select`-Event aus, über das Sie auf den Wechsel reagieren können. Setzt die Anwendung `_selected`, wird kein Event ausgelöst.
 
 **Kann ein Tab deaktiviert werden?**  
 Ja, indem Sie in der Tab-Definition das Attribut `_disabled` auf `true` setzen (siehe [Tab-Definition](#tab-definition)).
@@ -201,7 +200,7 @@ Steuern Sie den aktiven Tab programmgesteuert mit `_selected`:
 	}}
 />
 
-Der Wert ist der Index des Tabs (0-basiert). Verweist er auf einen deaktivierten Tab, wird der nächste nicht deaktivierte Tab ausgewählt.
+Der Wert ist der Index des Tabs (0-basiert). Verweist er auf einen deaktivierten Tab, wird der nächste nicht deaktivierte Tab ausgewählt, beim letzten Tab der vorherige.
 
 ## Playground
 
