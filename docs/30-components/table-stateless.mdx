@@ -4,306 +4,297 @@ description: Beschreibung, Spezifikation und Beispiele für die TableStateless-K
 ---
 
 import Readme from '@site/readmes/table-stateless/readme.md';
+import TableStatelessPreview from '@site/src/components/previews/components/TableStateless';
+import EventsIntro from './_shared/api/events-intro.md';
+import TableA11y from './_shared/a11y-properties/table.md';
+import TableKeyboard from './_shared/keyboard/table.md';
+import TableRenderFunctions from './_shared/features/table-render-functions.md';
+import TableSelection from './_shared/features/table-selection.md';
+import TableSettingsMenu from './_shared/features/table-settings-menu.md';
+import TableAriaLabelledby from './_shared/features/table-aria-labelledby.md';
 
 # Table (Stateless)
 
 **Synonyme:** Data Table, Datentabelle, stateless Tabelle, einfache Tabelle
 
-**Beschreibung:** Die **TableStateless**-Komponente ermöglicht die reine, statusfreie Darstellung von tabellarischen Daten. Im Gegensatz zu TableStateful verwaltet diese Komponente keine Sortierung oder Paginierung automatisch. Sie bietet sich besonders bei großen Datenmengen an, wenn Sortierung und Paginierung vom Client (z.&nbsp;B. via Backend) kontrolliert werden müssen.
+**Beschreibung:** Die **TableStateless**-Komponente ermöglicht die reine, statusfreie Darstellung von tabellarischen Daten. Im Gegensatz zu [TableStateful](/docs/components/table-stateful) verwaltet diese Komponente keine Sortierung oder Paginierung automatisch. Sie bietet sich besonders bei großen Datenmengen an, wenn Sortierung und Paginierung von der Anwendung (z.&nbsp;B. über ein Backend) kontrolliert werden müssen.
+
+Die Komponente gibt ein natives `table`-Element mit Beschriftung (`caption`) und Kopfzellen (`th`) aus. Sie zeigt genau die Zeilen aus `_data` in der übergebenen Reihenfolge an und meldet Klicks auf Sortier-Schaltflächen sowie Änderungen der Zeilenauswahl über Events.
+
+**Anwendungsfälle:**
+- Tabellen, deren Daten von einem Server paginiert oder gefiltert werden
+- Dynamische Tabellen, die regelmäßig aktualisiert werden
+- Szenarien, in denen spezielle Such-, Filter- oder Sortierlogik implementiert werden muss
+- Große Datenmengen, bei denen eine Paginierung im Browser ineffizient wäre
+- Daten, die von einer externen API in Echtzeit abgefragt werden
 
 ## Beispiel
 
 Basale Tabelle mit horizontalen Spaltenüberschriften:
 
-```jsx
-<kol-table-stateless
-	_label="Beispielhafte Datentabelle"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'name', label: 'Name' },
-				{ key: 'alter', label: 'Alter' },
-				{ key: 'stadt', label: 'Stadt' },
-			],
-		],
-	}}
-	_data={[
-		{ name: 'Anna Schmidt', alter: 28, stadt: 'Berlin' },
-		{ name: 'Max Müller', alter: 34, stadt: 'München' },
-		{ name: 'Eva Wagner', alter: 31, stadt: 'Hamburg' },
-	]}
-/>
-```
+<TableStatelessPreview context="example" initialProps={{}} />
 
 ## Barrierefreiheit
 
-- **Label erforderlich**: Jede TableStateless-Komponente muss über das Attribut `_label` eine beschreibende Beschriftung haben. Dies ist essentiell für Screenreader-Nutzer.
-- **Semantische Struktur**: Die Komponente verwendet semantische HTML-Tabellenlemente (`table`, `thead`, `tbody`, `th`, `td`), die Assistivtechnologien korrekt interpretieren können.
-- **Spaltenüberschriften**: Spalten und Zeilenüberschriften werden als `<th>`-Elemente markiert, sodass Screenreader die Zuordnung von Daten zu Überschriften erkennen.
-- **Tastaturnavigation**: Das Tabellenlayout unterstützt Tastaturnavigation und Fokusmanagement.
-- **Sortierindikator**: Sortierbare Spalten werden mit visuellen und programmatischen Indikatoren versehen.
+<TableA11y />
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Scrollbare Tabellen sind per Tastatur fokussierbar | Scrollbare Bereiche müssen per Tastatur erreichbar sein, damit sie ohne Maus gescrollt werden können. Firefox macht scrollbare Bereiche automatisch fokussierbar; KoliBri setzt dieses Verhalten browserübergreifend um. Fokussiert wird die Beschriftung der Tabelle, damit es nur einen zusätzlichen Tab-Stopp gibt. |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/WAI/tutorials/tables/" _target="_blank" _label="W3C WAI: Web Accessibility Tutorials - Tables"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html" _target="_blank" _label="WCAG 2.1: Info and Relationships"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" _target="_blank" _label="MDN: HTML table Element"></kol-link>
+- [W3C WAI: Web Accessibility Tutorials – Tables](https://www.w3.org/WAI/tutorials/tables/)
+- [WCAG 2.1: Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+- [MDN: HTML table Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table)
+- [Scrollable Region Focusable](https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable)
+- [MDN – ARIA Sort](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort)
 
-## Verwendung
+## Tastatursteuerung
 
-### Best Practices / Empfehlungen
+<TableKeyboard />
 
-- **Wann TableStateless einsetzen:** Nutzen Sie TableStateless, wenn Sie Sortierung, Paginierung oder Filterung manuell (z.&nbsp;B. via Backend-API) verwalten möchten.
-- **Datenmengen**: Besonders geeignet für sehr große Datenmengen, die paginiert oder lazy-loaded werden.
-- **Kontrolle behalten**: Diese Komponente gibt Ihnen volle Kontrolle über Datenverwaltung und Benutzerinteraktionen.
-- **Vergleich mit TableStateful**: Verwenden Sie <kol-link _href="table-stateful" _label="TableStateful"></kol-link>, wenn die Komponente automatisch Sortierung und Paginierung übernehmen soll.
-- **Label setzen**: Vergeben Sie immer ein aussagekräftiges `_label`, das die Tabelle beschreibt.
+## FAQ
 
-### Anwendungsfälle
+**Wann verwende ich TableStateless und wann TableStateful?**  
+Nutzen Sie TableStateless, wenn Sie Sortierung, Paginierung oder Filterung selbst (z.&nbsp;B. über eine Backend-API) verwalten möchten. Die Komponente eignet sich besonders für sehr große Datenmengen, die paginiert oder lazy-loaded werden, und gibt Ihnen volle Kontrolle über Datenverwaltung und Benutzerinteraktionen. Verwenden Sie [TableStateful](/docs/components/table-stateful), wenn die Komponente Sortierung und Paginierung automatisch übernehmen soll.
 
-- **Backend-gesteuerte Daten:** Tabellen, deren Daten von einem Server paginiert oder gefiltert werden.
-- **Echtzeit-Updates:** Dynamische Tabellen, die regelmäßig aktualisiert werden.
-- **Custom Datenverarbeitung:** Szenarien, in denen Sie spezielle Such-, Filter- oder Sortierlogik implementieren müssen.
-- **Performance-kritische Anwendungen:** Große Datenmengen, bei denen Client-seitige Paginierung ineffizient wäre.
-- **Externe API-Integration:** Daten, die von einer externen API in Echtzeit abgefragt werden.
+**Wie blättere ich durch große Datenmengen?**  
+TableStateless hat keine eingebaute Seitennummerierung. Kombinieren Sie die Tabelle mit der [Pagination-Komponente](/docs/components/pagination) und übergeben Sie in `_data` jeweils nur die Zeilen der aktuellen Seite.
 
-## Playground
+**Wie setze ich die Sortierung um?**  
+Die Tabelle sortiert nicht selbst. Sie meldet den Klick auf eine Sortier-Schaltfläche, Ihre Anwendung sortiert die Daten und setzt `sortDirection` in `_headers` neu. Siehe [Sortierung](#sortierung).
 
-Interaktive Beispiele für die wesentlichen Funktionalitäten von TableStateless:
-
-```jsx
-<kol-table-stateless
-	_label="Mitarbeiter Übersicht"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'id', label: 'ID', sortDirection: 'ASC' },
-				{ key: 'name', label: 'Name' },
-				{ key: 'position', label: 'Position' },
-				{ key: 'abteilung', label: 'Abteilung' },
-			],
-		],
-	}}
-	_data={[
-		{ id: 1, name: 'Alice Wagner', position: 'Senior Dev', abteilung: 'Engineering' },
-		{ id: 2, name: 'Bob Schmidt', position: 'Product Manager', abteilung: 'Produkt' },
-		{ id: 3, name: 'Carol Müller', position: 'Designer', abteilung: 'Design' },
-		{ id: 4, name: 'David Klein', position: 'QA Ingenieur', abteilung: 'Quality' },
-	]}
-/>
-```
+**Was muss ich bei `_headerCells` beachten?**  
+`_headerCells` ist veraltet und wird in einer künftigen Version entfernt. Verwenden Sie stattdessen `_headers` mit demselben Aufbau. Sind beide gesetzt, gilt `_headers`.
 
 ## Funktionalitäten
 
+### Label und Tabellenbeschreibung
+
+Das Attribut `_label` definiert die semantische Beschriftung der Tabelle und wird für Accessibility verwendet:
+
+<TableStatelessPreview context="feature" visibleProperties={['_label']} initialProps={{}} />
+
 ### Horizontale Tabellenkopfzeile
 
-Standard-Tabelle mit horizontalen Spaltenüberschriften:
+Standard-Tabelle mit horizontalen Spaltenüberschriften. Die Kopfzellen werden über `_headers` definiert, ihr `key` bestimmt, welches Feld der Datensätze in der Spalte steht:
 
-```jsx
-<kol-table-stateless
-	_label="Produktliste"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'sku', label: 'SKU' },
-				{ key: 'name', label: 'Produktname' },
-				{ key: 'preis', label: 'Preis' },
-			],
-		],
-	}}
-	_data={[
-		{ sku: 'P001', name: 'Laptop', preis: '999,00 €' },
-		{ sku: 'P002', name: 'Monitor', preis: '299,00 €' },
-		{ sku: 'P003', name: 'Keyboard', preis: '79,99 €' },
-	]}
-/>
-```
+<TableStatelessPreview context="feature" visibleProperties={[]} initialProps={{}} />
+
+Pro Kopfzelle können Eigenschaften wie `label`, `key`, `colSpan`, `rowSpan`, `width`, `textAlign` und `render` definiert werden. Mehrere Zeilen in `horizontal` ergeben mehrzeilige Kopfbereiche, z.&nbsp;B. mit Überschriften, die über `colSpan` mehrere Spalten zusammenfassen.
 
 ### Vertikale Tabellenkopfzeile
 
-Tabelle mit vertikalen Zeilenüberschriften (transponiertes Layout):
+Tabelle mit vertikalen Zeilenüberschriften (transponiertes Layout). Jede vertikale Kopfzelle bildet eine Zeile, jeder Datensatz eine Spalte:
 
-```jsx
-<kol-table-stateless
-	_label="Jahresbericht"
-	_headerCells={{
-		vertical: [
-			[
-				{ key: 'metriken', label: 'Metriken' },
-				{ key: 'umsatz', label: 'Umsatz' },
-				{ key: 'gewinn', label: 'Gewinn' },
-				{ key: 'wachstum', label: 'Wachstum' },
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			vertical: [
+				[
+					{ key: 'name', label: 'Name' },
+					{ key: 'family', label: 'Familie' },
+					{ key: 'type', label: 'Typ' },
+					{ key: 'origin', label: 'Herkunft' },
+				],
 			],
-		],
+		},
 	}}
-	_data={[
-		{ metriken: 'Q1 2024', umsatz: '5.2M', gewinn: '1.1M', wachstum: '+12%' },
-		{ metriken: 'Q2 2024', umsatz: '6.1M', gewinn: '1.5M', wachstum: '+17%' },
-	]}
 />
-```
 
 ### Sortierung
 
-Aktivierung der Sortierbarkeit durch `sortDirection` auf Spalten:
+Aktivierung der Sortierbarkeit durch `sortDirection` auf Spalten: Kopfzellen mit `sortDirection` erhalten eine Sortier-Schaltfläche. `'ASC'` und `'DESC'` zeigen eine aufsteigende bzw. absteigende Sortierung an, `'NOS'` eine sortierbare, aber unsortierte Spalte.
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name', sortDirection: 'ASC' },
+					{ key: 'family', label: 'Familie', sortDirection: 'NOS' },
+					{ key: 'type', label: 'Typ', sortDirection: 'NOS' },
+					{ key: 'origin', label: 'Herkunft' },
+				],
+			],
+		},
+	}}
+/>
+
+Die Tabelle sortiert die Daten nicht selbst. Ein Klick auf die Sortier-Schaltfläche löst das Event `sort` mit dem Spaltenschlüssel und der bisherigen Sortierrichtung aus. Ihre Anwendung sortiert daraufhin die Daten, übergibt sie in `_data` und setzt `sortDirection` der Kopfzellen neu. Das Beispiel wechselt bei jedem Klick zwischen aufsteigend, absteigend und keiner Sortierung und sortiert immer nur nach einer Spalte:
 
 ```jsx
-<kol-table-stateless
-	_label="Sortierbare Personen-Tabelle"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'name', label: 'Name', sortDirection: 'ASC' },
-				{ key: 'email', label: 'E-Mail' },
-				{ key: 'registriert', label: 'Registriert seit', sortDirection: 'DESC' },
-			],
-		],
-	}}
-	_data={[
-		{ name: 'Alice', email: 'alice@example.com', registriert: '2023-01-15' },
-		{ name: 'Bob', email: 'bob@example.com', registriert: '2024-06-20' },
-	]}
+<KolTableStateless
+	_label="Pflanzenliste"
+	_headers={headers}
+	_data={sortedRows}
 	_on={{
-		onSort: (_: MouseEvent, payload: SortEventPayload) => {
-			console.log('Sortiert nach:', payload.key, 'Richtung:', payload.currentSortDirection);
+		onSort: (_event, { key, currentSortDirection }) => {
+			const nextSortDirection = currentSortDirection === 'ASC' ? 'DESC' : currentSortDirection === 'DESC' ? 'NOS' : 'ASC';
+			// Daten sortieren bzw. neu laden und sortDirection der Kopfzellen aktualisieren
 		},
 	}}
 />
 ```
 
-### Zeilenauswahl (Selection)
+Für eine Sortierung nach mehreren Spalten zeigt `sortOrder` die Priorität einer Spalte neben der Spaltenüberschrift an.
 
-Aktivierung von Checkboxen zur Zeilenauswahl:
+Sortierbare Spaltenüberschriften sind Schaltflächen. Screenreader sagen die Spalte, den Hinweis „sortieren“ und die aktuelle Sortierrichtung an, mit `sortOrder` zusätzlich die Priorität der Spalte.
 
-```jsx
-<kol-table-stateless
-	_label="Auswählbare Datensätze"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'id', label: 'ID' },
-				{ key: 'artikel', label: 'Artikel' },
-				{ key: 'menge', label: 'Menge' },
+### Spezialspalten: Action & State
+
+Es können Spezialspalten definiert werden um Actions (Button, Link) oder State (Badge) anzuzeigen.
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{
+						key: 'name',
+						label: 'Name',
+					},
+					{
+						type: 'state',
+						key: 'plantStates',
+						label: 'States',
+					},
+					{
+						type: 'action',
+						key: 'actions',
+						label: 'Actions',
+						textAlign: 'right',
+						actions: () => [
+							{
+								type: 'button',
+								_label: 'Edit',
+							},
+						],
+					},
+				],
 			],
-		],
-	}}
-	_data={[
-		{ id: '101', artikel: 'Artikel A', menge: 5 },
-		{ id: '102', artikel: 'Artikel B', menge: 3 },
-		{ id: '103', artikel: 'Artikel C', menge: 8 },
-	]}
-	_selection={{
-		label: (row) => `Auswahl für Artikel ${row.artikel}`,
-		selectedKeys: ['102'],
-		keyPropertyName: 'id',
-	}}
-	_on={{
-		onSelectionChange: (_: Event, selection: KoliBriTableSelectionKeys) => {
-			console.log('Ausgewählte Zeilen:', selection);
 		},
 	}}
 />
+
+**Hinweis:** Die Art des States wird im Data Object für jeden Datensatz definiert. Im gezeigten Beispiel entspricht das:
+```jsx
+plantStates: [
+	{
+		type: 'badge',
+		_label: 'OK',
+		_color: '#66aa88',
+	},
+],
 ```
+
+### Daten und Zellendarstellung
+
+Die `_data` Eigenschaft enthält die Tabellenzeilen. Zellinhalte können über Render-Funktionen individuell formatiert werden. Im Beispiel kombiniert die Render-Funktion der Spalte „Name“ zwei Felder des Datensatzes:
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name (Herkunft)', render: (_el, _cell, row) => `${row.name} (${row.origin})` },
+					{ key: 'family', label: 'Familie' },
+					{ key: 'type', label: 'Typ' },
+				],
+			],
+		},
+	}}
+/>
+
+<TableRenderFunctions />
+
+### Tabellen-Footer
+
+Das Attribut `_dataFoot` ermöglicht Zusammenfassungszeilen oder zusätzliche Informationen am Ende der Tabelle:
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_dataFoot: [
+			{
+				name: 'Gesamt',
+				family: '6 Pflanzen',
+			},
+		],
+	}}
+/>
+
+### Zeilenauswahl
+
+Das Attribut `_selection` aktiviert die Zeilenauswahl (einfach oder mehrfach):
+
+<TableStatelessPreview context="feature" visibleProperties={['_selection']} initialProps={{}} />
+
+<TableSelection />
+
+Die Tabelle zeigt die Auswahl aus `selectedKeys` an. Wählt jemand eine Zeile aus oder ab, meldet das Event `selectionChange` die neue Liste der ausgewählten Schlüssel. Übernehmen Sie diese Liste in `selectedKeys`, damit Anzeige und Auswahl übereinstimmen.
 
 ### Einstellungsmenü
 
-Aktivierung des Einstellungsmenüs für Spaltenmanagement:
+Mit `_hasSettingsMenu` wird ein Menü aktiviert, über das Nutzende Tabelleneinstellungen anpassen können (z.&nbsp;B. sichtbare Spalten):
 
-```jsx
-<kol-table-stateless
-	_label="Tabelle mit Spalteneinstellungen"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'name', label: 'Name' },
-				{ key: 'email', label: 'E-Mail' },
-				{ key: 'telefon', label: 'Telefon' },
-				{ key: 'stadt', label: 'Stadt' },
-			],
-		],
-	}}
-	_data={[
-		{ name: 'Anna', email: 'anna@example.com', telefon: '+49123456', stadt: 'Berlin' },
-		{ name: 'Bruno', email: 'bruno@example.com', telefon: '+49654321', stadt: 'München' },
-	]}
-	_hasSettingsMenu={true}
-	_on={{
-		onChangeHeaderCells: (_: Event, headerCells: TableHeaderCells) => {
-			console.log('Spalten aktualisiert:', headerCells);
-		},
-	}}
-/>
-```
+<TableStatelessPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{ _hasSettingsMenu: true }} />
 
-### Fussfzeile
+<TableSettingsMenu />
 
-Daten in der Tabellenzeile mit `_dataFoot`:
-
-```jsx
-<kol-table-stateless
-	_label="Verkaufsdaten mit Summen"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'produkt', label: 'Produkt' },
-				{ key: 'verkauft', label: 'Verkauft' },
-				{ key: 'umsatz', label: 'Umsatz' },
-			],
-		],
-	}}
-	_data={[
-		{ produkt: 'Widget A', verkauft: 45, umsatz: '4.500 €' },
-		{ produkt: 'Widget B', verkauft: 32, umsatz: '3.200 €' },
-	]}
-	_dataFoot={[
-		{ produkt: 'Gesamt', verkauft: 77, umsatz: '7.700 €' },
-	]}
-/>
-```
+Die Tabelle wendet die Änderungen sofort an und meldet die angepassten Kopfzellen über `onChangeHeaderCells`. Setzt Ihre Anwendung `_headers` neu, z.&nbsp;B. beim Sortieren, ersetzen die neuen Kopfzellen die Anpassungen. Übernehmen Sie die gemeldeten Kopfzellen daher in Ihre Kopfzellen-Definition.
 
 ### Fixierte Spalten
 
-Fixierung von Spalten am Anfang und Ende mit `_fixedCols`:
+Das Attribut `_fixedCols` definiert Spalten, die beim horizontalen Scrollen sichtbar bleiben – Angabe als `[start, end]`, also die Anzahl der fixierten Spalten am Anfang und am Ende:
 
-```jsx
-<kol-table-stateless
-	_label="Tabelle mit fixierten Spalten"
-	_headerCells={{
-		horizontal: [
-			[
-				{ key: 'id', label: 'ID' },
-				{ key: 'name', label: 'Name' },
-				{ key: 'details', label: 'Weitere Infos' },
-				{ key: 'aktion', label: 'Aktion' },
-			],
-		],
-	}}
-	_data={[
-		{ id: '1', name: 'Datensatz 1', details: 'Info 1', aktion: 'Bearbeiten' },
-		{ id: '2', name: 'Datensatz 2', details: 'Info 2', aktion: 'Löschen' },
-	]}
-	_fixedCols={[1, 1]}
-/>
-```
-#### Beschriftung über externe Elemente (aria-labelledby)
+<TableStatelessPreview context="feature" visibleProperties={[]} initialProps={{ _fixedCols: [1, 1] }} />
 
-Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z.&nbsp;B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
+Würden die fixierten Spalten den gesamten sichtbaren Bereich ausfüllen, hebt die Tabelle die Fixierung auf, damit die übrigen Spalten erreichbar bleiben.
 
-...
+### Ladezustand
+
+Mit `_loading` zeigt die Tabelle einen Ladeindikator, z.&nbsp;B. während Ihre Anwendung die nächste Seite oder eine neue Sortierung lädt. Screenreadern wird angesagt, dass die Daten für die Tabelle geladen werden bzw. geladen wurden.
+
+<TableStatelessPreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: true }} />
+
+### Beschriftung über externe Elemente (aria-labelledby)
+
+<TableAriaLabelledby />
+
+<TableStatelessPreview context="feature" visibleProperties={['_ariaLabelledby']} initialProps={{ _ariaLabelledby: 'table-stateless-heading' }} />
+
+## Playground
+
+Testen Sie alle Funktionalitäten der TableStateless-Komponente interaktiv:
+
+<TableStatelessPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-Umgang mit Tabelleninteraktionen und Events, die von TableStateless ausgelöst werden:
+| Event               | Auslöser                                         | Value                                                                                                                          |
+| ------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `sort`              | Eine Sortier-Schaltfläche wurde angeklickt       | Objekt mit `key` (Spaltenschlüssel) und `currentSortDirection` (Sortierrichtung vor dem Klick: `'ASC'`, `'DESC'` oder `'NOS'`) |
+| `selectionChange`   | Eine Zeile wurde ausgewählt oder abgewählt       | Array der ausgewählten Zeilenschlüssel (auch bei Einfachauswahl)                                                               |
+| `changeHeaderCells` | Im Einstellungsmenü wurden Änderungen übernommen | Callback `onChangeHeaderCells`: aktualisierte Kopfzellen als `TableHeaderCells`; DOM-Event `changeheadercells`: angepasste horizontale Kopfzellen als `KoliBriTableHeaderCell[][]` |
 
-| Event | Auslöser | Value |
-| ----- | -------- | ----- |
-| `sort` | Eine Spalte wurde zum Sortieren angeklickt. | Objekt mit `key` (Spaltenschlüssel) und `currentSortDirection` ('ASC', 'DESC', 'NONE'). |
-| `selectionChange` | Nutzer hat eine oder mehrere Zeilen ausgewählt/abgewählt. | Array von Zeilen-Keys (oder einzelner Key bei Einfachauswahl). |
-| `changeHeaderCells` | Nutzer hat Spalteneinstellungen im Menü geändert. | Callback `onChangeHeaderCells`: aktualisierte Kopfzeilendaten als `TableHeaderCells`; DOM-Event `changeheadercells`: `KoliBriTableHeaderCell[][]`. |
-
-## API
+Alle drei Events stehen als Callback in `_on` (`onSort`, `onSelectionChange`, `onChangeHeaderCells`) und als DOM-Event am Element (`sort`, `selectionchange`, `changeheadercells`) zur Verfügung.
 
 <div lang="en">
 <Readme />

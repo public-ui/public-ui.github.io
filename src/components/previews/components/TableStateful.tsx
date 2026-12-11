@@ -23,7 +23,7 @@ export type PlantRecord = {
 	origin: string;
 };
 
-const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+export const usePlantData = (): PlantRecord[] => {
 	const plantData = React.useMemo<PlantRecord[]>(
 		() => [
 			{
@@ -183,6 +183,11 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 		],
 		[]
 	);
+	return plantData;
+};
+
+const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+	const plantData = usePlantData();
 
 	const defaultProps = React.useMemo<JSX.KolTableStateful>(
 		() => ({

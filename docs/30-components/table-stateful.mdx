@@ -6,6 +6,12 @@ description: Beschreibung, Spezifikation und Beispiele für die TableStateful-Ko
 import Readme from '@site/readmes/table-stateful/readme.md';
 import TableStatefulPreview from '@site/src/components/previews/components/TableStateful';
 import EventsIntro from './_shared/api/events-intro.md';
+import TableA11y from './_shared/a11y-properties/table.md';
+import TableKeyboard from './_shared/keyboard/table.md';
+import TableRenderFunctions from './_shared/features/table-render-functions.md';
+import TableSelection from './_shared/features/table-selection.md';
+import TableSettingsMenu from './_shared/features/table-settings-menu.md';
+import TableAriaLabelledby from './_shared/features/table-aria-labelledby.md';
 
 # TableStateful
 
@@ -30,10 +36,7 @@ Darstellung einer einfachen Datentabelle mit automatischen Funktionalitäten:
 
 ## Barrierefreiheit
 
-- Screenreader erkennen die Komponente als Datentabelle. Die Beschriftung aus `_label` steht sichtbar über der Tabelle und wird als Name der Tabelle angesagt; `_label` ist daher ein Pflichtattribut.
-- Spalten- und Zeilenüberschriften sind ihren Datenzellen zugeordnet. Screenreader lesen beim Navigieren durch die Zellen die passende Überschrift mit, auch bei Überschriften, die mehrere Spalten zusammenfassen (`colSpan`).
-- Ist die Tabelle breiter als der verfügbare Platz, kann sie per `Tab` fokussiert und anschließend mit den Pfeiltasten gescrollt werden. Der Fokusrahmen liegt dabei um die gesamte Tabelle.
-- Enthält `_data` keine Einträge, zeigt die Tabelle den Hinweis „Es sind keine Einträge vorhanden.“. Erscheint der Hinweis nachträglich, z.&nbsp;B. weil die Daten geleert wurden, wird er von Screenreadern angesagt.
+<TableA11y />
 
 ### Konkrete Designentscheidungen
 
@@ -52,14 +55,9 @@ Darstellung einer einfachen Datentabelle mit automatischen Funktionalitäten:
 
 ## Tastatursteuerung
 
-Die Tabelle besteht aus nativen Bedienelementen – Sortier-Schaltflächen, Auswahlfeldern, Aktionen, dem Einstellungsmenü und der Seitennummerierung. Deren Tastaturbedienung liefert der Browser, daher können sich einzelne Funktionen je nach Browser und Endgerät unterscheiden. KoliBri ergänzt die Pfeiltasten für den Wechsel zwischen den Auswahl-Checkboxen.
+<TableKeyboard />
 
-| Taste                       | Funktion                                                                                                                                                                       |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Tab`                       | Springt zum nächsten fokussierbaren Element, z.&nbsp;B. zur nächsten Sortier-Schaltfläche, Checkbox oder Aktion. Eine scrollbare Tabelle erhält zusätzlich selbst den Fokus.   |
-| `Shift+Tab`                 | Springt zum vorherigen fokussierbaren Element.                                                                                                                                 |
-| `Enter`/`Space`             | Löst die fokussierte Schaltfläche aus, z.&nbsp;B. wechselt die Sortierung der Spalte. `Space` schaltet zusätzlich die fokussierte Checkbox um.                                  |
-| `Pfeil-Tasten (oben/unten)` | Bei Mehrfachauswahl: Setzt den Fokus auf die vorherige bzw. nächste Auswahl-Checkbox (einschließlich „Alle auswählen“), ohne die Auswahl zu ändern. Nach der letzten Checkbox geht es mit der ersten weiter. Bei Einfachauswahl: Wählt die vorherige bzw. nächste Zeile aus. |
+Die Tastaturbedienung der Seitennummerierung ist bei der [Pagination-Komponente](/docs/components/pagination#tastatursteuerung) beschrieben.
 
 ## FAQ
 
@@ -227,49 +225,7 @@ Die `_data` Eigenschaft enthält die Tabellenzeilen. Zellinhalte können über R
 	}}
 />
 
-Die Render-Funktion erhält das Zellelement, die Zelle, den Datensatz der Zeile und die angezeigten Datensätze. Gibt sie einen String zurück, wird er als Text in die Zelle geschrieben.
-
-**Render-Funktionen – Implementierungsvarianten:**
-
-1. **String-Rückgabewert:**
-```jsx
-{
-  render: (_el, cell) => `Index: ${cell.label}`,
-}
-```
-
-2. **DOM-Manipulation mit textContent:**
-```jsx
-{
-  render: (el, cell) => {
-    el.textContent = `Index: ${cell.label}`;
-  },
-}
-```
-
-3. **innerHTML (⚠️ Sanitization erforderlich!):**
-```jsx
-{
-  render: (el, cell) => {
-    el.innerHTML = `<strong>${cell.label}</strong>`;
-  },
-}
-```
-
-4. **React-Komponenten (mit createReactRenderElement):**
-```jsx
-import { createReactRenderElement } from '@public-ui/react-v19';
-{
-  render: (el) => {
-    getRoot(createReactRenderElement(el)).render(
-      <div>
-        <KolInputText _label="Input" />
-        <KolButton _label="Save" />
-      </div>,
-    );
-  },
-}
-```
+<TableRenderFunctions />
 
 ### Tabellen-Footer
 
@@ -291,14 +247,9 @@ Das Attribut `_selection` aktiviert die Zeilenauswahl (einfach oder mehrfach). D
 
 <TableStatefulPreview context="feature" visibleProperties={['_selection']} initialProps={{}} />
 
-**Konfigurierbare Optionen:**
-- `multiple`: Mehrfache Auswahl über Checkboxen (Standard) oder mit `false` Einfachauswahl über Radiobuttons
-- `label`: Funktion zur Generierung von Labels für jede Zeile
-- `selectedKeys`: Aktuell ausgewählte Zeilenidentifizierer
-- `disabledKeys`: Deaktivierte Zeilenidentifizierer
-- `keyPropertyName`: Property-Name zur Identifikation von Zeilen (Standard: `id`)
+<TableSelection />
 
-Das von `label` erzeugte Label wird Screenreadern als Name des Auswahlfelds angesagt und erscheint als Tooltip. Bei Mehrfachauswahl enthält die Kopfzeile eine Checkbox, deren Label den Zustand beschreibt („Alle auswählen“, „Alle abwählen“ bzw. „Alle auswählen bei teilweiser Auswahl“); Zeilen aus `disabledKeys` werden dabei nicht verändert. Die Auswahl bleibt beim Sortieren und beim Blättern zwischen den Seiten erhalten.
+Die Auswahl bleibt beim Sortieren und beim Blättern zwischen den Seiten erhalten.
 
 ### Einstellungsmenü
 
@@ -306,7 +257,9 @@ Mit `_hasSettingsMenu` wird ein Menü aktiviert, über das Nutzende Tabelleneins
 
 <TableStatefulPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{ _hasSettingsMenu: true }} />
 
-Im Menü lassen sich Spalten ein- und ausblenden, in der Breite (in Pixeln) ändern und in der Reihenfolge verschieben. Mindestens eine Spalte muss sichtbar bleiben, sonst zeigt das Menü eine Fehlermeldung. Pro Kopfzelle lässt sich das einschränken: `hidable: false` verhindert das Ausblenden, `resizable: false` das Ändern der Breite und `sortable: false` das Verschieben. Werden über `_headers` Spalten mit anderen Schlüsseln (`key`) gesetzt, verwirft die Tabelle die Anpassungen.
+<TableSettingsMenu />
+
+Werden über `_headers` Spalten mit anderen Schlüsseln (`key`) gesetzt, verwirft die Tabelle die Anpassungen.
 
 ### Fixierte Spalten
 
@@ -324,11 +277,9 @@ Mit `_loading` zeigt die Tabelle einen Ladeindikator. Screenreadern wird angesag
 
 ### Beschriftung über externe Elemente (aria-labelledby)
 
-Mittels `_ariaLabelledby` kann die Tabelle barrierefrei über ein externes Element (z.&nbsp;B. einer vorangestellten Überschrift) beschriftet werden. Das Attribut `_label` sollte dennoch gesetzt werden, da es als Fallback dient, falls die externe Referenz nicht aufgelöst werden kann.
+<TableAriaLabelledby />
 
 <TableStatefulPreview context="feature" visibleProperties={['_ariaLabelledby']} initialProps={{ _ariaLabelledby: 'table-stateful-heading' }} />
-
-Die Beschriftung über das externe Element werten Desktop-Screenreader (NVDA, JAWS mit Chrome oder Firefox) aus, VoiceOver und TalkBack dagegen nicht. Ist das externe Element gefunden, entfällt die interne Beschriftung der Tabelle.
 
 ## Playground
 

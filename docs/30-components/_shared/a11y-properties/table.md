@@ -1,0 +1,4 @@
+- Screenreader erkennen die Komponente als Datentabelle. Die Beschriftung aus `_label` steht sichtbar über der Tabelle und wird als Name der Tabelle angesagt; `_label` ist daher ein Pflichtattribut.
+- Spalten- und Zeilenüberschriften sind ihren Datenzellen zugeordnet. Screenreader lesen beim Navigieren durch die Zellen die passende Überschrift mit, auch bei Überschriften, die mehrere Spalten zusammenfassen (`colSpan`).
+- Ist die Tabelle breiter als der verfügbare Platz, kann sie per `Tab` fokussiert und anschließend mit den Pfeiltasten gescrollt werden. Der Fokusrahmen liegt dabei um die gesamte Tabelle.
+- Enthält `_data` keine Einträge, zeigt die Tabelle den Hinweis „Es sind keine Einträge vorhanden.“. Erscheint der Hinweis nachträglich, z.&nbsp;B. weil die Daten geleert wurden, wird er von Screenreadern angesagt.
