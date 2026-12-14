@@ -315,7 +315,7 @@ const Preview = <TProps,>({
 							? 'w-full h-full'
 							: `px-4 py-2 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
 					}`}
-					style={{ 'max-height': maxHeight, overflow: 'auto' }}
+					style={{ maxHeight: maxHeight, overflow: 'auto' }}
 				>
 					{children(enhancePropsWithEventHandlers(currentProps))}
 				</div>
