@@ -29,7 +29,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 				_behavior: <TabBehaviorProperty label="Behavior" />,
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
 				_selected: <KolInputNumber _label="Selected Tab" _min={0} />,
-				_variant: <VariantProperty _label="Variant" defaultValue="" variantOptions={variantTabsOptions} />,
+				_variant: <VariantProperty label="Variant" defaultValue="" variantOptions={variantTabsOptions} />,
 			}}
 			componentName="KolTabs"
 			layout={PreviewLayout.DEFAULT}
