@@ -2,8 +2,9 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX, KoliBriTableHeaderCell, KoliBriTableSelectionKeys } from '@public-ui/components';
 import type { KoliBriSortDirection, SortEventPayload } from '@public-ui/components/dist/types/schema';
-import { KolHeading, KolInputCheckbox, KolInputText, KolTableStateless, KolTextarea } from '@public-ui/react-v19';
+import { KolHeading, KolInputText, KolTableStateless, KolTextarea } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
+import { BooleanProperty } from '../properties';
 import TableSelectionProperty from '../properties/TableSelectionProperty';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
@@ -131,8 +132,8 @@ const TableStatelessPreview: React.FC<PreviewDefaults<JSX.KolTableStateless>> = 
 				_label: <KolInputText _label="Label" />,
 				_selection: <TableSelectionProperty label="Selection" />,
 				_dataFoot: <KolTextarea _label="dataFoot"></KolTextarea>,
-				_hasSettingsMenu: <KolInputCheckbox _label="HasSettingsMenu"></KolInputCheckbox>,
-				_loading: <KolInputCheckbox _label="Loading" />,
+				_hasSettingsMenu: <BooleanProperty label="HasSettingsMenu" />,
+				_loading: <BooleanProperty label="Loading" />,
 				_ariaLabelledby: <KolInputText _label="AriaLabelledby" />,
 			}}
 			componentName="KolTableStateless"
