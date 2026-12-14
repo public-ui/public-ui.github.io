@@ -1,5 +1,5 @@
 ---
-title: TableStateful
+title: Table (Stateful)
 description: Beschreibung, Spezifikation und Beispiele für die TableStateful-Komponente.
 ---
 
@@ -13,7 +13,7 @@ import TableSelection from './_shared/features/table-selection.md';
 import TableSettingsMenu from './_shared/features/table-settings-menu.md';
 import TableAriaLabelledby from './_shared/features/table-aria-labelledby.md';
 
-# TableStateful
+# Table (Stateful)
 
 **Synonyme:** Data Table, Datentabelle, Datenrepräsentation, Details-Liste
 
@@ -61,25 +61,25 @@ Die Tastaturbedienung der Seitennummerierung ist bei der [Pagination-Komponente]
 
 ## FAQ
 
-**Wann verwende ich TableStateful und wann TableStateless?**  
+**Wann verwende ich TableStateful und wann TableStateless?**
 Verwenden Sie TableStateful für größere Datenmengen, die vollständig im Browser vorliegen. Für sehr große Datenmengen (> 1000 Zeilen) erwägen Sie die Verwendung von [TableStateless](/docs/components/table-stateless) mit Backend-Pagination: Dort befüllen Sie die Tabelle seitenweise und implementieren Sortierung und Pagination selbst.
 
-**Wie gestalte ich Spalten und Überschriften?**  
+**Wie gestalte ich Spalten und Überschriften?**
 Begrenzen Sie die Anzahl der Spalten auf das Wesentliche – zu viele Spalten beeinträchtigen die Lesbarkeit. Verwenden Sie prägnante, verständliche Spaltenüberschriften. Bei kleinen Bildschirmen erwägen Sie alternative Darstellungsformen oder reduzieren Sie die sichtbaren Spalten.
 
-**Welche Spalten sollten sortierbar sein?**  
+**Welche Spalten sollten sortierbar sein?**
 Aktivieren Sie die Sortierung nur für Spalten, bei denen sie eine Bedeutung hat (z.&nbsp;B. nicht für Aktions-Spalten). Die Option `_allowMultiSort` ermöglicht die Sortierung nach mehreren Spalten gleichzeitig – sinnvoll bei komplexen Datensätzen. Siehe [Sortierung](#sortierung).
 
-**Wie wähle ich die Seitengröße?**  
+**Wie wähle ich die Seitengröße?**
 Wählen Sie `_pageSize` und `_pageSizeOptions` in `_pagination` basierend auf dem Nutzungskontext. Ohne Angabe zeigt die Tabelle 10 Zeilen pro Seite und bietet die Seitengrößen 10, 20, 50 und 100 an. Siehe [Pagination](#pagination).
 
-**Kann ich komplexe Inhalte in Zellen rendern?**  
+**Kann ich komplexe Inhalte in Zellen rendern?**
 Ja, über Render-Funktionen in den Header-Definitionen können Sie beliebige Inhalte darstellen – Strings, DOM-Manipulationen oder sogar React-Komponenten. Siehe [Daten und Zellendarstellung](#daten-und-zellendarstellung).
 
-**Unterstützt die Komponente Zeilenauswahl?**  
+**Unterstützt die Komponente Zeilenauswahl?**
 Ja, das Attribut `_selection` ermöglicht die Auswahl von Zeilen (einfach oder mehrfach). Die Auswahl wird über das `selectionChange` Event übermittelt. Siehe [Zeilenauswahl](#zeilenauswahl).
 
-**Wie lese ich die Auswahl aus oder setze die Sortierung zurück?**  
+**Wie lese ich die Auswahl aus oder setze die Sortierung zurück?**
 Die Methode `getSelection()` liefert die aktuell ausgewählten Zeilen. Die Methode `resetSort()` stellt die Sortierung wieder her, die in `_headers` über `sortDirection` festgelegt ist.
 
 ## Funktionalitäten
