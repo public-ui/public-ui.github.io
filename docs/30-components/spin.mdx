@@ -32,6 +32,7 @@ Standard-Ladeindikator mit der Standardvariante:
 - Die Komponente selbst ist nicht interaktiv und nicht per Tastatur fokussierbar. Die Animationen `dot` und `cycle` werden von Screenreadern nicht ausgegeben – sie erfahren den Ladezustand über die Statusmeldungen. Bei `_variant="none"` gilt das für den Inhalt des `expert`-Slots nicht: Er wird so ausgegeben und bedient, wie die Anwendung ihn gestaltet.
 - Der Text der Meldungen stammt aus `_label` (z.&nbsp;B. „Inhalte werden geladen“). Ohne `_label` verwendet KoliBri in der deutschen Sprachfassung die Standardtexte „Aktion wird ausgeführt...“ und „Aktion abgeschlossen“. Ist `_label` gesetzt, wird dieser Text in beiden Zuständen verwendet.
 - Die Abschlussmeldung entsteht nur, solange die Komponente im DOM bleibt. Blenden Sie den Ladeindikator daher über `_show` aus, statt die Komponente zu entfernen.
+- Die eingebauten Animationen berücksichtigen automatisch die Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`): Ist sie aktiviert, laufen `dot` und `cycle` langsamer. Die einbindende Anwendung muss dafür nichts konfigurieren.
 
 ### Konkrete Designentscheidungen
 
