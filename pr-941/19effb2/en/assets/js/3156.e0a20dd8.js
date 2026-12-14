@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[3156],{13156:(e,u,_)=>{_.r(u),_.d(u,{default:()=>s});_(92990);var c=_(89357),l=_(94686);const s=()=>(0,l.jsx)(c.eH,{_required:!0,_touched:!0,_value:123,_hideLabel:!0,_label:"Number input"})}}]);

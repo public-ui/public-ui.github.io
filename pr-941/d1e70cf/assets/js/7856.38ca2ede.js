@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[7856],{37856:(s,c,_)=>{_.r(c),_.d(c,{default:()=>e});_(92990);var u=_(89357),a=_(94686);const e=()=>(0,a.jsx)(u.Ko,{_src:"https://www.w3schools.com/howto/img_avatar.png",_label:"Elke Mustermann"})}}]);

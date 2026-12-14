@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[3534],{53534:(e,l,u)=>{u.r(l),u.d(l,{default:()=>a});u(92990);var c=u(89357),s=u(94686);const _=["D\xe4nemark","Deutschland","Dominica"],a=()=>(0,s.jsx)(c.Wj,{_touched:!0,_label:"Label",_placeholder:"Placeholder",_required:!0,_suggestions:_,_value:"Deutschland"})}}]);
