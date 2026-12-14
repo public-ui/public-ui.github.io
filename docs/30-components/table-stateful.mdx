@@ -43,7 +43,7 @@ Darstellung einer einfachen Datentabelle mit automatischen Funktionalitäten:
 | Entscheidung | Begründung |
 | ------------ | ---------- |
 | Scrollbare Tabellen sind per Tastatur fokussierbar | Scrollbare Bereiche müssen per Tastatur erreichbar sein, damit sie ohne Maus gescrollt werden können. Firefox macht scrollbare Bereiche automatisch fokussierbar; KoliBri setzt dieses Verhalten browserübergreifend um. Fokussiert wird die Beschriftung der Tabelle, damit es nur einen zusätzlichen Tab-Stopp gibt. |
-| Keine Sortierung, wenn horizontale und vertikale Kopfzeilen gleichzeitig definiert sind | Beim Sortieren würden nur die Datenzeilen umsortiert, die vertikalen Kopfzellen blieben stehen und passten nicht mehr zu ihren Zeilen ([public-ui/kolibri#2372](https://github.com/public-ui/kolibri/issues/2372)). Im Entwicklungsmodus weist KoliBri in der Konsole darauf hin. |
+| Keine Sortierung, wenn horizontale und vertikale Kopfzeilen gleichzeitig definiert sind | Beim Sortieren bleiben vertikale Kopfzellen fixiert, während sich die Datenzeilen verschieben – die Zuordnung geht dadurch verloren. KoliBri warnt davor im Entwicklungsmodus über die Konsole. |
 
 ### Links und Referenzen
 
