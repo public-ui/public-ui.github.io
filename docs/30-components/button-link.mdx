@@ -29,18 +29,17 @@ Ein Button, der wie ein Link aussieht – dargestellt ohne optional gesetzte Fel
 ## Barrierefreiheit
 
 - Die Komponente behält die **semantische Rolle des Buttons**: Screenreader kündigen sie unabhängig vom Link-Erscheinungsbild als Schaltfläche an; in der Linkliste eines Screenreaders erscheint sie nicht.
-- Die sichtbare Beschriftung (`_label`) ist zugleich der zugängliche Name. Screenreader geben damit denselben Text aus, den sehende Nutzende lesen; dekorative Icons und der Hinweis auf ein Tastenkürzel werden dabei nicht mitgelesen.
+- Die sichtbare Beschriftung (`_label`) ist zugleich der zugängliche Name. Screenreader geben damit denselben Text aus, den sehende Nutzende lesen; dekorative Icons und der sichtbare Hinweis auf ein Tastenkürzel gehören nicht zum Namen. Wie Tastenkürzel ausgegeben werden, steht unter [Tastenkürzel](#tastenkürzel).
 - Standardmäßig hat der ButtonLink wie ein Link im Fließtext keine Mindestgröße. Mit `_inline={false}` ist er mindestens 44 × 44 Pixel groß und erfüllt damit die Zielgröße nach WCAG 2.5.5 (siehe [Darstellung im Fließtext oder eigenständig](#darstellung-im-fließtext-oder-eigenständig)).
-- Bei Fokus und Mauszeiger wird die Unterstreichung der Beschriftung verstärkt; das Default Theme zeigt bei Fokus zusätzlich einen Rahmen um die Beschriftung. Im Kontrastmodus des Betriebssystems (z.&nbsp;B. „Kontrastdesigns“ unter Windows) werden Beschriftung und deaktivierter Zustand in den Systemfarben dargestellt und bleiben dadurch unterscheidbar.
+- Bei Fokus und Mauszeiger wird die Unterstreichung der Beschriftung verstärkt; das Default Theme zeigt bei Fokus zusätzlich einen Rahmen um die Beschriftung. Im Kontrastmodus des Betriebssystems (z.&nbsp;B. „Kontrastdesigns“ unter Windows) wird der ButtonLink wie ein Button mit Rahmen dargestellt und nicht wie ein Link. Der deaktivierte Zustand ist dort an einer eigenen Systemfarbe erkennbar.
 
 ### Konkrete Designentscheidungen
 
 | Entscheidung | Begründung |
 | --- | --- |
-| Verwendung des nativen HTML-Elements `button` | Der ButtonLink ist semantisch ein Button, der lediglich wie ein Link aussieht. Das native Element ist von sich aus per Tastatur bedienbar und wird von Screenreadern korrekt als Schaltfläche präsentiert; das Link-Design beeinflusst die semantische Rolle nicht. |
+| Verwendung des nativen HTML-Elements `button` | Der ButtonLink ist semantisch ein Button, der lediglich wie ein Link aussieht. Screenreader präsentieren das Element dadurch korrekt als Schaltfläche; das Link-Design beeinflusst die semantische Rolle nicht. |
 | Die Rolle des Buttons lässt sich nicht ändern | KoliBri bevorzugt die semantische Rolle des HTML-Elements und lässt keine Anpassung zu. Die Property `_role` ist deshalb veraltet und wird nicht mehr übernommen. |
-| Keine Varianten wie beim Button und kein `_customClass` | Ein Link wird im Gegensatz zu einem Button nicht in mehreren Varianten (`primary`, `secondary` usw.) angeboten. `_variant` nimmt beim ButtonLink deshalb nur eigene Klassennamen an. |
-| Standardmäßig ohne Mindestgröße (`_inline` ist `true`) | Im Fließtext darf der ButtonLink wie ein Link die Höhe und Breite des Textes haben und muss nicht 44 Pixel hoch oder breit sein. |
+| Keine Varianten wie beim Button und kein `_customClass` | Ein Link wird im Gegensatz zu einem Button nicht in mehreren Varianten (`primary`, `secondary` usw.) angeboten. `_variant` nimmt beim ButtonLink deshalb nur eigene Namen an (siehe [Weitere Eigenschaften](#weitere-eigenschaften)). |
 
 ### Links und Referenzen
 
@@ -104,15 +103,15 @@ Die sichtbare Beschriftung wird über `_label` gesetzt:
 
 ### Icons
 
-Icons können über `_icons` hinzugefügt werden. Als String übergeben Sie die Icon-Klasse (z.&nbsp;B. `kolicon-house`), das Icon wird links vom Text angezeigt:
+Icons können über `_icons` hinzugefügt werden. Übergeben Sie ein Objekt mit den Positionen `top`, `right`, `bottom` und `left`, jeweils mit Icon-Klasse oder als Objekt mit `icon`, optional `label` und `style`:
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'Startseite', _icons: 'kolicon-house' }}
+	initialProps={{ _label: 'Startseite', _icons: { left: 'kolicon-house' } }}
 	visibleProperties={['_label', '_icons']}
 />
 
-Icons können auch als Objekt mit den Positionen `top`, `right`, `bottom` und `left` angegeben werden, jeweils mit Icon-Klasse oder als Objekt mit `icon`, optional `label` und `style`.
+Für ein einzelnes Icon links vom Text genügt die Icon-Klasse als String, z.&nbsp;B. `_icons="kolicon-house"`.
 
 Ein Icon ohne `label` gilt als dekorativ und wird von Screenreadern nicht ausgegeben. Trägt ein Icon eine Information, die nicht bereits aus der Beschriftung hervorgeht, übergeben Sie es als Objekt mit `label`.
 
@@ -122,11 +121,13 @@ Mit `_hideLabel` wird nur das Icon angezeigt, die Beschriftung wird als Tooltip 
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'Startseite', _icons: { left: 'kolicon-house' }, _hideLabel: true }}
+	initialProps={{ _label: 'Startseite', _icons: { left: 'kolicon-house' }, _hideLabel: true, _inline: false }}
 	visibleProperties={['_hideLabel', '_icons', '_tooltipAlign']}
 />
 
 **Hinweis:** Das Attribut `_label` muss auch gesetzt werden, wenn nur ein Icon angezeigt wird – es wird für Screenreader und den Tooltip verwendet.
+
+Ohne sichtbare Beschriftung ist der ButtonLink standardmäßig nur so groß wie das Icon. Setzen Sie deshalb wie im Beispiel `_inline={false}`, damit die Klickfläche mindestens 44 × 44 Pixel groß ist (siehe [Darstellung im Fließtext oder eigenständig](#darstellung-im-fließtext-oder-eigenständig)).
 
 Der Tooltip erscheint nach kurzer Verzögerung, sobald der ButtonLink mit der Maus berührt oder per Tastatur fokussiert wird. Er bleibt sichtbar, solange sich der Mauszeiger über dem ButtonLink oder dem Tooltip befindet, und lässt sich mit `Escape` schließen. Nach einem Klick wird er ausgeblendet, bis der ButtonLink verlassen und erneut angesteuert wird. Mit `_tooltipAlign` legen Sie die bevorzugte Position fest (`top` (Standard), `right`, `bottom`, `left`); reicht der Platz nicht aus, weicht der Tooltip auf eine andere Seite aus.
 
@@ -142,20 +143,20 @@ Mit `_inline` (Standard: `true`) passt sich der ButtonLink wie ein Link der Höh
 
 ### Button-Typ
 
-Der HTML-Button-Type wird über `_type` gesteuert:
+Der HTML-Button-Type wird über `_type` gesteuert. `submit` und `reset` wirken nur innerhalb eines Formulars; im folgenden Beispiel hat ein Klick deshalb keine Wirkung:
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'Formular zurücksetzen', _type: 'reset' }}
+	initialProps={{ _label: 'Formular absenden', _type: 'submit' }}
 	visibleProperties={['_type']}
 />
 
 **Verfügbare Typen:**
 - `button` – Standard-Button (Standard)
 - `submit` – Formular absenden
-- `reset` – Zurücksetzen des Formulars auslösen
+- `reset` – `reset`-Event am Formular auslösen
 
-Da das native `button`-Element im Shadow DOM der Komponente liegt, ergänzt KoliBri die Formularanbindung: Bei `submit` und `reset` sucht der ButtonLink das umgebende `form`- bzw. `kol-form`-Element – auch über Shadow-DOM-Grenzen hinweg – und löst dort das Absenden bzw. das `reset`-Event aus.
+Da das native `button`-Element im Shadow DOM der Komponente liegt, ergänzt KoliBri die Formularanbindung: Bei `submit` und `reset` sucht der ButtonLink das umgebende `form`- bzw. `kol-form`-Element – auch über Shadow-DOM-Grenzen hinweg – und löst dort das Absenden bzw. das `reset`-Event aus. Die Werte der Felder setzt KoliBri bei `reset` nicht zurück; das übernimmt die Anwendung, indem sie auf das `reset`-Event reagiert.
 
 ### Deaktivierter Zustand
 
@@ -169,7 +170,7 @@ Mit `_disabled` wird der ButtonLink deaktiviert. Deaktivierte ButtonLinks könne
 
 ### Tastenkürzel
 
-Mit `_accessKey` und `_shortKey` weisen Sie auf ein Tastenkürzel hin. Beide werden als Hinweis hinter der Beschriftung angezeigt; der passende Buchstabe in der Beschriftung wird zusätzlich unterstrichen. Es kann jeweils nur eine der beiden Properties gesetzt werden.
+Mit `_accessKey` und `_shortKey` weisen Sie auf ein Tastenkürzel hin. Beide werden als Hinweis hinter der Beschriftung angezeigt. Der passende Buchstabe ist anders als beim [Button](./button.mdx) nicht hervorgehoben, weil die gesamte Beschriftung unterstrichen ist. Es kann jeweils nur eine der beiden Properties gesetzt werden.
 
 - `_accessKey`: Definiert die Tastenkombination zum Auslösen oder Fokussieren des ButtonLinks. Sie wird auf das native `accesskey`-Attribut übertragen; welche Zusatztasten dafür gedrückt werden müssen, hängt von Browser und Betriebssystem ab.
 - `_shortKey`: Definiert einen visuellen Shortcut-Hinweis und liest ihn in Screenreadern vor. Die Tastenkombination selbst muss von der Anwendung umgesetzt werden.
@@ -188,11 +189,11 @@ Darüber hinaus unterstützt der ButtonLink folgende Attribute:
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
 | `_name`            | Technischer Name des ButtonLinks; wird nicht mit den Formulardaten übertragen                                                     |
 | `_value`           | Wert, der beim Klick an das `click`-Event und den Callback `onClick` übergeben wird                                               |
-| `_variant`         | Eigene Klassennamen für die Gestaltung durch ein Theme; vordefinierte Varianten wie beim Button gibt es nicht                     |
+| `_variant`         | Eigener Name für die Gestaltung durch ein Theme; aus `_variant="kompakt"` wird die CSS-Klasse `kol-button--kompakt`. Die Varianten des Buttons gibt es nicht, das Default Theme bietet `small` mit kleinerer Schrift an |
 | `_ariaControls`    | Definiert, welche Elemente durch diesen ButtonLink gesteuert werden (`aria-controls`)                                             |
 | `_ariaDescription` | Ergänzende Beschreibung, die Screenreader zusätzlich zur Beschriftung ausgeben; sie wird nicht sichtbar dargestellt               |
 | `_ariaExpanded`    | Gibt an, ob der ButtonLink ein erweitertes Element steuert (`aria-expanded`)                                                      |
-| `_ariaSelected`    | Gibt an, ob das interaktive Element ausgewählt ist (`aria-selected`)                                                              |
+| `_ariaSelected`    | Gibt an, ob das interaktive Element ausgewählt ist (`aria-selected`); WAI-ARIA sieht das Attribut nur für Rollen wie `tab` oder `option` vor, nicht für Schaltflächen |
 
 <ButtonLinkPreview
 	context="feature"
@@ -206,7 +207,7 @@ Darüber hinaus unterstützt der ButtonLink folgende Attribute:
 
 ## Playground
 
-<ButtonLinkPreview context="playground" />
+<ButtonLinkPreview context="playground" initialProps={{ _label: 'ButtonLink', _inline: true }} />
 
 ## API
 
