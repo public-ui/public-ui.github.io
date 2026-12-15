@@ -4,6 +4,7 @@ import React from 'react';
 export const variantButtonOptions = ['normal', 'primary', 'secondary', 'tertiary', 'danger', 'ghost'];
 export const variantLinkOptions = ['normal', 'small'];
 export const variantDialogOptions = ['card', 'blank'];
+export const variantTabsOptions = ['sticky'];
 
 const VariantProperty = (props: {
 	label: string;
