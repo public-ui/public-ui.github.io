@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[8240],{28240:(s,_,c)=>{c.r(_),c.d(_,{default:()=>a});c(92990);var e=c(89357),u=c(94686);const a=()=>(0,u.jsx)(e.I0,{_src:"/assets/samples/modal.png",_alt:"",_sizes:"20vw"})}}]);
