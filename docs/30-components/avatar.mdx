@@ -8,9 +8,16 @@ import AvatarPreview from '@site/src/components/previews/components/Avatar';
 
 # Avatar
 
-**Synonyme:** Persona, Profilbild, Benutzerabbild
+**Synonyme:** Persona, Profilbild, Benutzerabbild, Initialen, Profile Picture, User Avatar
 
-**Beschreibung:** Die **Avatar**-Komponente zeigt entweder ein kleines Bild eines Benutzers oder dessen Initialen an, falls kein Bild vorhanden ist. Sie wird typischerweise in Benutzerprofilen, Kommentarbereichen oder Nutzerauflistungen verwendet, um eine schnelle visuelle Identifikation zu ermöglichen.
+**Beschreibung:** Die **Avatar**-Komponente zeigt entweder ein kleines Bild einer Person oder deren Initialen an, falls kein Bild vorhanden ist. Sie ermöglicht eine schnelle visuelle Identifikation von Personen. Ein natives HTML-Element dafür gibt es nicht: Assistive Technologien erhalten den Avatar als ein einzelnes Bild, das über `_label` benannt ist.
+
+**Anwendungsfälle:**
+- Benutzerprofile und Kontoinformationen
+- Kommentarbereiche, Diskussionsforen und Aktivitätsfeeds mit Personenangaben
+- Personenlisten und Teambereiche
+- Chat-Anwendungen und Messaging-Systeme
+- Freigabeberechtigungen und Zusammenarbeitsfunktionen
 
 ## Beispiel
 
@@ -20,82 +27,85 @@ Darstellung der Komponente in der Standard-Ansicht. Code kann eingeblendet werde
 
 ## Barrierefreiheit
 
-- **Semantischer Name**: Die Komponente ist mit dem Attribut `_label` beschriftet, das den Namen des Benutzers enthält und von Screenreadern ausgelesen wird.
-- **Vertraute Initialen**: Wenn kein Bild vorhanden ist, werden automatisch die Initialen basierend auf dem `_label` generiert und als visuelles Element angezeigt.
-- **Initialen ausgeblendet**: Die automatisch generierten Initialen sind rein visuell und werden gegenüber assistiven Technologien bewusst ausgeblendet, da die semantische Information bereits über den `_label` verfügbar ist.
+- Screenreader geben den Avatar als ein Bild aus und lesen dabei „Avatar von“ gefolgt vom `_label` vor (z.&nbsp;B. „Avatar von Max Mustermann“).
+- Weder die Initialen noch das Bild werden zusätzlich vorgelesen – Screenreader-Nutzende hören ausschließlich den Namen aus `_label`, unabhängig davon, ob Initialen oder ein Bild angezeigt werden.
+- Der Avatar ist nicht interaktiv und wird nicht per Tastatur fokussiert.
+- Im Modus erzwungener Farben (z.&nbsp;B. Kontrastmodus unter Windows) bleibt der Umriss des Avatars sichtbar.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                                                                  | Begründung                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Die automatisch generierten Initialen werden gegenüber assistiven Technologien ausgeblendet                   | Die Initialen sind rein visuell; die semantische Information ist bereits über den `_label` verfügbar.                                                                                                          |
+| Die Vordergrundfarbe wird automatisch auf einen Kontrast von 7:1 zur Hintergrundfarbe angepasst – auch bei einem selbst angegebenen Farbpaar | Die Initialen sollen bei jeder Farbwahl lesbar bleiben. 7:1 entspricht dem erhöhten Kontrast für normalen Text nach WCAG 1.4.6 (Stufe AAA).                                                                     |
+| Die Größe wird mit gewöhnlichem CSS (`width`/`height`) am `kol-avatar`-Element gesetzt, nicht über eine eigene Property | Der Avatar füllt sein Host-Element wie jedes andere Block-Element aus. Die Standardgröße ist ein interner Ausgangswert und keine öffentliche Schnittstelle.                                                       |
 
 ### Links und Referenzen
 
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 - Non-Text Content"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html" _target="_blank" _label="WCAG 2.1 - Contrast (Enhanced)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.1 - Use of Color"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role" _target="_blank" _label="MDN - ARIA: img role"></kol-link>
 
-## Verwendung
+## FAQ
 
-### Best Practices / Empfehlungen
+**Was sollte ich als `_label` angeben?**  
+Verwenden Sie `_label` immer mit dem echten Namen der Person oder einer aussagekräftigen Beschreibung. Dies ist essentiell für Barrierefreiheit und Verständnis: Aus `_label` entstehen sowohl die vorgelesene Bezeichnung als auch die angezeigten Initialen. Den Zusatz „Avatar von“ ergänzt die Komponente selbst – schreiben Sie ihn nicht in `_label`.
 
-- **Label mit Klarnamen setzen**: Verwenden Sie das Attribut `_label` immer mit dem echten Namen des Benutzers oder einer aussagekräftigen Beschreibung. Dies ist essentiell für Barrierefreiheit und Benutzerverständnis.
-- **Konsistente Farben**: Nutzen Sie das Attribut `_color`, um verschiedene Benutzer farblich zu unterscheiden. Dies verbessert die visuelle Lesebarkeit und Erkennbarkeit.
-- **Fallback auf Initialen**: Wenn nicht immer Benutzerbilder verfügbar sind, verlassen Sie sich auf die automatische Initialendarstellung als Fallback.
-- **Größenkompatibilität**: Die Komponente ist für verschiedene Kontexte nutzbar – von kompakten Auflistungen bis zu größeren Profildarstellungen.
+**Muss ich für jede Person ein Bild bereitstellen?**  
+Nein. Wenn nicht immer Bilder verfügbar sind, können Sie sich auf die automatische Darstellung der [Initialen](#initialen) als Fallback verlassen.
 
-### Anwendungsfälle
+**Wie unterscheide ich Personen farblich?**  
+Nutzen Sie `_color`, um verschiedene Personen farblich zu unterscheiden (siehe [Farbe](#farbe)). Das verbessert die visuelle Lesbarkeit und Erkennbarkeit. Die Farbe darf jedoch nicht das einzige Unterscheidungsmerkmal sein (WCAG 1.4.1) – der Name aus `_label` bleibt die eigentliche Information.
 
-- Benutzerprofile und Kontoinformationen
-- Kommentarbereiche und Diskussionsforen
-- Benutzerlisten und Teambereiche
-- Chat-Anwendungen und Messaging-Systeme
-- Freigabeberechtigungen und Zusammenarbeitsfunktionen
-- Aktivitätsfeeds mit Benutzerangaben
+**Wie ändere ich die Größe des Avatars?**  
+Die Komponente ist für verschiedene Kontexte nutzbar – von kompakten Auflistungen bis zu größeren Profildarstellungen. Standardmäßig ist der Avatar `6.25rem` (100&nbsp;px bei einer Basisschriftgröße von 16&nbsp;px) breit und hoch. Setzen Sie per CSS `width` und/oder `height` am `kol-avatar`-Element; die Schriftgröße der Initialen passt sich automatisch an. Um den Avatar kleiner als die Standardgröße darzustellen, setzen Sie `width` – `height` allein reicht dafür nicht. Bei unterschiedlichen Werten für `width` und `height` bleibt der Avatar quadratisch und verwendet den größeren der beiden Werte.
+
+## Funktionalitäten
+
+### Initialen
+
+Ohne Bild zeigt die Komponente automatisch die Initialen aus `_label` an: den ersten Buchstaben des ersten und des letzten Wortes in Großbuchstaben. Besteht `_label` nur aus einem Wort, wird ein Buchstabe angezeigt.
+
+<AvatarPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Anna Schmidt' }} />
+
+### Bild
+
+Über `_src` wird statt der Initialen ein Bild angezeigt. Vorgelesen wird weiterhin nur der Name aus `_label`; das Bild selbst benötigt keinen eigenen Alternativtext.
+
+<AvatarPreview
+	context="feature"
+	visibleProperties={['_src']}
+	initialProps={{
+		_label: 'Max Mustermann',
+		_src: 'https://gravatar.com/avatar/12345?d=mp&s=256',
+	}}
+/>
+
+### Farbe
+
+Über `_color` wird die Hintergrundfarbe als Hex-Wert gesetzt. Die Vordergrundfarbe der Initialen berechnet die Komponente daraus automatisch so, dass ein Kontrast von 7:1 erreicht wird. Ist das bei mittelhellen Hintergrundfarben nicht möglich, wird die Vordergrundfarbe mit dem höchsten erreichbaren Kontrast verwendet – spätestens Schwarz oder Weiß.
+
+<AvatarPreview context="feature" visibleProperties={['_color']} initialProps={{ _label: 'Peter Meyer', _color: '#FF6B6B' }} />
+
+### Hintergrund- und Vordergrundfarbe
+
+Alternativ akzeptiert `_color` ein Objekt mit separater Hintergrund- und Vordergrundfarbe (`backgroundColor`, `foregroundColor`, jeweils als Hex-Wert). Erreicht die angegebene Vordergrundfarbe keinen Kontrast von 7:1, passt die Komponente sie wie bei einem einzelnen Farbwert an.
+
+<AvatarPreview
+	context="feature"
+	visibleProperties={['_color']}
+	initialProps={{
+		_label: 'Julia Wolf',
+		_color: { backgroundColor: '#003366', foregroundColor: '#FFFFFF' },
+	}}
+/>
 
 ## Playground
 
 Testen Sie die verschiedenen Eigenschaften der Avatar-Komponente:
 
 <AvatarPreview context="playground" initialProps={{ _label: 'Max Mustermann', _color: '#5A5FEE' }} />
-
-## Funktionalitäten
-
-### Eigenständiger Avatar mit Initialen
-
-Darstellung der Komponente ohne Bild – es werden automatisch die Initialen aus dem Namen generiert:
-
-<AvatarPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Anna Schmidt' }} />
-
-### Avatar mit Bild
-
-Darstellung eines Avatar-Bildes über das Attribut `_src`:
-
-<AvatarPreview
-	context="feature"
-	visibleProperties={['_src']}
-	initialProps={{ 
-		_label: 'Bei dem gleich gezeigten Bild handelt es sich um einen Standard-Avatar aus Font Awesome', 
-		_src: 'https://gravatar.com/avatar/12345?d=mp&s=256' 
-	}}
-/>
-
-### Farbige Initialen
-
-Verwendung des Attributs `_color` zur farblichen Unterscheidung von Benutzern. Das Attribut akzeptiert sowohl einen einfachen Farbwert als auch ein Objekt mit separaten Hintergrund- und Vordergrundfarben:
-
-<AvatarPreview
-	context="feature"
-	visibleProperties={['_color']}
-	initialProps={{ _label: 'Peter Meyer', _color: '#FF6B6B' }}
-/>
-
-### Avatar mit separaten Farben
-
-Präzise Kontrolle über Hintergrund- und Vordergrundfarbe:
-
-<AvatarPreview
-	context="feature"
-	visibleProperties={['_color']}
-	initialProps={{ 
-		_label: 'Julia Wolf',
-		_color: { backgroundColor: '#4ECDC4', foregroundColor: '#FFFFFF' }
-	}}
-/>
 
 ## API
 
