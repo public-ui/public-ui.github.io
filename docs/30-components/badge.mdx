@@ -67,7 +67,7 @@ Ein Badge selbst ist nicht bedienbar. Die folgenden Tasten betreffen nur den [Sm
 Verwenden Sie Badges, um wichtige Informationen in unmittelbarer Nähe des jeweiligen Elements anzuzeigen, etwa um auf geänderte Werte oder einen geänderten Status aufmerksam zu machen. Badges können auch darauf hinweisen, dass etwas neu hinzugekommen oder aktualisiert wurde, z.&nbsp;B. „Neu“, „Aktualisiert“ oder Ähnliches. Behalten Sie die Position des Badges konsistent bei, um ein einheitliches Erscheinungsbild zu gewährleisten.
 
 **Kann ein Badge für sich allein stehen?**  
-Nein. Badges sollten immer im Kontext einer aussagekräftigen Überschrift bzw. des Elements verwendet werden, auf das sie sich beziehen – nicht isoliert. Ein Badge wie „Neu“ ist für Screenreader-Nutzende nur verständlich, wenn klar ist, worauf es sich bezieht.
+Nein. Badges sollten immer im Kontext einer aussagekräftigen Überschrift bzw. des Elements verwendet werden, auf das sie sich beziehen – nicht isoliert.
 
 **Welche Farbwerte kann ich für `_color` angeben?**  
 `_color` akzeptiert ausschließlich hexadezimale Farbwerte (z.&nbsp;B. `#0c8703`, auch drei-, vier- oder achtstellig) – entweder als einzelne Hintergrundfarbe oder als Objekt mit `backgroundColor` und `foregroundColor`. Andere Farbangaben wie `rgb(…)` oder Farbnamen werden mit einer Warnung in der Konsole verworfen; das Badge behält dann seine bisherige Farbe. Die Textfarbe wird in jedem Fall automatisch angepasst (siehe [Farben](#farben)).
@@ -88,7 +88,7 @@ Die Hintergrundfarbe wird über das Attribut `_color` definiert (Standardwert `#
 
 ### Icons
 
-Mit `_icons` versehen Sie das Badge mit einem oder mehreren Icons. Wird nur eine Icon-Klasse als Text übergeben, erscheint das Icon links vom Label. Als Objekt sind die Positionen `left`, `right`, `top` und `bottom` möglich. Icons heben die Information visuell zusätzlich zum Text hervor.
+Mit `_icons` versehen Sie das Badge mit einem oder mehreren Icons. Wird nur eine Icon-Klasse als Text übergeben, erscheint das Icon links vom Label. Als Objekt sind die Positionen `left`, `right`, `top` und `bottom` möglich. Die Ausgabe eines Icons gewährleistet, dass auch visuelle Informationen zusätzlich zur Textinformation erfasst werden können.
 
 Wird ein Icon nur über seine Icon-Klasse angegeben, gilt es als dekorativ und wird vor assistiven Technologien verborgen. Trägt ein Icon eine Information, die nicht bereits aus dem Label hervorgeht, übergeben Sie es als Objekt mit `icon` und `label` – das Icon erhält dann eine zugängliche Beschriftung.
 
