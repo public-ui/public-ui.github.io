@@ -1,12 +1,13 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import {
-	AlignProperty,
 	BooleanProperty,
 	IconsProperty,
 	InfoPopoverProperty,
 	MsgProperty,
 	SmartButtonProperty,
+	SingleChoiceProperty,
+	alignOptions,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputNumber, KolInputPassword, KolInputText, KolSelect } from '@public-ui/react-v19';
@@ -56,7 +57,7 @@ const InputPasswordPreview = (props: PreviewDefaults<JSX.KolInputPassword>) => {
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 				_visibilityToggle: <BooleanProperty label="Visibility Toggle" />,
 				_touched: <BooleanProperty label="Touched" />,
 				_autoComplete: <KolInputText _label="Auto Complete" />,

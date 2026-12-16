@@ -1,6 +1,6 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { AlignProperty, BooleanProperty, TabBehaviorProperty } from '../properties';
+import { BooleanProperty, SingleChoiceProperty, alignOptions, tabBehaviorOptions } from '../properties';
 import TabsProperty from '../properties/TabsProperty';
 import type { JSX } from '@public-ui/components';
 import { KolImage, KolInputNumber, KolInputText, KolTabs } from '@public-ui/react-v19';
@@ -54,8 +54,10 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_tabs: <TabsProperty label="Tabs" />,
-				_align: <AlignProperty label="Alignment" defaultValue="top" />,
-				_behavior: <TabBehaviorProperty label="Behavior" />,
+				_align: <SingleChoiceProperty label="Alignment" defaultValue="top" options={alignOptions} />,
+				_behavior: (
+					<SingleChoiceProperty label="Behavior" defaultValue="select-automatic" options={tabBehaviorOptions} />
+				),
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
 				_selected: <KolInputNumber _label="Selected Tab" _min={0} />,
 			}}

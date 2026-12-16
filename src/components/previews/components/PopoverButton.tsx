@@ -1,13 +1,19 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { AlignProperty, BooleanProperty, VariantProperty, IconsProperty, MultiLineTextProperty } from '../properties';
+import {
+	BooleanProperty,
+	IconsProperty,
+	MultiLineTextProperty,
+	SingleChoiceProperty,
+	alignOptions,
+	variantButtonOptions,
+} from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolPopoverButton } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
-import { variantButtonOptions } from '../properties/VariantProperty';
 
 interface PopoverButtonPreviewProps extends JSX.KolPopoverButton {
 	_slot?: string;
@@ -27,9 +33,9 @@ const PopoverButtonPreview: React.FC<PreviewDefaults<PopoverButtonPreviewProps>>
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_popoverAlign: <AlignProperty label="Popover Align" defaultValue="bottom" />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
-				_variant: <VariantProperty label="Variant" defaultValue="normal" variantOptions={variantButtonOptions} />,
+				_popoverAlign: <SingleChoiceProperty label="Popover Align" defaultValue="bottom" options={alignOptions} />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
+				_variant: <SingleChoiceProperty label="Variant" defaultValue="normal" options={variantButtonOptions} />,
 				_icons: <IconsProperty label="Icons" />,
 				_slot: <MultiLineTextProperty label="Content" />,
 				_disabled: <BooleanProperty label="Disabled" />,
