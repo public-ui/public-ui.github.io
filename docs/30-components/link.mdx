@@ -6,6 +6,7 @@ description: Beschreibung, Spezifikation und Beispiele für die Link-Komponente.
 import Readme from '@site/readmes/link/readme.md';
 import LinkPreview from '@site/src/components/previews/components/Link';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 import EventsIntro from './_shared/api/events-intro.md';
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
@@ -117,7 +118,7 @@ Mit `_target` legen Sie fest, wo das Linkziel geöffnet wird (z.&nbsp;B. `_blank
 
 ### Varianten
 
-Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/link/link-variant?theme=desy-v11" _target="_blank" _label="die anderen Themes und ihre jeweiligen Varianten"></kol-link> zu sehen. Im Folgenden zeigen wir nur das Default Theme; dort unterscheiden sich die Varianten `normal` und `small` des Links nicht in der Darstellung.
+Die Darstellung wird über `_variant` gesteuert. Die Themes steuern welche Varianten zur Verfügung stehen und welche der Standardwert ist. Hier sind <SampleAppLink route="link/link-variant?theme=desy-v11" _label="die anderen Themes und ihre jeweiligen Varianten" /> zu sehen. Im Folgenden zeigen wir nur das Default Theme; dort unterscheiden sich die Varianten `normal` und `small` des Links nicht in der Darstellung.
 
 <LinkPreview
 	context="feature"

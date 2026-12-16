@@ -34,7 +34,7 @@ const LinksProperty = (props: {
 
 	useEffect(() => {
 		props._on?.onInput?.(new Event('input'), currentLinks);
-	}, [links, linkCount, props._on]);
+	}, [links, linkCount]);
 
 	const handleCountChange = (_event: Event, value: unknown) => {
 		const count = Math.min(Math.max(Number(value) || 1, 1), links.length);

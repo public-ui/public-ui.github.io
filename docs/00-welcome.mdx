@@ -9,6 +9,7 @@ tags:
 
 
 import {KolAlert, KolKolibri, KolLink,} from '@public-ui/react-v19';
+import { InternalLink } from '@site/src/components/InternalLink';
 import {ITZLogo} from '@site/src/components/ITZLogo';
 import {KoliBri} from '@site/src/components/KoliBri';
 import {KoliBriAbbr} from '@site/src/components/KoliBriAbbr';
@@ -32,7 +33,7 @@ import {WelcomeQualityTable, WelcomeSupportTable} from '@site/src/components/doc
 </div>
 
 <KolAlert _type="info" _variant="card">
-	<KolLink _label="Erfahren Sie hier, wieso KoliBri so hilfreich ist." _href="/docs/concepts/styling/theming" />
+	<InternalLink _label="Erfahren Sie hier, wieso KoliBri so hilfreich ist." to="/docs/concepts/styling/theming" />
 </KolAlert>
 
 <br />

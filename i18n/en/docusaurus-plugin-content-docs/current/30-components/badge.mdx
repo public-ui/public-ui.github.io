@@ -6,6 +6,7 @@ description: Description, specification and examples for the Badge component.
 import Readme from '@site/readmes/badge/readme.md';
 import { ExampleLink } from '@site/src/components/ExampleLink';
 import BadgePreview from '@site/src/components/previews/components/Badge';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Badge
 
@@ -70,7 +71,7 @@ An icon (**`_icons`**) can be specified either as a string or as an object.
 Pass the icon class as a string (e.g.: `_icons="kolicon-house`); the icon is displayed to the left of the text.
 The object is of type `KoliBriAllIcon`, so it can have one or more of the keys `top`, `right`, `bottom` and `left`. These are then either a string (see above) or an object of type `KoliBriCustomIcon`, which consists of `icon` (string, see above) and `style` (optional, style object).
 
-<kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/icon/all-kolicons" _target="_blank" _label="Kolicons overview"></kol-link>
+<SampleAppLink route="icon/all-kolicons" _label="Kolicons overview" />
 
 ### Font style
 

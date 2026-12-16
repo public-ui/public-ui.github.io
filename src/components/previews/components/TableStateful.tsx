@@ -1,15 +1,9 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import {
-	KolHeading,
-	KolInputCheckbox,
-	KolInputText,
-	KolSelect,
-	KolTableStateful,
-	KolTextarea,
-} from '@public-ui/react-v19';
+import { KolHeading, KolInputText, KolSelect, KolTableStateful, KolTextarea } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
+import { BooleanProperty } from '../properties';
 import TableColumnsProperty from '../properties/TableColumnsProperty';
 import TableSelectionProperty from '../properties/TableSelectionProperty';
 import type { PreviewDefaults } from '../utils';
@@ -23,7 +17,7 @@ export type PlantRecord = {
 	origin: string;
 };
 
-const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+export const usePlantData = (): PlantRecord[] => {
 	const plantData = React.useMemo<PlantRecord[]>(
 		() => [
 			{
@@ -183,6 +177,11 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 		],
 		[]
 	);
+	return plantData;
+};
+
+const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (props) => {
+	const plantData = usePlantData();
 
 	const defaultProps = React.useMemo<JSX.KolTableStateful>(
 		() => ({
@@ -218,7 +217,7 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_headers: <TableColumnsProperty label={translate({ id: 'preview.component.table-stateful.columns.label' })} />,
-				_allowMultiSort: <KolInputCheckbox _label="Multisort" />,
+				_allowMultiSort: <BooleanProperty label="Multisort" />,
 				_selection: <TableSelectionProperty label="Selection" />,
 				_dataFoot: <KolTextarea _label="dataFoot"></KolTextarea>,
 				_paginationPosition: (
@@ -240,7 +239,8 @@ const TableStatefulPreview: React.FC<PreviewDefaults<JSX.KolTableStateful>> = (p
 						]}
 					></KolSelect>
 				),
-				_hasSettingsMenu: <KolInputCheckbox _label="HasSettingsMenu"></KolInputCheckbox>,
+				_hasSettingsMenu: <BooleanProperty label="HasSettingsMenu" />,
+				_loading: <BooleanProperty label="Loading" />,
 				_ariaLabelledby: <KolInputText _label="AriaLabelledby" />,
 			}}
 			componentName="KolTableStateful"

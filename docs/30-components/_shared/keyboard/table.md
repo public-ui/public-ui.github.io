@@ -1,0 +1,8 @@
+Die Tabelle besteht aus nativen Bedienelementen – Sortier-Schaltflächen, Auswahlfeldern, Aktionen und dem Einstellungsmenü. Deren Tastaturbedienung liefert der Browser, daher können sich einzelne Funktionen je nach Browser und Endgerät unterscheiden. KoliBri ergänzt die Pfeiltasten für den Wechsel zwischen den Auswahl-Checkboxen.
+
+| Taste                       | Funktion                                                                                                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Tab`                       | Springt zum nächsten fokussierbaren Element, z.&nbsp;B. zur nächsten Sortier-Schaltfläche, Checkbox oder Aktion. Eine scrollbare Tabelle erhält zusätzlich selbst den Fokus.   |
+| `Shift+Tab`                 | Springt zum vorherigen fokussierbaren Element.                                                                                                                                 |
+| `Enter`/`Space`             | Löst die fokussierte Schaltfläche aus, z.&nbsp;B. die Sortier-Schaltfläche einer Spalte. `Space` schaltet zusätzlich die fokussierte Checkbox um.                              |
+| `Pfeil-Tasten (oben/unten)` | Bei Mehrfachauswahl: Setzt den Fokus auf die vorherige bzw. nächste Auswahl-Checkbox (einschließlich „Alle auswählen“), ohne die Auswahl zu ändern. Nach der letzten Checkbox geht es mit der ersten weiter. Bei Einfachauswahl: Wählt die vorherige bzw. nächste Zeile aus. |

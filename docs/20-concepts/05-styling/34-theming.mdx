@@ -1,4 +1,5 @@
 import {KolAlert, KolDetails, KolLink,} from '@public-ui/react-v19';
+import { InternalLink } from '@site/src/components/InternalLink';
 import {KoliBri} from '@site/src/components/KoliBri';
 import {Mermaid} from '@site/src/components/Mermaid';
 import {IndentedText} from '@site/src/components/IndentedText';
@@ -27,10 +28,7 @@ import {IndentedText} from '@site/src/components/IndentedText';
 	</strong>
 </IndentedText>
 
-<img
-	src="/assets/abgrenzung.jpg"
-	alt="Darstellung, wie die Komponenten mittels verschiedener Styleguides zu kundenspezifischen Komponenten werden."
-/>
+![Darstellung, wie die Komponenten mittels verschiedener Styleguides zu kundenspezifischen Komponenten werden.](/assets/abgrenzung.jpg)
 
 <p>
 	Im ersten Release (v1.0) hatte <KoliBri/> noch direkt das Individualisieren des Standard-Designs mittels sogenannter{' '}
@@ -163,9 +161,9 @@ import {IndentedText} from '@site/src/components/IndentedText';
 		Eigene spezifische Komponenten, die nicht von KoliBri bereitgestellt werden und leider nicht zu den
 		KoliBri-Komponenten passen, können in eigenen Komponenten-Bibliotheken aufgebaut und unabhängig gepflegt werden.
 		Hierfür bieten wir die sogenannte <strong>KoliBri-Factory</strong> (Stack) an (siehe{' '}
-		<KolLink
+		<InternalLink
 			_label="Modularisierung"
-			_href="/docs/concepts/architecture#erweitert"
+			to="/docs/concepts/architecture#erweitert"
 			_target="_blank"
 		/>
 		).

@@ -4,8 +4,9 @@ import {
 	BooleanProperty,
 	MsgProperty,
 	RadioOptionsProperty,
-	OrientationProperty,
 	InfoPopoverProperty,
+	SingleChoiceProperty,
+	orientationOptions,
 } from '../properties';
 import type { JSX, SelectOption } from '@public-ui/components';
 import { KolInputRadio, KolInputText } from '@public-ui/react-v19';
@@ -32,7 +33,7 @@ const InputRadioPreview = (props: PreviewDefaults<JSX.KolInputRadio>) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_options: <RadioOptionsProperty label="Options" />,
-				_orientation: <OrientationProperty label="Orientation" defaultValue="vertical" />,
+				_orientation: <SingleChoiceProperty label="Orientation" defaultValue="vertical" options={orientationOptions} />,
 				_hint: <KolInputText _label="Hint" />,
 				_name: <KolInputText _label="Name" />,
 				_msg: <MsgProperty label="Message" />,

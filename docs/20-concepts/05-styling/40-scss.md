@@ -10,7 +10,7 @@ import { KolAlert, KolLink } from '@public-ui/react-v19';
 Dieser Artikel beschreibt, wie Scss zur Erstellung von KoliBri-Themes genutzt werden kann.
 
 <KolAlert _label="Designer oder Scss" _type="info" _variant="card">
-  KoliBri bietet zum Erstellen von Themes auch einen <KolLink _label="Designer" _href="/docs/concepts/styling/designer" /> an. Je nach persönlichen Präferenzen kann Scss oder der Designer verwendet werden.
+  KoliBri bietet zum Erstellen von Themes auch einen [Designer](/docs/concepts/styling/designer) an. Je nach persönlichen Präferenzen kann Scss oder der Designer verwendet werden.
 </KolAlert><br/>
 
 <KolAlert _label="CSS-Properties" _type="warning" _variant="card">
@@ -21,7 +21,7 @@ Scss ist eine Erweiterung von CSS, die es ermöglicht, Variablen, Funktionen, Mi
 
 ## Hintergrund
 
-Wir haben in den <KolLink _label="FAQ" _href="/docs/faq" /> beschrieben, warum wir CSS in JavaScript verwalten. Das bedeutet, dass das einfach Einbinden von CSS in der Rahmenseite nicht die KoliBri-Komponenten styled. Denn jede Komponente weiß über JavaScript selbst, welches CSS es verwenden soll. Das CSS muss also in JavaScript verpackt werden, so dass es bei der Ausführung der Web Component geladen werden kann.
+Wir haben in den [FAQ](/docs/faq) beschrieben, warum wir CSS in JavaScript verwalten. Das bedeutet, dass das einfach Einbinden von CSS in der Rahmenseite nicht die KoliBri-Komponenten styled. Denn jede Komponente weiß über JavaScript selbst, welches CSS es verwenden soll. Das CSS muss also in JavaScript verpackt werden, so dass es bei der Ausführung der Web Component geladen werden kann.
 
 ## Erstellung
 

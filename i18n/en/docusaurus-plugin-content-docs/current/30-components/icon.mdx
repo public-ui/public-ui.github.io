@@ -6,12 +6,13 @@ description: Description, specification and examples for the Icon component.
 import Readme from '@site/readmes/icon/readme.md';
 import IconPreview from '@site/src/components/previews/components/Icon';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Icon
 
 With the help of the **Icon** component, icons from integrated icon fonts can be displayed at any position. The output of the icon can be controlled using the **`_icons`** attribute and is made barrier-free using the **`_label`** attribute. By default the output is as an _`inline`_ element.
 
-Currently the icons are supported by <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/icon/all-kolicons" _target="_blank" _label="Kolicons"></kol-link> and <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link>.
+Currently the icons are supported by <SampleAppLink route="icon/all-kolicons" _label="Kolicons" /> and <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link>.
 
 <kol-alert _heading="Note" _type="info">It is important that the CSS file(s) of the icon font(s) are included in the host page (`index.html`).</kol-alert>
 
@@ -25,7 +26,7 @@ The **Icon** component is created via the HTML tag `kol-icon`.
 
 The property `_icons` expects a string with the class names of the icons to be shown (e.g.: `_icons="kolicon-house`).
 
-<kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/icon/all-kolicons" _target="_blank" _label="Kolicons overview"></kol-link>
+<SampleAppLink route="icon/all-kolicons" _label="Kolicons overview" />
 
 ## Accessibility
 
@@ -39,7 +40,7 @@ A context-relevant icon must be labeled using the `_label` property.
 
 ## Links and references
 
-- <kol-link _href="https://develop--kolibri-public-ui.netlify.app/#/icon/all-kolicons" _target="_blank" _label="Kolicons"></kol-link>
+- <SampleAppLink route="icon/all-kolicons" _label="Kolicons" />
 - <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link>
 - <kol-link _href="https://icofont.com" _target="_blank" _label="Icofont"></kol-link>
 
