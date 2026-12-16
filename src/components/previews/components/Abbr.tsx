@@ -1,10 +1,8 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolAbbr } from '@public-ui/react-v19';
-import { MultiLineTextProperty } from '../properties';
+import { KolInputText, KolAbbr } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
-import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
 
@@ -24,18 +22,19 @@ const AbbrPreview = (props: PreviewDefaults<AbbrPreviewProps>) => {
 		<Preview<AbbrPreviewProps>
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
-				_slot: <MultiLineTextProperty label="Abbreviation" />,
+				_label: <KolInputText _label="Label" />,
+				_slot: <KolInputText _label="Abbreviation" />,
 			}}
 			componentName="KolAbbr"
 			layout={PreviewLayout.CENTERED}
 			slotKey="_slot"
 		>
 			{(props) => {
+				// The slot accepts plain text only: slotted elements break the abbreviation.
 				const { _slot, ...abbrProps } = props;
-				const sanitizedHtml = sanitizeHtml(_slot ?? '');
 				return (
 					<KolAbbr {...abbrProps} className="">
-						<span dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+						{_slot ?? ''}
 					</KolAbbr>
 				);
 			}}
