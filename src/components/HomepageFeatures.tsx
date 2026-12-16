@@ -1,112 +1,139 @@
-import type { ReactElement, ReactNode } from 'react';
-import React from 'react';
-import { KolIcon, KolLink, KolLinkButton } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import { KolLink } from '@public-ui/react-v19';
+import type { ReactElement, ReactNode } from 'react';
 import Heading from '@theme/Heading';
+import React from 'react';
+import { InternalLink } from './InternalLink';
 
-type FeatureItem = {
-	icon: string;
+type Reason = {
+	kicker: string;
 	title: string;
-	description: ReactNode;
-	button: ReactNode;
+	text: string;
+	link: ReactNode;
 };
 
-function Feature({ title, icon, description, button }: FeatureItem) {
+function ReasonCard({ kicker, title, text, link }: Reason) {
 	return (
-		<div className="grid content-between justify-items-center gap-4 rounded-2xl border border-[#d7e3ec] bg-white p-8 text-center shadow-sm text-[#1f2937]">
-			<KolIcon className="text-7xl text-[#003a5c]" _label="" _icons={icon}></KolIcon>
-			<Heading as="h3" className="m-0 text-xl font-bold text-[#003a5c]">
+		<div className="grid content-start gap-3 rounded-2xl border border-solid border-[#d7e3ec] bg-white p-7 text-[#1f2937]">
+			<p className="m-0 text-xs font-bold uppercase tracking-[0.12em] text-[#42576e]">{kicker}</p>
+			<Heading as="h3" className="m-0 text-xl font-bold leading-snug text-[#003a5c]">
 				{title}
 			</Heading>
-			<div className="grid gap-2 justify-items-center">{description}</div>
-			<div className="grid sm:inline">{button}</div>
+			<p className="m-0">{text}</p>
+			<p className="m-0 font-semibold">{link}</p>
 		</div>
 	);
 }
 
+/*
+ * „Warum KoliBri?": die Kernaussagen des Imagefilms als lesbarer Text,
+ * jeweils mit einem Link auf die Seite, die die Aussage belegt.
+ */
 export default function HomepageFeatures(): ReactElement {
-	const themingHref = useBaseUrl('/docs/concepts/styling/theming');
-	const frameworksHref = useBaseUrl('/docs/get-started/frameworks');
-	const componentsHref = useBaseUrl('/docs/components');
-	const FeatureList: FeatureItem[] = [
+	const reasons: Reason[] = [
 		{
-			icon: 'fa-solid fa-palette',
-			title: 'Theming',
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.theme-template-short-description-part-1',
-							message: 'Vorgegebene Styleguides lassen sich mit KoliBri leicht umsetzen. Das',
-						})}{' '}
-						<KolLink
-							_href="https://github.com/public-ui/template-theme"
-							_label="Template Repository"
-							_target="template-theme"
-						/>{' '}
-						{translate({
-							id: 'custom.theme-template-short-description-part-2',
-							message:
-								'liefert die technische Grundlage und ein SCSS-basiertes Setup, um schnell ein eigenes Theme zu implementieren.',
-						})}
-					</p>
-				</>
-			),
-			button: <KolLinkButton className="w-72" _href={themingHref} _label="Styling & Design"></KolLinkButton>,
-		},
-		{
-			icon: 'fa-solid fa-code',
-			title: 'Developer',
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.developer-short-description',
-							message:
-								'Die robusten Web Components (Shadow-Root) lassen sich in allen webbasierten Projekten wiederverwenden. Neben der direkten Verwendung der Web Components bieten wir auch Framework-Adapter für Angular, React, Preact und Solid an.',
-						})}
-					</p>
-				</>
-			),
-			button: <KolLinkButton className="w-72" _href={frameworksHref} _label="Frameworks"></KolLinkButton>,
-		},
-		{
-			icon: 'fa-solid fa-layer-group',
-			title: translate({
-				id: 'custom.components',
-				message: 'Komponenten',
+			kicker: translate({ id: 'custom.home.reason-a11y-kicker', message: 'Barrierefreiheit' }),
+			title: translate({ id: 'custom.home.reason-a11y-title', message: 'Lässt sich nicht abschalten' }),
+			text: translate({
+				id: 'custom.home.reason-a11y-text',
+				message:
+					'Die Bezeichnung ist Pflicht, Fokus und Tastaturbedienung sind eingebaut. Die Regeln stecken im Element, nicht in jedem Projekt.',
 			}),
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.components-short-description',
-							message:
-								'Heute umfasst die Komponentenvielfalt mehr als 40 Komponenten mit einem hohen Funktionsumfang zur Umsetzung verschiedenster Fachanwendungen und Darstellung von webbasierten Inhalten.',
-						})}
-					</p>
-				</>
+			link: (
+				<InternalLink
+					to="/docs/test-results"
+					_label={translate({ id: 'custom.home.reason-a11y-link', message: 'Testergebnisse ansehen' })}
+				/>
 			),
-			button: (
-				<KolLinkButton
-					className="w-72"
-					_href={componentsHref}
-					_label={translate({
-						id: 'custom.components',
-						message: 'Components',
-					})}
-				></KolLinkButton>
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-standard-kicker', message: 'Zukunftssicher' }),
+			title: translate({ id: 'custom.home.reason-standard-title', message: 'Webstandard statt Framework-Zyklus' }),
+			text: translate({
+				id: 'custom.home.reason-standard-text',
+				message:
+					'Web Components laufen in jedem modernen Browser – direkt oder über Adapter für React, Angular, Vue, Solid und Preact. Wechselt die Technik, bleiben die Elemente.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/get-started/frameworks"
+					_label={translate({ id: 'custom.home.reason-standard-link', message: 'Frameworks und Pakete' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-theming-kicker', message: 'Design' }),
+			title: translate({ id: 'custom.home.reason-theming-title', message: 'Ihr Styleguide als Theme' }),
+			text: translate({
+				id: 'custom.home.reason-theming-text',
+				message:
+					'Das Aussehen kommt aus einem Theme. Vorgegebene Styleguides setzen Sie mit dem Theme-Template um – einmal für alle Anwendungen.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/concepts/styling/theming"
+					_label={translate({ id: 'custom.home.reason-theming-link', message: 'Theming' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-license-kicker', message: 'Lizenz' }),
+			title: translate({ id: 'custom.home.reason-license-title', message: 'Public Money, Public Code' }),
+			text: translate({
+				id: 'custom.home.reason-license-text',
+				message: 'Frei unter der EUPL 1.2, ohne Lizenzgebühr. Wer KoliBri weitergibt, gibt den Quellcode mit.',
+			}),
+			link: (
+				<KolLink
+					_href="https://github.com/public-ui/kolibri"
+					_target="kolibri-github"
+					_label={translate({ id: 'custom.home.reason-license-link', message: 'Quellcode auf GitHub' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-trust-kicker', message: 'Vertrauen' }),
+			title: translate({ id: 'custom.home.reason-trust-title', message: 'Offen heißt nachprüfbar' }),
+			text: translate({
+				id: 'custom.home.reason-trust-text',
+				message:
+					'Jede Codezeile ist öffentlich. KoliBri sendet keine Daten, und jedes Paket kommt mit Herkunftsnachweis aus einem öffentlichen Build.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/concepts/data-protection"
+					_label={translate({ id: 'custom.home.reason-trust-link', message: 'Datenschutzkonzept' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-quality-kicker', message: 'Qualität' }),
+			title: translate({ id: 'custom.home.reason-quality-title', message: 'Kein Pflaster auf Browserfehler' }),
+			text: translate({
+				id: 'custom.home.reason-quality-text',
+				message:
+					'Lücken in Browsern und Hilfstechnologien dokumentieren wir öffentlich und melden sie den Herstellern – damit sie an der Quelle behoben werden.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/known-issues"
+					_label={translate({ id: 'custom.home.reason-quality-link', message: 'Bekannte Probleme' })}
+				/>
 			),
 		},
 	];
 
 	return (
-		<section className="bg-white px-6 pb-16 pt-2 md:pb-24">
-			<div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
-				{FeatureList.map((props, idx) => (
-					<Feature key={idx} {...props} />
-				))}
+		<section className="bg-[#eef5fa] text-[#1f2937]">
+			<div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold text-[#003a5c] md:text-4xl">
+					{translate({ id: 'custom.home.reasons-heading', message: 'Warum KoliBri?' })}
+				</Heading>
+				<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+					{reasons.map((reason) => (
+						<ReasonCard key={reason.title} {...reason} />
+					))}
+				</div>
 			</div>
 		</section>
 	);
