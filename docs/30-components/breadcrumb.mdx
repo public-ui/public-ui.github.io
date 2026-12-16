@@ -5,63 +5,80 @@ description: Beschreibung, Spezifikation und Beispiele für die Breadcrumb-Kompo
 
 import Readme from '@site/readmes/breadcrumb/readme.md';
 import BreadcrumbPreview from '@site/src/components/previews/components/Breadcrumb';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Breadcrumb
 
-**Synonyme:** Navigations-Pfad, Brotkrümel-Navigations-Pfad
+**Synonyme:** Navigations-Pfad, Brotkrümel-Navigation, Pfadnavigation, Breadcrumb Navigation, Breadcrumb Trail
 
 **Beschreibung:** Die **Breadcrumb**-Komponente visualisiert den Navigations-Pfad zur aktuellen Position innerhalb einer hierarchischen Seitenstruktur. Sie ermöglicht es Nutzenden, ihre genaue Position zu sehen und schnell zu übergeordneten Seiten zurückzukehren.
+
+Die Komponente orientiert sich am **WAI-ARIA Breadcrumb Pattern**: Sie gibt ein natives `nav`-Element mit einer Liste aus. Alle Einträge außer dem letzten sind Links zu übergeordneten Seiten, der letzte Eintrag steht für die aktuelle Seite.
+
+**Anwendungsfälle:**
+- Darstellung von Kategorie-Hierarchien in News-Archiven oder Blogs (z.&nbsp;B. Blog → Kategorie → Artikel)
+- Navigation durch Produkt-Kategorien im E-Commerce (z.&nbsp;B. Startseite → Kategorie → Unterkategorie → Produkt)
+- Aufbau von Dokumentations-Strukturen (z.&nbsp;B. Dokumentation → Kapitel → Unterkapitel)
+- Orientierung innerhalb umfangreicher Inhaltsstrukturen von Informationsportalen
+- Anzeige des Fortschritts durch die Schritte mehrstufiger Formulare oder Workflows
 
 ## Beispiel
 
 Darstellung der Komponente mit den grundlegenden Eigenschaften und navigierbaren Links:
 
-<BreadcrumbPreview context="example" initialProps={{}} />
+<BreadcrumbPreview context="example" />
 
 ## Barrierefreiheit
 
-- Die **Breadcrumb**-Komponente ist ein wichtiges Element für die Suchmaschinenoptimierung und die Navigation auf Ihrer Webseite.
-- Das Attribut `_label` muss korrekt gesetzt werden und beschreibt den Zweck der Navigations-Komponente für Screenreader-Nutzende.
-- Das letzte Element in der Breadcrumb-Navigation stellt die aktuelle Seite dar und ist nicht mit einem Link versehen.
-- Alle vorherigen Elemente bieten navigierbare Links zu übergeordneten Seiten.
-- Das letzte Element kann dennoch mittels Tab-Taste erreicht werden, um es von Screenreadern vorlesbbar zu machen.
-- Bei der Verwendung von Icons mit `_hide-label` muss eine aussagekräftige `_label` auf der primären Komponente gesetzt sein, um Zugänglichkeit zu gewährleisten.
+- Die Breadcrumb ist für Screenreader als Navigationsbereich (Landmark) erkennbar und wird mit der über `_label` gesetzten Beschriftung angesagt. So lässt sie sich von weiteren Navigationen auf der Seite unterscheiden.
+- Alle Einträge außer dem letzten sind Links und per Tastatur erreichbar.
+- Der letzte Eintrag wird Screenreadern als aktuelle Seite angesagt. Er ist kein Link und daher nicht per Tastatur fokussierbar.
+- Die Trennzeichen zwischen den Einträgen sind rein dekorativ und werden von Screenreadern nicht vorgelesen.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Die Beschriftung `_label` ist Pflicht. Fehlt sie oder trägt eine weitere Navigation auf der Seite dieselbe Beschriftung, weist KoliBri im Entwicklungsmodus in der Konsole darauf hin. | Eine Seite kann mehrere Navigationen enthalten (z.&nbsp;B. Haupt- und Unternavigation, Breadcrumb, Pagination). Damit Nutzende assistiver Technologien sie unterscheiden können, muss jede Navigation eindeutig beschriftet sein. |
+| Bei mehr als sieben Einträgen gibt KoliBri im Entwicklungsmodus einen UI/UX-Hinweis in der Konsole aus. | Innerhalb von Navigationsstrukturen wird empfohlen, nicht mehr als sieben Menüpunkte zu verwenden ([Millersche Zahl](https://de.wikipedia.org/wiki/Millersche_Zahl)). |
 
 ### Links und Referenzen
 
 - <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#breadcrumb" _target="_blank" _label="WAI-ARIA Authoring Practices Guide - Breadcrumb"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/" _target="_blank" _label="ARIA Authoring Practices - Breadcrumb Pattern"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+<NativeKeyboardIntro />
 
-| Taste   | Funktion                                                     |
-| ------- | ------------------------------------------------------------ |
-| `Tab`   | Springt die einzelnen Link-Elemente der Breadcrumb-Navigation an. |
-| `Enter` | Öffnet den Link des aktuell fokussierten Elements.           |
+| Taste       | Funktion                                                                   |
+| ----------- | -------------------------------------------------------------------------- |
+| `Tab`       | Springt zum nächsten Link der Breadcrumb-Navigation.                       |
+| `Shift+Tab` | Springt zum vorherigen Link.                                               |
+| `Enter`     | Öffnet den Link des aktuell fokussierten Eintrags.                         |
 
-### Best Practices / Empfehlungen
+Der letzte Eintrag (aktuelle Seite) ist kein Link und wird beim Navigieren mit `Tab` übersprungen.
 
-- Positionieren Sie die **Breadcrumb**-Komponente weit oben auf der Seite, damit sie von Suchmaschinen und Nutzenden leicht erkannt wird.
-- Nutzen Sie die Breadcrumb-Navigation konsistent auf allen Inhaltsseiten Ihrer Webseite – dies verbessert die Orientierung.
-- Vermeiden Sie die Breadcrumb-Navigation auf Ihrer Startseite, da dort keine hierarchische Position vorhanden ist.
-- Verwenden Sie aussagekräftige Beschriftungen (`_label`) für jedes Element, die die Position in der Struktur deutlich machen.
-- Nutzen Sie optional Icons (z.&nbsp;B. ein Haus-Icon für „Startseite"), um die Navigation intuitiver zu gestalten. Kombinieren Sie Icons immer mit Text-Labels außer für sehr gebräuchliche Symbole.
-- Stellen Sie sicher, dass beim Einsatz von `_hide-label: true` dennoch eine zugängliche Beschreibung vorhanden ist.
-- Auf mobilen Geräten gilt: Eine Breadcrumb-Navigation bietet nur Mehrwert, wenn ausreichend Platz vorhanden ist und die Links tastbar sind.
+## FAQ
 
-### Anwendungsfälle
+**Wo und wann sollte ich die Breadcrumb einsetzen?**  
+Positionieren Sie die **Breadcrumb**-Komponente weit oben auf der Seite, damit sie von Suchmaschinen und Nutzenden leicht erkannt wird. Die Breadcrumb ist ein wichtiges Element für die Suchmaschinenoptimierung und die Navigation auf Ihrer Webseite. Nutzen Sie sie konsistent auf allen Inhaltsseiten Ihrer Webseite – dies verbessert die Orientierung.
 
-- **News-Archive oder Blogs**: Darstellung von Kategorie-Hierarchien (z.&nbsp;B. Blog → Kategorie → Artikel)
-- **E-Commerce**: Navigation durch Produkt-Kategorien (z.&nbsp;B. Startseite → Kategorie → Unterkategorie → Produkt)
-- **Dokumentations-Websites**: Aufbau von Dokumentations-Strukturen (z.&nbsp;B. Dokumentation → Kapitel → Unterkapitel)
-- **Informationsportale**: Orientierung innerhalb umfangreicher Inhaltsstrukturen
-- **mehrstufige Formulare oder Workflows**: Anzeige des Fortschritts durch verschiedene Schritte einer Anwendung
+**Sollte ich die Breadcrumb auf der Startseite anzeigen?**  
+Nein. Vermeiden Sie die Breadcrumb-Navigation auf Ihrer Startseite, da dort keine hierarchische Position vorhanden ist.
 
-## Playground
+**Wie beschrifte ich die Einträge?**  
+Verwenden Sie aussagekräftige Beschriftungen (`_label`) für jedes Element, die die Position in der Struktur deutlich machen. Optional können Icons (z.&nbsp;B. ein Haus-Icon für „Startseite") die Navigation intuitiver gestalten. Kombinieren Sie Icons immer mit Text-Labels außer für sehr gebräuchliche Symbole (siehe [Icons und ausgeblendete Beschriftung](#icons-und-ausgeblendete-beschriftung)).
 
-<BreadcrumbPreview context="playground" />
+**Ist die Breadcrumb auf mobilen Geräten sinnvoll?**  
+Eine Breadcrumb-Navigation bietet auf mobilen Geräten nur Mehrwert, wenn ausreichend Platz vorhanden ist und die Links tastbar sind.
+
+**Kann der letzte Eintrag (aktuelle Seite) ausgeblendet werden?**  
+Ja. Über das Theme-seitige Feature-Flag `breadcrumbCurrentPage` (Wert `'hide'`) wird der letzte Eintrag nicht ausgegeben; die Breadcrumb endet dann mit dem Link zur übergeordneten Seite.
+
+**Wie kennzeichne ich Link-Einträge als aktuelle Seite?**  
+Teilen Sie KoliBri die aktuelle Seite über den [aria-current-Service](./link.mdx#aktuelle-seite-kennzeichnen) mit. Link-Einträge, deren `_href` exakt mit der übergebenen Location übereinstimmt, werden Screenreadern dann als aktuell angesagt; die Art des aktuellen Elements legen Sie pro Eintrag mit `_ariaCurrentValue` fest (Standard: `page`). Der letzte Eintrag wird unabhängig davon immer als aktuelle Seite angesagt.
 
 ## Funktionalitäten
 
@@ -71,30 +88,40 @@ Die Breadcrumb-Navigation wird über das Attribut `_links` als Array von Link-Ob
 
 <BreadcrumbPreview context="feature" visibleProperties={['_links']} />
 
-**Link-Eigenschaften:**
+Jeder Eintrag akzeptiert die Properties der [Link-Komponente](./link.mdx). Die wichtigsten sind:
 
-| Eigenschaft   | Typ       | Beschreibung                                                                                                  |
-| ------------- | --------- | ------------------------------------------------------------------------------------------------------------- |
-| `_href`       | `string`  | Die URL oder der Link-Ziel für dieses Element (außer beim letzten Element).                                   |
-| `_label`      | `string`  | Der sichtbare Text-Label des Elements.                                                                        |
-| `_icons`      | `string`  | (Optional) Der Name eines verfügbaren Icons (z.&nbsp;B. `kolicon-house` oder Font Awesome Symbole).                 |
-| `_hide-label` | `boolean` | (Optional) Wenn `true`, wird nur das Icon angezeigt und der Text verborgen. Erfordert das Setzen von `_icon`. |
+| Eigenschaft  | Typ                  | Beschreibung                                                                                                   |
+| ------------ | -------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `_href`      | `string`             | Die URL bzw. das Link-Ziel des Eintrags. Beim letzten Eintrag (aktuelle Seite) wird kein Link ausgegeben.      |
+| `_label`     | `string`             | Die sichtbare Beschriftung des Eintrags.                                                                       |
+| `_icons`     | `string` \| `object` | (Optional) Icon(s) des Eintrags, z.&nbsp;B. `kolicon-house` oder Font-Awesome-Klassen.                         |
+| `_hideLabel` | `boolean`            | (Optional) Wenn `true`, wird nur das Icon angezeigt und die Beschriftung visuell ausgeblendet. Sollte zusammen mit `_icons` gesetzt werden. |
 
-### Icons in der Breadcrumb
+### Beschriftung der Navigation
 
-Icons können optional zu jedem Element hinzugefügt werden. Eine häufige Verwendung ist ein Haus-Icon für die Startseite:
+Über `_label` wird die Beschriftung des Navigationsbereichs gesetzt. Sie wird nicht sichtbar dargestellt, sondern Screenreadern beim Erreichen der Navigation angesagt und sollte deren Zweck beschreiben (z.&nbsp;B. „Sie befinden sich hier").
 
-<BreadcrumbPreview context="feature" visibleProperties={['_label', '_links']} initialProps={{}} />
+<BreadcrumbPreview context="feature" visibleProperties={['_label']} />
+
+### Icons und ausgeblendete Beschriftung
+
+Icons können optional zu jedem Element hinzugefügt werden. Eine häufige Verwendung ist ein Haus-Icon für die Startseite. Wird bei einem Eintrag `_hideLabel` gesetzt, ist nur das Icon sichtbar; die Beschriftung des Eintrags (`_label`) bleibt für Screenreader als zugänglicher Name erhalten und wird sehenden Nutzenden bei Maus-Hover und Tastaturfokus als Tooltip angezeigt. Setzen Sie daher auch bei ausgeblendeter Beschriftung immer ein aussagekräftiges `_label`.
+
+<BreadcrumbPreview context="feature" visibleProperties={['_links']} />
+
+## Playground
+
+<BreadcrumbPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event   | Auslöser                        | Value |
-| ------- | ------------------------------- | ----- |
-| `click` | Ein Link-Element wird geklickt. | —     |
-
-## API
+| Event   | Auslöser                         | Value                                |
+| ------- | -------------------------------- | ------------------------------------ |
+| `click` | Ein Link-Eintrag wird geklickt.  | `_href` des geklickten Eintrags als `string` |
 
 <div lang="en">
 <Readme />
