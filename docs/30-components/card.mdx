@@ -76,7 +76,7 @@ Nutzen Sie die Card, um zusammenhängende Inhalte visuell zu gruppieren und zu s
 Setzen Sie die Überschriftenebene (`_level`) konsistent ein, um eine sinnvolle Dokumentstruktur zu bewahren. Wählen Sie eine Ebene, die zur Überschriftenstruktur der Seite passt; ohne `_level` erscheint der Titel nicht in der Überschriftennavigation (siehe [Überschriftenstruktur](#überschriftenstruktur)).
 
 **Wie stelle ich mehrere Cards dar?**  
-Vermeiden Sie übermäßige Verschachtelung von Cards innerhalb von Cards. Berücksichtigen Sie auf mobilen Geräten, dass viele Cards untereinander stapeln können. Die Schließen-Schaltfläche (`_hasCloser`) kann helfen, Platz zu sparen – die Card blendet sich dabei aber nicht selbst aus, die Anwendung muss sie beim `close`-Event entfernen (siehe [Schließen-Schaltfläche](#schließen-schaltfläche)).
+Fassen Sie mehrere Cards in einer Liste (`ul` oder `ol`) mit je einer Card pro Listeneintrag zusammen. Screenreader kündigen dann die Liste mit der Anzahl der Cards an. Vermeiden Sie übermäßige Verschachtelung von Cards innerhalb von Cards. Berücksichtigen Sie auf mobilen Geräten, dass viele Cards untereinander stapeln können. Die Schließen-Schaltfläche (`_hasCloser`) kann helfen, Platz zu sparen – die Card blendet sich dabei aber nicht selbst aus, die Anwendung muss sie beim `close`-Event entfernen (siehe [Schließen-Schaltfläche](#schließen-schaltfläche)).
 
 **Was muss ich bei schließbaren Cards beachten?**  
 Platzieren Sie kritische Aktionselemente nicht ausschließlich innerhalb von Cards, die geschlossen werden können, wenn diese die Kernfunktionalität betreffen.
