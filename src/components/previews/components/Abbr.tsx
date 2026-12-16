@@ -11,11 +11,13 @@ interface AbbrPreviewProps extends JSX.KolAbbr {
 }
 
 const AbbrPreview = (props: PreviewDefaults<AbbrPreviewProps>) => {
+	// Standard-Langform nur im Playground: Das Beispiel zeigt die Abkürzung ohne optionale Felder, Feature-Abschnitte setzen `_label` selbst.
 	const defaultProps = React.useMemo<AbbrPreviewProps>(
 		() => ({
+			...(props.context === 'playground' ? { _label: translate({ id: 'preview.component.abbr.label' }) } : {}),
 			_slot: translate({ id: 'preview.component.abbr.slot' }),
 		}),
-		[]
+		[props.context]
 	);
 
 	return (
