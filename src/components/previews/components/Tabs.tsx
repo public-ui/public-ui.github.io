@@ -8,6 +8,7 @@ import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults, TabDefault } from '../utils';
+import { variantTabsOptions } from '../properties/SingleChoiceProperty';
 
 /** Pflanzen aus der Tabellen-Preview (`TableStateful.tsx`): ein Tab je Pflanze mit Bild und kurzer Beschreibung. */
 const getPlants = () => [
@@ -60,6 +61,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 				),
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
 				_selected: <KolInputNumber _label="Selected Tab" _min={0} />,
+				_variant: <SingleChoiceProperty label="Variant" options={variantTabsOptions} defaultValue="none" />,
 			}}
 			componentName="KolTabs"
 			layout={PreviewLayout.DEFAULT}

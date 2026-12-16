@@ -178,16 +178,8 @@ export const COMPONENTS_CURRENT = [
 		loadComponent: () => lazy(() => import('../Textarea')),
 	},
 	{
-		name: 'toaster',
-		loadComponent: () => lazy(() => import('../Toaster')),
-	},
-	{
 		name: 'toolbar',
 		loadComponent: () => lazy(() => import('../Toolbar')),
-	},
-	{
-		name: 'tooltip',
-		loadComponent: () => lazy(() => import('../Tooltip')),
 	},
 	{
 		name: 'tree',

@@ -65,7 +65,7 @@ The component automatically adapts to the width of its container. You can contro
 Wrap the `<kol-kolibri>` component with an `<a>` tag or place it inside a `<kol-link-button>` element.
 
 **What colors are valid for `_color`?**  
-You can use any CSS color value or an object with `backgroundColor` and `foregroundColor`.
+A hex color with 3, 4, 6 or 8 digits, or an object with `backgroundColor` and `foregroundColor`. Of the object, the logo takes the `foregroundColor`, which must be a hex color as well. Color names such as `white` and color functions such as `rgb(…)` are discarded, and the logo keeps its previous color.
 
 ## Playground
 
@@ -96,13 +96,13 @@ The component can be rendered with or without the "KoliBri" label. The default b
 
 ### Customize the color
 
-The color of the logo can be customized via the `_color` attribute. The following formats are supported:
+The color of the logo can be customized via the `_color` attribute. It expects a hex color:
 
 ```html
-<!-- With a simple color (hex, RGB, named colors) -->
+<!-- With a hex color -->
 <kol-kolibri _color="#cc006e"></kol-kolibri>
 
-<!-- With separate colors for background and foreground -->
+<!-- With a color pair: the logo takes the foregroundColor -->
 <kol-kolibri _color='{ "backgroundColor": "#003c78", "foregroundColor": "#cc006e" }'></kol-kolibri>
 ```
 

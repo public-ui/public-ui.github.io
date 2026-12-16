@@ -68,26 +68,26 @@ Die Pfeiltasten (links/rechts) gelten auch bei seitlicher Anordnung der Tabs (`_
 
 ## FAQ
 
-**Wann sollte ich Tabs verwenden und wann nicht?**  
+**Wann sollte ich Tabs verwenden und wann nicht?**
 Verwenden Sie Tabs, um verwandte Inhalte logisch zu organisieren und zu gruppieren, sodass Nutzende die Seite nicht verlassen müssen. Verwenden Sie Tabs **nicht**:
 - zur Darstellung einer sequenziellen oder zeitlichen Abfolge (nutzen Sie hierzu Stepper oder Wizard)
 - für Inhaltsvergleiche (z.&nbsp;B. unterschiedliche Spezifikationen Seite an Seite)
 
 Berücksichtigen Sie die Anzahl der Tabs: Bei zu vielen Tabs (5+) sollten Sie Inhalte weiter unterteilen oder ein alternatives Navigationsmuster verwenden.
 
-**Wie gestalte ich die Tab-Leiste?**  
+**Wie gestalte ich die Tab-Leiste?**
 Nutzen Sie klare, prägnante Tab-Labels, um den Inhalt deutlich zu beschreiben und zwischen den Abschnitten zu unterscheiden. Positionieren Sie Tabs in einer einzelnen Zeile über dem Inhalt, auf den sie sich beziehen. Die Tab-Leiste scrollt nicht: Reicht der Platz nicht aus, bricht sie in mehrere Zeilen um oder ordnet die Tabs – je nach Theme – untereinander an.
 
-**Wie ordne ich die Inhalte den Tabs zu?**  
+**Wie ordne ich die Inhalte den Tabs zu?**
 Über die Reihenfolge: Das erste Kindelement von `KolTabs` ist der Inhalt des ersten Tabs, das zweite der des zweiten Tabs usw. Übergeben Sie daher genau ein Kindelement pro Eintrag in `_tabs`.
 
-**Wie wird die aktive Registerkarte bestimmt?**  
+**Wie wird die aktive Registerkarte bestimmt?**
 Beim initialen Laden ist standardmäßig die erste Registerkarte (Index 0) aktiv – ist sie deaktiviert, die erste nicht deaktivierte. Sie können die aktive Registerkarte mit dem Attribut `_selected` festlegen (siehe [Aktiven Tab auswählen](#aktiven-tab-auswählen)). Wählen Nutzende einen anderen Tab aus, aktualisiert die Komponente `_selected` und löst das `select`-Event aus, über das Sie auf den Wechsel reagieren können. Setzt die Anwendung `_selected`, wird kein Event ausgelöst.
 
-**Kann ein Tab deaktiviert werden?**  
+**Kann ein Tab deaktiviert werden?**
 Ja, indem Sie in der Tab-Definition das Attribut `_disabled` auf `true` setzen (siehe [Tab-Definition](#tab-definition)).
 
-**Welches Verhalten (`_behavior`) sollte ich wählen?**  
+**Welches Verhalten (`_behavior`) sollte ich wählen?**
 `select-automatic` ist die Standardvariante; beide Varianten sind im WAI-ARIA Tabs Pattern beschrieben. `select-manual` ermöglicht präzisere Nutzerkontrolle, erfordert aber zusätzliche Interaktion. Details siehe [Verhalten: Automatische vs. manuelle Selektion](#verhalten-automatische-vs-manuelle-selektion).
 
 ## Funktionalitäten
@@ -196,6 +196,23 @@ Steuern Sie den aktiven Tab programmgesteuert mit `_selected`:
 
 Der Wert ist der Index des Tabs (0-basiert). Verweist er auf einen deaktivierten Tab, wird der nächste nicht deaktivierte Tab ausgewählt, beim letzten Tab der vorherige.
 
+### Varianten
+
+Auch Tabs können in verschiedenen Varianten dargestellt werden, darunter "sticky" (also mitscrollend):
+
+<TabsPreview
+	context="feature"
+	maxHeight="400px"
+	visibleProperties={['_variant']}
+	initialProps={{
+		_tabs: [
+			{ _label: 'Tab 1' },
+			{ _label: 'Tab 2' }
+		],
+		_variant: 'sticky'
+	}}
+/>
+
 ## Playground
 
 Testen Sie die verschiedenen Eigenschaften der Tabs-Komponente:
@@ -203,7 +220,6 @@ Testen Sie die verschiedenen Eigenschaften der Tabs-Komponente:
 <TabsPreview context="playground" />
 
 ## API
-
 ### Events
 
 <EventsIntro />

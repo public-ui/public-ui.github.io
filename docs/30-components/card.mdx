@@ -86,6 +86,26 @@ Das Attribut `_has-closer` ermöglicht dem Nutzer, die Card zu schließen und da
 	initialProps={{ _label: 'Schließbare Card', _slot: 'Inhaltsbereich', _hasCloser: true }}
 />
 
+### Image im Header
+
+Mit dem Attribut `_image` kann ein Bild über der Überschrift eingefügt werden. Es besteht aus den Pflichtfeldern 'uri' und 'alt'.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_image']}
+	initialProps={{ _label: 'Card mit Image', _slot: 'Inhaltsbereich', _image: {uri: '/assets/sample-image.png', alt: 'Beispielbild'} }}
+/>
+
+### Verlinkte Card
+
+Mit dem Attribut `_href` wird eine gesamte Card verlinkt.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_href']}
+	initialProps={{ _label: 'Verlinkte Card', _slot: 'Inhaltsbereich', _href: 'https://example.com' }}
+/>
+
 ### Events
 
 Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.

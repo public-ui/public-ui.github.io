@@ -44,8 +44,8 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 			desc: 'Contains the scheme for the KoliBri base components.',
 		},
 		{
-			name: '@public-ui/themes',
-			desc: 'Includes numerous themes for the KoliBri base components.',
+			name: '@public-ui/theme-*',
+			desc: 'One package per theme, such as @public-ui/theme-default.',
 		},
 		{
 			name: '@public-ui/react-v19',
@@ -57,7 +57,7 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 		},
 		{
 			name: '@public-ui/react',
-			desc: 'Adapter for React 16.4 to 18 (compatible with csr/react-vite template).',
+			desc: 'Adapter for React 18 (compatible with csr/react-vite template).',
 		},
 		{
 			name: '@public-ui/solid',
@@ -65,7 +65,7 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 		},
 		{
 			name: '@public-ui/vue',
-			desc: 'Adapter for the Vue framework.',
+			desc: 'Adapter for the Vue framework, version 3.4.38 or newer.',
 		},
 		{
 			name: '@public-ui/preact',
@@ -136,7 +136,16 @@ Import components from the adapter package:
 import { KolButton } from '@public-ui/react-v19';
 ```
 
-Then register the theme before rendering:
+Then register the theme before the first render. The React adapters (`@public-ui/react-v19`, `@public-ui/react` and `@public-ui/preact`, which builds on it) define the elements themselves on their first render. Therefore pass no loader, but an empty list:
+
+```ts
+import { bootstrap } from '@public-ui/components';
+import { DEFAULT } from '@public-ui/theme-default';
+
+await bootstrap(DEFAULT, []);
+```
+
+With the other adapters and without a framework, the loader registers the components:
 
 ```ts
 import { register } from '@public-ui/components';
@@ -145,3 +154,5 @@ import { DEFAULT } from '@public-ui/theme-default';
 
 await register(DEFAULT, defineCustomElements);
 ```
+
+In addition, the application includes the icon fonts, see [Include icon fonts](./1-first-steps.mdx#include-icon-fonts).
