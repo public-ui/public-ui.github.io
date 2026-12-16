@@ -8,29 +8,36 @@ import AbbrPreview from '@site/src/components/previews/components/Abbr';
 
 # Abbr
 
-**Synonyme:** Abkürzung, Kürzel
+**Synonyme:** Abkürzung, Kürzel, Akronym, Abbreviation, Acronym
 
-**Beschreibung:** Die **Abbr**-Komponente dient zur semantischen Kennzeichnung von Abkürzungen innerhalb von Texten.
+**Beschreibung:** Die **Abbr**-Komponente dient zur semantischen Kennzeichnung von Abkürzungen innerhalb von Texten. Sie gibt die über den Slot übergebene Kurzform in einem nativen `abbr`-Element aus – ohne Tooltip, ohne `title` und ohne zusätzliche Langform. Die Bedeutung der Abkürzung wird im umgebenden Fließtext erklärt.
+
+**Anwendungsfälle:**
+- Fachbegriffe
+- Behördenabkürzungen
+- Organisationen
+- Technische Begriffe
+- Gesetze und Richtlinien
 
 ## Beispiel
 
-Standard-Abkürzung mit optionalem Label:
+Darstellung einer Abkürzung ohne optional gesetzte Felder.
 
-<AbbrPreview context="example" initialProps={{ _label: "zum Beispiel", _slot: "z. B." }} />
+<AbbrPreview context="example" />
 
 ## Barrierefreiheit
 
 - Die Komponente kennzeichnet Abkürzungen semantisch.
-- Die Bedeutung einer Abkürzung wird direkt im sichtbaren Text vermittelt.
-- Die Komponente besitzt keine interaktiven Funktionen.
+- Screenreader lesen die Abkürzung so vor, wie sie im Text steht. Eine Langform wird weder vorgelesen noch beim Überfahren mit der Maus angezeigt.
+- Die Abkürzung ist nicht fokussierbar und wird beim Navigieren mit `Tab` übersprungen.
 
-### Konkrete desinentscheidungen
+### Konkrete Designentscheidungen
 
-| Entscheidung                                 | Begründung                                                                                                                 |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Semantische Kennzeichnung von Abkürzungen    | Unterstützt Browser und assistive Technologien bei der Interpretation von Inhalten.                                        |
-| Erläuterung der Bedeutung im sichtbaren Text | Alle Nutzenden erhalten dieselben Informationen unabhängig von Browser oder assistiven Technologien.                       |
-| Keine Interaktion                            | Die Komponente dient ausschließlich der semantischen Auszeichnung von Text und benötigt daher keine Tastaturunterstützung. |
+| Entscheidung                                 | Begründung                                                                                                                                                                                                                                         |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Semantische Kennzeichnung von Abkürzungen    | Unterstützt Browser und assistive Technologien bei der Interpretation von Inhalten.                                                                                                                                                                |
+| Erläuterung der Bedeutung im sichtbaren Text | Alle Nutzenden erhalten dieselben Informationen unabhängig von Browser oder assistiven Technologien. Tooltip, `title` und `aria-label` wurden entfernt; die Langform steht beim ersten Auftreten im Fließtext (<kol-link _href="https://github.com/public-ui/kolibri/issues/10160" _target="_blank" _label="public-ui/kolibri#10160"></kol-link>). |
+| Keine Interaktion                            | Die Komponente dient ausschließlich der semantischen Auszeichnung von Text und benötigt daher keine Tastaturunterstützung (<kol-link _href="https://github.com/public-ui/kolibri/issues/10160" _target="_blank" _label="public-ui/kolibri#10160"></kol-link>). |
 
 ### Links und Referenzen
 
@@ -38,45 +45,28 @@ Standard-Abkürzung mit optionalem Label:
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/abbreviations.html" _target="_blank" _label="WCAG 2.1 Understanding Docs: Abbreviations"></kol-link>
 - <kol-link _href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element" _target="_blank" _label="HTML Living Standard: The abbr Element"></kol-link>
 
-## Verwendung
+## FAQ
 
-Die Komponente eignet sich zur Kennzeichnung von Abkürzungen innerhalb von Fließtexten.
+**Wann sollte ich Abbr verwenden?**  
+Die Komponente eignet sich zur Kennzeichnung von Abkürzungen innerhalb von Fließtexten. Verwenden Sie sie nur für Abkürzungen, deren Bedeutung für die Zielgruppe nicht selbstverständlich ist.
 
-### Best Practices / Empfehlungen
+**Wie erkläre ich die Bedeutung einer Abkürzung?**  
+Erläutern Sie die Bedeutung einer Abkürzung beim ersten Auftreten im sichtbaren Text, z.&nbsp;B. **Barrierefreie-Informationstechnik-Verordnung (BITV)** oder **BITV (Barrierefreie-Informationstechnik-Verordnung)**. Anschließend kann die Abkürzung ohne erneute Erläuterung verwendet werden. Die Komponente selbst gibt keine Langform aus.
 
-- Erläutern Sie die Bedeutung einer Abkürzung beim ersten Auftreten im sichtbaren Text, z.&nbsp;B. **Barrierefreie-Informationstechnik-Verordnung (BITV)** oder **BITV (Barrierefreie-Informationstechnik-Verordnung)**.
-- Anschließend kann die Abkürzung ohne erneute Erläuterung verwendet werden.
-- Verwenden Sie die Komponente nur für Abkürzungen, deren Bedeutung für die Zielgruppe nicht selbstverständlich ist.
+**Kann ich die Langform über `_label` angeben?**  
+Nein. `_label` ist als veraltet (deprecated) gekennzeichnet und wird nicht mehr ausgegeben – weder sichtbar noch für Screenreader. Schreiben Sie die Langform stattdessen in den Fließtext.
 
-### Anwendungsfälle
+## Funktionalitäten
 
-- Fachbegriffe
-- Behördenabkürzungen
-- Organisationen
-- Technische Begriffe
-- Gesetze und Richtlinien
+### Abkürzung kennzeichnen
+
+Die Abkürzung wird als Slot-Inhalt übergeben und als `abbr`-Element ausgegeben.
+
+<AbbrPreview context="feature" visibleProperties={['_slot']} initialProps={{ _slot: 'BITV' }} />
 
 ## Playground
 
 <AbbrPreview context="playground" />
-
-## Funktionalitäten
-
-### Abkürzung ohne Label
-
-Abkürzung als reines Text-Element ohne zusätzliche Erklärung:
-
-<AbbrPreview context="feature" visibleProperties={['_slot']} initialProps={{ _slot: "z. B." }} />
-
-### Abkürzung mit Label
-
-Abkürzung mit ausgeschriebener Erklärung über das `_label`-Attribut:
-
-<AbbrPreview
-	context="feature"
-	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: "zum Beispiel", _slot: "z. B." }}
-/>
 
 ## API
 
