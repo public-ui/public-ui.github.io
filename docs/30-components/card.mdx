@@ -41,9 +41,9 @@ Darstellung einer einfachen Card mit Titel und Inhaltsbereich. Code kann eingebl
 
 | Entscheidung | Begründung |
 | ------------ | ---------- |
-| Verwendung des nativen `article`-Elements, benannt nach dem Titel | Mit einer reinen Gruppierung war für Screenreader-Nutzende nicht erkennbar, dass der Inhalt zur Card gehört ([Issue #7222](https://github.com/public-ui/kolibri/issues/7222)). Das `article`-Element ist die semantisch passende Auszeichnung für in sich geschlossene Inhalte, wird von Screenreadern als eigener Bereich angekündigt und unterstützt die Benennung über den Titel zuverlässiger als eine Gruppe. |
-| Bei `_href` wird nur der Titel zum Link, die Klickfläche erstreckt sich aber über die gesamte Card | Mehrere Designsysteme verlangen vollflächig anklickbare Cards ([Issue #9545](https://github.com/public-ui/kolibri/issues/9545)). Würde die gesamte Card in einen Link eingebettet, wäre der Linktext zu lang. Deshalb bleibt der Titel der Link und nur die Klickfläche wird per CSS erweitert. |
-| Die Schließen-Schaltfläche bleibt bei einer verlinkten Card bedienbar | Die Klickfläche des Links liegt über der gesamten Card. Die Schließen-Schaltfläche liegt darüber, damit Schließen und Link beide nutzbar sind ([Issue #10672](https://github.com/public-ui/kolibri/issues/10672)). |
+| Verwendung des nativen `article`-Elements, benannt nach dem Titel | Mit einer reinen Gruppierung war für Screenreader-Nutzende nicht erkennbar, dass der Inhalt zur Card gehört. Das `article`-Element ist die semantisch passende Auszeichnung für in sich geschlossene Inhalte, wird von Screenreadern als eigener Bereich angekündigt und unterstützt die Benennung über den Titel zuverlässiger als eine Gruppe. |
+| Bei `_href` wird nur der Titel zum Link, die Klickfläche erstreckt sich aber über die gesamte Card | Mehrere Designsysteme verlangen vollflächig anklickbare Cards. Würde die gesamte Card in einen Link eingebettet, wäre der Linktext zu lang. Deshalb bleibt der Titel der Link und nur die Klickfläche wird per CSS erweitert. |
+| Die Schließen-Schaltfläche bleibt bei einer verlinkten Card bedienbar | Die Klickfläche des Links liegt über der gesamten Card. Die Schließen-Schaltfläche liegt darüber, damit Schließen und Link beide nutzbar sind. |
 
 ### Links und Referenzen
 
