@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolBreadcrumb } from '@public-ui/react-v19';
+import { KolBreadcrumb, KolInputText } from '@public-ui/react-v19';
 import LinksProperty from '../properties/LinksProperty';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
@@ -26,6 +26,7 @@ const BreadcrumbPreview = (props: PreviewDefaults<JSX.KolBreadcrumb>) => {
 		<Preview<JSX.KolBreadcrumb>
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
+				_label: <KolInputText _label="Label" />,
 				_links: <LinksProperty label="Links" />,
 			}}
 			componentName="KolBreadcrumb"
