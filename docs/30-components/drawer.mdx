@@ -30,7 +30,7 @@ Standard-Drawer mit Beschriftung und Inhalt. Der Drawer wird über die Schaltfl�
 ## Barrierefreiheit
 
 - Die Beschriftung (`_label`) wird als sichtbare Überschrift des Drawers angezeigt und von Screenreadern als Name des Dialogs angesagt.
-- Beim Öffnen des Drawers wird der Fokus automatisch in den Drawer verschoben, damit Screenreader- und Tastatur-Nutzende direkt im neu geöffneten Bereich weiterarbeiten. Beim Schließen kehrt der Fokus zum zuvor fokussierten Element zurück, z.&nbsp;B. zur Schaltfläche, die den Drawer geöffnet hat.
+- Beim Öffnen des Drawers wird der Fokus automatisch in den Drawer verschoben, um Screenreader-Nutzende zu benachrichtigen, dass ein neuer UI-Bereich verfügbar ist. Beim Schließen kehrt der Fokus zum zuvor fokussierten Element zurück, z.&nbsp;B. zur Schaltfläche, die den Drawer geöffnet hat.
 - Ist der Drawer modal geöffnet, sind alle Elemente außerhalb des Drawers weder per Tastatur noch per Screenreader erreichbar, um unbeabsichtigte Interaktionen mit dem Hintergrund zu verhindern. Die Seite im Hintergrund scrollt nicht mit.
 - Ein nicht modal geöffneter Drawer lässt den Hintergrund bedienbar; der Fokus wechselt per `Tab` aus dem Drawer heraus in die übrige Seite.
 - Die Komponente ist vollständig per Tastatur bedienbar (siehe [Tastatursteuerung](#tastatursteuerung)).
@@ -39,7 +39,7 @@ Standard-Drawer mit Beschriftung und Inhalt. Der Drawer wird über die Schaltfl�
 
 | Entscheidung                                       | Begründung                                                                                                                                                                                                                 |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Umsetzung auf Basis des nativen `dialog`-Elements | Ein Drawer ist ein Dialog, dessen Inhalt von einem Rand des Viewports hereinfährt. Das native Element liefert die modale Darstellung, die oberste Darstellungsebene und den abgedunkelten Hintergrund, statt sie nachzubauen. |
+| Umsetzung auf Basis des nativen `dialog`-Elements | Ein Drawer ist ein Dialog, dessen Inhalt von einem Rand des Viewports hereinfährt. Das native Element liefert die modale Darstellung, die oberste Darstellungsebene und den abgedunkelten Hintergrund. |
 
 ### Links und Referenzen
 
