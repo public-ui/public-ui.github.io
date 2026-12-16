@@ -204,6 +204,10 @@ const HomepageActions: FunctionComponent = () => {
 						{translate({ id: 'custom.home.fact-components', message: 'Komponenten' })}
 					</li>
 					<li>
+						<strong className="text-[#003a5c]">60+</strong>{' '}
+						{translate({ id: 'custom.home.fact-projects', message: 'Projekte' })}
+					</li>
+					<li>
 						<strong className="text-[#003a5c]">WCAG 2.1 · EN 301 549 · BITV 2.0</strong>
 					</li>
 					<li>
@@ -222,35 +226,72 @@ const HomepageActions: FunctionComponent = () => {
 	);
 };
 
-const ProblemSection: FunctionComponent = () => (
-	<section className="bg-[#eef5fa] text-[#1f2937]">
-		<div className="mx-auto grid max-w-6xl gap-6 px-6 py-16 md:py-24">
-			<Heading
-				as="h2"
-				className="m-0 grid items-center gap-4 text-2xl font-bold leading-snug text-[#003a5c] md:grid-cols-[auto_1fr] md:gap-12 md:text-3xl"
-			>
-				<span className="text-7xl font-extrabold leading-none md:text-8xl">95,9&nbsp;%</span>
-				<span>
+type Fact = {
+	value: string;
+	text: string;
+};
+
+const ProblemSection: FunctionComponent = () => {
+	const facts: Fact[] = [
+		{
+			value: translate({ id: 'custom.home.problem-public-value', message: '0 von 7.508' }),
+			text: translate({
+				id: 'custom.home.problem-public-text',
+				message:
+					'geprüften Websites und Apps von Bund, Ländern und Kommunen erfüllen alle Anforderungen nach EN 301 549 und BITV 2.0 (Prüfzeitraum 2022–2024).',
+			}),
+		},
+		{
+			value: '95,9\u00a0%',
+			text: translate({
+				id: 'custom.home.problem-web-text',
+				message:
+					'der eine Million meistbesuchten Startseiten fallen schon beim automatischen WCAG-Test durch – im Schnitt mit 56 Fehlern pro Seite.',
+			}),
+		},
+	];
+
+	return (
+		<section className="bg-[#eef5fa] text-[#1f2937]">
+			<div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold leading-tight text-[#003a5c] md:text-4xl">
 					{translate({
 						id: 'custom.home.problem-heading',
-						message: 'der meistbesuchten Startseiten fallen schon beim automatischen WCAG-Test durch.',
+						message: 'Barrierefreiheit ist Pflicht – erfüllt wird sie selten.',
 					})}
-				</span>
-			</Heading>
-			<p className="m-0 max-w-3xl text-lg">
-				{translate({
-					id: 'custom.home.problem-text',
-					message:
-						'Im Schnitt mit 56 Fehlern pro Seite – rund 10 % mehr als im Vorjahr. Das sind keine Randfälle, sondern Menschen: wer nur per Tastatur bedient, wer jede Seite hört, wer sich in grauen Tabs verliert. Für öffentliche Stellen ist Barrierefreiheit Pflicht – umgesetzt wird sie trotzdem in jedem Projekt neu, von Hand.',
-				})}
-			</p>
-			<p className="m-0 text-sm text-[#42576e]">
-				{translate({ id: 'custom.home.problem-source', message: 'Quelle:' })}{' '}
-				<KolLink _href="https://webaim.org/projects/million/" _label="WebAIM Million 2026" _target="webaim" />
-			</p>
-		</div>
-	</section>
-);
+				</Heading>
+				<div className="grid gap-6 md:grid-cols-2">
+					{facts.map(({ value, text }) => (
+						<p key={value} className="m-0 grid content-start gap-3 rounded-2xl bg-white p-7 text-lg">
+							<strong className="text-5xl font-extrabold leading-none text-[#003a5c] md:text-6xl">{value}</strong>
+							<span>{text}</span>
+						</p>
+					))}
+				</div>
+				<p className="m-0 max-w-3xl text-lg">
+					{translate({
+						id: 'custom.home.problem-text',
+						message:
+							'Das sind keine Randfälle, sondern Menschen: wer nur per Tastatur bedient, wer jede Seite hört, wer sich in grauen Tabs verliert. Viele Komponentenbibliotheken setzen eher auf Design als auf Barrierefreiheit – also wird sie in jedem Projekt neu umgesetzt und getestet, oft spät und uneinheitlich.',
+					})}
+				</p>
+				<ul className="m-0 grid list-none gap-1 p-0 text-sm text-[#42576e]">
+					<li>
+						{translate({
+							id: 'custom.home.problem-source-public',
+							message:
+								'Quelle: Bericht der Bundesrepublik Deutschland an die EU-Kommission gemäß Art. 8 RL (EU) 2016/2102, BFIT-Bund, März 2025',
+						})}
+					</li>
+					<li>
+						{translate({ id: 'custom.home.problem-source', message: 'Quelle:' })}{' '}
+						<KolLink _href="https://webaim.org/projects/million/" _label="WebAIM Million 2026" _target="webaim" />
+					</li>
+				</ul>
+			</div>
+		</section>
+	);
+};
 
 type Audience = {
 	heading: string;
@@ -266,7 +307,7 @@ const AudienceSection: FunctionComponent = () => {
 			text: translate({
 				id: 'custom.home.audience-decision-text',
 				message:
-					'Barrierefreiheit nach BITV 2.0 und EN 301 549 als Grundlage statt als Nacharbeit – ohne Lizenzkosten und ohne Herstellerbindung.',
+					'Barrierefreiheit nach BGG, BITV 2.0 und EN 301 549 als Grundlage statt als Nachbesserung – mit weniger Entwicklungs- und Testaufwand, ohne Lizenzkosten und ohne Herstellerbindung.',
 			}),
 			label: translate({ id: 'custom.home.audience-decision-link', message: 'Servicestandard und BITV' }),
 			href: useInternalHref('/docs/servicestandard'),
@@ -448,12 +489,16 @@ const ClosingSection: FunctionComponent = () => {
 		<section className="bg-[#eef5fa] text-[#1f2937]">
 			<div className="mx-auto grid max-w-4xl justify-items-center gap-5 px-6 py-16 text-center md:py-24">
 				<Heading as="h2" className="m-0 text-3xl font-bold text-[#003a5c] md:text-5xl">
-					{translate({ id: 'custom.home.closing-heading', message: 'Nachrüsten ist die teuerste Barrierefreiheit.' })}
+					{translate({
+						id: 'custom.home.closing-heading',
+						message: 'Einmal barrierefrei entwickelt – für alle nutzbar.',
+					})}
 				</Heading>
 				<p className="m-0 text-lg">
 					{translate({
 						id: 'custom.home.closing-text',
-						message: 'Starten Sie mit Elementen, die die Regeln schon kennen.',
+						message:
+							'Nachrüsten ist die teuerste Barrierefreiheit. Starten Sie mit Elementen, die die Regeln schon kennen.',
 					})}
 				</p>
 				<div className="flex flex-wrap justify-center gap-4">
