@@ -53,7 +53,7 @@ Darstellung der Komponente in der Standard-Ansicht. Code kann eingeblendet werde
 Verwenden Sie `_label` immer mit dem echten Namen der Person oder einer aussagekräftigen Beschreibung. Dies ist essentiell für Barrierefreiheit und Verständnis: Aus `_label` entstehen sowohl die vorgelesene Bezeichnung als auch die angezeigten Initialen. Den Zusatz „Avatar von“ ergänzt die Komponente selbst – schreiben Sie ihn nicht in `_label`.
 
 **Muss ich für jede Person ein Bild bereitstellen?**  
-Nein. Wenn nicht immer Bilder verfügbar sind, können Sie sich auf die automatische Darstellung der [Initialen](#initialen) als Fallback verlassen.
+Nein. Wenn nicht immer Bilder verfügbar sind, können Sie sich auf die automatische Darstellung der [Initialen](#initialen) als Fallback verlassen. Die Initialen erscheinen allerdings nur, wenn `_src` nicht gesetzt ist. Kann ein über `_src` angegebenes Bild nicht geladen werden, zeigt der Avatar weder Bild noch Initialen – setzen Sie `_src` in diesem Fall in der Anwendung zurück.
 
 **Wie unterscheide ich Personen farblich?**  
 Nutzen Sie `_color`, um verschiedene Personen farblich zu unterscheiden (siehe [Farbe](#farbe)). Das verbessert die visuelle Lesbarkeit und Erkennbarkeit. Die Farbe darf jedoch nicht das einzige Unterscheidungsmerkmal sein (WCAG 1.4.1) – der Name aus `_label` bleibt die eigentliche Information.
@@ -90,7 +90,7 @@ Ohne Bild zeigt die Komponente automatisch die Initialen aus `_label` an: den er
 
 ### Hintergrund- und Vordergrundfarbe
 
-Alternativ akzeptiert `_color` ein Objekt mit separater Hintergrund- und Vordergrundfarbe (`backgroundColor`, `foregroundColor`, jeweils als Hex-Wert). Erreicht die angegebene Vordergrundfarbe keinen Kontrast von 7:1, passt die Komponente sie wie bei einem einzelnen Farbwert an.
+Alternativ akzeptiert `_color` ein Objekt mit separater Hintergrund- und Vordergrundfarbe (`backgroundColor`, `foregroundColor`, jeweils als Hex-Wert). Die angegebene Vordergrundfarbe wird dabei wie bei einem einzelnen Farbwert neu berechnet: Erreicht sie keinen Kontrast von 7:1, passt die Komponente sie an. Auch eine Vordergrundfarbe, die den Kontrast bereits erreicht, kann dabei geringfügig verändert werden.
 
 <AvatarPreview
 	context="feature"
