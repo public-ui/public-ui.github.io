@@ -5,69 +5,91 @@ description: Beschreibung, Spezifikation und Beispiele für die Form-Komponente.
 
 import Readme from '@site/readmes/form/readme.md';
 import FormPreview from '@site/src/components/previews/components/Form';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Form
 
-**Synonyme:** Formularelement-Wrapper, Eingabefeld-Container, Formular-Grundgerüst
+**Synonyme:** Formular, Formularelement-Wrapper, Eingabefeld-Container, Formular-Grundgerüst, Form
 
-**Beschreibung:** Die **Form**-Komponente ist ein zweckgebundener Container, der sämtliche Eingabefelder semantisch korrekt umschließt. Sie stellt sicher, dass Pflichtfeld-Hinweistexte korrekt positioniert werden, leitet Browser-Events (`submit` und `reset`) weiter und ermöglicht strukturierte Fehlerbehandlung mit Fokus-Management für Barrierefreiheit.
+**Beschreibung:** Die **Form**-Komponente ist ein zweckgebundener Container auf Basis des nativen `form`-Elements, der sämtliche Eingabefelder umschließt. Sie stellt sicher, dass Pflichtfeld-Hinweistexte korrekt positioniert werden, leitet die Events `submit` und `reset` weiter und ermöglicht eine strukturierte Fehlerbehandlung mit Fokus-Management.
+
+**Anwendungsfälle:**
+- Kontaktformulare zur Erfassung von Name, E-Mail und Nachricht mit Validierung
+- Registrierung und Anmeldung mit sicherer Erfassung von Zugangsdaten
+- Bearbeitung mehrerer Felder eines Datensatzes mit Speichern und Abbrechen
+- Suchmasken zur strukturierten Eingabe von Suchparametern
+- Erfassung und Speicherung von Einstellungen und Präferenzen
 
 ## Beispiel
 
-Standard-Formular mit Eingabefeldern und Buttons:
+Standard-Formular mit Eingabefeldern, Buttons und dem Standard-Hinweis auf Pflichtfelder:
 
 <FormPreview context="example" initialProps={{ _requiredText: true }} />
 
 ## Barrierefreiheit
 
-Die **Form**-Komponente unterstützt barrierefreie Formularstrukturen nach modernen Standards:
+* KoliBri-Eingabefelder und -Buttons innerhalb der Form verhalten sich wie in einem nativen Formular: `Enter` in einem Eingabefeld (siehe [Tastatursteuerung](#tastatursteuerung)) sowie Buttons vom Typ `submit` und `reset` lösen das Absenden bzw. Zurücksetzen des Formulars aus.
+* Der Hinweis auf Pflichtfelder (`_requiredText`) steht als sichtbarer Text am Anfang des Formulars, vor den Feldern. Screenreader erreichen ihn damit im Lesefluss, bevor sie auf das erste Pflichtfeld stoßen.
+* Die Fehlerliste (`_errorList`) wird als Navigationsbereich „Fehlerliste“ mit der Überschrift „Bitte korrigieren Sie folgende Fehler:“ angeboten. Jeder Eintrag ist ein Link, der den Fokus auf das zugehörige Feld setzt.
+* Die Fehlerliste wird beim Erscheinen nicht automatisch vorgelesen. Damit Tastatur- und Screenreader-Nutzende sie wahrnehmen, sollte die Anwendung nach dem Absenden mit `focusErrorList()` den Fokus auf den ersten Eintrag setzen.
+* Das Formular erhält keinen zugänglichen Namen und wird von Screenreadern daher nicht als Formular-Landmark angekündigt.
 
-- **Semantische Struktur**: Die Verwendung des nativen `<form>`-Elements gewährleistet, dass von Screenreadern das Formular als solches erkannt wird.
-- **Pflichtfeld-Hinweis**: Mit `_requiredText` wird ein global sichtbarer und von assistiven Technologien interpretierbarer Hinweis auf Pflichtfelder angezeigt.
-- **Fehlerbehandlung**: Die `_errorList`-Eigenschaft ermöglicht strukturierte Fehlerausgaben, die mit der Methode `focusErrorList()` angesteuert werden – ideal für Barrierefreiheit.
-- **Event-Weitergabe**: Die Komponente leitet native `submit`- und `reset`-Events korrekt weiter, was notwendig für Frameworks und Validierungsbibliotheken ist.
-- **Fokus-Management**: Über die Methode `focusErrorList()` können Nutzende mit Tastatur und Screenreader direkt zu Fehlern navigiert werden.
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Die Fehlerliste steht oberhalb des Formulars, vor den Feldern. | Assistive Technologien erreichen die Fehlerübersicht so vor den Feldern, auf die sie sich bezieht. |
 
 ### Links und Referenzen
 
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/TUTORIALS/forms/" _target="_blank" _label="WAI-ARIA Authoring Practices - Forms"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/tutorials/forms/" _target="_blank" _label="W3C WAI Tutorials - Forms"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" _target="_blank" _label="MDN Web Docs - form Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/forms.html#the-form-element" _target="_blank" _label="HTML Living Standard - The form element"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-### Best Practices / Empfehlungen
+Die Form-Komponente selbst ist nicht fokussierbar. Die Tastaturbedienung der enthaltenen Felder und Buttons ist in deren Dokumentation beschrieben; die Form ergänzt das Absenden und Zurücksetzen sowie die Links der Fehlerliste.
 
-- **Alle Eingabefelder einschließen**: Umschließen Sie jeden zusammenhängenden Satz von Eingabefeldern mit einer Form-Komponente.
-- **Pflichtfelder kennzeichnen**: Nutzen Sie `_requiredText` um transparent zu machen, welche Felder erforderlich sind.
-- **Fehler strukturiert behandeln**: Setzen Sie die `_errorList` mit Objekten, die Message und Selector enthalten, und nutzen Sie `focusErrorList()` um Nutzende zu fehlerhaften Feldern zu navigieren.
-- **Submit und Reset Events**: Der Einfachheit halber: nutzen Sie die Standard-Button-Type `submit` und `reset` und handeln Sie die Form-Events über die `_on`-Callbacks ab.
-- **Nicht verschachteln**: Forms sollten nicht verschachtelt werden. Falls mehrere Formularbereiche notwendig sind, nutzen Sie `<fieldset>` und `<legend>` zur Strukturierung innerhalb einer Form.
-- **Mit responsivem Layout**: Die Form selbst hat keine Größe – sie passt sich ihrem Container an. Nutzen Sie CSS-Grid oder Flexbox für die innere Anordnung.
+| Taste                     | Funktion                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | Fokus auf das nächste fokussierbare Element setzen. Ist eine Fehlerliste vorhanden, werden zuerst deren Links erreicht.     |
+| `Shift+Tab`               | Fokus auf das vorherige fokussierbare Element setzen.                                                                      |
+| `Enter`                   | In InputText, InputEmail, InputPassword, InputNumber, InputDate, InputRange, InputCheckbox und InputRadio: Formular absenden. Auf einem Link der Fehlerliste: Fokus auf das zugehörige Feld setzen. |
+| `Enter`/`Space`           | Auf einem Button vom Typ `submit` bzw. `reset`: Formular absenden bzw. zurücksetzen.                                       |
 
-### Anwendungsfälle
+## FAQ
 
-- **Kontaktformulare**: Sammlung von Name, E-Mail und Nachricht mit Validierung
-- **Registrierung und Anmeldung**: Sichere Erfassung von Zugangsdaten
-- **Datensätze**: Bearbeitung von mehreren Feldern zu einem Datensatz mit Speichern/Abbrechen
-- **Suchmasken**: Strukturierte Eingabe von Suchparametern
-- **Einstellungen und Konfiguration**: Erfassung und Speicherung von Präferenzen
+**Welche Inhalte gehören in eine Form?**  
+Umschließen Sie jeden zusammenhängenden Satz von Eingabefeldern mit einer Form-Komponente. Verwenden Sie darin KoliBri-Eingabefelder und KoliBri-Buttons: Native Formularelemente wie `<input>` oder `<button type="submit">` im Inhalt der Form sind nicht mit dem Formular verknüpft und lösen weder Absenden noch Zurücksetzen aus.
 
-## Playground
+**Werden die Formulardaten automatisch an den Server gesendet?**  
+Nein. Die Form verhindert das native Absenden und ruft stattdessen `_on.onSubmit` auf. Die Anwendung liest die Werte der Felder aus und verarbeitet bzw. versendet sie selbst. Nutzen Sie dafür Buttons vom Typ `submit` und behandeln Sie das Absenden über `_on.onSubmit`.
 
-Testen Sie die Form mit verschiedenen Konfigurationen:
+**Setzt ein Button vom Typ `reset` die Felder zurück?**  
+Nein. Die Form verhindert das native Zurücksetzen und ruft stattdessen `_on.onReset` auf. Die Anwendung setzt die Werte der Felder dort selbst zurück, z.&nbsp;B. indem sie `_value` der Felder auf den Ausgangswert setzt.
 
-<FormPreview context="playground" />
+**Wie validiere ich Eingaben?**  
+Die Form führt keine Validierung durch, auch nicht die native Browser-Validierung: Pflichtfelder (`_required`) verhindern das Absenden nicht. Validieren Sie die Werte in der Anwendung, z.&nbsp;B. in `_on.onSubmit`. Setzen Sie bei Fehlern die `_errorList` mit Objekten aus Fehlermeldung (`message`) und Selektor des betroffenen Feldes (`selector`), ergänzen Sie die Fehlermeldungen an den Feldern (`_msg`) und rufen Sie `focusErrorList()` auf, um Nutzende zu den fehlerhaften Feldern zu führen (siehe [Fehlerliste](#fehlerliste)).
+
+**Wofür ist die Event-Weitergabe gedacht?**  
+Die Form leitet die Events `submit` und `reset` weiter, was notwendig für Frameworks und Validierungsbibliotheken ist. Sie können entweder die Callbacks `_on.onSubmit` und `_on.onReset` verwenden oder auf die gleichnamigen DOM-Events lauschen (siehe [Events](#events)).
+
+**Kann ich Formulare verschachteln?**  
+Nein, Formulare sollten nicht verschachtelt werden. Falls mehrere Formularbereiche notwendig sind, nutzen Sie `<fieldset>` und `<legend>` zur Strukturierung innerhalb einer Form.
+
+**Wie ordne ich die Felder innerhalb der Form an?**  
+Die Form selbst hat keine Größe – sie passt sich ihrem Container an. Nutzen Sie CSS-Grid oder Flexbox für die innere Anordnung.
 
 ## Funktionalitäten
 
 ### Pflichtfeld-Hinweis
 
-Der Text für Pflichtfeld-Hinweise wird über `_requiredText` gesteuert:
+Am Anfang des Formulars wird standardmäßig ein Hinweis auf Pflichtfelder angezeigt („Formular-Felder, die mit einem Sternchen (*) gekennzeichnet sind, sind Pflichtangaben.“). Nutzen Sie den Hinweis, um transparent zu machen, welche Felder erforderlich sind. Der Hinweis wird über `_requiredText` gesteuert:
 
 <FormPreview context="feature" visibleProperties={['_requiredText']} initialProps={{ _requiredText: true }} />
 
-Mit `_requiredText="false"` wird der Hinweis ausgeblendet. Mit einem benutzerdefinierten String kann der Standard-Text überschrieben werden:
+Mit einem eigenen Text wird der Standard-Text überschrieben:
 
 <FormPreview
 	context="feature"
@@ -75,20 +97,66 @@ Mit `_requiredText="false"` wird der Hinweis ausgeblendet. Mit einem benutzerdef
 	initialProps={{ _requiredText: 'Felder mit * sind erforderlich' }}
 />
 
-### Events
+Ausgeblendet wird der Hinweis mit dem booleschen Wert `false` (`_requiredText={false}`) oder einem leeren Text (`_required-text=""`). Ein Text wird immer wörtlich angezeigt – das HTML-Attribut `_required-text="false"` zeigt daher den Text „false“ an.
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+### Fehlerliste
 
-Die Form-Komponente leitet folgende Events weiter:
+Mit `_errorList` wird oberhalb des Formulars eine Liste von Fehlermeldungen angezeigt. Jeder Eintrag besteht aus der Fehlermeldung (`message`) und einem CSS-Selektor für das betroffene Feld (`selector`); ein Klick auf den Eintrag setzt den Fokus auf dieses Feld. Statt eines Selektors kann auch eine Funktion übergeben werden, die beim Klick aufgerufen wird. Mit `options` können Scroll- und Fokus-Optionen für das Feld übergeben werden.
 
-| Event   | Auslöser                         | Value                       |
-| ------- | -------------------------------- | --------------------------- |
-| `submit` | Submit-Button wird geklickt      | Das native `submit`-Event   |
-| `reset`  | Reset-Button wird geklickt       | Das native `reset`-Event    |
+<FormPreview
+	context="feature"
+	visibleProperties={['_errorList']}
+	initialProps={{
+		_requiredText: true,
+		_errorList: [
+			{ message: 'Bitte geben Sie Ihren Vornamen ein.', selector: '#first-name' },
+			{ message: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', selector: '#email' },
+		],
+	}}
+/>
 
-Die Callbacks werden über die `_on`-Eigenschaft registriert und ermöglichen es, beispielsweise Formulardaten vor dem Versand zu verarbeiten oder den Formular-Zustand zurückzusetzen.
+Die Methode `focusErrorList()` scrollt zur Fehlerliste und setzt den Fokus auf deren ersten Eintrag. Rufen Sie sie auf, nachdem Sie die `_errorList` gesetzt haben, z.&nbsp;B. nach dem Absenden:
+
+```tsx
+<KolForm
+	ref={formRef}
+	_errorList={errorList}
+	_on={{
+		onSubmit: () => {
+			const errors = validate();
+			setErrorList(errors);
+			if (errors.length > 0) {
+				void formRef.current?.focusErrorList();
+			}
+		},
+	}}
+>
+	…
+</KolForm>
+```
+
+### Absenden und Zurücksetzen
+
+Buttons vom Typ `submit` und `reset` sowie `Enter` in einem Eingabefeld (siehe [Tastatursteuerung](#tastatursteuerung)) lösen das Absenden bzw. Zurücksetzen der Form aus. Die Form ruft dann die Callbacks `_on.onSubmit` bzw. `_on.onReset` auf und löst die gleichnamigen Events `submit` bzw. `reset` am Element aus. Das native Absenden und Zurücksetzen findet nicht statt – Versand und Zurücksetzen der Werte übernimmt die Anwendung (siehe [FAQ](#faq)).
+
+<FormPreview context="feature" visibleProperties={['_requiredText']} initialProps={{ _requiredText: true }} />
+
+## Playground
+
+Testen Sie die Form mit verschiedenen Konfigurationen:
+
+<FormPreview context="playground" />
 
 ## API
+
+### Events
+
+<EventsIntro />
+
+| Event    | Auslöser                                                                                          | Value |
+| -------- | ------------------------------------------------------------------------------------------------- | ----- |
+| `submit` | Formular wird abgesendet, z.&nbsp;B. über einen Button vom Typ `submit` oder `Enter` in einem Eingabefeld | -     |
+| `reset`  | Formular wird über einen Button vom Typ `reset` zurückgesetzt                                     | -     |
 
 <div lang="en">
 <Readme />
