@@ -28,7 +28,7 @@ Die Card wird als natives `article`-Element ausgegeben, das nach seinem Titel be
 
 Darstellung einer einfachen Card mit Titel und Inhaltsbereich. Code kann eingeblendet werden.
 
-<CardPreview context="example" initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich mit beliebigem HTML' }} />
+<CardPreview context="example" initialProps={{ _level: 2 }} />
 
 ## Barrierefreiheit
 
@@ -93,7 +93,6 @@ Die sichtbare Überschrift wird über `_label` gesetzt (Pflichtfeld). Der Inhalt
 <CardPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich' }}
 />
 
 Statt eines Textes kann `_label` auch eine Liste von Abschnitten mit eigener Sprachangabe erhalten. Jeder Abschnitt wird mit seinem `lang`-Attribut ausgegeben, sodass Screenreader ihn in der richtigen Sprache vorlesen:
@@ -112,7 +111,7 @@ Die Überschriftenebene wird über `_level` gesteuert. Mit den Werten `1` bis `6
 <CardPreview
 	context="feature"
 	visibleProperties={['_level']}
-	initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich', _level: 2 }}
+	initialProps={{ _level: 2 }}
 />
 
 ### Verlinkte Card
@@ -122,7 +121,7 @@ Mit `_href` wird der Titel zum Link, und die gesamte Fläche der Card ist anklic
 <CardPreview
 	context="feature"
 	visibleProperties={['_href', '_target']}
-	initialProps={{ _label: 'Verlinkte Card', _slot: 'Die gesamte Card ist anklickbar.', _href: '#verlinkte-card', _level: 3 }}
+	initialProps={{ _href: '#verlinkte-card', _level: 3 }}
 />
 
 ### Schließen-Schaltfläche
@@ -132,7 +131,7 @@ Mit `_hasCloser` wird eine Schließen-Schaltfläche ergänzt. Sie zeigt nur ein 
 <CardPreview
 	context="feature"
 	visibleProperties={['_hasCloser']}
-	initialProps={{ _label: 'Schließbare Card', _slot: 'Inhaltsbereich', _hasCloser: true }}
+	initialProps={{ _hasCloser: true }}
 />
 
 ## Playground
