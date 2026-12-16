@@ -98,7 +98,7 @@ export default function HomepageFeatures(): ReactElement {
 			text: translate({
 				id: 'custom.home.reason-proven-text',
 				message:
-					'Über 60 Projekte setzen KoliBri ein – mit 375.000 Downloads allein im letzten Jahr, von einfachen Websites bis zu komplexen Fachanwendungen.',
+					'375.000 Downloads allein im letzten Jahr – im Einsatz von einfachen Websites bis zu komplexen Fachanwendungen.',
 			}),
 			link: (
 				<KolLink
