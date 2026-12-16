@@ -41,17 +41,17 @@ Darstellung einer einfachen Card mit Titel und Inhaltsbereich. Code kann eingebl
 
 | Entscheidung | Begründung |
 | ------------ | ---------- |
-| Verwendung des nativen `article`-Elements, benannt nach dem Titel | Mit einer reinen Gruppierung war für Screenreader-Nutzende nicht erkennbar, dass der Inhalt zur Card gehört (<kol-link _href="https://github.com/public-ui/kolibri/issues/7222" _label="KoliBri-Issue #7222" _target="_blank"></kol-link>). Das `article`-Element ist die semantisch passende Auszeichnung für in sich geschlossene Inhalte, wird von Screenreadern als eigener Bereich angekündigt und unterstützt die Benennung über den Titel zuverlässiger als eine Gruppe. |
-| Bei `_href` wird nur der Titel zum Link, die Klickfläche erstreckt sich aber über die gesamte Card | Mehrere Designsysteme verlangen vollflächig anklickbare Cards (<kol-link _href="https://github.com/public-ui/kolibri/issues/9545" _label="KoliBri-Issue #9545" _target="_blank"></kol-link>). Würde die gesamte Card in einen Link eingebettet, wäre der Linktext zu lang. Deshalb bleibt der Titel der Link und nur die Klickfläche wird per CSS erweitert. |
-| Die Schließen-Schaltfläche bleibt bei einer verlinkten Card bedienbar | Die Klickfläche des Links liegt über der gesamten Card. Die Schließen-Schaltfläche liegt darüber, damit Schließen und Link beide nutzbar sind (<kol-link _href="https://github.com/public-ui/kolibri/issues/10672" _label="KoliBri-Issue #10672" _target="_blank"></kol-link>). |
+| Verwendung des nativen `article`-Elements, benannt nach dem Titel | Mit einer reinen Gruppierung war für Screenreader-Nutzende nicht erkennbar, dass der Inhalt zur Card gehört ([Issue #7222](https://github.com/public-ui/kolibri/issues/7222)). Das `article`-Element ist die semantisch passende Auszeichnung für in sich geschlossene Inhalte, wird von Screenreadern als eigener Bereich angekündigt und unterstützt die Benennung über den Titel zuverlässiger als eine Gruppe. |
+| Bei `_href` wird nur der Titel zum Link, die Klickfläche erstreckt sich aber über die gesamte Card | Mehrere Designsysteme verlangen vollflächig anklickbare Cards ([Issue #9545](https://github.com/public-ui/kolibri/issues/9545)). Würde die gesamte Card in einen Link eingebettet, wäre der Linktext zu lang. Deshalb bleibt der Titel der Link und nur die Klickfläche wird per CSS erweitert. |
+| Die Schließen-Schaltfläche bleibt bei einer verlinkten Card bedienbar | Die Klickfläche des Links liegt über der gesamten Card. Die Schließen-Schaltfläche liegt darüber, damit Schließen und Link beide nutzbar sind ([Issue #10672](https://github.com/public-ui/kolibri/issues/10672)). |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article" _target="_blank" _label="MDN Web Docs: The Article Contents element"></kol-link>
-- <kol-link _href="https://html.spec.whatwg.org/multipage/sections.html#the-article-element" _target="_blank" _label="HTML Living Standard: The article element"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html" _target="_blank" _label="WCAG 2.1 - Language of Page"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html" _target="_blank" _label="WCAG 2.1 - Language of Parts"></kol-link>
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/" _target="_blank" _label="WAI-ARIA Authoring Practices"></kol-link>
+- [MDN Web Docs: The Article Contents element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)
+- [HTML Living Standard: The article element](https://html.spec.whatwg.org/multipage/sections.html#the-article-element)
+- [WCAG 2.1 - Language of Page](https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html)
+- [WCAG 2.1 - Language of Parts](https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html)
+- [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices/)
 
 ## Tastatursteuerung
 
