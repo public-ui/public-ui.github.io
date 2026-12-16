@@ -71,7 +71,7 @@ Ausnahme ist `Enter`: Es ruft – wie bei jedem nativen Link – das Linkziel de
 | `*`                           | Klappt alle Einträge innerhalb der übergeordneten Ebene des fokussierten Eintrags auf.                                                                           |
 | Buchstaben (A–Z) und Ziffern | Setzt den Fokus auf den nächsten sichtbaren Eintrag, dessen `_label` mit diesem Zeichen beginnt. Wiederholtes Drücken springt zum jeweils nächsten Treffer; nach dem letzten Treffer geht es wieder von vorne los. |
 
-Abweichend vom WAI-ARIA Treeview Pattern klappt `*` nicht nur die Geschwister des fokussierten Eintrags auf, sondern auch alle darin verschachtelten Einträge. Umlaute und Sonderzeichen werden bei der Suche nach Anfangsbuchstaben nicht berücksichtigt, ebenso Eingaben mit gedrückter Zusatztaste (`Strg`, `Alt`, `Shift`, `Cmd`).
+Abweichend vom WAI-ARIA Treeview Pattern klappt `*` nicht nur die Geschwister des fokussierten Eintrags auf, sondern auch alle darin verschachtelten Einträge. Umlaute und Sonderzeichen werden bei der Suche nach Anfangsbuchstaben nicht berücksichtigt, ebenso Eingaben mit gedrückter Zusatztaste (`Strg`, `Alt`, `Shift`, `Cmd`). Die Suche wertet nur Beschriftungen aus, die als Text im Attribut `_label` stehen; Beschriftungen mit Sprachauszeichnung oder nur als Property gesetzte Beschriftungen werden nicht gefunden.
 
 ## FAQ
 
@@ -103,7 +103,7 @@ Die KoliBri Tree-Komponente selbst hat kein eingebautes Lazy-Loading. Einträge,
 Ja, Sie können Items dynamisch filtern und nur die gefilterten Items anzeigen – dies erfolgt jedoch auf Anwendungsebene, indem nur die passenden `KolTreeItem`-Elemente ausgegeben werden.
 
 **Wie reagiere ich auf die Auswahl eines Eintrags?**  
-Beim Aufruf eines Eintrags (Klick oder `Enter`) löst das `KolTreeItem` ein `click`-Event mit seinem `_href` als Wert aus. Das Event steigt im DOM auf und kann daher auch zentral an `KolTree` abgefangen werden. `KolTree` selbst löst keine eigenen Events aus.
+Beim Aufruf eines Eintrags (Klick oder `Enter`) löst das `KolTreeItem` ein `click`-Event mit seinem `_href` als Wert (`event.detail`) aus. Dasselbe Event entsteht auch beim Klick auf das Pfeil-Symbol zum Auf- und Zuklappen, obwohl dabei das Linkziel nicht aufgerufen wird. Das Event steigt im DOM auf und kann daher auch zentral an `KolTree` abgefangen werden. Ein `click`-Listener erhält dort zusätzlich das native `click`-Event des Links: Nur das KoliBri-Event ist ein `CustomEvent` und trägt das `_href` in `event.detail`. `KolTree` selbst löst keine eigenen Events aus.
 
 ## Funktionalitäten
 
@@ -118,7 +118,7 @@ Jeder Baumknoten wird durch eine `KolTreeItem`-Komponente dargestellt. Der Conta
 Die Tree-Komponente unterstützt beliebig viele Verschachtelungsebenen durch verschachtelte `KolTreeItem`-Elemente.
 Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist.
 
-Ein Klick auf das Aufklapp-Symbol klappt den Eintrag auf oder zu, ohne das Linkziel aufzurufen; der Fokus wird dabei auf den Eintrag gesetzt. Ein Klick auf die Beschriftung ruft das Linkziel auf.
+Ein Klick auf das Aufklapp-Symbol klappt den Eintrag auf oder zu, ohne das Linkziel aufzurufen; der Fokus wird dabei auf den Eintrag gesetzt. Das `click`-Event des Eintrags wird dabei trotzdem ausgelöst (siehe [FAQ](#faq)). Ein Klick auf die Beschriftung ruft das Linkziel auf.
 
 <TreePreview
 	context="feature"
