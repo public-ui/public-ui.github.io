@@ -9,6 +9,7 @@ Docusaurus v3 documentation site for the KoliBri web component library (`@public
 - `pnpm run lint` = `tsc` + ESLint on `src` + `scripts/check.preview.context.js` + `scripts/check.internal.links.js`. MDX is covered by neither `tsc` nor ESLint – these two checks are the only automated MDX checks, so also open changed pages in the dev server.
 - `pnpm run format` checks Prettier for `blog`, `docs`, `src`.
 - `pnpm run build` is slow (several minutes). Run it before merging, not for every edit.
+- `pnpm run check:preview-snippets` (needs `build/`, runs in CI after the build) type-checks every preview source snippet as React code against `@public-ui/react-v19`. Fix the preview or the MDX; justified exceptions go into `scripts/check.preview.snippets.exceptions.js` with a `reason`. Stale exceptions fail the check.
 - `readmes/` is generated from `node_modules/@public-ui/components/doc` by `gen:doc` and is git-ignored. It reflects the **installed** KoliBri version – after bumping `@public-ui/*` in `package.json`, run `pnpm install` and `pnpm run gen:doc`.
 
 ## Versions

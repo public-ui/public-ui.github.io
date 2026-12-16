@@ -27,7 +27,8 @@
 		"postinstall:themes-assets": "cpy \"node_modules/@public-ui/theme-default/assets/**/*\" static/assets --dot",
 		"update": "pnpm ncu:minor && pnpm ncu:major",
 		"check:internal-links": "node scripts/check.internal.links.js",
-		"check:preview-context": "node scripts/check.preview.context.js"
+		"check:preview-context": "node scripts/check.preview.context.js",
+		"check:preview-snippets": "node scripts/check.preview.snippets.js"
 	},
 	"files": [
 		"build"
