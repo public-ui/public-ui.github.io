@@ -204,10 +204,6 @@ const HomepageActions: FunctionComponent = () => {
 						{translate({ id: 'custom.home.fact-components', message: 'Komponenten' })}
 					</li>
 					<li>
-						<strong className="text-[#003a5c]">60+</strong>{' '}
-						{translate({ id: 'custom.home.fact-projects', message: 'Projekte' })}
-					</li>
-					<li>
 						<strong className="text-[#003a5c]">WCAG 2.1 · EN 301 549 · BITV 2.0</strong>
 					</li>
 					<li>
