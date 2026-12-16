@@ -1,14 +1,16 @@
 import { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { KolKolibri, KolLink, KolLinkButton } from '@public-ui/react-v19';
+import { KolInputEmail, KolKolibri, KolLink, KolLinkButton } from '@public-ui/react-v19';
+import HomepageCodeComparison from '@site/src/components/HomepageCodeComparison';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
+import { ITZLogo } from '@site/src/components/ITZLogo';
+import { useInternalHref } from '@site/src/shares/internal-href';
+import CodeBlock from '@theme/CodeBlock';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';
 import type { FunctionComponent, ReactElement } from 'react';
 import React from 'react';
 import { KoliBriAbbr } from '../components/KoliBriAbbr';
-import { ITZLogo } from '@site/src/components/ITZLogo';
-import { useDocsVersion } from '@site/src/shares/version';
 
 /*
  * Bauplan-Motiv „Linien für Raum und Zeit": rein dekorativ, daher aria-hidden.
@@ -23,23 +25,6 @@ const PLANE_ROWS = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) =>
 // Fluchtlinien: Verteiler am unteren Rand, konvergieren im Fluchtpunkt (720, 150)
 const PLANE_SPOKES = [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7].map((k) => 720 + k * 240);
 const DIVE_SPOKES = [-5, -3, 3, 5];
-
-/*
- * Schwebende HTML-Elemente im Hero-Raum: die Produkt-Metapher „Die Elemente,
- * die HTML fehlen" — Tag-Chips treiben langsam wie Satelliten durch die
- * Perspektiv-Ebene. Rein dekorativ (aria-hidden), Chorea in homepage-lines.css.
- */
-const FLOATING_TAGS = ['<button>', '<input>', '<select>', '<table>', '<a>', '<details>', '<dialog>'];
-
-const HeroFloats: FunctionComponent = () => (
-	<div className="hero-floats" aria-hidden="true">
-		{FLOATING_TAGS.map((tag, idx) => (
-			<span className={`hero-float hero-float--${idx + 1}${idx > 3 ? ' hidden lg:block' : ''}`} key={tag}>
-				{tag}
-			</span>
-		))}
-	</div>
-);
 
 const HeroLines: FunctionComponent = () => (
 	<div className="hero-lines" aria-hidden="true">
@@ -112,67 +97,263 @@ const HeroLines: FunctionComponent = () => (
 	</div>
 );
 
+const GITHUB_URL = 'https://github.com/public-ui/kolibri';
+
+/*
+ * Rechte Hero-Spalte: ein echtes KoliBri-Element samt Code – die Seite zeigt,
+ * was sie verspricht, statt es nur zu beschreiben.
+ */
+const HeroDemo: FunctionComponent = () => {
+	const label = translate({ id: 'custom.home.compare-field-label', message: 'E-Mail-Adresse' });
+	const hint = translate({ id: 'custom.home.compare-field-hint', message: 'Für die Eingangsbestätigung' });
+	const code = `<kol-input-email
+  _label="${label}"
+  _hint="${hint}"
+  _required
+></kol-input-email>`;
+
+	return (
+		<div className="grid min-w-0 overflow-hidden rounded-2xl bg-white text-left text-[#1f2937] shadow-2xl">
+			<CodeBlock language="html" className="homepage-code m-0">
+				{code}
+			</CodeBlock>
+			<div className="p-6">
+				<KolInputEmail _label={label} _hint={hint} _required />
+			</div>
+		</div>
+	);
+};
+
 const HomepageHeader: FunctionComponent = () => (
 	<header className="hero-lines-wrap bg-gradient-to-b from-[#003a5c] to-[#02243c] text-white">
 		<HeroLines />
-		<HeroFloats />
-		<div className="relative z-10 mx-auto max-w-6xl px-6 py-20 md:py-28 grid gap-6 justify-items-center text-center">
-			<p className="m-0 text-sm font-semibold uppercase tracking-[0.2em] text-[#8fb9e8]">
-				{translate({
-					id: 'custom.hero-kicker',
-					message: 'Open Source aus dem ITZBund',
-				})}
-			</p>
-			<Heading as="h1" className="m-0 text-4xl font-bold text-white md:text-6xl">
-				{translate({
-					id: 'custom.title',
-				})}
-			</Heading>
-			<p className="m-0 max-w-3xl text-lg text-[#cfe2f3] md:text-xl">
-				{translate({
-					id: 'custom.subtitle',
-				})}
-			</p>
+		<div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-2">
+			<div className="grid justify-items-start gap-6">
+				<p className="m-0 inline-flex items-center gap-2 rounded-full border border-solid border-[#4f7fa8] px-4 py-2 text-sm font-semibold text-[#dcebf8]">
+					<svg
+						width="18"
+						height="18"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#f5c451"
+						strokeWidth="2"
+						aria-hidden="true"
+					>
+						<circle cx="12" cy="9" r="6" />
+						<path d="M8.5 14 L7 22 L12 19 L17 22 L15.5 14" />
+					</svg>
+					{translate({
+						id: 'custom.home.award',
+						message: '1. Platz Open Source Wettbewerb 2026 · Kategorie Transformation',
+					})}
+				</p>
+				<Heading as="h1" className="m-0 text-4xl font-extrabold leading-tight text-white md:text-6xl">
+					{translate({
+						id: 'custom.home.hero-heading',
+						message: 'Die Elemente, die HTML fehlen.',
+					})}
+				</Heading>
+				<p className="m-0 max-w-xl text-lg text-[#cfe2f3] md:text-xl">
+					{translate({
+						id: 'custom.home.hero-text',
+						message:
+							'KoliBri ist eine Bibliothek aus Web Components mit eingebauter Barrierefreiheit – nach WCAG 2.1 und EN 301 549, für jedes Framework, frei nutzbar unter der EUPL 1.2.',
+					})}
+				</p>
+				<p className="m-0 text-[#a9c8e6]">
+					{translate({
+						id: 'custom.home.hero-publisher',
+						message: 'Open Source aus dem Informationstechnikzentrum Bund (ITZBund)',
+					})}
+				</p>
+			</div>
+			<HeroDemo />
 		</div>
 	</header>
 );
 
-const HomepageButtons: FunctionComponent = () => {
-	const docsHref = useBaseUrl('/docs');
-	const firstStepsHref = useBaseUrl('/docs/get-started/first-steps');
-	const { sampleAppUrl } = useDocsVersion();
+/*
+ * Handlungsaufforderungen und Kennzahlen direkt unter dem Banner. Die Buttons stehen
+ * bewusst auf weißem Grund (siehe fix(a11y) „Hero-Buttons auf weißen Grund").
+ */
+const HomepageActions: FunctionComponent = () => {
+	const firstStepsHref = useInternalHref('/docs/get-started/first-steps');
+	const componentsHref = useInternalHref('/docs/components');
 
 	return (
-		<div className="grid gap-4 justify-center sm:flex">
-			<KolLinkButton
-				className="w-72"
-				_icons={{
-					right: 'kolicon-chevron-right',
-				}}
-				_href={firstStepsHref}
-				_label={translate({
-					id: 'custom.get-started-button',
-				})}
-				_variant="primary"
-			></KolLinkButton>
-			<KolLinkButton
-				className="w-72"
-				_icons={{
-					right: 'kolicon-version',
-				}}
-				_href={docsHref}
-				_label={translate({
-					id: 'custom.documentation-button',
-				})}
-			></KolLinkButton>
-			<KolLinkButton
-				className="w-72"
-				_href={sampleAppUrl}
-				_label={translate({
-					id: 'custom.sample-app-button',
-				})}
-			></KolLinkButton>
-		</div>
+		<section
+			className="border-0 border-b border-solid border-[#d7e3ec] bg-white text-[#1f2937]"
+			aria-label={translate({ id: 'custom.home.actions-label', message: 'Einstieg' })}
+		>
+			<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-8 px-6 py-8">
+				<div className="flex flex-wrap gap-4">
+					<KolLinkButton
+						_href={firstStepsHref}
+						_icons={{ right: 'kolicon-chevron-right' }}
+						_label={translate({ id: 'custom.home.cta-start', message: 'In 5 Minuten starten' })}
+						_variant="primary"
+					/>
+					<KolLinkButton
+						_href={componentsHref}
+						_label={translate({ id: 'custom.home.cta-components', message: 'Komponenten ansehen' })}
+					/>
+				</div>
+				<ul className="m-0 flex list-none flex-wrap gap-x-8 gap-y-2 p-0 text-[#42576e]">
+					<li>
+						<strong className="text-[#003a5c]">50+</strong>{' '}
+						{translate({ id: 'custom.home.fact-components', message: 'Komponenten' })}
+					</li>
+					<li>
+						<strong className="text-[#003a5c]">WCAG 2.1 · EN 301 549 · BITV 2.0</strong>
+					</li>
+					<li>
+						<strong className="text-[#003a5c]">EUPL 1.2</strong> ·{' '}
+						{translate({ id: 'custom.home.fact-license', message: 'ohne Lizenzgebühr' })}
+					</li>
+					<li>
+						{translate({
+							id: 'custom.home.fact-frameworks',
+							message: 'React · Angular · Vue · Solid · Preact · ohne Framework',
+						})}
+					</li>
+				</ul>
+			</div>
+		</section>
+	);
+};
+
+type Fact = {
+	value: string;
+	text: string;
+};
+
+const ProblemSection: FunctionComponent = () => {
+	const facts: Fact[] = [
+		{
+			value: translate({ id: 'custom.home.problem-public-value', message: '0 von 7.508' }),
+			text: translate({
+				id: 'custom.home.problem-public-text',
+				message:
+					'geprüften Websites und Apps von Bund, Ländern und Kommunen erfüllen alle Anforderungen nach EN 301 549 und BITV 2.0 (Prüfzeitraum 2022–2024).',
+			}),
+		},
+		{
+			value: '95,9\u00a0%',
+			text: translate({
+				id: 'custom.home.problem-web-text',
+				message:
+					'der eine Million meistbesuchten Startseiten fallen schon beim automatischen WCAG-Test durch – im Schnitt mit 56 Fehlern pro Seite.',
+			}),
+		},
+	];
+
+	return (
+		<section className="bg-[#eef5fa] text-[#1f2937]">
+			<div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold leading-tight text-[#003a5c] md:text-4xl">
+					{translate({
+						id: 'custom.home.problem-heading',
+						message: 'Barrierefreiheit ist Pflicht – erfüllt wird sie selten.',
+					})}
+				</Heading>
+				<div className="grid gap-6 md:grid-cols-2">
+					{facts.map(({ value, text }) => (
+						<p key={value} className="m-0 grid content-start gap-3 rounded-2xl bg-white p-7 text-lg">
+							<strong className="text-5xl font-extrabold leading-none text-[#003a5c] md:text-6xl">{value}</strong>
+							<span>{text}</span>
+						</p>
+					))}
+				</div>
+				<p className="m-0 max-w-3xl text-lg">
+					{translate({
+						id: 'custom.home.problem-text',
+						message:
+							'Das sind keine Randfälle, sondern Menschen: wer nur per Tastatur bedient, wer jede Seite hört, wer sich in grauen Tabs verliert. Viele Komponentenbibliotheken setzen eher auf Design als auf Barrierefreiheit – also wird sie in jedem Projekt neu umgesetzt und getestet, oft spät und uneinheitlich.',
+					})}
+				</p>
+				<ul className="m-0 grid list-none gap-1 p-0 text-sm text-[#42576e]">
+					<li>
+						{translate({
+							id: 'custom.home.problem-source-public',
+							message:
+								'Quelle: Bericht der Bundesrepublik Deutschland an die EU-Kommission gemäß Art. 8 RL (EU) 2016/2102, BFIT-Bund, März 2025',
+						})}
+					</li>
+					<li>
+						{translate({ id: 'custom.home.problem-source', message: 'Quelle:' })}{' '}
+						<KolLink _href="https://webaim.org/projects/million/" _label="WebAIM Million 2026" _target="webaim" />
+					</li>
+				</ul>
+			</div>
+		</section>
+	);
+};
+
+type Audience = {
+	heading: string;
+	text: string;
+	label: string;
+	href: string;
+};
+
+const AudienceSection: FunctionComponent = () => {
+	const audiences: Audience[] = [
+		{
+			heading: translate({ id: 'custom.home.audience-decision-heading', message: 'Für Entscheidende' }),
+			text: translate({
+				id: 'custom.home.audience-decision-text',
+				message:
+					'Barrierefreiheit nach BGG, BITV 2.0 und EN 301 549 als Grundlage statt als Nachbesserung – mit weniger Entwicklungs- und Testaufwand, ohne Lizenzkosten und ohne Herstellerbindung.',
+			}),
+			label: translate({ id: 'custom.home.audience-decision-link', message: 'Servicestandard und BITV' }),
+			href: useInternalHref('/docs/servicestandard'),
+		},
+		{
+			heading: translate({ id: 'custom.home.audience-dev-heading', message: 'Für Entwickelnde' }),
+			text: translate({
+				id: 'custom.home.audience-dev-text',
+				message:
+					'Web Components direkt oder über Adapter für React, Angular, Vue, Solid und Preact einsetzen – installiert in wenigen Minuten.',
+			}),
+			label: translate({ id: 'custom.home.audience-dev-link', message: 'Erste Schritte' }),
+			href: useInternalHref('/docs/get-started/first-steps'),
+		},
+		{
+			heading: translate({ id: 'custom.home.audience-design-heading', message: 'Für Designende' }),
+			text: translate({
+				id: 'custom.home.audience-design-text',
+				message:
+					'Eigene Styleguides als Theme umsetzen: mit dem Theme-Template oder dem Theme-Designer, ein Theme für alle Anwendungen.',
+			}),
+			label: translate({ id: 'custom.home.audience-design-link', message: 'Styling & Design' }),
+			href: useInternalHref('/docs/concepts/styling/theming'),
+		},
+	];
+
+	return (
+		<section className="bg-white text-[#1f2937]">
+			<div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold text-[#003a5c] md:text-4xl">
+					{translate({ id: 'custom.home.audience-heading', message: 'Der passende Einstieg für Ihre Rolle' })}
+				</Heading>
+				<div className="grid gap-8 md:grid-cols-3">
+					{audiences.map(({ heading, text, label, href }) => (
+						<div
+							key={heading}
+							className="grid content-between justify-items-start gap-4 border-0 border-t-4 border-solid border-[#003a5c] pt-6"
+						>
+							<div className="grid gap-3">
+								<Heading as="h3" className="m-0 text-2xl font-bold text-[#003a5c]">
+									{heading}
+								</Heading>
+								<p className="m-0 text-lg">{text}</p>
+							</div>
+							<KolLinkButton _href={href} _label={label} />
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 };
 
@@ -182,23 +363,37 @@ const ImagefilmSection: FunctionComponent = () => {
 	const narratedPosterUrl = useBaseUrl('/imagefilm/vorlesefassung-poster.png');
 
 	return (
-		<section className="bg-white text-[#1f2937]">
-			<div className="mx-auto max-w-6xl px-6 pb-12 pt-8 grid justify-items-center gap-8 md:pb-16">
-				<HomepageButtons />
-				<div className="w-full max-w-4xl text-center">
-					<Heading as="h2" className="sr-only">
+		<section className="bg-[#02243c] text-white">
+			<div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:py-24 lg:grid-cols-[2fr_3fr]">
+				<div className="grid justify-items-start gap-4">
+					<p className="m-0 text-sm font-bold uppercase tracking-[0.14em] text-[#a9c8e6]">
+						{translate({ id: 'custom.home.imagefilm-kicker', message: 'Imagefilm · rund 6 Minuten' })}
+					</p>
+					<Heading as="h2" className="m-0 text-3xl font-bold leading-tight text-white">
 						{translate({
-							id: 'custom.imagefilm-narrated-heading',
-							message: 'Imagefilm als Vorlesefassung',
+							id: 'custom.home.imagefilm-heading',
+							message: '„Wir schreiben HTML nicht um. Wir schreiben es zu Ende.“',
 						})}
 					</Heading>
-					<p className="m-0 text-sm text-[#42576e]">
+					<p className="m-0 text-lg text-[#cfe2f3]">
 						{translate({
 							id: 'custom.imagefilm-narrated-description',
 							message:
 								'Der Imagefilm als Vorlesefassung: Eine Stimme liest jede Folie vor, beschreibt das Dargestellte und blendet Untertitel ein.',
 						})}
 					</p>
+					<p className="m-0">
+						{/* Plain <a> for a file download – Docusaurus <Link> is for SPA navigation only. */}
+						{/* eslint-disable-next-line @docusaurus/no-html-links */}
+						<a href={narratedTrackUrl} className="font-semibold text-white underline">
+							{translate({
+								id: 'custom.imagefilm-narrated-captions-download',
+								message: 'Untertiteldatei herunterladen (WebVTT)',
+							})}
+						</a>
+					</p>
+				</div>
+				<div className="imagefilm-frame relative">
 					<video
 						controls
 						preload="metadata"
@@ -209,7 +404,7 @@ const ImagefilmSection: FunctionComponent = () => {
 							id: 'custom.imagefilm-narrated-video-label',
 							message: 'KoliBri Imagefilm als Vorlesefassung mit Untertiteln',
 						})}
-						className="mt-4 h-auto w-full rounded-2xl bg-[#05244a] shadow-xl"
+						className="block h-auto w-full rounded-2xl bg-[#05244a] shadow-xl"
 					>
 						<source src={narratedVideoUrl} type="video/mp4" />
 						<track
@@ -235,16 +430,6 @@ const ImagefilmSection: FunctionComponent = () => {
 							})}
 						</a>
 					</video>
-					<p className="m-0 mt-3 text-sm">
-						{/* Plain <a> for a file download – Docusaurus <Link> is for SPA navigation only. */}
-						{/* eslint-disable-next-line @docusaurus/no-html-links */}
-						<a href={narratedTrackUrl}>
-							{translate({
-								id: 'custom.imagefilm-narrated-captions-download',
-								message: 'Untertiteldatei herunterladen (WebVTT)',
-							})}
-						</a>
-					</p>
 				</div>
 			</div>
 		</section>
@@ -252,8 +437,8 @@ const ImagefilmSection: FunctionComponent = () => {
 };
 
 const StandardSection: FunctionComponent = () => (
-	<section className="bg-[#eef5fa] text-[#1f2937]" aria-labelledby="standard-heading">
-		<div className="mx-auto max-w-6xl px-6 py-16 grid justify-items-center gap-6 text-center md:py-24">
+	<section className="bg-white text-[#1f2937]">
+		<div className="mx-auto grid max-w-6xl justify-items-center gap-6 px-6 py-16 text-center md:py-20">
 			<div className="flex items-center gap-6">
 				<ITZLogo
 					style={{
@@ -269,7 +454,7 @@ const StandardSection: FunctionComponent = () => (
 					}}
 				/>
 			</div>
-			<Heading as="h2" id="standard-heading" className="m-0 text-3xl font-bold text-[#003a5c] md:text-4xl">
+			<Heading as="h2" className="m-0 text-2xl font-bold text-[#003a5c] md:text-3xl">
 				{translate({
 					id: 'custom.accessible-standard',
 					message: 'Barrierefreier Standard',
@@ -293,29 +478,66 @@ const StandardSection: FunctionComponent = () => (
 	</section>
 );
 
+const ClosingSection: FunctionComponent = () => {
+	const firstStepsHref = useInternalHref('/docs/get-started/first-steps');
+
+	return (
+		<section className="bg-[#eef5fa] text-[#1f2937]">
+			<div className="mx-auto grid max-w-4xl justify-items-center gap-5 px-6 py-16 text-center md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold text-[#003a5c] md:text-5xl">
+					{translate({
+						id: 'custom.home.closing-heading',
+						message: 'Einmal barrierefrei entwickelt – für alle nutzbar.',
+					})}
+				</Heading>
+				<p className="m-0 text-lg">
+					{translate({
+						id: 'custom.home.closing-text',
+						message:
+							'Nachrüsten ist die teuerste Barrierefreiheit. Starten Sie mit Elementen, die die Regeln schon kennen.',
+					})}
+				</p>
+				<div className="flex flex-wrap justify-center gap-4">
+					<KolLinkButton
+						_href={firstStepsHref}
+						_icons={{ right: 'kolicon-chevron-right' }}
+						_label={translate({ id: 'custom.home.cta-start', message: 'In 5 Minuten starten' })}
+						_variant="primary"
+					/>
+					<KolLinkButton
+						_href={GITHUB_URL}
+						_target="kolibri-github"
+						_label={translate({ id: 'custom.home.reason-license-link', message: 'Quellcode auf GitHub' })}
+					/>
+				</div>
+			</div>
+		</section>
+	);
+};
+
 export default function Homepage(): ReactElement {
 	return (
 		<Layout
 			title={translate({
 				id: 'custom.subtitle',
 			})}
-			description={translate(
-				{
-					message: 'custom.meta.description',
-				},
-				{
-					name: {
-						id: 'KoliBri (Public-UI) ist eine barrierefreie Web Component-Bibliothek für webbasierten Projekte und Design Systeme.',
-					},
-				}
-			)}
+			description={translate({
+				id: 'custom.home.meta-description',
+				message:
+					'KoliBri ist eine barrierefreie Web-Component-Bibliothek nach WCAG 2.1, EN 301 549 und BITV 2.0 – für jedes Framework, Open Source aus dem ITZBund.',
+			})}
 		>
 			<HomepageHeader />
 
 			<main>
+				<HomepageActions />
+				<ProblemSection />
+				<HomepageCodeComparison />
+				<HomepageFeatures />
+				<AudienceSection />
 				<ImagefilmSection />
 				<StandardSection />
-				<HomepageFeatures />
+				<ClosingSection />
 			</main>
 		</Layout>
 	);

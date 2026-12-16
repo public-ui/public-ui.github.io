@@ -1,112 +1,141 @@
-import type { ReactElement, ReactNode } from 'react';
-import React from 'react';
-import { KolIcon, KolLink, KolLinkButton } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
-import useBaseUrl from '@docusaurus/useBaseUrl';
+import { KolLink } from '@public-ui/react-v19';
+import type { ReactElement, ReactNode } from 'react';
 import Heading from '@theme/Heading';
+import React from 'react';
+import { InternalLink } from './InternalLink';
 
-type FeatureItem = {
-	icon: string;
+type Reason = {
+	kicker: string;
 	title: string;
-	description: ReactNode;
-	button: ReactNode;
+	text: string;
+	link: ReactNode;
 };
 
-function Feature({ title, icon, description, button }: FeatureItem) {
+function ReasonCard({ kicker, title, text, link }: Reason) {
 	return (
-		<div className="grid content-between justify-items-center gap-4 rounded-2xl border border-[#d7e3ec] bg-white p-8 text-center shadow-sm text-[#1f2937]">
-			<KolIcon className="text-7xl text-[#003a5c]" _label="" _icons={icon}></KolIcon>
-			<Heading as="h3" className="m-0 text-xl font-bold text-[#003a5c]">
+		<div className="grid content-start gap-3 rounded-2xl border border-solid border-[#d7e3ec] bg-white p-7 text-[#1f2937]">
+			<p className="m-0 text-xs font-bold uppercase tracking-[0.12em] text-[#42576e]">{kicker}</p>
+			<Heading as="h3" className="m-0 text-xl font-bold leading-snug text-[#003a5c]">
 				{title}
 			</Heading>
-			<div className="grid gap-2 justify-items-center">{description}</div>
-			<div className="grid sm:inline">{button}</div>
+			<p className="m-0">{text}</p>
+			<p className="m-0 font-semibold">{link}</p>
 		</div>
 	);
 }
 
+/*
+ * „Warum KoliBri?": die Gründe aus dem Wettbewerbsvortrag 2026 (Folie „Warum KoliBri?")
+ * und dem Imagefilm, jeweils mit einem Link auf die Seite, die die Aussage belegt.
+ */
 export default function HomepageFeatures(): ReactElement {
-	const themingHref = useBaseUrl('/docs/concepts/styling/theming');
-	const frameworksHref = useBaseUrl('/docs/get-started/frameworks');
-	const componentsHref = useBaseUrl('/docs/components');
-	const FeatureList: FeatureItem[] = [
+	const reasons: Reason[] = [
 		{
-			icon: 'fa-solid fa-palette',
-			title: 'Theming',
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.theme-template-short-description-part-1',
-							message: 'Vorgegebene Styleguides lassen sich mit KoliBri leicht umsetzen. Das',
-						})}{' '}
-						<KolLink
-							_href="https://github.com/public-ui/template-theme"
-							_label="Template Repository"
-							_target="template-theme"
-						/>{' '}
-						{translate({
-							id: 'custom.theme-template-short-description-part-2',
-							message:
-								'liefert die technische Grundlage und ein SCSS-basiertes Setup, um schnell ein eigenes Theme zu implementieren.',
-						})}
-					</p>
-				</>
-			),
-			button: <KolLinkButton className="w-72" _href={themingHref} _label="Styling & Design"></KolLinkButton>,
-		},
-		{
-			icon: 'fa-solid fa-code',
-			title: 'Developer',
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.developer-short-description',
-							message:
-								'Die robusten Web Components (Shadow-Root) lassen sich in allen webbasierten Projekten wiederverwenden. Neben der direkten Verwendung der Web Components bieten wir auch Framework-Adapter für Angular, React, Preact und Solid an.',
-						})}
-					</p>
-				</>
-			),
-			button: <KolLinkButton className="w-72" _href={frameworksHref} _label="Frameworks"></KolLinkButton>,
-		},
-		{
-			icon: 'fa-solid fa-layer-group',
-			title: translate({
-				id: 'custom.components',
-				message: 'Komponenten',
+			kicker: translate({ id: 'custom.home.reason-design-kicker', message: 'Design' }),
+			title: translate({ id: 'custom.home.reason-design-title', message: 'Barrierefreiheit im eigenen Design' }),
+			text: translate({
+				id: 'custom.home.reason-design-text',
+				message:
+					'Barrierefreie Komponenten, angepasst an ein beliebiges Corporate Design: Das Aussehen kommt aus einem Theme, die technische Basis bleibt dieselbe.',
 			}),
-			description: (
-				<>
-					<p>
-						{translate({
-							id: 'custom.components-short-description',
-							message:
-								'Heute umfasst die Komponentenvielfalt mehr als 40 Komponenten mit einem hohen Funktionsumfang zur Umsetzung verschiedenster Fachanwendungen und Darstellung von webbasierten Inhalten.',
-						})}
-					</p>
-				</>
+			link: (
+				<InternalLink
+					to="/docs/concepts/styling/theming"
+					_label={translate({ id: 'custom.home.reason-design-link', message: 'Theming' })}
+				/>
 			),
-			button: (
-				<KolLinkButton
-					className="w-72"
-					_href={componentsHref}
-					_label={translate({
-						id: 'custom.components',
-						message: 'Components',
-					})}
-				></KolLinkButton>
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-effort-kicker', message: 'Aufwand' }),
+			title: translate({ id: 'custom.home.reason-effort-title', message: 'Weniger Entwicklungs- und Testaufwand' }),
+			text: translate({
+				id: 'custom.home.reason-effort-text',
+				message:
+					'Wiederverwenden statt neu entwickeln: Barrierefreiheit wird einmal umgesetzt und getestet – und gilt in jedem Projekt, das die Komponenten nutzt.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/test-results"
+					_label={translate({ id: 'custom.home.reason-effort-link', message: 'Testergebnisse ansehen' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-sovereignty-kicker', message: 'Souveränität' }),
+			title: translate({ id: 'custom.home.reason-sovereignty-title', message: 'Digitale Souveränität' }),
+			text: translate({
+				id: 'custom.home.reason-sovereignty-text',
+				message:
+					'Fachliche und technische Hoheit liegen beim ITZBund, gebaut wird auf offenen Webstandards. Das reduziert die Abhängigkeit von Herstellern.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/manifest"
+					_label={translate({ id: 'custom.home.reason-sovereignty-link', message: 'Unser Manifest' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-open-kicker', message: 'Offenheit' }),
+			title: translate({ id: 'custom.home.reason-open-title', message: 'Offen, transparent und rechtssicher' }),
+			text: translate({
+				id: 'custom.home.reason-open-text',
+				message:
+					'Frei unter der EUPL auf GitHub und openCode, offen für gemeinsame Weiterentwicklung. KoliBri sendet keine Daten, und jedes Paket kommt mit Herkunftsnachweis aus einem öffentlichen Build.',
+			}),
+			link: (
+				<KolLink
+					_href="https://github.com/public-ui/kolibri"
+					_target="kolibri-github"
+					_label={translate({ id: 'custom.home.reason-license-link', message: 'Quellcode auf GitHub' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-proven-kicker', message: 'Praxis' }),
+			title: translate({ id: 'custom.home.reason-proven-title', message: 'Bewährt in der Verwaltung' }),
+			text: translate({
+				id: 'custom.home.reason-proven-text',
+				message:
+					'375.000 Downloads allein im letzten Jahr – im Einsatz von einfachen Websites bis zu komplexen Fachanwendungen.',
+			}),
+			link: (
+				<KolLink
+					_href="https://www.npmjs.com/package/@public-ui/components"
+					_target="kolibri-npm"
+					_label={translate({ id: 'custom.home.reason-proven-link', message: 'KoliBri auf npm' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-quality-kicker', message: 'Qualität' }),
+			title: translate({ id: 'custom.home.reason-quality-title', message: 'Kein Pflaster auf Browserfehler' }),
+			text: translate({
+				id: 'custom.home.reason-quality-text',
+				message:
+					'Lücken in Browsern und Hilfstechnologien dokumentieren wir öffentlich und melden sie den Herstellern – damit sie an der Quelle behoben werden.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/known-issues"
+					_label={translate({ id: 'custom.home.reason-quality-link', message: 'Bekannte Probleme' })}
+				/>
 			),
 		},
 	];
 
 	return (
-		<section className="bg-white px-6 pb-16 pt-2 md:pb-24">
-			<div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-3">
-				{FeatureList.map((props, idx) => (
-					<Feature key={idx} {...props} />
-				))}
+		<section className="bg-[#eef5fa] text-[#1f2937]">
+			<div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24">
+				<Heading as="h2" className="m-0 text-3xl font-bold text-[#003a5c] md:text-4xl">
+					{translate({ id: 'custom.home.reasons-heading', message: 'Warum KoliBri?' })}
+				</Heading>
+				<div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+					{reasons.map((reason) => (
+						<ReasonCard key={reason.title} {...reason} />
+					))}
+				</div>
 			</div>
 		</section>
 	);
