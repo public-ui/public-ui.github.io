@@ -12,7 +12,7 @@ const BreadcrumbPreview = (props: PreviewDefaults<JSX.KolBreadcrumb>) => {
 		() => ({
 			_label: translate({ id: 'preview.component.breadcrumb.label' }),
 			_links: [
-				{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-house', _hideLabel: true },
+				{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-kolibri', _hideLabel: true },
 				{ _label: 'Dokumentation', _href: '#/docs' },
 				{ _label: 'Komponenten', _href: '#/docs/components' },
 				{ _label: 'Breadcrumb', _href: '#/docs/components/breadcrumb' },
