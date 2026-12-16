@@ -2,7 +2,7 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import { BooleanProperty, LevelProperty, MultiLineTextProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolCard } from '@public-ui/react-v19';
+import { KolInputText, KolCard, KolSelect } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
@@ -28,6 +28,16 @@ const CardPreview = (props: PreviewDefaults<CardPreviewProps>) => {
 				_label: <KolInputText _label="Label" />,
 				_hasCloser: <BooleanProperty label="Closable" />,
 				_level: <LevelProperty label="Level" defaultValue={0} />,
+				_href: <KolInputText _label="Href" />,
+				_target: (
+					<KolSelect
+						_label="Target"
+						_options={[
+							{ label: '_self', value: '_self' },
+							{ label: '_blank', value: '_blank' },
+						]}
+					/>
+				),
 				_slot: <MultiLineTextProperty label="Content" />,
 			}}
 			componentName="KolCard"
