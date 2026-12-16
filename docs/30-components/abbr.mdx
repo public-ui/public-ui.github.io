@@ -71,7 +71,12 @@ Erläutern Sie die Bedeutung einer Abkürzung beim ersten Auftreten im sichtbare
 
 Die Abkürzung wird als reiner Text im Slot übergeben und als `abbr`-Element ausgegeben. Ohne `_label` erscheint kein Tooltip und die Abkürzung ist nicht fokussierbar.
 
-<AbbrPreview context="feature" visibleProperties={['_slot']} initialProps={{ _slot: 'BITV' }} />
+<AbbrPreview
+	context="feature"
+	visibleProperties={['_slot']}
+	initialProps={{ _slot: 'BITV' }}
+	text="Die Barrierefreie-Informationstechnik-Verordnung ({abbr}) regelt die Barrierefreiheit der Websites und Apps öffentlicher Stellen des Bundes. Wer ein solches Angebot entwickelt, muss die {abbr} von Anfang an berücksichtigen."
+/>
 
 ### Langform als Tooltip
 
@@ -81,6 +86,7 @@ Mit `_label` wird die Langform hinterlegt. Sie erscheint als Tooltip, sobald die
 	context="feature"
 	visibleProperties={['_label', '_slot']}
 	initialProps={{ _label: 'Barrierefreie-Informationstechnik-Verordnung', _slot: 'BITV' }}
+	text="Wer Websites oder Apps für öffentliche Stellen des Bundes entwickelt, muss die {abbr} von Anfang an berücksichtigen. Für die konkreten Anforderungen verweist die {abbr} auf die europäische Norm EN 301 549."
 />
 
 ## Playground

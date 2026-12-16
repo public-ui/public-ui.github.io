@@ -10,28 +10,38 @@ interface AbbrPreviewProps extends JSX.KolAbbr {
 	_slot?: string;
 }
 
+type AbbrPreviewDefaults = PreviewDefaults<AbbrPreviewProps> & {
+	/**
+	 * Fließtext um die Abkürzung. Jedes `{abbr}` wird durch die Komponente ersetzt.
+	 * Ohne Angabe wird die Abkürzung allein gezeigt.
+	 */
+	text?: string;
+};
+
+const ABBR_PLACEHOLDER = '{abbr}';
+
 /**
  * Fließtext für das Beispiel: Die Langform steht beim ersten Auftreten im Text, danach genügt die Abkürzung.
  */
-const getExampleText = () => ({
-	before: translate({ id: 'preview.component.abbr.example.before' }),
-	between: translate({ id: 'preview.component.abbr.example.between' }),
-	after: translate({ id: 'preview.component.abbr.example.after' }),
-});
+const getExampleText = () =>
+	[
+		translate({ id: 'preview.component.abbr.example.before' }),
+		translate({ id: 'preview.component.abbr.example.between' }),
+		translate({ id: 'preview.component.abbr.example.after' }),
+	].join(ABBR_PLACEHOLDER);
 
-const AbbrPreview = (props: PreviewDefaults<AbbrPreviewProps>) => {
-	// Der feste Fließtext passt nur zur Standard-Abkürzung. Im Beispiel sind keine Eigenschaften änderbar; setzt eine Seite
-	// eigene Werte, wird die Abkürzung ohne Fließtext gezeigt.
+const escapeAttribute = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+const AbbrPreview = (props: AbbrPreviewDefaults) => {
+	// Der Beispieltext passt nur zur Standard-Abkürzung. Setzt eine Seite eigene Werte, wird die Abkürzung ohne Fließtext gezeigt.
 	const defaultSlot = translate({ id: 'preview.component.abbr.slot' });
-	const exampleText = React.useMemo(
-		() =>
-			props.context === 'example' &&
-			(props.initialProps?._slot ?? defaultSlot) === defaultSlot &&
-			!props.initialProps?._label
-				? getExampleText()
-				: undefined,
-		[props.context, props.initialProps, defaultSlot]
-	);
+	const text = React.useMemo(() => {
+		if (props.text !== undefined) {
+			return props.text;
+		}
+		const usesDefaults = (props.initialProps?._slot ?? defaultSlot) === defaultSlot && !props.initialProps?._label;
+		return props.context === 'example' && usesDefaults ? getExampleText() : undefined;
+	}, [props.text, props.context, props.initialProps, defaultSlot]);
 
 	// Standard-Langform nur im Playground: Das Beispiel zeigt die Abkürzung ohne optionale Felder, Feature-Abschnitte setzen `_label` selbst.
 	const defaultProps = React.useMemo<AbbrPreviewProps>(
@@ -42,10 +52,11 @@ const AbbrPreview = (props: PreviewDefaults<AbbrPreviewProps>) => {
 		[props.context, defaultSlot]
 	);
 
-	const sourceFormatter = exampleText
-		? ({ _slot }: AbbrPreviewProps) => {
-				const abbr = `<KolAbbr>${_slot ?? ''}</KolAbbr>`;
-				return `<p>\n  ${exampleText.before}${abbr}${exampleText.between}${abbr}${exampleText.after}\n</p>`;
+	const sourceFormatter = text
+		? ({ _label, _slot }: AbbrPreviewProps) => {
+				const label = typeof _label === 'string' && _label !== '' ? ` _label="${escapeAttribute(_label)}"` : '';
+				const abbr = `<KolAbbr${label}>${_slot ?? ''}</KolAbbr>`;
+				return `<p>\n  ${text.split(ABBR_PLACEHOLDER).join(abbr)}\n</p>`;
 		  }
 		: undefined;
 
@@ -69,16 +80,18 @@ const AbbrPreview = (props: PreviewDefaults<AbbrPreviewProps>) => {
 						{_slot ?? ''}
 					</KolAbbr>
 				);
-				if (!exampleText) {
+				if (!text) {
 					return abbr;
 				}
+				const parts = text.split(ABBR_PLACEHOLDER);
 				return (
 					<p>
-						{exampleText.before}
-						{abbr}
-						{exampleText.between}
-						{abbr}
-						{exampleText.after}
+						{parts.map((part, index) => (
+							<React.Fragment key={index}>
+								{part}
+								{index < parts.length - 1 ? abbr : null}
+							</React.Fragment>
+						))}
 					</p>
 				);
 			}}
