@@ -26,62 +26,63 @@ function ReasonCard({ kicker, title, text, link }: Reason) {
 }
 
 /*
- * „Warum KoliBri?": die Kernaussagen des Imagefilms als lesbarer Text,
- * jeweils mit einem Link auf die Seite, die die Aussage belegt.
+ * „Warum KoliBri?": die Gründe aus dem Wettbewerbsvortrag 2026 (Folie „Warum KoliBri?")
+ * und dem Imagefilm, jeweils mit einem Link auf die Seite, die die Aussage belegt.
  */
 export default function HomepageFeatures(): ReactElement {
 	const reasons: Reason[] = [
 		{
-			kicker: translate({ id: 'custom.home.reason-a11y-kicker', message: 'Barrierefreiheit' }),
-			title: translate({ id: 'custom.home.reason-a11y-title', message: 'Lässt sich nicht abschalten' }),
+			kicker: translate({ id: 'custom.home.reason-design-kicker', message: 'Design' }),
+			title: translate({ id: 'custom.home.reason-design-title', message: 'Barrierefreiheit im eigenen Design' }),
 			text: translate({
-				id: 'custom.home.reason-a11y-text',
+				id: 'custom.home.reason-design-text',
 				message:
-					'Die Bezeichnung ist Pflicht, Fokus und Tastaturbedienung sind eingebaut. Die Regeln stecken im Element, nicht in jedem Projekt.',
-			}),
-			link: (
-				<InternalLink
-					to="/docs/test-results"
-					_label={translate({ id: 'custom.home.reason-a11y-link', message: 'Testergebnisse ansehen' })}
-				/>
-			),
-		},
-		{
-			kicker: translate({ id: 'custom.home.reason-standard-kicker', message: 'Zukunftssicher' }),
-			title: translate({ id: 'custom.home.reason-standard-title', message: 'Webstandard statt Framework-Zyklus' }),
-			text: translate({
-				id: 'custom.home.reason-standard-text',
-				message:
-					'Web Components laufen in jedem modernen Browser – direkt oder über Adapter für React, Angular, Vue, Solid und Preact. Wechselt die Technik, bleiben die Elemente.',
-			}),
-			link: (
-				<InternalLink
-					to="/docs/get-started/frameworks"
-					_label={translate({ id: 'custom.home.reason-standard-link', message: 'Frameworks und Pakete' })}
-				/>
-			),
-		},
-		{
-			kicker: translate({ id: 'custom.home.reason-theming-kicker', message: 'Design' }),
-			title: translate({ id: 'custom.home.reason-theming-title', message: 'Ihr Styleguide als Theme' }),
-			text: translate({
-				id: 'custom.home.reason-theming-text',
-				message:
-					'Das Aussehen kommt aus einem Theme. Vorgegebene Styleguides setzen Sie mit dem Theme-Template um – einmal für alle Anwendungen.',
+					'Barrierefreie Komponenten, angepasst an ein beliebiges Corporate Design: Das Aussehen kommt aus einem Theme, die technische Basis bleibt dieselbe.',
 			}),
 			link: (
 				<InternalLink
 					to="/docs/concepts/styling/theming"
-					_label={translate({ id: 'custom.home.reason-theming-link', message: 'Theming' })}
+					_label={translate({ id: 'custom.home.reason-design-link', message: 'Theming' })}
 				/>
 			),
 		},
 		{
-			kicker: translate({ id: 'custom.home.reason-license-kicker', message: 'Lizenz' }),
-			title: translate({ id: 'custom.home.reason-license-title', message: 'Public Money, Public Code' }),
+			kicker: translate({ id: 'custom.home.reason-effort-kicker', message: 'Aufwand' }),
+			title: translate({ id: 'custom.home.reason-effort-title', message: 'Weniger Entwicklungs- und Testaufwand' }),
 			text: translate({
-				id: 'custom.home.reason-license-text',
-				message: 'Frei unter der EUPL 1.2, ohne Lizenzgebühr. Wer KoliBri weitergibt, gibt den Quellcode mit.',
+				id: 'custom.home.reason-effort-text',
+				message:
+					'Wiederverwenden statt neu entwickeln: Barrierefreiheit wird einmal umgesetzt und getestet – und gilt in jedem Projekt, das die Komponenten nutzt.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/test-results"
+					_label={translate({ id: 'custom.home.reason-effort-link', message: 'Testergebnisse ansehen' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-sovereignty-kicker', message: 'Souveränität' }),
+			title: translate({ id: 'custom.home.reason-sovereignty-title', message: 'Digitale Souveränität' }),
+			text: translate({
+				id: 'custom.home.reason-sovereignty-text',
+				message:
+					'Fachliche und technische Hoheit liegen beim ITZBund, gebaut wird auf offenen Webstandards. Das reduziert die Abhängigkeit von Herstellern.',
+			}),
+			link: (
+				<InternalLink
+					to="/docs/manifest"
+					_label={translate({ id: 'custom.home.reason-sovereignty-link', message: 'Unser Manifest' })}
+				/>
+			),
+		},
+		{
+			kicker: translate({ id: 'custom.home.reason-open-kicker', message: 'Offenheit' }),
+			title: translate({ id: 'custom.home.reason-open-title', message: 'Offen, transparent und rechtssicher' }),
+			text: translate({
+				id: 'custom.home.reason-open-text',
+				message:
+					'Frei unter der EUPL auf GitHub und openCode, offen für gemeinsame Weiterentwicklung. KoliBri sendet keine Daten, und jedes Paket kommt mit Herkunftsnachweis aus einem öffentlichen Build.',
 			}),
 			link: (
 				<KolLink
@@ -92,17 +93,18 @@ export default function HomepageFeatures(): ReactElement {
 			),
 		},
 		{
-			kicker: translate({ id: 'custom.home.reason-trust-kicker', message: 'Vertrauen' }),
-			title: translate({ id: 'custom.home.reason-trust-title', message: 'Offen heißt nachprüfbar' }),
+			kicker: translate({ id: 'custom.home.reason-proven-kicker', message: 'Praxis' }),
+			title: translate({ id: 'custom.home.reason-proven-title', message: 'Bewährt in der Verwaltung' }),
 			text: translate({
-				id: 'custom.home.reason-trust-text',
+				id: 'custom.home.reason-proven-text',
 				message:
-					'Jede Codezeile ist öffentlich. KoliBri sendet keine Daten, und jedes Paket kommt mit Herkunftsnachweis aus einem öffentlichen Build.',
+					'Über 60 Projekte setzen KoliBri ein – mit 375.000 Downloads allein im letzten Jahr, von einfachen Websites bis zu komplexen Fachanwendungen.',
 			}),
 			link: (
-				<InternalLink
-					to="/docs/concepts/data-protection"
-					_label={translate({ id: 'custom.home.reason-trust-link', message: 'Datenschutzkonzept' })}
+				<KolLink
+					_href="https://www.npmjs.com/package/@public-ui/components"
+					_target="kolibri-npm"
+					_label={translate({ id: 'custom.home.reason-proven-link', message: 'KoliBri auf npm' })}
 				/>
 			),
 		},

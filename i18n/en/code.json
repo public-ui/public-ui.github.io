@@ -822,10 +822,10 @@
 		"message": "React · Angular · Vue · Solid · Preact · no framework"
 	},
 	"custom.home.problem-heading": {
-		"message": "of the most visited home pages already fail automated WCAG testing."
+		"message": "Accessibility is mandatory – yet rarely achieved."
 	},
 	"custom.home.problem-text": {
-		"message": "With an average of 56 errors per page – about 10% more than the year before. These are not edge cases but people: someone who only uses a keyboard, someone who listens to every page, someone who gets lost in grey tabs. Accessibility is mandatory for public bodies – yet every project still implements it again, by hand."
+		"message": "These are not edge cases but people: someone who only uses a keyboard, someone who listens to every page, someone who gets lost in grey tabs. Many component libraries focus on design rather than accessibility – so every project implements and tests it again, often late and inconsistently."
 	},
 	"custom.home.problem-source": {
 		"message": "Source:"
@@ -866,65 +866,8 @@
 	"custom.home.reasons-heading": {
 		"message": "Why KoliBri?"
 	},
-	"custom.home.reason-a11y-kicker": {
-		"message": "Accessibility"
-	},
-	"custom.home.reason-a11y-title": {
-		"message": "Cannot be switched off"
-	},
-	"custom.home.reason-a11y-text": {
-		"message": "The label is mandatory, focus and keyboard operation are built in. The rules live in the element, not in every project."
-	},
-	"custom.home.reason-a11y-link": {
-		"message": "View test results"
-	},
-	"custom.home.reason-standard-kicker": {
-		"message": "Future-proof"
-	},
-	"custom.home.reason-standard-title": {
-		"message": "Web standard instead of framework cycles"
-	},
-	"custom.home.reason-standard-text": {
-		"message": "Web components run in every modern browser – directly or via adapters for React, Angular, Vue, Solid and Preact. When the technology changes, the elements stay."
-	},
-	"custom.home.reason-standard-link": {
-		"message": "Frameworks and packages"
-	},
-	"custom.home.reason-theming-kicker": {
-		"message": "Design"
-	},
-	"custom.home.reason-theming-title": {
-		"message": "Your style guide as a theme"
-	},
-	"custom.home.reason-theming-text": {
-		"message": "The look comes from a theme. Implement a given style guide with the theme template – once for all applications."
-	},
-	"custom.home.reason-theming-link": {
-		"message": "Theming"
-	},
-	"custom.home.reason-license-kicker": {
-		"message": "Licence"
-	},
-	"custom.home.reason-license-title": {
-		"message": "Public Money, Public Code"
-	},
-	"custom.home.reason-license-text": {
-		"message": "Free under the EUPL 1.2, no licence fee. Whoever passes KoliBri on passes the source code on too."
-	},
 	"custom.home.reason-license-link": {
 		"message": "Source code on GitHub"
-	},
-	"custom.home.reason-trust-kicker": {
-		"message": "Trust"
-	},
-	"custom.home.reason-trust-title": {
-		"message": "Open means verifiable"
-	},
-	"custom.home.reason-trust-text": {
-		"message": "Every line of code is public. KoliBri sends no data, and every package comes with provenance from a public build."
-	},
-	"custom.home.reason-trust-link": {
-		"message": "Data protection concept"
 	},
 	"custom.home.reason-quality-kicker": {
 		"message": "Quality"
@@ -945,7 +888,7 @@
 		"message": "For decision-makers"
 	},
 	"custom.home.audience-decision-text": {
-		"message": "Accessibility according to BITV 2.0 and EN 301 549 as a foundation instead of rework – without licence costs and without vendor lock-in."
+		"message": "Accessibility according to BGG, BITV 2.0 and EN 301 549 as a foundation instead of rework – with less development and testing effort, without licence costs and without vendor lock-in."
 	},
 	"custom.home.audience-decision-link": {
 		"message": "Service standard and BITV"
@@ -975,12 +918,84 @@
 		"message": "“We don’t rewrite HTML. We finish it.”"
 	},
 	"custom.home.closing-heading": {
-		"message": "Retrofitting is the most expensive accessibility."
+		"message": "Developed accessibly once – usable by everyone."
 	},
 	"custom.home.closing-text": {
-		"message": "Start with elements that already know the rules."
+		"message": "Retrofitting is the most expensive accessibility. Start with elements that already know the rules."
 	},
 	"custom.home.meta-description": {
 		"message": "KoliBri is an accessible web component library following WCAG 2.1, EN 301 549 and BITV 2.0 – for every framework, open source from ITZBund."
+	},
+	"custom.home.fact-projects": {
+		"message": "projects"
+	},
+	"custom.home.problem-public-value": {
+		"message": "0 of 7,508"
+	},
+	"custom.home.problem-public-text": {
+		"message": "audited websites and apps of German federal, state and local governments meet all requirements of EN 301 549 and BITV 2.0 (audit period 2022–2024)."
+	},
+	"custom.home.problem-web-text": {
+		"message": "of the one million most visited home pages already fail automated WCAG testing – with an average of 56 errors per page."
+	},
+	"custom.home.problem-source-public": {
+		"message": "Source: Report of the Federal Republic of Germany to the European Commission pursuant to Art. 8 Directive (EU) 2016/2102, BFIT-Bund, March 2025"
+	},
+	"custom.home.reason-design-kicker": {
+		"message": "Design"
+	},
+	"custom.home.reason-design-title": {
+		"message": "Accessibility in your own design"
+	},
+	"custom.home.reason-design-text": {
+		"message": "Accessible components adapted to any corporate design: the look comes from a theme, the technical foundation stays the same."
+	},
+	"custom.home.reason-design-link": {
+		"message": "Theming"
+	},
+	"custom.home.reason-effort-kicker": {
+		"message": "Effort"
+	},
+	"custom.home.reason-effort-title": {
+		"message": "Less development and testing effort"
+	},
+	"custom.home.reason-effort-text": {
+		"message": "Reuse instead of rebuilding: accessibility is implemented and tested once – and applies in every project that uses the components."
+	},
+	"custom.home.reason-effort-link": {
+		"message": "View test results"
+	},
+	"custom.home.reason-sovereignty-kicker": {
+		"message": "Sovereignty"
+	},
+	"custom.home.reason-sovereignty-title": {
+		"message": "Digital sovereignty"
+	},
+	"custom.home.reason-sovereignty-text": {
+		"message": "Functional and technical ownership lies with ITZBund, built on open web standards. This reduces dependency on vendors."
+	},
+	"custom.home.reason-sovereignty-link": {
+		"message": "Our manifesto"
+	},
+	"custom.home.reason-open-kicker": {
+		"message": "Openness"
+	},
+	"custom.home.reason-open-title": {
+		"message": "Open, transparent and legally sound"
+	},
+	"custom.home.reason-open-text": {
+		"message": "Free under the EUPL on GitHub and openCode, open for joint development. KoliBri sends no data, and every package comes with provenance from a public build."
+	},
+	"custom.home.reason-proven-kicker": {
+		"message": "Practice"
+	},
+	"custom.home.reason-proven-title": {
+		"message": "Proven in public administration"
+	},
+	"custom.home.reason-proven-text": {
+		"message": "More than 60 projects use KoliBri – with 375,000 downloads in the last year alone, from simple websites to complex specialist applications."
+	},
+	"custom.home.reason-proven-link": {
+		"message": "KoliBri on npm"
 	}
 }
