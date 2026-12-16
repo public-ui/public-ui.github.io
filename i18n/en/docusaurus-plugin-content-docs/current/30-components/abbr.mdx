@@ -58,18 +58,24 @@ The **Abbr** component uses the semantic HTML element `abbr` and signals to assi
 
 ### Abbreviation without label
 
-Abbreviation as a plain text element without additional explanation:
+The abbreviation is passed as plain text in the slot and rendered as an `abbr` element. Without `_label` no tooltip appears and the abbreviation is not focusable. In this example the running text explains the abbreviation on first use.
 
-<AbbrPreview context="feature" visibleProperties={['_slot']} initialProps={{ _slot: "e.g." }} />
+<AbbrPreview
+	context="feature"
+	visibleProperties={['_slot']}
+	initialProps={{ _slot: 'BITV' }}
+	text="The German Barrier-Free Information Technology Ordinance ({abbr}) governs the accessibility of websites and apps of federal public bodies. Anyone developing such a service must take the {abbr} into account from the start."
+/>
 
 ### Abbreviation with label
 
-Abbreviation with expanded explanation via the `_label` attribute:
+`_label` holds the long form. It appears as a tooltip when the abbreviation is hovered with the mouse or focused with the keyboard, and screen readers announce it as the description of the abbreviation.
 
 <AbbrPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: "for example", _slot: "e.g." }}
+	initialProps={{ _label: 'Barrier-Free Information Technology Ordinance', _slot: 'BITV' }}
+	text="Anyone developing websites or apps for federal public bodies in Germany must take the {abbr} into account from the start. For the specific requirements, the {abbr} refers to the European standard EN 301 549."
 />
 
 ## API
