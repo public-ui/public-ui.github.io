@@ -310,7 +310,9 @@ const Preview = <TProps,>({
 
 	const renderPropertyComponents = (filteredEntries: ReturnType<typeof getPropertyEntries>) => {
 		return (
-			<div className={`grid content-start ${isNarrow ? '' : 'p-4 border-2 border-solid border-gray-200 rounded-md'}`}>
+			<div
+				className={`grid content-start ${isNarrow ? '' : 'px-4 py-2 border-2 border-solid border-gray-200 rounded-md'}`}
+			>
 				<KolDetails
 					_label={translate({ id: 'preview.props.heading' })}
 					_open={propertiesOpen}
@@ -363,7 +365,7 @@ const Preview = <TProps,>({
 					className={`${
 						layout === PreviewLayout.FULL_SIZE
 							? 'w-full h-full'
-							: `px-4 py-2 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
+							: `px-4 py-0 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
 					}`}
 					style={{ maxHeight: maxHeight, overflow: 'auto' }}
 				>

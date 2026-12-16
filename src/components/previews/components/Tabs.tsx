@@ -36,7 +36,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 	const { withBaseUrl } = useBaseUrlUtils();
 	// Nur das Beispiel zeigt feste Inhalte. In den übrigen Abschnitten lassen sich Anzahl und Beschriftung der
 	// Tabs ändern, dort bleibt der Inhalt allgemein.
-	const plants = React.useMemo(() => (props.context === 'example' ? getPlants() : undefined), [props.context]);
+	const plants = React.useMemo(() => getPlants(), [props.context]);
 
 	const defaultProps: JSX.KolTabs = React.useMemo(
 		() => ({
