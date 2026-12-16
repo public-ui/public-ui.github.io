@@ -5,88 +5,92 @@ description: Beschreibung, Spezifikation und Beispiele für die Badge-Komponente
 
 import Readme from '@site/readmes/badge/readme.md';
 import BadgePreview from '@site/src/components/previews/components/Badge';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Badge
 
 **Synonyme:** Beschriftung, Status-Anzeige, Tag, Chip, Pill, Label
 
-**Beschreibung:** Die **Badge**-Komponente hebt bestimmte Informationen optisch hervor. Sie unterstützt die Angabe einer Hintergrundfarbe mit automatischer Berechnung der Textfarbe für optimalen Kontrast, die optionale Hinzufügung eines Icons und eine flexible Gestaltung durch externe CSS-Anpassungen.
+**Beschreibung:** Die **Badge**-Komponente hebt eine kurze Information optisch hervor, z.&nbsp;B. einen Status oder eine Kategorie. Der Text wird – wie in einem nativen `span`-Element – als Fließtext ohne eigene Rolle ausgegeben. Die Komponente unterstützt die Angabe einer Hintergrundfarbe mit automatischer Berechnung der Textfarbe für ausreichenden Kontrast, die optionale Ausgabe von Icons und einen optionalen SmartButton für eine zugehörige Aktion.
 
-## Beispiel
-
-Darstellung eines einfachen Badges mit Hintergrundfarbe und Icon:
-
-<BadgePreview context="example" initialProps={{ _label: 'Badge', _color: '#0c8703', _icons: 'kolicon-check' }} />
-
-## Barrierefreiheit
-
-- **Automatischer Kontrast**: Die Textfarbe wird automatisch basierend auf der Hintergrundfarbe berechnet und ist entweder Schwarz oder Weiß, um einen optimalen Kontrast sicherzustellen.
-- **Icon-Unterstützung**: Die Ausgabe eines Icons gewährleistet, dass auch visuelle Informationen zusätzlich zur Textinformation erfasst werden können.
-- **Label erforderlich**: Jedes Badge muss ein Label über das Attribut `_label` haben, damit die Information auch für Screenreader verfügbar ist.
-- **Kontextbindung**: Badges sollten immer im Kontext einer aussagekräftigen Überschrift verwendet werden, nicht isoliert.
-
-### Links und Referenzen
-
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" _target="_blank" _label="WCAG 2.1 - Contrast (Minimum)"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 - Non-text Content"></kol-link>
-
-## Verwendung
-
-### Best Practices / Empfehlungen
-
-- Verwenden Sie Badges, um wichtige Informationen in unmittelbarer Nähe des jeweiligen Elements anzuzeigen.
-- Verwenden Sie Badges, um auf geänderte Werte oder einen geänderten Status aufmerksam zu machen.
-- Badges können darauf hinweisen, dass etwas neu hinzugekommen oder aktualisiert wurde, z.&nbsp;B. „Neu", „Aktualisiert" oder ähnliches.
-- Behalten Sie die Position des Badges konsistent bei, um ein einheitliches Erscheinungsbild zu gewährleisten.
-- Setzen Sie für den `_color`-Wert eine hexadezimale Farbe (z.&nbsp;B. `#0c8703`), um automatische Kontrastberechnung zu nutzen.
-- Vermeiden Sie es, Badges isoliert anzuzeigen; binden Sie sie immer in einen aussagekräftigen Kontext ein.
-
-### Anwendungsfälle
-
-- Status-Kennzeichnung (z.&nbsp;B. „Neu", „Aktiv", „Inaktiv")
+**Anwendungsfälle:**
+- Status-Kennzeichnung (z.&nbsp;B. „Neu“, „Aktiv“, „Inaktiv“)
 - Nummerierungen in mehrstufigen Prozessen oder Checklisten
 - Benachrichtigungszähler oder Aktivitätsindikatoren
 - Kategorie-Zuordnung oder Tagging
 - Bestätigung oder Erfolgsbestätigung in Formularen
-- Visuelles Highlighting von wichtigen Informationen nebeneinander mit anderen Elementen
+- Visuelles Hervorheben wichtiger Informationen neben anderen Elementen
 
-## Playground
+## Beispiel
 
-<BadgePreview context="playground" />
+Darstellung eines einfachen Badges mit Label und Hintergrundfarbe:
+
+<BadgePreview context="example" initialProps={{ _label: 'Neu' }} />
+
+## Barrierefreiheit
+
+- **Label erforderlich**: Jedes Badge muss ein Label über das Attribut `_label` haben, damit die Information auch für Screenreader verfügbar ist.
+- **Farbe trägt keine Information**: Screenreader lesen nur den Text des Badges vor. Die Hintergrundfarbe und Icons ohne eigene Beschriftung werden nicht vermittelt – die Bedeutung eines Badges muss daher immer aus dem Label hervorgehen.
+- **Nicht interaktiv**: Ein Badge ohne SmartButton ist nicht fokussierbar und wird bei der Tastaturnavigation übersprungen. Nur ein gesetzter [SmartButton](#smartbutton) ist per Tastatur erreichbar.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Die Textfarbe wird aus der Hintergrundfarbe berechnet und so lange aufgehellt bzw. abgedunkelt, bis ein Kontrastverhältnis von 7:1 (WCAG AAA) erreicht ist. Ist das nicht möglich, wird die Richtung mit dem höheren Kontrast gewählt – spätestens Schwarz oder Weiß, mindestens 4,5:1. Auch eine explizit übergebene Textfarbe wird auf diese Weise angepasst. | Der Text eines Badges soll unabhängig von der gewählten Farbe lesbar bleiben. |
+| Jedes Badge bildet im Lesemodus von Screenreadern eine eigene Einheit. | Damit der Lesemodus von NVDA jedes Badge als ein Element behandelt. |
+
+### Links und Referenzen
+
+- <kol-link _href="https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/span" _target="_blank" _label="MDN – Das span-Element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.1 – Use of Color"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" _target="_blank" _label="WCAG 2.1 – Contrast (Minimum)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html" _target="_blank" _label="WCAG 2.1 – Contrast (Enhanced)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 – Non-text Content"></kol-link>
+
+## Tastatursteuerung
+
+Ein Badge selbst ist nicht bedienbar. Die folgenden Tasten betreffen nur den [SmartButton](#smartbutton), der ein natives `button`-Element ist.
+
+<NativeKeyboardIntro />
+
+| Taste           | Funktion                                                               |
+| --------------- | ---------------------------------------------------------------------- |
+| `Tab`           | Fokus auf den SmartButton bzw. das nächste fokussierbare Element setzen. |
+| `Shift+Tab`     | Fokus auf das vorherige fokussierbare Element setzen.                  |
+| `Enter`/`Space` | Löst die Aktion des SmartButtons aus.                                  |
+
+## FAQ
+
+**Wann sollte ich ein Badge einsetzen?**  
+Verwenden Sie Badges, um wichtige Informationen in unmittelbarer Nähe des jeweiligen Elements anzuzeigen, etwa um auf geänderte Werte oder einen geänderten Status aufmerksam zu machen. Badges können auch darauf hinweisen, dass etwas neu hinzugekommen oder aktualisiert wurde, z.&nbsp;B. „Neu“, „Aktualisiert“ oder Ähnliches. Behalten Sie die Position des Badges konsistent bei, um ein einheitliches Erscheinungsbild zu gewährleisten.
+
+**Kann ein Badge für sich allein stehen?**  
+Nein. Badges sollten immer im Kontext einer aussagekräftigen Überschrift bzw. des Elements verwendet werden, auf das sie sich beziehen – nicht isoliert. Ein Badge wie „Neu“ ist für Screenreader-Nutzende nur verständlich, wenn klar ist, worauf es sich bezieht.
+
+**Welche Farbwerte kann ich für `_color` angeben?**  
+`_color` akzeptiert ausschließlich hexadezimale Farbwerte (z.&nbsp;B. `#0c8703`, auch drei-, vier- oder achtstellig) – entweder als einzelne Hintergrundfarbe oder als Objekt mit `backgroundColor` und `foregroundColor`. Andere Farbangaben wie `rgb(…)` oder Farbnamen werden mit einer Warnung in der Konsole verworfen; das Badge behält dann seine bisherige Farbe. Die Textfarbe wird in jedem Fall automatisch angepasst (siehe [Farben](#farben)).
 
 ## Funktionalitäten
 
 ### Label
 
-Das Label ist erforderlich und definiert den Text, der im Badge angezeigt wird. Der Text kann Sonderzeichen, Umlaute und Leerzeichen enthalten.
+Das Label ist erforderlich und definiert den Text, der im Badge angezeigt wird. Der Text kann Sonderzeichen, Umlaute und Leerzeichen enthalten. Einfache Inline-Formatierungen in Markdown-Syntax (z.&nbsp;B. `**fett**`) werden umgesetzt. Für Texte in einer anderen Sprache kann das Label als Liste von Segmenten mit eigener Sprachangabe (`lang`) übergeben werden, damit Screenreader jeden Abschnitt in der richtigen Sprache aussprechen. Mit einem leeren Label (`_label=""`) wird stattdessen der Inhalt des Expert-Slots angezeigt.
 
-<BadgePreview
-	context="feature"
-	visibleProperties={['_label']}
-	initialProps={{ _label: 'Beispieltext', _color: '#0c8703' }}
-/>
-
-| Property | Beschreibung |
-| -------- | ------------ |
-| `_label` | Der anzuzeigende Text im Badge (erforderlich) |
+<BadgePreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Beispieltext', _color: '#0c8703' }} />
 
 ### Farben
 
-Die Hintergrundfarbe wird über das Attribut `_color` definiert. Die Textfarbe wird automatisch berechnet und ist entweder Weiß oder Schwarz, um optimalen Kontrast zu gewährleisten. Eine explizite Angabe der Textfarbe ist nicht möglich.
+Die Hintergrundfarbe wird über das Attribut `_color` definiert (Standardwert `#000`). Die Textfarbe wird automatisch so berechnet, dass sie sich ausreichend vom Hintergrund abhebt. Wird mit einem Objekt (`{ backgroundColor, foregroundColor }`) zusätzlich eine Textfarbe angegeben, dient sie als Ausgangswert und wird bei zu geringem Kontrast ebenfalls angepasst.
 
-<BadgePreview
-	context="feature"
-	visibleProperties={['_color']}
-	initialProps={{ _label: 'Helles Badge', _color: '#b7e4b4' }}
-/>
-
-| Property | Beschreibung | Default |
-| -------- | ------------ | ------- |
-| `_color` | Hintergrundfarbe als Hex-Wert oder Objekt mit `backgroundColor` und `foregroundColor` | `'#000'` |
+<BadgePreview context="feature" visibleProperties={['_color']} initialProps={{ _label: 'Helles Badge', _color: '#b7e4b4' }} />
 
 ### Icons
 
-Icons können als String (Klassenname) oder als komplexes Icon-Objekt mit horizontalen und vertikalen Positionen übergeben werden.
+Mit `_icons` versehen Sie das Badge mit einem oder mehreren Icons. Wird nur eine Icon-Klasse als Text übergeben, erscheint das Icon links vom Label. Als Objekt sind die Positionen `left`, `right`, `top` und `bottom` möglich. Icons heben die Information visuell zusätzlich zum Text hervor.
+
+Wird ein Icon nur über seine Icon-Klasse angegeben, gilt es als dekorativ und wird vor assistiven Technologien verborgen. Trägt ein Icon eine Information, die nicht bereits aus dem Label hervorgeht, übergeben Sie es als Objekt mit `icon` und `label` – das Icon erhält dann eine zugängliche Beschriftung.
 
 <BadgePreview
 	context="feature"
@@ -94,25 +98,38 @@ Icons können als String (Klassenname) oder als komplexes Icon-Objekt mit horizo
 	initialProps={{ _label: 'Mit Icon', _color: '#0c8703', _icons: 'kolicon-house' }}
 />
 
-| Property | Beschreibung |
-| -------- | ------------ |
-| `_icons` | Icon-Klassenname(n) oder Icon-Konfigurationsobjekt |
+### SmartButton
 
-### Smart Button
-
-Das Badge kann mit einem Smart-Button verknüpft werden, der eine Aktion auslöst. Dies wird nur mit `_hide-label` angezeigt.
+Mit `_smartButton` wird im Badge ein Button mit beliebiger Aktion platziert, etwa um ein Tag zu entfernen. Der SmartButton wird immer als Icon-Button ohne sichtbare Beschriftung dargestellt; sein `_label` dient als zugänglicher Name, erscheint als Tooltip und muss die Aktion daher eindeutig beschreiben. Der SmartButton ist per Tastatur erreichbar; seine Aktion wird über die Callbacks in `_on` der Button-Konfiguration angebunden.
 
 <BadgePreview
 	context="feature"
 	visibleProperties={['_smartButton']}
-	initialProps={{ _label: 'Mit Button', _color: '#0c8703' }}
+	initialProps={{
+		_label: 'Mit Button',
+		_color: '#0c8703',
+		_smartButton: { _label: 'Entfernen', _icons: 'kolicon-cross' },
+	}}
 />
 
-| Property | Beschreibung |
-| -------- | ------------ |
-| `_smartButton` | Button-Konfiguration für eine Aktion innerhalb des Badges |
+## Playground
+
+<BadgePreview context="playground" />
 
 ## API
+
+### Events
+
+<EventsIntro />
+
+Events werden nur ausgelöst, wenn ein SmartButton gesetzt ist.
+
+| Event       | Auslöser                                   | Value |
+| ----------- | ------------------------------------------ | ----- |
+| `click`     | SmartButton wird angeklickt bzw. bedient   | -     |
+| `mousedown` | Maustaste wird über dem SmartButton gedrückt | -   |
+| `focus`     | SmartButton wird fokussiert                | -     |
+| `blur`      | SmartButton verliert den Fokus             | -     |
 
 <div lang="en">
 <Readme />
