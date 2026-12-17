@@ -126,27 +126,27 @@ Ein Klick auf das Aufklapp-Symbol klappt den Eintrag auf oder zu, ohne das Linkz
 	initialProps={{
 		_items: [
 			{
-				_label: 'Dokumente',
-				_href: '#/dokumente',
+				_label: 'Gartenpflanzen',
+				_href: '#/gartenpflanzen',
 				_open: true,
 				_children: [
 					{
-						_label: 'Anträge',
-						_href: '#/dokumente/antraege',
+						_label: 'Kräuter',
+						_href: '#/gartenpflanzen/kraeuter',
 						_open: true,
 						_children: [
-							{ _label: 'Antrag 2025', _href: '#/dokumente/antraege/2025' },
-							{ _label: 'Antrag 2026', _href: '#/dokumente/antraege/2026' },
+							{ _label: 'Basilikum', _href: '#/gartenpflanzen/kraeuter/basilikum' },
+							{ _label: 'Thymian', _href: '#/gartenpflanzen/kraeuter/thymian' },
 						],
 					},
 					{
-						_label: 'Bescheide',
-						_href: '#/dokumente/bescheide',
-						_children: [{ _label: 'Bescheid 2025', _href: '#/dokumente/bescheide/2025' }],
+						_label: 'Sträucher',
+						_href: '#/gartenpflanzen/straeucher',
+						_children: [{ _label: 'Rose', _href: '#/gartenpflanzen/straeucher/rose' }],
 					},
 				],
 			},
-			{ _label: 'Einstellungen', _href: '#/einstellungen' },
+			{ _label: 'Zimmerpflanzen', _href: '#/zimmerpflanzen' },
 		],
 	}}
 />
@@ -162,17 +162,17 @@ Mit dem Attribut `_active` am `KolTreeItem` wird ein Element markiert, z.&nbsp;B
 	visibleProperties={['_items']}
 	initialProps={{
 		_items: [
-			{ _label: 'Startseite', _href: '#/' },
+			{ _label: 'Kräuter', _href: '#/kraeuter' },
 			{
-				_label: 'Leistungen',
-				_href: '#/leistungen',
+				_label: 'Sträucher',
+				_href: '#/straeucher',
 				_open: true,
 				_children: [
-					{ _label: 'Anmeldung', _href: '#/leistungen/anmeldung', _active: true },
-					{ _label: 'Ummeldung', _href: '#/leistungen/ummeldung' },
+					{ _label: 'Rose', _href: '#/straeucher/rose' },
+					{ _label: 'Lavendel', _href: '#/straeucher/lavendel', _active: true },
 				],
 			},
-			{ _label: 'Kontakt', _href: '#/kontakt' },
+			{ _label: 'Bäume', _href: '#/baeume' },
 		],
 	}}
 />
