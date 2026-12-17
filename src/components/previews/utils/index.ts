@@ -2,7 +2,6 @@ export {
 	ComboboxSuggestionsDefault,
 	SelectOptionsDefault,
 	NavLinksDefault,
-	TreeItemsDefault,
 	ToolbarItemsDefault,
 	TabDefault,
 	AccordionMultipleDefault,
