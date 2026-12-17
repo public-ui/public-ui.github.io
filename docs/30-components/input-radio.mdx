@@ -208,13 +208,13 @@ Mit `_hint` und `_msg` geben Sie Nutzenden zusätzliche Orientierung zur Auswahl
 
 Mit `_hideLabel` blenden Sie bei InputRadio nicht die Beschriftung der Gruppe, sondern die Beschriftungen der einzelnen Optionen visuell aus. Für assistive Technologien bleibt die Beschriftung jeder Option als zugänglicher Name (`aria-label`) verfügbar; sehende Nutzende erhalten sie bei Maus-Hover und Tastaturfokus als Tooltip. Die `legend` der Gruppe bleibt sichtbar.
 
-Nutzen Sie diese Möglichkeit nur, wenn die Bedeutung der einzelnen Optionen durch den visuellen Kontext eindeutig ist.
+**Nutzen Sie diese Möglichkeit nur, wenn die Bedeutung der einzelnen Optionen durch den visuellen Kontext eindeutig ist.**
 
 <InputRadioPreview
 	context="feature"
 	visibleProperties={['_hideLabel']}
 	initialProps={{
-		_label: 'Zufriedenheit',
+		_label: 'Zufriedenheit (Sehr unzufrieden bis sehr zufrieden)',
 		_hideLabel: true,
 		_orientation: 'horizontal',
 		_options: [
