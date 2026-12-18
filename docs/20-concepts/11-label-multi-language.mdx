@@ -7,7 +7,7 @@ tags:
   - Konzept
 ---
 
-import { KolButton, KolLink } from '@public-ui/react-v19';
+import { KolAccordion, KolLink } from '@public-ui/react-v19';
 import { ExampleLink } from '@site/src/components/ExampleLink';
 
 ## Motivation
@@ -43,29 +43,32 @@ import { ExampleLink } from '@site/src/components/ExampleLink';
 	Label kann als string oder als ein Array an LabelSegments angegeben werden.
 </p>
 
-<KolButton _label="Ich bin ein Schalter"></KolButton>
+<KolAccordion _label="Bezeichnung für Komponente Akkordeon"></KolAccordion>
 <br />
 <br />
 
 ```tsx
-<KolButton _label="Ich bin ein Schalter"></KolButton>
+<KolAccordion _label="Bezeichnung für Komponente Akkordeon"></KolAccordion>
 ```
 
 <p>Wenn mehrere Sprachen in einem Label vorkommen, dann nutzt man die LabelSegments:</p>
 
-<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+<KolAccordion _label={[{ text: 'Bezeichnung für ', lang: 'de' },{ text: 'Component Accordion', lang: 'en' }]} />
 <br />
 <br />
 
 ```tsx
-<KolButton _label={[{ text: 'Ich bin ein ', lang: 'de' }, { text: 'Button.', lang: 'en' }]} />
+<KolAccordion _label={[
+		{ text: 'Bezeichnung für ', lang: 'de' },
+		{ text: 'Component Accordion', lang: 'en' }
+		]} />
 ```
 
 <p>Dadurch wird das Label intern in einzelne span mit lang-Attribut aufgeteilt:</p>
 
 ```html
 <span class="kol-span__label">
-	<span lang="de">Ich bin ein </span><span lang="en">Button</span>
+	<span lang="de">Bezeichnung für </span><span lang="en">Component Accordion</span>
 </span>
 ```
 
