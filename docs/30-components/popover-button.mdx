@@ -12,7 +12,7 @@ import EventsIntro from './_shared/api/events-intro.md';
 
 **Synonyme:** Popover-Menü, Überlagerungsmenü, Context-Button, Popover Trigger, Dropdown Button
 
-**Beschreibung:** Der **PopoverButton** kombiniert eine Schaltfläche auf Basis des nativen `button`-Elements mit einem zugehörigen Popover, das auf Knopfdruck ein- und ausgeblendet wird. Das Popover nutzt die native HTML Popover API für leichte, nicht-modale Überlagerung beliebigen Inhalts. Dabei liegt er immer über allem anderen Content (top-layer) und bleibt auch beim scrollen am zugehörigen button, damit der Kontext optisch immer bestehen bleibt.
+**Beschreibung:** Der **PopoverButton** ist eine Schaltfläche, die beim Anklicken ein kleines Fenster mit zusätzlichen Inhalten direkt an der Schaltfläche öffnet – zum Beispiel ein Menü, weitere Optionen oder einen Hilfetext. Ein erneuter Klick, `Escape` oder ein Klick daneben schließt das Fenster wieder, der Rest der Seite bleibt dabei bedienbar. Die Schaltfläche basiert auf dem nativen HTML-Element `button`.
 
 **Anwendungsfälle:**
 - Kontextmenüs mit Aktionen neben oder über Elementen (Bearbeiten, Löschen, weitere Optionen)
@@ -66,7 +66,7 @@ Verlässt der Fokus das Popover per `Tab`, bleibt das Popover geöffnet. Deaktiv
 Verwenden Sie klare Beschriftungen, die den Zweck oder die Folge des Klicks deutlich machen (z.&nbsp;B. „Optionen“, „Menü“, „Filter“).
 
 **Wo wird das Popover angezeigt?**  
-Nutzen Sie `_popoverAlign`, um das Popover sinnvoll zu positionieren. Ein nach unten ausgerichtetes Popover ist Standard, nach oben ausgerichtete Popover sind sinnvoll, wenn wenig Platz darunter verfügbar ist. Reicht der Platz auf der gewünschten Seite nicht aus, weicht das Popover automatisch auf die gegenüberliegende Seite aus (siehe [Popover-Inhalt und Positionierung](#popover-inhalt-und-positionierung)).
+Nutzen Sie `_popoverAlign`, um das Popover sinnvoll zu positionieren. Ein nach unten ausgerichtetes Popover ist Standard, nach oben ausgerichtete Popover sind sinnvoll, wenn wenig Platz darunter verfügbar ist. Reicht der Platz auf der gewünschten Seite nicht aus, weicht das Popover automatisch auf die gegenüberliegende Seite aus (siehe [Popover-Inhalt und Positionierung](#popover-inhalt-und-positionierung)). Das Popover liegt immer über allem anderen Content (top-layer) und bleibt auch beim Scrollen am zugehörigen Button, damit der Kontext optisch immer bestehen bleibt.
 
 **Wie viel Inhalt gehört in ein Popover?**  
 Die Popover sollten keinen umfangreichen Inhalt enthalten. Für komplexere Dialoge nutzen Sie die [Dialog-Komponente](/docs/components/dialog).
