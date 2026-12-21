@@ -1,6 +1,6 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BooleanProperty, AlignProperty, IconsProperty } from '../properties';
+import { BooleanProperty, IconsProperty, SingleChoiceProperty, alignOptions } from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolButtonLink } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -20,7 +20,7 @@ const ButtonLinkPreview = (props: PreviewDefaults<JSX.KolButtonLink>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 				_icons: <IconsProperty label="Icons" />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_ariaControls: <KolInputText _label="ARIA Controls" />,

@@ -10,7 +10,6 @@ const AvatarPreview = (props: PreviewDefaults<JSX.KolAvatar>) => {
 	const defaultProps = React.useMemo<JSX.KolAvatar>(
 		() => ({
 			_label: translate({ id: 'preview.component.avatar.label' }),
-			_color: '#5A5FEE',
 		}),
 		[]
 	);
