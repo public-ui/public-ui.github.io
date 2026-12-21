@@ -6,103 +6,133 @@ description: Beschreibung, Spezifikation und Beispiele für die Alert-Komponente
 import Readme from '@site/readmes/alert/readme.md';
 import AlertPreview from '@site/src/components/previews/components/Alert';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Alert
 
-**Synonyme:** Message, Hinweis, Benachrichtigung
+**Synonyme:** Message, Hinweis, Benachrichtigung, Meldung, Notification
 
-**Beschreibung:** Die **Alert**-Komponente gibt Feedback an die Nutzenden. Sie besteht aus einem Container, einer Überschrift, einem Inhaltstext und einem Icon, das den Typ der Nachricht signalisiert.
+**Beschreibung:** Die **Alert**-Komponente gibt Feedback an die Nutzenden. Sie besteht aus einem Container, einer Überschrift, einem Inhaltstext und einem Icon, das den Typ der Nachricht signalisiert. Ein natives HTML-Element gibt es dafür nicht; bei Bedarf wird der Alert als Live-Region nach dem **WAI-ARIA Alert Pattern** ausgegeben, sodass Screenreader ihn automatisch vorlesen.
 
-## Beispiel
-
-Standard-Alert mit Typ, Variante und Inhalt:
-
-<AlertPreview context="example" initialProps={{ _label: 'Hinweis', _type: 'info', _variant: 'msg' }} />
-
-## Barrierefreiheit
-
-- Das Icon (abhängig vom gewählten Typ) gewährleistet, dass Informationen nicht ausschließlich über die Farbe wahrgenommen werden müssen.
-- Bei der Nutzung von Screenreadern wird das Icon immer mitgelesen. Der Titel sollte daher **nicht** mit dem Alert-Typ beginnen, da dies zu einem doppelten Vorlesen führt.
-  - **Richtig:** Label = „Füllen Sie das Feld aus." → Ausgabe: „Fehler – Füllen Sie das Feld aus."
-  - **Falsch:** Label = „Fehler: Füllen Sie das Feld aus." → Ausgabe: „Fehler – Fehler: Füllen Sie das Feld aus."
-- Das Attribut `_alert` aktiviert Screenreader-Benachrichtigungen (`role="alert"` / `aria-live="assertive"`). Es wirkt nur beim initialen Rendern der Komponente oder bei einer Inhaltsänderung.
-
-### Links und Referenzen
-
-- <ExampleLink component="alert" />
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#alert" _target="_blank" _label="WAI-ARIA Authoring Practices – Alert Pattern"></kol-link>
-
-## Verwendung
-
-### Best Practices / Empfehlungen
-
-- Verwenden Sie immer den zum Inhalt passenden **Typ** (`_type`): `success`, `error`, `info` oder `warning`.
-- Verwenden Sie **Alert** an geeigneten Stellen auf der Seite, um Informationen im richtigen Kontext darzustellen.
-- Platzieren Sie nicht zu viele **Alert**-Komponenten auf einer Seite, da der Informationsgehalt sonst an Wichtigkeit verliert.
-- Der **Titel** (Label) sollte nicht mit dem Alert-Typ beginnen, um doppeltes Vorlesen durch Screenreader zu vermeiden.
-- Nutzen Sie `_alert` nur für dynamisch eingefügte oder geänderte Benachrichtigungen – statische Alerts werden von Screenreadern beim initialen Laden nicht automatisch vorgelesen.
-
-### Anwendungsfälle
-
+**Anwendungsfälle:**
 - Hinweis auf Fehler bei der Formulareingabe
 - Bestätigung einer erfolgreichen Aktion (z.&nbsp;B. „Ihre Anfrage wurde erfolgreich gespeichert")
 - Allgemeiner Informationshinweis zu einem Thema oder einer Funktion
 - Warnmeldungen bei kritischen Aktionen
 
-## Playground
+## Beispiel
 
-<AlertPreview context="playground" />
+Standard-Alert mit Typ, Variante und Inhalt:
+
+<AlertPreview context="example" initialProps={{ _label: 'Neue Version verfügbar', _type: 'info', _variant: 'msg' }} />
+
+## Barrierefreiheit
+
+- Das Icon (abhängig vom gewählten Typ) gewährleistet, dass Informationen nicht ausschließlich über die Farbe wahrgenommen werden müssen.
+- Bei der Nutzung von Screenreadern wird der Typ immer mitgelesen („Fehler", „Hinweis", „Warnung", „Erfolg" bzw. „Nachricht" beim Typ `default`). Der Titel sollte daher **nicht** mit dem Alert-Typ beginnen, da dies zu einem doppelten Vorlesen führt.
+  - **Richtig:** Label = „Füllen Sie das Feld aus." → Ausgabe: „Fehler – Füllen Sie das Feld aus."
+  - **Falsch:** Label = „Fehler: Füllen Sie das Feld aus." → Ausgabe: „Fehler – Fehler: Füllen Sie das Feld aus."
+- Mit `_alert` lesen Screenreader den Alert beim Erscheinen sofort vor, ohne dass der Fokus verschoben wird. Die Ansage unterbricht dabei die aktuelle Ausgabe des Screenreaders.
+- Die optionale Schließen-Schaltfläche ist per Tastatur erreichbar. Screenreader kündigen sie als „Benachrichtigung schließen" an und nennen die Überschrift des Alerts als Beschreibung.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                                       | Begründung                                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jeder Typ hat ein eigenes Icon und eine Typbezeichnung, die Screenreader vorlesen  | Der Typ darf nicht allein über die Farbe erkennbar sein (WCAG 1.4.1 „Benutzung von Farbe").                                                                                                                                                                                       |
+| Die Typbezeichnung ist Teil des Textinhalts und keine reine Beschriftung des Icons | Ein Alert wird z.&nbsp;B. als Fehlermeldung eines Formularfelds als dessen Beschreibung referenziert. In diesem Fall liest Firefox mit NVDA eine Beschriftung des Icons (`aria-label`) nicht vor (<kol-link _href="https://github.com/public-ui/kolibri/issues/7119" _label="#7119" _target="_blank"></kol-link>). |
+| Die automatische Ansage per `_alert` endet nach 10 Sekunden                        | Damit eine wiederkehrende Meldung erneut angekündigt werden kann.                                                                                                                                                                                                                  |
+
+### Links und Referenzen
+
+- <ExampleLink component="alert" />
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/alert/" _target="_blank" _label="WAI-ARIA Authoring Practices – Alert Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" _target="_blank" _label="WCAG 2.2 – 4.1.3 Status Messages"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.2 – 1.4.1 Use of Color"></kol-link>
+
+## Tastatursteuerung
+
+Der Alert selbst ist nicht fokussierbar. Bedienbar ist nur die optionale Schließen-Schaltfläche (`_hasCloser`), ein natives `button`-Element.
+
+<NativeKeyboardIntro />
+
+| Taste           | Funktion                                                                         |
+| --------------- | -------------------------------------------------------------------------------- |
+| `Tab`           | Springt zur Schließen-Schaltfläche bzw. zum nächsten fokussierbaren Element.     |
+| `Shift+Tab`     | Springt zum vorherigen fokussierbaren Element.                                   |
+| `Enter`/`Space` | Löst die fokussierte Schließen-Schaltfläche aus (Event `close`).                 |
+
+Interaktive Elemente im Inhalt (z.&nbsp;B. Links) behalten ihre eigene Tastatursteuerung.
+
+## FAQ
+
+**Welchen Typ sollte ich verwenden?**  
+Verwenden Sie immer den zum Inhalt passenden **Typ** (`_type`): `success`, `error`, `info` oder `warning`. Die Bedeutung der Typen ist unter [Typ des Alert](#typ-des-alert) beschrieben.
+
+**Wo und wie viele Alerts sollte ich platzieren?**  
+Verwenden Sie **Alert** an geeigneten Stellen auf der Seite, um Informationen im richtigen Kontext darzustellen. Platzieren Sie nicht zu viele **Alert**-Komponenten auf einer Seite, da der Informationsgehalt sonst an Wichtigkeit verliert.
+
+**Wann sollte ich `_alert` setzen?**  
+Nutzen Sie `_alert` nur für dynamisch eingefügte oder geänderte Benachrichtigungen – statische Alerts werden von Screenreadern beim initialen Laden nicht automatisch vorgelesen. Da die Ansage die aktuelle Ausgabe des Screenreaders unterbricht, setzen Sie `_alert` sparsam und nur für zeitkritische Informationen ein.
+
+**Wird der Alert beim Klick auf die Schließen-Schaltfläche ausgeblendet?**  
+Nein. Die Schließen-Schaltfläche löst nur das Event `close` aus. Die Anwendung entfernt den Alert daraufhin selbst, z.&nbsp;B. indem sie ihn nicht mehr rendert.
 
 ## Funktionalitäten
 
 ### Typ des Alert
 
-Der Typ des Alert wird über das Attribut `_type` festgelegt und bestimmt die semantische Bedeutung sowie das verwendete Icon.
+Der Typ des Alert wird über das Attribut `_type` festgelegt und bestimmt die semantische Bedeutung, das verwendete Icon und die von Screenreadern vorgelesene Typbezeichnung. Standardwert ist `default`.
 
-<AlertPreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Hinweis', _type: 'info' }} />
+<AlertPreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Füllen Sie das Feld aus.', _type: 'error' }} />
 
-| Typ       | Bedeutung                                          |
-| --------- | -------------------------------------------------- |
-| `default` | Neutral, ohne spezifische semantische Bedeutung    |
-| `success` | Erfolgreiche Aktion                                |
-| `error`   | Fehler oder kritisches Problem                     |
-| `info`    | Allgemeiner Hinweis                                |
-| `warning` | Warnung, Vorsicht geboten                          |
+| Typ       | Bedeutung                                       | Vorgelesene Typbezeichnung |
+| --------- | ----------------------------------------------- | -------------------------- |
+| `default` | Neutral, ohne spezifische semantische Bedeutung | „Nachricht"                |
+| `success` | Erfolgreiche Aktion                             | „Erfolg"                   |
+| `error`   | Fehler oder kritisches Problem                  | „Fehler"                   |
+| `info`    | Allgemeiner Hinweis                             | „Hinweis"                  |
+| `warning` | Warnung, Vorsicht geboten                       | „Warnung"                  |
 
 ### Variante des Alert
 
-Über das Attribut `_variant` wird die Darstellungsvariante gesteuert.
+Über das Attribut `_variant` wird die Darstellungsvariante gesteuert (Standardwert `msg`). Beide Varianten vermitteln dieselben Informationen, sie unterscheiden sich nur in der Darstellung. Im Default-Theme sieht das so aus:
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_variant']}
-	initialProps={{ _label: 'Hinweis', _type: 'info', _variant: 'msg' }}
+	initialProps={{ _label: 'Neue Version verfügbar', _type: 'info', _variant: 'card' }}
 />
 
-| Variante | Beschreibung                                                                        |
-| -------- | ----------------------------------------------------------------------------------- |
-| `msg`    | Die linke Spalte mit Icon erstreckt sich über die gesamte Höhe des Alerts.         |
-| `card`   | Die linke Spalte mit Icon befindet sich nur neben der Überschrift.                 |
+| Variante | Beschreibung                                                               |
+| -------- | -------------------------------------------------------------------------- |
+| `msg`    | Die linke Spalte mit Icon erstreckt sich über die gesamte Höhe des Alerts. |
+| `card`   | Die linke Spalte mit Icon befindet sich nur neben der Überschrift.         |
 
 ### Überschrift und Überschriftenebene
 
-Die Überschrift wird über `_label` festgelegt, die semantische Ebene über `_level` (1–6, oder 0 für Fettschrift ohne semantisches Heading).
+Die Überschrift wird über `_label` festgelegt, die semantische Ebene über `_level`. Mit den Werten `1` bis `6` wird die Überschrift als Überschrift der entsprechenden Ebene ausgegeben und erscheint damit in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird keine Überschrift ausgegeben, sondern fett dargestellter Text. Ohne `_label` zeigt der Alert nur Icon und Inhalt.
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_label', '_level']}
-	initialProps={{ _label: 'Überschrift', _type: 'info', _level: 3 }}
+	initialProps={{ _label: 'Wartungsarbeiten am Wochenende', _type: 'info', _level: 3 }}
 />
 
 ### Inhalt des Alert
 
 Der Inhalt des Alert wird als Slot-Inhalt übergeben und kann beliebigen HTML-Code oder KoliBri-Komponenten enthalten.
 
-<AlertPreview context="feature" visibleProperties={['_slot']} initialProps={{ _label: 'Hinweis', _type: 'info' }} />
+<AlertPreview
+	context="feature"
+	visibleProperties={['_slot']}
+	initialProps={{ _label: 'Neue Version verfügbar', _type: 'info' }}
+/>
 
 ### Schließen-Funktion
 
-Mit dem Attribut `_has-closer` wird ein Schließen-Button eingeblendet.
+Mit dem Attribut `_hasCloser` wird eine Schließen-Schaltfläche eingeblendet. Ihre Beschriftung „Benachrichtigung schließen" ist visuell ausgeblendet und erscheint als Tooltip bei Fokus oder Mauszeiger; Screenreader nennen zusätzlich die Überschrift des Alerts als Beschreibung. Ein Klick löst das Event `close` bzw. den Callback `_on.onClose` aus – der Alert bleibt dabei sichtbar, bis die Anwendung ihn entfernt.
 
 <AlertPreview
 	context="feature"
@@ -112,23 +142,27 @@ Mit dem Attribut `_has-closer` wird ein Schließen-Button eingeblendet.
 
 ### Screenreader-Benachrichtigungen (`_alert`)
 
-Das Attribut `_alert` aktiviert `role="alert"` bzw. `aria-live="assertive"`, sodass Screenreader die Benachrichtigung automatisch vorlesen. Es wirkt nur beim initialen Rendern der Komponente oder bei einer Inhaltsänderung.
+Das Attribut `_alert` gibt den Alert als Live-Region (`role="alert"`) aus, sodass Screenreader die Benachrichtigung automatisch und unterbrechend vorlesen. Das wirkt, wenn der Alert nachträglich in die Seite eingefügt oder `_alert` später gesetzt wird, und bei Inhaltsänderungen innerhalb der ersten 10 Sekunden; danach wird die Live-Region automatisch entfernt. Um die Meldung erneut ankündigen zu lassen, setzen Sie `_alert` erneut (zuerst auf `false`, dann auf `true`). Auf Geräten mit Touch-Bedienung vibriert das Gerät zusätzlich einmal, sofern die Seite zuvor bedient wurde und der Browser Vibration unterstützt.
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_alert']}
-	initialProps={{ _label: 'Statusmeldung', _type: 'info', _alert: true }}
+	initialProps={{ _label: 'Ihre Anfrage wurde gespeichert.', _type: 'success', _alert: true }}
 />
+
+## Playground
+
+<AlertPreview context="playground" initialProps={{ _label: 'Neue Version verfügbar' }} />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event   | Auslöser                    | Value |
-| ------- | --------------------------- | ----- |
-| `close` | Komponente wird geschlossen | -     |
-
-## API
+| Event   | Auslöser                                         | Value |
+| ------- | ------------------------------------------------ | ----- |
+| `close` | Schließen-Schaltfläche wird angeklickt bzw. bedient | -     |
 
 <div lang="en">
 <Readme />
