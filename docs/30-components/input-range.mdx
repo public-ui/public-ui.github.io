@@ -5,29 +5,32 @@ description: Beschreibung, Spezifikation und Beispiele für die InputRange-Kompo
 
 import Readme from '@site/readmes/input-range/readme.md';
 import InputRangePreview from '@site/src/components/previews/components/InputRange';
-import LabelNote from './_shared/a11y-properties/label.md';
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
 import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
-import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
 import BasicFeature from './_shared/features/basic.md';
 import FormAttributesFeature from './_shared/features/form-attributes.md';
-import DisabledProp from './_shared/feature-properties/disabled.md';
-import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
 import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
 import IconsFeature from './_shared/features/icons.md';
 import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
-import EventsIntro from './_shared/api/events-intro.md';
 
 # InputRange
 
 **Synonyme:** Slider, Schieberegler, Bereichsregler, Range Input, Range Slider
 
-**Beschreibung:** Mit **InputRange** kann ein numerischer Wert innerhalb eines definierten Bereichs ausgewählt werden.
+**Beschreibung:** Mit **InputRange** kann ein numerischer Wert innerhalb eines definierten Bereichs ausgewählt werden. Die Komponente kombiniert den nativen HTML5-Eingabetyp `range` (Schieberegler für Maus und Touch) mit einem nativen Zahlenfeld (Eingabetyp `number`) für die direkte Eingabe und die Bedienung mit den Pfeiltasten; beide Elemente werden synchron gehalten und profitieren von der standardisierten Unterstützung durch Browser und assistive Technologien.
 
-Die Komponente basiert auf dem nativen HTML5-Eingabetyp `range` für den Schieberegler und ergänzt ihn um ein natives Zahlenfeld (Eingabetyp `number`). Beide Elemente zeigen denselben Wert an und profitieren von der standardisierten Unterstützung durch Browser und assistive Technologien.
-
-Der Wert kann mit Maus oder Touch über den Schieberegler oder im Zahlenfeld per direkter Eingabe bzw. mit den Pfeiltasten angepasst werden.
+**Anwendungsfälle:**
+- Lautstärkeregelung in Multimedia-Anwendungen
+- Helligkeits- oder Kontrastanpassung, Skalierung oder Zoom-Steuerung
+- Festlegen einer Obergrenze in Suchfiltern, beispielsweise eines Höchstpreises oder einer maximalen Entfernung
+- Schwellenwerteinstellung in Verwaltungsoberflächen
+- Gewichtung oder Wertfestlegung in Bewertungssystemen
 
 ## Beispiel
 
@@ -46,7 +49,7 @@ Standard-Schieberegler mit Beschriftung und Zahlenfeld:
 
 | Entscheidung | Begründung |
 | ------------ | ---------- |
-| Kombination aus Schieberegler und Zahlenfeld | Der Schieberegler ermöglicht eine visuelle Auswahl mit Maus und Touch, das Zahlenfeld zeigt den genauen Wert an. Beide Elemente zeigen stets denselben Wert. |
+| Kombination aus Schieberegler und Zahlenfeld | Der Schieberegler ermöglicht eine visuelle Auswahl mit Maus und Touch, das Zahlenfeld zeigt den genauen Wert an. Beide Elemente werden synchron gehalten; liegt ein eingegebener Wert außerhalb des Bereichs oder zwischen zwei Schritten, zeigt der Schieberegler die nächstgelegene mögliche Position. |
 | Tastaturbedienung über das Zahlenfeld | Der Schieberegler ist nicht per Tastatur erreichbar und wird von Screenreadern nicht ausgegeben. Tastatur- und Screenreader-Nutzende bedienen die Komponente über das beschriftete Zahlenfeld; der Wert wird dadurch nur einmal angesagt. |
 | Breite des Zahlenfelds | Die Breite des Zahlenfelds richtet sich nach der Stellenanzahl von `_min` und `_max` (mindestens vier Stellen), damit der Wert vollständig sichtbar bleibt. |
 
@@ -57,68 +60,49 @@ Standard-Schieberegler mit Beschriftung und Zahlenfeld:
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number" _target="_blank" _label="MDN Web Docs: Input Type Number"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html" _target="_blank" _label="WCAG 2.2 Understanding: Dragging Movements (2.5.7)"></kol-link>
 
-## Verwendung
-
-- Nutzen Sie `_min` und `_max`, um den Wertebereich festzulegen. Ohne Angabe gilt der Bereich von `0` bis `100`.
-- Verwenden Sie `_step`, um die Schrittweite festzulegen. Ohne Angabe gilt die native Schrittweite von `1`.
-- Der über die Events `input` und `change` sowie über `getValue()` gemeldete Wert wird auf `_min` bzw. `_max` begrenzt.
-- Wurde `_value` als Zeichenkette übergeben (z.&nbsp;B. `'50'`), liefern Events und `getValue()` den Wert ebenfalls als Zeichenkette, andernfalls als Zahl.
-
-**Hinweis:** Im Zahlenfeld können manuell auch Werte außerhalb des Bereichs bzw. Schrittmaßes eingegeben werden. Die Validierung der eingegebenen Werte muss auf Anwendungsebene erfolgen.
-
-### Tastatursteuerung
+## Tastatursteuerung
 
 <NativeKeyboardIntro />
 
-| Taste                       | Funktion                                                                                                   |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `Tab`                       | Fokus auf das Zahlenfeld bzw. das nächste fokussierbare Element setzen. Der Schieberegler wird übersprungen. |
-| `Shift+Tab`                 | Fokus auf das vorherige fokussierbare Element setzen.                                                      |
+| Taste                       | Funktion                                                                                                              |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                       | Fokus auf das Zahlenfeld bzw. das nächste fokussierbare Element setzen. Der Schieberegler wird übersprungen.          |
+| `Shift+Tab`                 | Fokus auf das vorherige fokussierbare Element setzen.                                                                 |
 | `Pfeil-Tasten (oben/unten)` | Erhöht oder verringert den Wert innerhalb von `_min` und `_max` entsprechend der in `_step` angegebenen Schrittweite. |
-| `Enter`                     | Umgebendes Formular absenden.                                                                              |
+| `Enter`                     | Umgebendes Formular absenden.                                                                                         |
 
 <SubmitOnEnterNote />
 
-Die vom nativen Schieberegler bekannten Tasten (`Pfeil-Tasten (links/rechts)`, `Pos1`, `Ende`, `Bild auf/ab`) stehen nicht zur Verfügung, da der Schieberegler nicht fokussierbar ist. Die Pfeiltasten links/rechts bewegen im Zahlenfeld den Textcursor.
+Der **Schieberegler** ist nicht Teil der Tab-Reihenfolge. Die vom nativen Schieberegler bekannten Tasten (`Pfeil-Tasten (links/rechts)`, `Pos1`, `Ende`, `Bild auf/ab`) stehen daher bei reiner Tastaturbedienung nicht zur Verfügung; die Pfeiltasten links/rechts bewegen im Zahlenfeld den Textcursor. Wird der Schieberegler mit der Maus angeklickt, erhält er den Fokus und lässt sich anschließend auch mit diesen Tasten bewegen.
 
-### Best Practices / Empfehlungen
+## FAQ
 
-- Verwenden Sie eine aussagekräftige Beschriftung (`_label`), um den Zweck des Schiebereglers deutlich zu machen.
-- Wählen Sie `_min`, `_max` und `_step` so, dass sie den fachlichen Anforderungen entsprechen, beispielsweise `_step` = `5` für Fünferschritte.
-- Nennen Sie Einheiten (z.&nbsp;B. %, €) und die Bedeutung von Minimal- und Maximalwert in `_label` oder `_hint`, da das Zahlenfeld nur den reinen Zahlenwert anzeigt.
-- Verwenden Sie InputRange für Werte, bei denen eine ungefähre, visuelle Auswahl sinnvoll ist. Für die reine Eingabe exakter Zahlen eignet sich <kol-link _href="./input-number" _label="InputNumber"></kol-link> besser.
-- Setzen Sie `_name`, damit der Wert beim Absenden des Formulars übermittelt wird.
+**Wie wähle ich Wertebereich und Schrittweite?**  
+Wählen Sie `_min`, `_max` und `_step` so, dass sie den fachlichen Anforderungen entsprechen, beispielsweise `_step` = `5` für Fünferschritte. Standardwerte und Wirkung der Properties sind unter [Wertebereich und Schrittweite](#wertebereich-und-schrittweite) beschrieben.
 
-### Anwendungsfälle
+**Welchen Wert hat das Feld, wenn `_value` nicht gesetzt ist?**  
+Wie ein nativer Schieberegler hat InputRange immer einen Wert: Ohne `_value` startet das Feld in der Mitte des Wertebereichs (bei `_min` = `0` und `_max` = `100` also bei `50`) und meldet diesen Wert auch über `getValue()` und als Formularwert. Setzen Sie `_value`, wenn ein bestimmter Startwert gelten soll.
 
-- Lautstärkeregelung in Multimedia-Anwendungen
-- Helligkeits- oder Kontrastanpassung
-- Festlegen einer Obergrenze in Suchfiltern, beispielsweise eines Höchstpreises oder einer maximalen Entfernung
-- Schwellenwerteinstellung in Verwaltungsoberflächen
-- Skalierung oder Zoom-Steuerung
-- Gewichtung oder Wertfestlegung in Bewertungssystemen
+**Werden Werte außerhalb des Bereichs oder der Schrittweite korrigiert?**  
+Im Zahlenfeld können manuell auch Werte außerhalb des Bereichs bzw. Schrittmaßes eingegeben werden. Der über die Events `input` und `change` sowie über `getValue()` gemeldete Wert wird auf `_min` bzw. `_max` begrenzt. Eine Grenze mit dem Wert `0` begrenzt dabei nicht: Mit dem Standardwert `_min` = `0` werden negative Eingaben unverändert gemeldet. Die Schrittweite wird nicht erzwungen. Die Validierung der eingegebenen Werte muss daher auf Anwendungsebene erfolgen.
 
-### FAQ
+**In welchem Typ wird der Wert geliefert?**  
+Wurde `_value` als Zeichenkette übergeben (z.&nbsp;B. `'50'`), liefern Events und `getValue()` den Wert ebenfalls als Zeichenkette, andernfalls als Zahl.
 
-**Warum kann ich den Schieberegler nicht per Tab-Taste fokussieren?**
-Der Schieberegler ist nicht Teil der Tab-Reihenfolge und wird mit Maus oder Touch bedient. Tastatur- und Screenreader-Nutzende bedienen die Komponente über das Zahlenfeld, das den gleichen Wert anzeigt und über die Pfeiltasten verändert werden kann.
+**Wie mache ich Zweck, Einheit und Bereich verständlich?**  
+Verwenden Sie eine aussagekräftige Beschriftung (`_label`), um den Zweck des Schiebereglers deutlich zu machen. Nennen Sie Einheiten (z.&nbsp;B. %, €) und die Bedeutung von Minimal- und Maximalwert in `_label` oder `_hint`, da das Zahlenfeld nur den reinen Zahlenwert anzeigt.
 
-**Kann ich einen Bereich mit zwei Griffen (von–bis) abbilden?**
+**Wann sollte ich InputRange statt InputNumber verwenden?**  
+Verwenden Sie InputRange für Werte, bei denen eine ungefähre, visuelle Auswahl sinnvoll ist. Für die reine Eingabe exakter Zahlen eignet sich <kol-link _href="./input-number" _label="InputNumber"></kol-link> besser.
+
+**Was muss ich beim Einsatz in Formularen beachten?**  
+Setzen Sie `_name`, damit der Wert beim Absenden des Formulars übermittelt wird.
+
+**Warum kann ich den Schieberegler nicht per Tab-Taste fokussieren?**  
+Der Schieberegler ist nicht Teil der Tab-Reihenfolge und wird mit Maus oder Touch bedient. Tastatur- und Screenreader-Nutzende bedienen die Komponente über das Zahlenfeld, siehe [Tastatursteuerung](#tastatursteuerung).
+
+**Kann ich einen Bereich mit zwei Griffen (von–bis) abbilden?**  
 Nein. InputRange verwaltet genau einen Wert. Für einen Wertebereich verwenden Sie zwei separate Felder, beispielsweise zwei InputRange- oder InputNumber-Komponenten für Minimal- und Maximalwert.
-
-**Welche Standardwerte gelten für `_min` und `_max`?**
-Ohne Angabe gilt `_min` = `0` und `_max` = `100`.
-
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften der InputRange-Komponente:
-
-<InputRangePreview
-	context="playground"
-	initialProps={{
-		_value: 50,
-	}}
-/>
 
 ## Funktionalitäten
 
@@ -148,6 +132,7 @@ Die Property wird auf beide nativen Elemente (Schieberegler und Zahlenfeld) übe
 	visibleProperties={['_disabled']}
 	initialProps={{
 		_label: 'Helligkeit',
+		_disabled: true,
 		_value: 50,
 	}}
 />
@@ -172,11 +157,11 @@ Die Property wird auf beide nativen Elemente (Schieberegler und Zahlenfeld) übe
 
 ### Wertebereich und Schrittweite
 
-Mit `_min`, `_max` und `_step` legen Sie den Wertebereich und die Schrittweite fest. Die Grenzen gelten für den Schieberegler und die Bedienung mit den Pfeiltasten im Zahlenfeld. Bei manueller Eingabe im Zahlenfeld können dennoch Werte außerhalb des Bereichs eingegeben werden; die an Events übergebenen Werte werden auf `_min` bzw. `_max` begrenzt (siehe [Verwendung](#verwendung)).
+Mit `_min`, `_max` und `_step` legen Sie den Wertebereich und die Schrittweite fest. Die Grenzen gelten für den Schieberegler und die Bedienung mit den Pfeiltasten im Zahlenfeld. Wie manuell eingegebene Werte außerhalb des Bereichs behandelt werden, beschreibt die [FAQ](#faq).
 
 - `_min`: Minimaler Wert (Standard `0`)
 - `_max`: Maximaler Wert (Standard `100`)
-- `_step`: Schrittweite für Schieberegler und Pfeiltasten
+- `_step`: Schrittweite für Schieberegler und Pfeiltasten (ohne Angabe gilt die native Schrittweite `1`)
 
 <InputRangePreview
 	context="feature"
@@ -199,7 +184,7 @@ Mit `_min`, `_max` und `_step` legen Sie den Wertebereich und die Schrittweite f
 	visibleProperties={['_label', '_hideLabel']}
 	initialProps={{
 		_label: 'Lautstärke',
-		_hideLabel: false,
+		_hideLabel: true,
 		_value: 50,
 	}}
 />
@@ -236,6 +221,17 @@ Bei InputRange ist die Vorschlagsliste mit dem Schieberegler und dem Zahlenfeld 
 	}}
 />
 
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften der InputRange-Komponente:
+
+<InputRangePreview
+	context="playground"
+	initialProps={{
+		_value: 50,
+	}}
+/>
+
 ## API
 
 ### Events
@@ -245,11 +241,11 @@ Bei InputRange ist die Vorschlagsliste mit dem Schieberegler und dem Zahlenfeld 
 | Event     | Auslöser                                   | Value                                                         |
 | --------- | ------------------------------------------ | ------------------------------------------------------------- |
 | `click`   | Komponente wird angeklickt                 | -                                                             |
-| `focus`   | Zahlenfeld wird fokussiert                 | -                                                             |
-| `blur`    | Zahlenfeld verliert Fokus                  | -                                                             |
-| `keydown` | Taste wird im Zahlenfeld gedrückt          | -                                               |
-| `input`   | Wert wird durch Eingabe oder Schieben geändert | Aktueller Wert, begrenzt auf `_min`/`_max` (Zahl oder Zeichenkette) |
-| `change`  | Eingabe wurde abgeschlossen                | Aktueller Wert, begrenzt auf `_min`/`_max` (Zahl oder Zeichenkette) |
+| `focus`   | Zahlenfeld oder (per Mausklick) Schieberegler wird fokussiert | -                                                  |
+| `blur`    | Zahlenfeld bzw. Schieberegler verliert den Fokus | -                                                       |
+| `keydown` | Taste wird im fokussierten Zahlenfeld bzw. Schieberegler gedrückt | -                                      |
+| `input`   | Wert wird durch Eingabe oder Schieben geändert | Aktueller Wert, begrenzt auf `_min`/`_max` (Zahl oder Zeichenkette, siehe [FAQ](#faq)) |
+| `change`  | Eingabe wurde abgeschlossen                | Aktueller Wert, begrenzt auf `_min`/`_max` (Zahl oder Zeichenkette, siehe [FAQ](#faq)) |
 
 <div lang="en">
 <Readme />
