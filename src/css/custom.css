@@ -196,6 +196,14 @@ kol-link-button {
 	margin: 0;
 }
 
+/*
+ * KolDetails ist im Default-Theme inline-block. Stehen mehrere Details direkt im Fließtext
+ * (z.B. eine FAQ-Frage je KolDetails), rücken kurze Einträge sonst nebeneinander.
+ */
+.markdown > kol-details {
+	display: block;
+}
+
 /* Highlighting for the diff code blocks */
 .token.inserted-sign {
 	color: #00cc00;
