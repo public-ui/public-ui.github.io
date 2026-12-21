@@ -50,6 +50,7 @@ Text repeated across pages lives once as MDX in `docs/30-components/_shared/` an
 - `a11y-properties/` – single bullets for "Barrierefreiheit", used as `* <LabelNote />`
 - `features/` – complete feature sections for "Funktionalitäten"
 - `feature-properties/` – single property bullets (`- <DisabledProp />`) for properties not every component has
+- `faq/` – complete FAQ entries (bold question plus answer) shared by several components
 - `keyboard/`, `api/` – keyboard intros/notes and the events intro
 
 Use a snippet only if it is accurate for the component; otherwise write local text. Change the snippet instead of copying and adapting it. Delete snippets that are no longer imported. Snippets must not contain headings (they don't show up in the TOC).
