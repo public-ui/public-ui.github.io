@@ -5,14 +5,23 @@ description: Beschreibung, Spezifikation und Beispiele für die Details-Komponen
 
 import Readme from '@site/readmes/details/readme.md';
 import DetailsPreview from '@site/src/components/previews/components/Details';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Details
 
-**Synonyme:** Disclosure, Collapse, Summary
+**Synonyme:** Aufklapptext, Ausklappbereich, Disclosure, Collapse, Summary
 
-**Beschreibung:** Die **Details**-Komponente ermöglicht es, weiterführende Informationen zunächst ausgeblendet zu halten und erst
-nach Klick durch die Nutzenden sichtbar zu machen. Sie besteht aus einer Überschrift mit Pfeil-Icon (der sich von rechts nach
-unten ausrichtet) und einem aufklappbaren Inhaltsbereich, der platzsparendes Arbeiten mit ergänzenden Informationen ermöglicht.
+**Beschreibung:** Die **Details**-Komponente hält weiterführende Informationen zunächst ausgeblendet, ohne vom Hauptinhalt abzulenken, und macht sie erst sichtbar, wenn Nutzende den Kopfbereich per Klick oder Tastatur bedienen. Sie besteht aus einem Kopfbereich mit Beschriftung und Pfeil-Icon und einem aufklappbaren Inhaltsbereich und ermöglicht so platzsparendes Arbeiten mit ergänzenden Informationen.
+
+Die Komponente basiert auf den nativen HTML-Elementen `details` und `summary` und folgt dem **WAI-ARIA Disclosure Pattern**. Der Inhaltsbereich nimmt beliebiges HTML über den Slot auf.
+
+**Anwendungsfälle:**
+- FAQ-Bereiche mit vielen Fragen und Antworten
+- Zusätzliche oder weiterführende Erklärungen zu wichtigen Konzepten
+- Ergänzende Informationen in technischer Dokumentation
+- Kontextabhängige Hilfe und Zusatzinformationen in Formularen
+- Detailansichten zu Produkteigenschaften oder Varianten
 
 ## Beispiel
 
@@ -22,57 +31,70 @@ Darstellung der Komponente mit Beispieltext:
 
 ## Barrierefreiheit
 
-- Die **Details**-Komponente ermöglicht barrierefreie Darstellung von Zusatzinformationen ohne Ablenkung vom Hauptinhalt.
-- Das Öffnen und Schließen erfolgt über die semantische HTML-Struktur der `<details>`-Element-Serie.
-- Screenreader erkennen automatisch den Zustand (geöffnet oder geschlossen) der Komponente.
-- Das Pfeil-Icon wird als visueller Indikator für den Zustand verwendet, über die semantische Struktur wird der Zustand auch für assistive Technologien vermittelt.
+- Der Kopfbereich ist per Tastatur erreichbar und wird von Screenreadern als Bedienelement mit seinem aktuellen Zustand (erweitert/reduziert) angekündigt. Das Pfeil-Icon ist nur ein zusätzlicher visueller Hinweis – der Zustand wird nicht ausschließlich über das Icon vermittelt.
+- Der geöffnete Inhaltsbereich ist für Screenreader als eigener Bereich navigierbar, der nach der Beschriftung des Kopfbereichs benannt ist.
+- Im geschlossenen Zustand ist der Inhalt weder für Screenreader noch per `Tab` erreichbar.
+- Der Fokus bleibt beim Öffnen und Schließen auf dem Kopfbereich.
+- Das Öffnen und Schließen berücksichtigt automatisch die Systemeinstellung „Bewegung reduzieren“ (`prefers-reduced-motion`): Ist sie aktiviert, läuft die Animation nicht ab. Die einbindende Anwendung muss dafür nichts konfigurieren.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Verwendung der nativen Elemente `details` und `summary` | Der Kopfbereich ist direkt als Standard-Bedienelement des Browsers umgesetzt. Funktionen wie die Tastatursteuerung, das Springen per Tab-Taste und der Wechsel zwischen „erweitert“ und „reduziert“ funktionieren dadurch automatisch – ohne dass KoliBri sie aufwendig über Zusatzattribute (ARIA) nachbauen muss.
+ |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#disclosure" _target="_blank" _label="WAI-ARIA Disclosure (Details) Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/minimize-error-context-help.html" _target="_blank" _label="WCAG 2.1 - Context Help"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details" _target="_blank" _label="MDN Web Docs - Details Element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/" _target="_blank" _label="W3C WAI-ARIA Authoring Practices Guide (APG) – Disclosure Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/help.html" _target="_blank" _label="WCAG 2.1 – Understanding Success Criterion 3.3.5: Help"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details" _target="_blank" _label="MDN Web Docs: Details Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element" _target="_blank" _label="HTML Living Standard: The details element"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+<NativeKeyboardIntro />
 
-| Taste   | Funktion                                              |
-| ------- | ----------------------------------------------------- |
-| `Tab`   | Fokussiert die Details-Komponente.                    |
-| `Enter` | Öffnet oder schließt den Inhalt der Komponente.       |
+| Taste           | Funktion                                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Springt zum nächsten fokussierbaren Element – zum Kopfbereich oder zu einem Element im geöffneten Inhalt. |
+| `Shift+Tab`     | Springt zum vorherigen fokussierbaren Element.                                                            |
+| `Enter`/`Space` | Öffnet bzw. schließt den Inhalt der fokussierten Komponente.                                             |
 
-### Best Practices / Empfehlungen
+Eine deaktivierte Komponente (`_disabled`) ist nicht Teil der Tab-Reihenfolge.
 
-- Nutzen Sie die **Details**-Komponente, um ergänzende oder sekundäre Informationen platzsparend anzuordnen.
-- Setzen Sie wichtige, rechtlich relevante oder primäre Inhalte nicht ausschließlich in eingeklappte Bereiche.
-- Die Komponente eignet sich besonders gut für FAQ-Seiten, wobei die Frage im `_label` und die Antwort im Inhaltsbereich ausgegeben wird.
-- Verwenden Sie aussagekräftige Labels, die den Inhalt der eingeklappten Information deutlich machen.
-- Vermeiden Sie es, zu viele **Details**-Komponenten ohne Struktur zu verwenden, da dies die Übersichtlichkeit beeinträchtigt.
+## FAQ
 
-### Anwendungsfälle
+**Wann sollte ich die Details-Komponente verwenden – und wann nicht?**  
+Nutzen Sie die **Details**-Komponente, um ergänzende oder sekundäre Informationen platzsparend anzuordnen. Setzen Sie wichtige, rechtlich relevante oder primäre Inhalte nicht ausschließlich in eingeklappte Bereiche. Vermeiden Sie es außerdem, zu viele **Details**-Komponenten ohne Struktur zu verwenden, da dies die Übersichtlichkeit beeinträchtigt.
 
-- FAQ-Bereiche mit vielen Fragen und Antworten
-- Zusätzliche oder weiterführende Erklärungen zu wichtigen Konzepten
-- Ergänzende Informationen in technischer Dokumentation
-- Kontextabhängige Hilfe und Zusatzinformationen in Formularen
-- Detailansichten zu Produkteigenschaften oder Varianten
+**Wie formuliere ich die Beschriftung?**  
+Verwenden Sie aussagekräftige Labels, die den Inhalt der eingeklappten Information deutlich machen. Die Beschriftung ist das Einzige, was Nutzende vor dem Öffnen sehen bzw. hören.
 
-## Playground
+**Eignet sich die Details-Komponente für FAQ-Seiten?**  
+Ja. Die Frage wird im `_label` und die Antwort im Inhaltsbereich ausgegeben. Setzen Sie bei Bedarf `_level`, damit die Fragen in der Überschriftenstruktur der Seite erscheinen (siehe [Überschriftenstruktur](#überschriftenstruktur)).
 
-<DetailsPreview context="playground" />
+**Worin unterscheidet sich die Details-Komponente vom Accordion?**  
+Beide Komponenten basieren auf derselben Umsetzung mit `details` und `summary` und bieten dieselben Properties, dieselbe Tastatursteuerung und dieselben Events. Sie unterscheiden sich nur in der Darstellung. Siehe auch [Accordion](/docs/components/accordion).
+
+**Wie reagiere ich programmatisch auf das Öffnen/Schließen?**  
+Nutzen Sie das `toggle`-Event, das bei jedem Öffnen oder Schließen durch Nutzende ausgelöst wird und den neuen Zustand (`true` = geöffnet) übermittelt. Über `_open` können Sie den Zustand setzen oder abfragen.
 
 ## Funktionalitäten
 
 ### Beschriftung und Inhalt
 
-Das Label wird über `_label` definiert, der Inhaltsbereich wird über den Slot befüllt.
+Die sichtbare Beschriftung des Kopfbereichs wird über `_label` gesetzt (Pflichtfeld). Der Inhaltsbereich wird über den Slot mit beliebigem HTML befüllt.
 
-<DetailsPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Details anzeigen' }} />
+<DetailsPreview
+	context="feature"
+	visibleProperties={['_label', '_slot']}
+	initialProps={{ _label: 'Details anzeigen', _open: true }}
+/>
 
-### Offener Zustand
+### Zustandssteuerung
 
-Mit `_open` wird die Komponente initial geöffnet angezeigt. Im deaktivierten Zustand (`_disabled`) wird die Komponente nicht interaktiv.
+Mit `_open` wird die Komponente initial geöffnet angezeigt; beim Bedienen des Kopfbereichs wird `_open` von der Komponente aktualisiert. Mit `_disabled` wird der Kopfbereich deaktiviert: Er ist dann nicht fokussierbar, wird von Screenreadern als nicht verfügbar angekündigt und die Komponente lässt sich durch Nutzende nicht mehr öffnen oder schließen.
 
 <DetailsPreview
 	context="feature"
@@ -82,7 +104,7 @@ Mit `_open` wird die Komponente initial geöffnet angezeigt. Im deaktivierten Zu
 
 ### Überschriftenstruktur
 
-Die Überschriftenebene wird über `_level` (0–6) gesteuert. Wert `0` zeigt den Text als fetten Text ohne semantische Heading-Struktur.
+Die Überschriftenebene des Kopfbereichs wird über `_level` gesteuert. Mit den Werten `1` bis `6` wird die Beschriftung als Überschrift der entsprechenden Ebene ausgegeben und erscheint damit in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird keine Überschrift ausgegeben, sondern fett dargestellter Text.
 
 <DetailsPreview
 	context="feature"
@@ -90,15 +112,20 @@ Die Überschriftenebene wird über `_level` (0–6) gesteuert. Wert `0` zeigt de
 	initialProps={{ _label: 'Details anzeigen', _level: 2 }}
 />
 
-### Events
+## Playground
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event      | Auslöser                          | Value   |
-| ---------- | --------------------------------- | ------- |
-| `onToggle` | Komponente wird geöffnet/geschlossen | `boolean` |
+<DetailsPreview context="playground" />
 
 ## API
+
+### Events
+
+<EventsIntro />
+
+| Event    | Auslöser                                 | Value                                                   |
+| -------- | ---------------------------------------- | ------------------------------------------------------- |
+| `click`  | Kopfbereich wird angeklickt bzw. bedient | Neuer Öffnungszustand (`true` = geöffnet) als `boolean` |
+| `toggle` | Kopfbereich wird angeklickt bzw. bedient | Neuer Öffnungszustand (`true` = geöffnet) als `boolean` |
 
 <div lang="en">
 <Readme />

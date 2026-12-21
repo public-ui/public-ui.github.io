@@ -1,10 +1,11 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import {
-	AlignProperty,
 	BoundedNumberProperty,
 	ClampedNumberProperty,
 	PaginationHasButtonsProperty,
+	SingleChoiceProperty,
+	alignOptions,
 } from '../properties';
 import PageSizeOptionsProperty from '../properties/PageSizeOptionsProperty';
 import type { JSX } from '@public-ui/components';
@@ -56,7 +57,7 @@ const PaginationPreview = (props: PreviewDefaults<JSX.KolPagination>) => {
 				_siblingCount: <BoundedNumberProperty label="Sibling Count" min={0} max={10} />,
 				_boundaryCount: <BoundedNumberProperty label="Boundary Count" min={0} max={10} />,
 				_hasButtons: <PaginationHasButtonsProperty label="Has Buttons" />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 			}}
 			componentName="KolPagination"
 			layout={PreviewLayout.DEFAULT}

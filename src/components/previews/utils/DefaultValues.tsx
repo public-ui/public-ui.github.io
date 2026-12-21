@@ -1,5 +1,4 @@
 import type { JSX, Option, TabButtonProps, ToolbarItemsPropType, W3CInputValue } from '@public-ui/components';
-import type { TreeItemData } from '../properties';
 import type { AccordionMultiplePreviewProps } from '../components/AccordionMultiple';
 
 export const ComboboxSuggestionsDefault: W3CInputValue[] = [
@@ -61,27 +60,6 @@ export const NavLinksDefault: JSX.KolNav['_links'] = [
 			{ _href: '#/1', _icons: 'kolicon-house', _label: '4.1. Untermenüpunkt' },
 			{ _href: '#/2', _icons: 'kolicon-house', _label: '4.2. Untermenüpunkt' },
 		],
-	},
-];
-
-export const TreeItemsDefault: TreeItemData[] = [
-	{
-		_label: 'Home',
-		_href: '#/',
-		_active: true,
-	},
-	{
-		_label: 'Page 1',
-		_href: '#/page-1',
-		_open: true,
-		_children: [
-			{ _label: 'Page 1.1', _href: '#/page-1/1' },
-			{ _label: 'Page 1.2', _href: '#/page-1/2' },
-		],
-	},
-	{
-		_label: 'Page 2',
-		_href: '#/page-2',
 	},
 ];
 

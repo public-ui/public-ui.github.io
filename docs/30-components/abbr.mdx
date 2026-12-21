@@ -1,36 +1,45 @@
 ---
-title: Abbr
+title: Abbreviation
 description: Beschreibung, Spezifikation und Beispiele für die Abbr-Komponente.
 ---
 
 import Readme from '@site/readmes/abbr/readme.md';
 import AbbrPreview from '@site/src/components/previews/components/Abbr';
 
-# Abbr
+# Abbreviation
 
-**Synonyme:** Abkürzung, Kürzel
+**Synonyme:** Abkürzung, Kürzel, Akronym, Abbreviation, Acronym
 
-**Beschreibung:** Die **Abbr**-Komponente dient zur semantischen Kennzeichnung von Abkürzungen innerhalb von Texten.
+**Beschreibung:** Die **Abbreviation**-Komponente dient zur semantischen Kennzeichnung von Abkürzungen innerhalb von Texten. Sie gibt die über den Slot übergebene Kurzform in einem nativen `abbr`-Element aus. Optional wird die Langform über `_label` hinterlegt und als Tooltip angezeigt, sobald die Abkürzung mit der Maus überfahren oder per Tastatur fokussiert wird.
+
+**Anwendungsfälle:**
+- Fachbegriffe
+- Behördenabkürzungen
+- Organisationen
+- Technische Begriffe
+- Gesetze und Richtlinien
 
 ## Beispiel
 
-Standard-Abkürzung mit optionalem Label:
+Darstellung einer Abkürzung im Fließtext ohne optional gesetzte Felder: Die Langform steht beim ersten Auftreten ausgeschrieben im Text, danach genügt die Abkürzung.
 
-<AbbrPreview context="example" initialProps={{ _label: "zum Beispiel", _slot: "z. B." }} />
+<AbbrPreview context="example" />
 
 ## Barrierefreiheit
 
 - Die Komponente kennzeichnet Abkürzungen semantisch.
-- Die Bedeutung einer Abkürzung wird direkt im sichtbaren Text vermittelt.
-- Die Komponente besitzt keine interaktiven Funktionen.
+- Screenreader geben die Langform als Beschreibung der Abkürzung aus.
+- Der Tooltip lässt sich mit `Escape` schließen, ohne dass der Fokus verloren geht. Er bleibt sichtbar, solange der Mauszeiger auf der Abkürzung oder dem Tooltip liegt.
+- Ohne `_label` ist die Abkürzung nicht fokussierbar und wird beim Navigieren mit `Tab` übersprungen.
 
-### Konkrete desinentscheidungen
+### Konkrete Designentscheidungen
 
-| Entscheidung                                 | Begründung                                                                                                                 |
-| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Semantische Kennzeichnung von Abkürzungen    | Unterstützt Browser und assistive Technologien bei der Interpretation von Inhalten.                                        |
-| Erläuterung der Bedeutung im sichtbaren Text | Alle Nutzenden erhalten dieselben Informationen unabhängig von Browser oder assistiven Technologien.                       |
-| Keine Interaktion                            | Die Komponente dient ausschließlich der semantischen Auszeichnung von Text und benötigt daher keine Tastaturunterstützung. |
+| Entscheidung                                                            | Begründung                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Semantische Kennzeichnung von Abkürzungen                               | Unterstützt Browser und assistive Technologien bei der Interpretation von Inhalten.                                                                                                                                                                                                                                                                  |
+| Langform im KoliBri-Tooltip statt im nativen `title`-Attribut           | Ein `title` würde neben dem KoliBri-Tooltip einen zweiten Tooltip erzeugen und ist weder per Tastatur noch per Touch erreichbar.                                                                                 |
+| Abkürzung mit `_label` ist fokussierbar                                 | Damit ist der Tooltip mit der Langform auch per Tastatur erreichbar.                                                                                                                                                                                         |
+| Der Slot nimmt ausschließlich reinen Text auf                           | Elemente im Slot würden die Inline-Semantik der Abkürzung brechen. In der Entwicklung weist KoliBri mit einer Warnung darauf hin.                                                                                                                                                                                                                    |
 
 ### Links und Referenzen
 
@@ -38,45 +47,51 @@ Standard-Abkürzung mit optionalem Label:
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/abbreviations.html" _target="_blank" _label="WCAG 2.1 Understanding Docs: Abbreviations"></kol-link>
 - <kol-link _href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element" _target="_blank" _label="HTML Living Standard: The abbr Element"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-Die Komponente eignet sich zur Kennzeichnung von Abkürzungen innerhalb von Fließtexten.
+Die Abkürzung ist nur fokussierbar, wenn über `_label` eine Langform gesetzt ist. Das Fokussieren per `Tab` übernimmt der Browser, das Schließen des Tooltips setzt KoliBri um.
 
-### Best Practices / Empfehlungen
+| Taste       | Funktion                                                                              |
+| ----------- | ------------------------------------------------------------------------------------- |
+| `Tab`       | Fokussiert die Abkürzung bzw. springt zum nächsten fokussierbaren Element. Beim Fokussieren erscheint nach kurzer Verzögerung der Tooltip mit der Langform, beim Verlassen wird er geschlossen. |
+| `Shift+Tab` | Springt zum vorherigen fokussierbaren Element; der Tooltip wird geschlossen.          |
+| `Escape`    | Schließt den Tooltip, der Fokus bleibt auf der Abkürzung.                             |
 
-- Erläutern Sie die Bedeutung einer Abkürzung beim ersten Auftreten im sichtbaren Text, z.&nbsp;B. **Barrierefreie-Informationstechnik-Verordnung (BITV)** oder **BITV (Barrierefreie-Informationstechnik-Verordnung)**.
-- Anschließend kann die Abkürzung ohne erneute Erläuterung verwendet werden.
-- Verwenden Sie die Komponente nur für Abkürzungen, deren Bedeutung für die Zielgruppe nicht selbstverständlich ist.
+## FAQ
 
-### Anwendungsfälle
+**Wann sollte ich Abbr verwenden?**  
+Die Komponente eignet sich zur Kennzeichnung von Abkürzungen innerhalb von Fließtexten. Verwenden Sie sie nur für Abkürzungen, deren Bedeutung für die Zielgruppe nicht selbstverständlich ist.
 
-- Fachbegriffe
-- Behördenabkürzungen
-- Organisationen
-- Technische Begriffe
-- Gesetze und Richtlinien
-
-## Playground
-
-<AbbrPreview context="playground" />
+**Wie erkläre ich die Bedeutung einer Abkürzung?**  
+Erläutern Sie die Bedeutung einer Abkürzung beim ersten Auftreten im sichtbaren Text, z.&nbsp;B. **Barrierefreie-Informationstechnik-Verordnung (BITV)** oder **BITV (Barrierefreie-Informationstechnik-Verordnung)**. Anschließend kann die Abkürzung ohne erneute Erläuterung verwendet werden. Zusätzlich lässt sich die Langform über `_label` als Tooltip hinterlegen (siehe [Langform als Tooltip](#langform-als-tooltip)).
 
 ## Funktionalitäten
 
-### Abkürzung ohne Label
+### Abkürzung kennzeichnen
 
-Abkürzung als reines Text-Element ohne zusätzliche Erklärung:
+Die Abkürzung wird als reiner Text im Slot übergeben und als `abbr`-Element ausgegeben. Ohne `_label` erscheint kein Tooltip und die Abkürzung ist nicht fokussierbar.
 
-<AbbrPreview context="feature" visibleProperties={['_slot']} initialProps={{ _slot: "z. B." }} />
+<AbbrPreview
+	context="feature"
+	visibleProperties={['_slot']}
+	initialProps={{ _slot: 'BITV' }}
+	text="Die Barrierefreie-Informationstechnik-Verordnung ({abbr}) regelt die Barrierefreiheit der Websites und Apps öffentlicher Stellen des Bundes. Wer ein solches Angebot entwickelt, muss die {abbr} von Anfang an berücksichtigen."
+/>
 
-### Abkürzung mit Label
+### Langform als Tooltip
 
-Abkürzung mit ausgeschriebener Erklärung über das `_label`-Attribut:
+Mit `_label` wird die Langform hinterlegt. Sie erscheint als Tooltip, sobald die Abkürzung mit der Maus überfahren oder per Tastatur fokussiert wird, und wird Screenreadern als Beschreibung der Abkürzung mitgeteilt.
 
 <AbbrPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: "zum Beispiel", _slot: "z. B." }}
+	initialProps={{ _label: 'Barrierefreie-Informationstechnik-Verordnung', _slot: 'BITV' }}
+	text="Wer Websites oder Apps für öffentliche Stellen des Bundes entwickelt, muss die {abbr} von Anfang an berücksichtigen. Für die konkreten Anforderungen verweist die {abbr} auf die europäische Norm EN 301 549."
 />
+
+## Playground
+
+<AbbrPreview context="playground" />
 
 ## API
 
