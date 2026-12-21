@@ -5,32 +5,33 @@ description: Beschreibung, Spezifikation und Beispiele für die Combobox-Kompone
 
 import Readme from '@site/readmes/combobox/readme.md';
 import ComboboxPreview from '@site/src/components/previews/components/Combobox';
-import LabelNote from './_shared/a11y-properties/label.md';
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
-import BasicFeature from './_shared/features/basic.md';
-import FormAttributesFeature from './_shared/features/form-attributes.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
-import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
-import PlaceholderFeature from './_shared/features/placeholder.md';
-import HideLabelFeature from './_shared/features/hide-label.md';
-import IconsFeature from './_shared/features/icons.md';
+import BasicFeature from './_shared/features/basic.md';
 import ClearButtonFeature from './_shared/features/clear-button.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
 import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
 import ListboxFocusModel from './_shared/keyboard/listbox-focus-model.md';
-import EventsIntro from './_shared/api/events-intro.md';
 
 # Combobox
 
-**Synonyme:** Auswahlliste mit Autovervollständigung, Dropdown mit Freitexteingabe, Autocomplete
+**Synonyme:** Auswahlliste mit Autovervollständigung, Dropdown mit Freitexteingabe, Eingabefeld mit Vorschlägen, Autocomplete, Combo Box
 
-**Beschreibung:** Die **Combobox** kombiniert ein Texteingabefeld mit einer Vorschlagsliste. Nutzende können einen Wert frei eingeben oder einen der angebotenen Vorschläge übernehmen. Der Wert ist dabei nicht auf die Vorschläge beschränkt.
+**Beschreibung:** Die **Combobox** kombiniert ein natives Texteingabefeld (`input type="text"`) mit einer eigenen Vorschlagsliste nach dem WAI-ARIA-Pattern **„Editable Combobox with List Autocomplete“**. Nutzende können einen Wert frei eingeben oder einen der angebotenen Vorschläge übernehmen – der Wert ist dabei nicht auf die Vorschläge beschränkt.
 
-Die Komponente basiert auf einem nativen Texteingabefeld (`input type="text"`), das KoliBri nach dem WAI-ARIA-Pattern **„Editable Combobox with List Autocomplete“** mit einer eigenen Vorschlagsliste (Listbox) verbindet. Es wird bewusst kein natives `datalist`-Element verwendet; Rollen, Zustände und Tastatursteuerung setzt KoliBri selbst um.
-
-Während der Eingabe werden die Vorschläge gefiltert. Die Filterung erfolgt über eine Substring-Suche, sodass der Suchbegriff an beliebiger Stelle eines Vorschlags vorkommen kann.
-
-Die Komponente eignet sich insbesondere für umfangreiche Auswahllisten oder Situationen, in denen Nutzende den gesuchten Eintrag nicht vollständig kennen.
+**Anwendungsfälle:**
+- Personen-, Kunden- oder Lieferantensuche
+- Produktauswahl in umfangreichen Sortimenten oder Datensätzen
+- Orts- oder Postleitzahlensuche
+- Organisations- oder Behördenauswahl
+- Eingaben, bei denen neben bekannten Werten auch eigene Werte zulässig sind (z.&nbsp;B. Berufs- oder Funktionsbezeichnungen)
 
 ## Beispiel
 
@@ -42,6 +43,9 @@ Standard-Combobox mit Vorschlagsliste:
 
 * <LabelNote />
 * <ErrorMessageNote />
+* Screenreader geben das Eingabefeld als Combobox aus und teilen mit, ob die Vorschlagsliste geöffnet oder geschlossen ist. Die Vorschlagsliste trägt die Beschriftung des Feldes.
+* Die Komponente ist vollständig tastaturbedienbar: Die Vorschlagsliste kann ohne Maus geöffnet, durchsucht und ein Vorschlag übernommen werden (siehe [Tastatursteuerung](#tastatursteuerung)).
+* Der Öffnen-/Schließen-Pfeil hat einen zugänglichen Namen (deutsch: „Vorschläge anzeigen“), sodass er auch per Sprachsteuerung oder mit einem Screenreader auf Touch-Geräten bedient werden kann.
 
 ### Konkrete Designentscheidungen
 
@@ -59,24 +63,7 @@ Standard-Combobox mit Vorschlagsliste:
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/" _target="_blank" _label="WAI-ARIA APG: Editable Combobox with List Autocomplete"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role" _target="_blank" _label="MDN Web Docs – ARIA: combobox role"></kol-link>
 
-## Verwendung
-
-- Verwenden Sie die Combobox, wenn Nutzende einen Wert frei eingeben dürfen, dabei aber durch Vorschläge unterstützt werden sollen.
-- Übergeben Sie die Vorschläge über `_suggestions` als Liste von Zeichenketten.
-- Der Wert (`_value`) entspricht immer dem Text im Eingabefeld und ist nicht auf die Vorschläge beschränkt. Muss genau ein vordefinierter Wert gewählt werden, verwenden Sie stattdessen [SingleSelect](../components/single-select) oder [Select](../components/select).
-- Verwenden Sie aussagekräftige Beschriftungen (`_label`) und setzen Sie `_required`, wenn eine Eingabe verpflichtend ist.
-
-**Implizites Verhalten**
-
-- Die Vorschläge werden über eine **Substring-Suche** ohne Beachtung der Groß-/Kleinschreibung gefiltert; führende und nachfolgende Leerzeichen werden ignoriert. Der Suchbegriff muss daher nicht am Anfang eines Vorschlags stehen, z.&nbsp;B. findet `üssel` den Vorschlag „Düsseldorf“ und `berg` den Vorschlag „Nürnberg“.
-- Der Suchbegriff wird in den passenden Vorschlägen hervorgehoben.
-- Passen Vorschläge zur Eingabe, öffnet sich die Vorschlagsliste automatisch. Passt kein Vorschlag, wird sie geschlossen.
-- Entspricht die Eingabe exakt (einschließlich Groß-/Kleinschreibung) dem einzigen passenden Vorschlag, schließt sich die Vorschlagsliste automatisch.
-- Ist das Eingabefeld leer, enthält die Vorschlagsliste alle Vorschläge.
-
-**Hinweis:** Die Combobox prüft nicht, ob der eingegebene Wert einem Vorschlag entspricht. Die Validierung muss auf Anwendungsebene erfolgen.
-
-### Tastatursteuerung
+## Tastatursteuerung
 
 <CustomKeyboardIntro />
 
@@ -85,41 +72,23 @@ Standard-Combobox mit Vorschlagsliste:
 | `Tab`                       | Fokus auf das Eingabefeld bzw. das nächste fokussierbare Element setzen. Eine geöffnete Liste wird dabei ohne Auswahl geschlossen. |
 | `Shift+Tab`                 | Fokus auf das vorherige fokussierbare Element setzen. Eine geöffnete Liste wird dabei ohne Auswahl geschlossen. |
 | `Pfeil-Taste unten`         | Liste öffnen und Fokus auf den nächsten Eintrag setzen. Nach dem letzten Eintrag folgt wieder der erste. |
-| `Pfeil-Taste oben`          | Liste öffnen und Fokus auf den vorherigen Eintrag setzen. Vor dem ersten Eintrag folgt wieder der letzte. |
+| `Pfeil-Taste oben`          | Bei geschlossener Liste: Liste öffnen und Fokus auf den letzten Eintrag setzen. Bei geöffneter Liste: Fokus auf den vorherigen Eintrag setzen. Vor dem ersten Eintrag folgt wieder der letzte. |
 | `Pos1`/`Ende`               | Bei geöffneter Liste Fokus auf den ersten/letzten Eintrag setzen. |
 | `Bild-Tasten (hoch/runter)` | Bei geöffneter Liste Fokus um zehn Einträge nach oben/unten verschieben. Wird das Listenende über- bzw. der Listenanfang unterschritten, springt der Fokus zum ersten bzw. letzten Eintrag. |
-| `Enter`                     | Ist ein Vorschlag fokussiert, wird er übernommen, die Vorschlagsliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet (sofern passende Vorschläge vorhanden sind). Liegt der Fokus auf dem Clear-Button, wird die Eingabe gelöscht. |
+| `Enter`                     | Ist ein Vorschlag fokussiert, wird er übernommen, die Vorschlagsliste geschlossen und der Fokus in das Eingabefeld gesetzt. Ist die Liste geschlossen, wird sie geöffnet (sofern passende Vorschläge vorhanden sind). Ist die Liste geöffnet, aber kein Vorschlag fokussiert, wird sie geschlossen. Liegt der Fokus auf dem Clear-Button, wird die Eingabe gelöscht. |
 | `Leertaste`                 | Ist ein Vorschlag fokussiert, wird er übernommen, die Vorschlagsliste geschlossen und der Fokus in das Eingabefeld gesetzt. Liegt der Fokus auf dem Clear-Button, wird die Eingabe gelöscht. Im Eingabefeld wird ein Leerzeichen eingegeben. |
 | `Esc`                       | Liste ohne Auswahl schließen und Fokus in das Eingabefeld setzen. Der eingegebene Text bleibt erhalten. |
 | `Zeicheneingabe` (Fokus im Eingabefeld) | Liste entsprechend der Eingabe filtern. |
 | `Buchstabe oder Ziffer` (Fokus auf einem Eintrag) | Fokus auf den ersten Eintrag setzen, dessen Beschriftung mit dem eingegebenen Zeichen beginnt. Das Zeichen wird nicht in das Eingabefeld übernommen. Berücksichtigt werden nur die Buchstaben A–Z und Ziffern (keine Umlaute). |
 
+`Enter` sendet ein umgebendes Formular nicht ab, sondern bedient ausschließlich die Vorschlagsliste.
+
 <ListboxFocusModel />
 
-### Best Practices / Empfehlungen
+## FAQ
 
-- Verwenden Sie die Combobox bei umfangreichen Vorschlagslisten, in denen Nutzende gezielt nach einem Eintrag suchen, aber auch eigene Werte eingeben dürfen.
-- Stellen Sie nur relevante, eindeutig bezeichnete und unterscheidbare Vorschläge bereit.
-- Führen Sie häufig verwendete Vorschläge möglichst am Anfang der Vorschlagsliste auf.
-- Die Combobox eignet sich bei vielen thematisch ähnlichen Einträgen.
-- Nutzen Sie `_hint`, um Formatvorgaben oder Besonderheiten der Eingabe zu erläutern.
-- Da die Combobox freie Eingaben zulässt, prüfen Sie den Wert auf Anwendungsebene und melden Sie ungültige Eingaben über `_msg` mit einer verständlichen und konkreten Fehlermeldung zurück.
-- Verwenden Sie [SingleSelect](../components/single-select) oder [Select](../components/select), wenn ausschließlich vordefinierte Werte zulässig sind.
-
-### Anwendungsfälle
-
-- Personensuche
-- Kunden- oder Lieferantenauswahl
-- Produktauswahl in umfangreichen Sortimenten
-- Orts- oder Postleitzahlensuche
-- Organisations- oder Behördenauswahl
-- Auswahl aus umfangreichen Datensätzen
-- Eingaben, bei denen neben bekannten Werten auch eigene Werte zulässig sind (z.&nbsp;B. Berufs- oder Funktionsbezeichnungen)
-
-### FAQ
-
-**Wann sollte ich Combobox, SingleSelect oder Select verwenden?**
-Die Combobox ist die einzige der drei Komponenten, die freie Eingaben zulässt. Muss genau ein vordefinierter Wert gewählt werden, eignet sich bei umfangreichen Listen ein SingleSelect (mit Filterung) und bei überschaubaren Listen ein Select.
+**Wann sollte ich Combobox, SingleSelect oder Select verwenden?**  
+Verwenden Sie die Combobox, wenn Nutzende einen Wert frei eingeben dürfen, dabei aber durch Vorschläge unterstützt werden sollen – etwa bei umfangreichen Vorschlagslisten mit vielen thematisch ähnlichen Einträgen oder wenn Nutzende den gesuchten Eintrag nicht vollständig kennen. Die Combobox ist die einzige der drei Komponenten, die freie Eingaben zulässt. Muss genau ein vordefinierter Wert gewählt werden, eignet sich bei umfangreichen Listen ein [SingleSelect](../components/single-select) (mit Filterung) und bei überschaubaren Listen ein [Select](../components/select).
 
 | Kriterium                  | Combobox                          | SingleSelect                      | Select             |
 | -------------------------- | --------------------------------- | --------------------------------- | ------------------ |
@@ -127,26 +96,17 @@ Die Combobox ist die einzige der drei Komponenten, die freie Eingaben zulässt. 
 | Filtern per Texteingabe    | ja                                | ja                                | nein               |
 | Technische Grundlage       | natives `input` mit ARIA-Listbox  | natives `input` mit ARIA-Listbox  | natives `select`   |
 
-**Warum wird kein natives `datalist` verwendet?**
-Die KoliBri-Combobox verwendet eine eigene ARIA-basierte Listbox, um ein konsistentes Verhalten hinsichtlich Tastatursteuerung, Styling und Unterstützung durch assistive Technologien über alle unterstützten Browser hinweg sicherzustellen.
+**Wie sollte ich die Vorschläge aufbauen?**  
+Übergeben Sie die Vorschläge über `_suggestions` als Liste von Zeichenketten. Stellen Sie nur relevante, eindeutig bezeichnete und unterscheidbare Vorschläge bereit und führen Sie häufig verwendete Vorschläge möglichst am Anfang der Liste auf.
 
-**Worin weicht die Tastatursteuerung vom WAI-ARIA APG Pattern ab?**
-Während der Navigation innerhalb der Vorschlagsliste wird der Tastaturfokus auf den aktiven Vorschlag verschoben, statt im Eingabefeld zu verbleiben. Die daraus resultierenden Unterschiede zur Referenzimplementierung sind im Abschnitt [Tastatursteuerung](#tastatursteuerung) beschrieben.
+**Prüft die Combobox, ob der eingegebene Wert einem Vorschlag entspricht?**  
+Nein. Der Wert (`_value`) entspricht immer dem Text im Eingabefeld und ist nicht auf die Vorschläge beschränkt. Prüfen Sie den Wert daher auf Anwendungsebene und melden Sie ungültige Eingaben über `_msg` mit einer verständlichen und konkreten Fehlermeldung zurück. Erläutern Sie Formatvorgaben oder Besonderheiten der Eingabe mit `_hint` und setzen Sie `_required`, wenn eine Eingabe verpflichtend ist. Sind ausschließlich vordefinierte Werte zulässig, verwenden Sie [SingleSelect](../components/single-select) oder [Select](../components/select).
 
-**Warum ist der Öffnen-/Schließen-Pfeil nicht per Tab erreichbar?**
-Der Öffnen-/Schließen-Pfeil dient ausschließlich als zusätzliche Unterstützung für Maus- und Touch-Nutzende. Die Vorschlagsliste kann vollständig über die Tastatur geöffnet und bedient werden, sodass kein zusätzlicher Tabstopp erforderlich ist.
-
-**Warum kann ich während der Navigation keinen weiteren Suchtext eingeben?**
+**Warum kann ich während der Navigation keinen weiteren Suchtext eingeben?**  
 Während der Navigation innerhalb der Vorschlagsliste befindet sich der Tastaturfokus auf dem aktiven Vorschlag und nicht im Eingabefeld. Zeicheneingaben dienen in diesem Zustand der Navigation innerhalb der Vorschlagsliste und werden nicht in das Eingabefeld übernommen. Mit `Esc` gelangen Sie zurück in das Eingabefeld.
 
-**Warum schließt sich die Vorschlagsliste bei einem eindeutigen Treffer automatisch?**
+**Warum schließt sich die Vorschlagsliste bei einem eindeutigen Treffer automatisch?**  
 Entspricht die Eingabe exakt dem einzigen passenden Vorschlag, gibt es keine weitere Auswahl mehr. Die Vorschlagsliste wird daher geschlossen, um zu signalisieren, dass bereits ein eindeutiger Wert eingegeben wurde.
-
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften der Combobox-Komponente:
-
-<ComboboxPreview context="playground" />
 
 ## Funktionalitäten
 
@@ -154,7 +114,15 @@ Testen Sie die verschiedenen Eigenschaften der Combobox-Komponente:
 
 <BasicFeature />
 
-Zusätzlich benötigt die Combobox Vorschläge (`_suggestions`), aus denen Nutzende während der Eingabe wählen können – ohne Vorschläge bietet sie keinen Mehrwert gegenüber einem einfachen Texteingabefeld. Die Vorschläge werden in einer eigenen Liste angezeigt und nicht über das native `datalist`-Element. Darstellung und Tastatursteuerung sind daher unabhängig vom Browser.
+Zusätzlich benötigt die Combobox Vorschläge (`_suggestions`), aus denen Nutzende während der Eingabe wählen können – ohne Vorschläge bietet sie keinen Mehrwert gegenüber einem einfachen Texteingabefeld.
+
+Während der Eingabe werden die Vorschläge gefiltert:
+
+- Die Filterung erfolgt über eine **Substring-Suche** ohne Beachtung der Groß-/Kleinschreibung; führende und nachfolgende Leerzeichen werden ignoriert. Der Suchbegriff muss daher nicht am Anfang eines Vorschlags stehen, z.&nbsp;B. findet `üssel` den Vorschlag „Düsseldorf“ und `berg` den Vorschlag „Nürnberg“.
+- Der Suchbegriff wird in den passenden Vorschlägen hervorgehoben.
+- Passen Vorschläge zur Eingabe, öffnet sich die Vorschlagsliste automatisch. Passt kein Vorschlag, wird sie geschlossen.
+- Entspricht die Eingabe exakt (einschließlich Groß-/Kleinschreibung) dem einzigen passenden Vorschlag, schließt sich die Vorschlagsliste automatisch.
+- Ist das Eingabefeld leer, enthält die Vorschlagsliste alle Vorschläge.
 
 <ComboboxPreview
 	context="feature"
@@ -179,6 +147,8 @@ Die Properties werden 1:1 auf die gleichnamigen nativen HTML-Attribute des `inpu
 	visibleProperties={['_disabled', '_required']}
 	initialProps={{
 		_label: 'Programmiersprache',
+		_value: 'TypeScript',
+		_disabled: true,
 	}}
 />
 
@@ -221,7 +191,7 @@ Die Properties werden 1:1 auf die gleichnamigen nativen HTML-Attribute des `inpu
 	visibleProperties={['_label', '_hideLabel']}
 	initialProps={{
 		_label: 'Programmiersprache',
-		_hideLabel: false,
+		_hideLabel: true,
 	}}
 />
 
@@ -255,6 +225,12 @@ Nach dem Löschen wird die Vorschlagsliste geschlossen und der Fokus in das Eing
 		_value: 'TypeScript',
 	}}
 />
+
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften der Combobox-Komponente:
+
+<ComboboxPreview context="playground" />
 
 ## API
 
