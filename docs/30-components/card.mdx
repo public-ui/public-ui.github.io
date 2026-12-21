@@ -5,96 +5,150 @@ description: Beschreibung, Spezifikation und Beispiele für die Card-Komponente.
 
 import Readme from '@site/readmes/card/readme.md';
 import CardPreview from '@site/src/components/previews/components/Card';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Card
 
 **Synonyme:** Karte, Kachel, Container, Box, Panel
 
-**Beschreibung:** Die **Card**-Komponente ist ideal, um einzelne Bereiche einer Webseite optisch hervorzuheben und Inhalte zu strukturieren. Sie besteht aus einem Titel-Bereich und einem Inhalts-Bereich, die durch eine visuelle Trennlinie voneinander abgegrenzt sind.
+**Beschreibung:** Die **Card**-Komponente ist ideal, um einzelne Bereiche einer Webseite optisch hervorzuheben und Inhalte zu strukturieren. Sie besteht aus einem Titel-Bereich und einem Inhaltsbereich, der über den Slot beliebiges HTML aufnimmt.
+
+Die Card wird als natives `article`-Element ausgegeben, das nach seinem Titel benannt ist. Optional wird der Titel zum Link, über den die gesamte Card anklickbar ist, und eine Schließen-Schaltfläche ergänzt.
+
+**Anwendungsfälle:**
+- Darstellung von Produktinformationen oder Dienstleistungsbeschreibungen
+- Gruppierung von zugehörigen Formularbereichen
+- Strukturierung von Dashboard-Übersichtselementen
+- Hervorhebung von Informationsblöcken oder Tipps
+- Erstellung von Kachel-Layouts für Inhaltsübersichten, auch mit vollflächig anklickbaren Kacheln
+- Hinweise oder Infokacheln, die Nutzende schließen können
 
 ## Beispiel
 
 Darstellung einer einfachen Card mit Titel und Inhaltsbereich. Code kann eingeblendet werden.
 
-<CardPreview context="example" initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich mit beliebigem HTML' }} />
+<CardPreview context="example" initialProps={{ _level: 2 }} />
 
 ## Barrierefreiheit
 
-- Der Titel wird semantisch korrekt als Überschrift ausgezeichnet und kann über das Attribut `_level` in seiner Hierarchieebene (1–6 oder 0 für Text ohne Überschrift) festgelegt werden.
-- Der Inhaltsbereich ist vollständig zugänglich und kann beliebiges HTML enthalten.
-- Das optionale Schließen-Symbol (über `_has-closer`) wird mit entsprechenden ARIA-Attributen gekennzeichnet.
-- Die Card ist vollständig über die Tastatur bedienbar.
+- Screenreader kündigen die Card als zusammengehörigen Inhaltsbereich (Artikel) an, der nach dem Titel benannt ist. Die Zusammengehörigkeit von Titel und Inhalt ist damit auch ohne visuelle Darstellung erkennbar.
+- Mit `_level` `1` bis `6` wird der Titel als Überschrift der entsprechenden Ebene ausgegeben und erscheint in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird er als fett dargestellter Text ohne Überschrift ausgegeben.
+- Teile des Titels können mit einer abweichenden Sprache ausgezeichnet werden, damit Screenreader sie korrekt aussprechen (siehe [Basisinhalt und Beschriftung](#basisinhalt-und-beschriftung)).
+- Die Schließen-Schaltfläche zeigt nur ein Icon. Ihr Name „Schließen“ wird Screenreadern angekündigt und bei Mausberührung oder Fokus als Tooltip angezeigt.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Verwendung des nativen `article`-Elements, benannt nach dem Titel | Mit einer reinen Gruppierung war für Screenreader-Nutzende nicht erkennbar, dass der Inhalt zur Card gehört. Das `article`-Element ist die semantisch passende Auszeichnung für in sich geschlossene Inhalte, wird von Screenreadern als eigener Bereich angekündigt und unterstützt die Benennung über den Titel zuverlässiger als eine Gruppe. |
+| Bei `_href` wird nur der Titel zum Link, die Klickfläche erstreckt sich aber über die gesamte Card | Mehrere Designsysteme verlangen vollflächig anklickbare Cards. Würde die gesamte Card in einen Link eingebettet, wäre der Linktext zu lang. Deshalb bleibt der Titel der Link und nur die Klickfläche wird per CSS erweitert. |
+| Die Schließen-Schaltfläche bleibt bei einer verlinkten Card bedienbar | Die Klickfläche des Links liegt über der gesamten Card. Die Schließen-Schaltfläche liegt darüber, damit Schließen und Link beide nutzbar sind. |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html" _target="_blank" _label="WCAG 2.1 - Language of Page"></kol-link>
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/" _target="_blank" _label="WAI-ARIA Authoring Practices"></kol-link>
+- [MDN Web Docs: The Article Contents element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)
+- [HTML Living Standard: The article element](https://html.spec.whatwg.org/multipage/sections.html#the-article-element)
+- [WCAG 2.1 - Language of Page](https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html)
+- [WCAG 2.1 - Language of Parts](https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html)
+- [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices/)
 
-## Verwendung
+## Tastatursteuerung
 
-### Best Practices / Empfehlungen
+<NativeKeyboardIntro />
 
-- Nutzen Sie die **Card**-Komponente, um zusammenhängende Inhalte visuell zu gruppieren und zu strukturieren.
-- Verwenden Sie prägnante, aussagekräftige Beschriftungen über das Attribut `_label`.
-- Setzen Sie die Überschriftenebene (`_level`) konsistent ein, um eine sinnvolle Dokumentstruktur zu bewahren.
-- Berücksichtigen Sie auf mobilen Geräten, dass zu viele Cards übereinander stapeln können – nutzen Sie die Schließ-Funktion (`_has-closer`), um Platz zu sparen.
-- Platzieren Sie kritische Aktionselemente nicht ausschließlich innerhalb geschlossener Cards, wenn diese die Kernfunktionalität betreffen.
-- Vermeiden Sie übermäßige Verschachtelung von Cards innerhalb von Cards.
+| Taste           | Funktion                                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Springt zum nächsten fokussierbaren Element – dem Link im Titel (bei `_href`), einem Element im Inhalt oder der Schließen-Schaltfläche. |
+| `Shift+Tab`     | Springt zum vorherigen fokussierbaren Element.                                                                        |
+| `Enter`         | Folgt dem Link im Titel bzw. betätigt die Schließen-Schaltfläche.                                                     |
+| `Space`         | Betätigt die Schließen-Schaltfläche.                                                                                  |
+| `Escape`        | Blendet den Tooltip der Schließen-Schaltfläche aus.                                                                   |
 
-### Anwendungsfälle
+Ohne `_href` und `_hasCloser` enthält die Card selbst kein fokussierbares Element; erreichbar sind dann nur die Elemente im Inhaltsbereich.
 
-- Darstellung von Produktinformationen oder Dienstleistungsbeschreibungen
-- Gruppierung von zugehörigen Formularbereichen
-- Strukturierung von Dashboard-Übersichtselementen
-- Hervorhebung von Informationsblöcken oder Tipps
-- Erstellung von Kachel-Layouts für Inhaltsübersichten
-- Kollapsible Bereiche für schlanke Layouts auf mobilen Geräten
+## FAQ
 
-## Playground
+**Wann sollte ich eine Card verwenden?**  
+Nutzen Sie die Card, um zusammenhängende Inhalte visuell zu gruppieren und zu strukturieren. Verwenden Sie prägnante, aussagekräftige Beschriftungen über `_label` – bei einer verlinkten Card ist der Titel zugleich der Linktext.
 
-<CardPreview context="playground" />
+**Welche Überschriftenebene sollte ich wählen?**  
+Setzen Sie die Überschriftenebene (`_level`) konsistent ein, um eine sinnvolle Dokumentstruktur zu bewahren. Wählen Sie eine Ebene, die zur Überschriftenstruktur der Seite passt; ohne `_level` erscheint der Titel nicht in der Überschriftennavigation (siehe [Überschriftenstruktur](#überschriftenstruktur)).
+
+**Wie stelle ich mehrere Cards dar?**  
+Fassen Sie mehrere Cards in einer Liste (`ul` oder `ol`) mit je einer Card pro Listeneintrag zusammen. Screenreader kündigen dann die Liste mit der Anzahl der Cards an. Vermeiden Sie übermäßige Verschachtelung von Cards innerhalb von Cards. Berücksichtigen Sie auf mobilen Geräten, dass viele Cards untereinander stapeln können. Die Schließen-Schaltfläche (`_hasCloser`) kann helfen, Platz zu sparen – die Card blendet sich dabei aber nicht selbst aus, die Anwendung muss sie beim `close`-Event entfernen (siehe [Schließen-Schaltfläche](#schließen-schaltfläche)).
+
+**Was muss ich bei schließbaren Cards beachten?**  
+Platzieren Sie kritische Aktionselemente nicht ausschließlich innerhalb von Cards, die geschlossen werden können, wenn diese die Kernfunktionalität betreffen.
+
+**Kann ich eine Card ein- und ausklappen?**  
+Nein, die Card hat keinen eingeklappten Zustand. Für Inhalte, die Nutzende selbst ein- und ausblenden sollen, eignet sich das [Accordion](/docs/components/accordion).
 
 ## Funktionalitäten
 
 ### Basisinhalt und Beschriftung
 
-Die sichtbare Überschrift wird über `_label` gesetzt. Der Inhaltsbereich wird über den Slot befüllt.
+Die sichtbare Überschrift wird über `_label` gesetzt (Pflichtfeld). Der Inhaltsbereich wird über den Slot mit beliebigem HTML befüllt.
 
 <CardPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich' }}
 />
+
+Statt eines Textes kann `_label` auch eine Liste von Abschnitten mit eigener Sprachangabe erhalten. Jeder Abschnitt wird mit seinem `lang`-Attribut ausgegeben, sodass Screenreader ihn in der richtigen Sprache vorlesen:
+
+```html
+<kol-card id="card"></kol-card>
+<script>
+	document.getElementById('card')._label = [{ text: 'Neuigkeiten aus dem ' }, { text: 'Open Source Program Office', lang: 'en' }];
+</script>
+```
 
 ### Überschriftenstruktur
 
-Die Überschriftenebene wird über `_level` gesteuert. Möglich sind die Level 0–6, wobei 0 den Titel als Bold-Text ohne Überschriftenelement darstellt.
+Die Überschriftenebene wird über `_level` gesteuert. Mit den Werten `1` bis `6` wird der Titel als Überschrift der entsprechenden Ebene ausgegeben und erscheint damit in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird keine Überschrift ausgegeben, sondern fett dargestellter Text.
 
 <CardPreview
 	context="feature"
 	visibleProperties={['_level']}
-	initialProps={{ _label: 'Card Titel', _slot: 'Inhaltsbereich', _level: 2 }}
+	initialProps={{ _level: 2 }}
 />
 
-### Schließ-Funktion
+### Verlinkte Card
 
-Das Attribut `_has-closer` ermöglicht dem Nutzer, die Card zu schließen und damit Platz zu sparen.
+Mit `_href` wird der Titel zum Link, und die gesamte Fläche der Card ist anklickbar. Der Name des Links ist der Titel der Card. Mit `_target` wird festgelegt, wo der Link geöffnet wird (z.&nbsp;B. `_blank` für ein neues Fenster bzw. einen neuen Tab). Beim Fokussieren und Verlassen des Links werden die Events `focus` und `blur` ausgelöst. Die Methoden `focus()` und `click()` wirken auf diesen Link.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_href', '_target']}
+	initialProps={{ _href: '#verlinkte-card', _level: 3 }}
+/>
+
+### Schließen-Schaltfläche
+
+Mit `_hasCloser` wird eine Schließen-Schaltfläche ergänzt. Sie zeigt nur ein Icon, ihr Name „Schließen“ erscheint als Tooltip. Beim Betätigen löst die Card das Event `close` aus, blendet sich aber nicht selbst aus: Die Anwendung entscheidet, was beim Schließen passiert, und entfernt die Card z.&nbsp;B. aus dem DOM.
 
 <CardPreview
 	context="feature"
 	visibleProperties={['_hasCloser']}
-	initialProps={{ _label: 'Schließbare Card', _slot: 'Inhaltsbereich', _hasCloser: true }}
+	initialProps={{ _hasCloser: true }}
 />
+
+## Playground
+
+<CardPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event   | Auslöser                    | Value |
-| ------- | --------------------------- | ----- |
-| `close` | Komponente wird geschlossen | -     |
-
-## API
+| Event   | Auslöser                                            | Value |
+| ------- | --------------------------------------------------- | ----- |
+| `close` | Schließen-Schaltfläche wird betätigt                 | -     |
+| `focus` | Link im Titel erhält den Fokus (nur mit `_href`)     | -     |
+| `blur`  | Link im Titel verliert den Fokus (nur mit `_href`)   | -     |
 
 <div lang="en">
 <Readme />

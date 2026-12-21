@@ -16,7 +16,7 @@ import CardPreview from '@site/src/components/previews/components/Card';
 
 Display of a simple card with title and content area. Code can be shown.
 
-<CardPreview context="example" initialProps={{ _label: 'Card Title', _slot: 'Content area with arbitrary HTML' }} />
+<CardPreview context="example" initialProps={{ _level: 2 }} />
 
 ## Accessibility
 
@@ -63,7 +63,6 @@ The visible heading is set via `_label`. The content area is populated via the s
 <CardPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: 'Card Title', _slot: 'Content area' }}
 />
 
 ### Heading Structure
@@ -73,7 +72,7 @@ The heading level is controlled via `_level`. Levels 0–6 are possible, where 0
 <CardPreview
 	context="feature"
 	visibleProperties={['_level']}
-	initialProps={{ _label: 'Card Title', _slot: 'Content area', _level: 2 }}
+	initialProps={{ _level: 2 }}
 />
 
 ### Close Function
@@ -83,7 +82,7 @@ The `_has-closer` attribute allows the user to close the card to save space.
 <CardPreview
 	context="feature"
 	visibleProperties={['_hasCloser']}
-	initialProps={{ _label: 'Closable Card', _slot: 'Content area', _hasCloser: true }}
+	initialProps={{ _hasCloser: true }}
 />
 
 ### Events

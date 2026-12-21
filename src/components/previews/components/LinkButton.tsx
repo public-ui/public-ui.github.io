@@ -1,12 +1,17 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BooleanProperty, AlignProperty, IconsProperty, VariantProperty } from '../properties';
+import {
+	BooleanProperty,
+	IconsProperty,
+	SingleChoiceProperty,
+	alignOptions,
+	variantButtonOptions,
+} from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolLinkButton, KolSelect } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
-import { variantButtonOptions } from '../properties/VariantProperty';
 
 const LinkButtonPreview = (props: PreviewDefaults<JSX.KolLinkButton>) => {
 	const defaultProps = React.useMemo<JSX.KolLinkButton>(
@@ -24,7 +29,7 @@ const LinkButtonPreview = (props: PreviewDefaults<JSX.KolLinkButton>) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_href: <KolInputText _label="Href" />,
-				_variant: <VariantProperty label="Variant" defaultValue="normal" variantOptions={variantButtonOptions} />,
+				_variant: <SingleChoiceProperty label="Variant" defaultValue="normal" options={variantButtonOptions} />,
 				_target: (
 					<KolSelect
 						_label="Target"
@@ -35,7 +40,7 @@ const LinkButtonPreview = (props: PreviewDefaults<JSX.KolLinkButton>) => {
 					/>
 				),
 				_icons: <IconsProperty label="Icons" />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="right" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="right" options={alignOptions} />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_inline: <BooleanProperty label="Inline" />,
