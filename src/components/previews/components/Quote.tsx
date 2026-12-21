@@ -1,6 +1,6 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { MultiLineTextProperty, QuoteVariantProperty } from '../properties';
+import { MultiLineTextProperty, SingleChoiceProperty, quoteVariantOptions } from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolQuote } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -24,7 +24,7 @@ const QuotePreview: React.FC<PreviewDefaults<JSX.KolQuote>> = (props) => {
 				_label: <KolInputText _label="Label" />,
 				_href: <KolInputText _label="Source URL" />,
 				_quote: <MultiLineTextProperty label="Quote" />,
-				_variant: <QuoteVariantProperty label="Variant" defaultValue="inline" />,
+				_variant: <SingleChoiceProperty label="Variant" defaultValue="inline" options={quoteVariantOptions} />,
 			}}
 			componentName="KolQuote"
 			layout={PreviewLayout.CENTERED}

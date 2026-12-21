@@ -1,13 +1,14 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import {
-	AlignProperty,
 	BooleanProperty,
 	IconsProperty,
 	InfoPopoverProperty,
 	MsgProperty,
 	SmartButtonProperty,
 	SuggestionsProperty,
+	SingleChoiceProperty,
+	alignOptions,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputEmail, KolInputNumber, KolInputText, KolSelect } from '@public-ui/react-v19';
@@ -58,7 +59,7 @@ const InputEmailPreview = (props: PreviewDefaults<JSX.KolInputEmail>) => {
 				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_pattern: <KolInputText _label="Pattern" />,
 				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 				_touched: <BooleanProperty label="Touched" />,
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
