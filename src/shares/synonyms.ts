@@ -22,6 +22,5 @@ export const COMPONENT_SYNONYMS: ComponentSynonyms = {
 	table: ['Data Table', 'Details List', 'Data Grid'],
 	tabs: ['Navigation', 'Nav'],
 	toaster: ['Notification', 'Snackbar'],
-	tooltip: ['Inline Dialog', 'Popover'],
 	tree: ['List', 'Navigation'],
 };
