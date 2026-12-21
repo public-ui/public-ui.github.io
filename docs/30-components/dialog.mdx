@@ -5,84 +5,96 @@ description: Beschreibung, Spezifikation und Beispiele für die Dialog-Komponent
 
 import Readme from '@site/readmes/dialog/readme.md';
 import DialogPreview from '@site/src/components/previews/components/Dialog';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Dialog
 
-**Synonyme:** Modal, Modales Fenster, Overlay
+**Synonyme:** Modal, Modales Fenster, Overlay, Dialogfenster, Pop-up
 
-**Beschreibung:** Der **Dialog** ist ein modales Overlay-Element, das sich über dem gesamten Seiteninhalt darstellt und die Interaktion mit anderen Elementen blockiert, bis der Dialog geschlossen wird. Er wird typischerweise für Bestätigungen, Benachrichtigungen oder fokussierte Benutzereingaben verwendet, die sofortige Aufmerksamkeit erfordern.
+**Beschreibung:** Der **Dialog** ist ein Overlay-Element, das sich über den Seiteninhalt legt. Als modaler Dialog blockiert er die Interaktion mit allen anderen Elementen der Seite, bis er geschlossen wird. Er wird typischerweise für Bestätigungen, Benachrichtigungen oder fokussierte Benutzereingaben verwendet, die sofortige Aufmerksamkeit erfordern.
+
+Die Komponente basiert auf dem nativen HTML-Element `dialog` und orientiert sich am **WAI-ARIA Dialog (Modal) Pattern**. Geöffnet und geschlossen wird der Dialog über die Methoden `showModal()`, `show()` und `close()`; der Inhalt wird über den Slot bereitgestellt.
+
+**Anwendungsfälle:**
+- Bestätigungsabfragen („Sind Sie sicher, dass Sie fortfahren möchten?“) vor irreversiblen Aktionen
+- Wichtige, nicht überspringbare Meldungen für Nutzende
+- Erfassung kleiner Eingaben wie Codes, Passwörter oder kurzer Texte
+- Kritische Fehlermeldungen, die sofortige Aufmerksamkeit erfordern
+- Warnung vor dem Verlust von Daten oder ungespeicherten Änderungen
 
 ## Beispiel
 
-Standard-Dialog mit Beschriftung und Inhalt:
+Standard-Dialog mit Beschriftung und Inhalt. Der Dialog wird über die Schaltfläche geöffnet.
 
-<DialogPreview context="example" initialProps={{}} />
+<DialogPreview context="example" />
 
 ## Barrierefreiheit
 
-Die **Dialog**-Komponente wurde mit Fokus auf Barrierefreiheit entwickelt:
+- Der Dialog wird von Screenreadern als Dialog angekündigt und trägt den über `_label` gesetzten Namen. In der Variante `card` ist die sichtbare Überschrift des Dialogs zugleich sein Name.
+- Beim Öffnen wird der Fokus automatisch in den Dialog verschoben, beim Schließen kehrt er zu dem Element zurück, das vor dem Öffnen fokussiert war (in der Regel die auslösende Schaltfläche).
+- Ein modal geöffneter Dialog wird von Screenreadern als modal angekündigt. Die übrige Seite ist dann weder per Tastatur noch per Maus oder Screenreader erreichbar; das Overlay signalisiert so die Wichtigkeit des Dialogs.
+- Ein modal geöffneter Dialog lässt sich mit der `Escape`-Taste schließen.
 
-- **Label erforderlich**: Die `_label`-Eigenschaft ist erforderlich und wird als ARIA-Label verwendet, um Screenreader-Nutzern den Zweck des Dialogs zu kommunizieren.
-- **Fokusmanagement**: Der Fokus wird beim Öffnen automatisch auf den Dialog verschoben und beim Schließen an das auslösende Element zurückgegeben.
-- **Escape-Taste**: Der Dialog kann mit der Escape-Taste geschlossen werden.
-- **Modal-Kontext**: Das Overlay blockiert Interaktionen mit dem Hintergrund und signalisiert so seine Wichtigkeit.
-- **Inhaltsflexibilität**: Der Slot ermöglicht beliebige Inhalte, einschließlich Formulare und Eingabefelder.
+### Konkrete Designentscheidungen
+
+| Entscheidung                                         | Begründung                                                                                                                                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Sperren des Scrollens im Hintergrund                  | Das native modale Öffnen macht die übrige Seite zwar inaktiv, verhindert aber nicht, dass sie scrollt. KoliBri sperrt das Scrollen deshalb zusätzlich, solange mindestens ein Dialog modal geöffnet ist. |
 
 ### Links und Referenzen
 
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" _target="_blank" _label="WAI-ARIA Dialog (Modal) Pattern"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/de/docs/Web/HTML/Reference/Elements/dialog" _target="_blank" _label="MDN: Das Element dialog"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element" _target="_blank" _label="HTML Living Standard: The dialog element"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/focus-order" _target="_blank" _label="WCAG 2.1 - Focus Order"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible" _target="_blank" _label="WCAG 2.1 - Focus Visible"></kol-link>
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+<NativeKeyboardIntro />
 
-| Taste | Funktion |
-| ----- | -------- |
-| `Tab` | Navigation zwischen interaktiven Elementen innerhalb des Dialogs |
-| `Shift + Tab` | Rückwärts-Navigation zwischen interaktiven Elementen |
-| `Escape` | Schließt den Dialog (falls aktiviert) |
+| Taste       | Funktion                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Tab`       | Springt zum nächsten fokussierbaren Element. Bei einem modal geöffneten Dialog werden Elemente der Seite im Hintergrund übersprungen. |
+| `Shift+Tab` | Springt zum vorherigen fokussierbaren Element. Bei einem modal geöffneten Dialog werden Elemente der Seite im Hintergrund übersprungen. |
+| `Escape`    | Schließt einen modal geöffneten Dialog.                                                                                  |
 
-### Best Practices / Empfehlungen
+Ist im Dialog ein Tooltip geöffnet (z.&nbsp;B. an der Schließen-Schaltfläche der Variante `card`), schließt `Escape` zunächst den Tooltip und erst ein weiterer Druck auf `Escape` den Dialog. Ein nicht-modal geöffneter Dialog (`show()`) wird nicht per `Escape` geschlossen.
 
-- **Nur für wichtige Aktionen**: Nutzen Sie einen Dialog nur für wirklich wichtige Informationen oder Aktionen, die sofortige Aufmerksamkeit erfordern.
-- **Klare Beschriftung**: Die `_label`-Eigenschaft sollte den Zweck oder die Aktion des Dialogs klar beschreiben.
-- **Einfacher Inhalt**: Halten Sie den Dialog-Inhalt fokussiert und prägnant. Komplexe Formulare werden besser auf einer separaten Seite dargestellt.
-- **Deutliche Schließmöglichkeit**: Bieten Sie immer eine eindeutige Möglichkeit, den Dialog zu schließen (z.&nbsp;B. einen Schließen-Button oder Escape-Taste).
-- **Fokus-Fallback**: Stellen Sie sicher, dass ein fokussierbares Element im Dialog vorhanden ist (z.&nbsp;B. ein Button).
-- **Varianten sinnvoll wählen**: Verwenden Sie `_variant="card"` für Inhalte mit Abstand, `_variant="blank"` für volle Bildschirmbreite.
+## FAQ
 
-### Anwendungsfälle
+**Wann sollte ich einen Dialog verwenden?**  
+Nutzen Sie einen Dialog nur für wirklich wichtige Informationen oder Aktionen, die sofortige Aufmerksamkeit erfordern. Halten Sie den Inhalt fokussiert und prägnant – komplexe Formulare werden besser auf einer separaten Seite dargestellt.
 
-- **Bestätigungen**: „Sind Sie sicher, dass Sie fortfahren möchten?"–Dialoge vor irreversiblen Aktionen.
-- **Benachrichtigungen**: Wichtige, nicht überspringbare Meldungen für den Nutzer.
-- **Kleine Eingaben**: Erfassung von Codes, Passwörtern oder kurzen Textinputs.
-- **Fehlerbehandlung**: Kritische Fehlermeldungen, die sofortige Aufmerksamkeit erfordern.
-- **Bestätigung von Datenverlust**: Warnung vor dem Verlust von Daten oder ungespeicherten Änderungen.
+**Wie wähle ich eine gute Beschriftung?**  
+Die `_label`-Eigenschaft sollte den Zweck oder die Aktion des Dialogs klar beschreiben, denn Screenreader lesen sie beim Öffnen als Namen des Dialogs vor.
 
-### FAQ
+**Wie stelle ich sicher, dass Nutzende den Dialog schließen können?**  
+Bieten Sie immer eine eindeutige Möglichkeit, den Dialog zu schließen. Die Variante `card` bringt eine Schließen-Schaltfläche mit; in der Variante `blank` platzieren Sie selbst eine Schaltfläche im Inhalt, die `close()` aufruft. Zusätzlich schließt `Escape` einen modal geöffneten Dialog. Ein Klick außerhalb des Dialogs schließt ihn nicht.
 
-**Kann ich mehrere Dialoge verschachtelt öffnen?**
+**Muss der Dialog ein fokussierbares Element enthalten?**  
+Stellen Sie sicher, dass ein fokussierbares Element im Dialog vorhanden ist (z.&nbsp;B. eine Schaltfläche). Beim Öffnen wird der Fokus auf das erste fokussierbare Element im Dialog gesetzt.
+
+**Wie öffne ich den Dialog programmatisch?**  
+Nutzen Sie die Methode `showModal()` auf der Dialog-Elementreferenz, um den Dialog modal zu öffnen. Mit `show()` wird er nicht-modal geöffnet: Die Seite im Hintergrund bleibt dann bedienbar und scrollbar, und `Escape` schließt den Dialog nicht. `show(true)` entspricht `showModal()`. Die Methode `openModal()` ist veraltet.
+
+**Wie schließe ich den Dialog programmatisch?**  
+Nutzen Sie die Methode `close()` auf der Dialog-Elementreferenz. Die Methode `closeModal()` ist veraltet. Das Aufrufen des `_on.onClose`-Callbacks schließt den Dialog nicht – der Callback wird erst ausgelöst, nachdem der Dialog geschlossen wurde.
+
+**Kann ich das Schließen per `Escape` verhindern?**  
+Ja. Rufen Sie im `onCancel`-Callback oder im `cancel`-Event `preventDefault()` auf, bleibt der Dialog geöffnet. Bieten Sie in diesem Fall eine andere eindeutige Möglichkeit zum Schließen an.
+
+**Kann ich mehrere Dialoge verschachtelt öffnen?**  
 Dies wird nicht empfohlen, da es zu Fokus- und Barrierefreiheitsproblemen führen kann. Verwenden Sie stattdessen eine einzelne Dialog-Instanz.
-
-**Wie schließe ich den Dialog programmatisch?**
-Nutzen Sie die Methode `closeModal()` auf der Dialog-Elementreferenz oder triggern Sie die `_on.onClose`-Callback.
-
-**Wie öffne ich den Dialog programmatisch?**
-Nutzen Sie die Methode `openModal()` auf der Dialog-Elementreferenz.
-
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften des Dialogs:
-
-<DialogPreview context="playground" initialProps={{}} />
 
 ## Funktionalitäten
 
-### Label und Inhalt
+Alle Beispiele werden über die Schaltfläche geöffnet.
 
-Die Beschriftung wird über `_label` gesetzt. Der Inhalt wird über den Slot bereitgestellt:
+### Beschriftung und Inhalt
+
+Die Beschriftung wird über `_label` gesetzt (Pflichtfeld). Der Inhalt wird über den Slot mit beliebigem HTML befüllt, einschließlich Formularen und Eingabefeldern.
 
 <DialogPreview
 	context="feature"
@@ -93,24 +105,12 @@ Die Beschriftung wird über `_label` gesetzt. Der Inhalt wird über den Slot ber
 	}}
 />
 
-### Breite
-
-Die Breite des Dialogs wird über `_width` gesteuert:
-
-<DialogPreview
-	context="feature"
-	visibleProperties={['_width']}
-	initialProps={{
-		_label: 'Dialog mit Custom-Breite',
-		_width: '500px',
-	}}
-/>
-
-**Hinweis:** Die maximale Breite ist auf 100% begrenzt.
-
 ### Varianten
 
-Der Dialog unterstützt zwei Varianten:
+Der Dialog unterstützt zwei Varianten, die über `_variant` gewählt werden:
+
+- `blank` (Standardwert): Der Inhalt wird ohne Überschrift und ohne Schließen-Schaltfläche dargestellt. `_label` ist nur für Screenreader als Name des Dialogs wahrnehmbar.
+- `card`: Der Inhalt wird in einer Karte dargestellt. `_label` erscheint als sichtbare Überschrift, die zugleich den Dialog benennt. Die Karte enthält eine Schließen-Schaltfläche, die nur ein Icon zeigt; ihre Beschriftung „Schließen“ wird von Screenreadern vorgelesen und erscheint als Tooltip.
 
 <DialogPreview
 	context="feature"
@@ -121,25 +121,50 @@ Der Dialog unterstützt zwei Varianten:
 	}}
 />
 
-**Verfügbare Varianten:**
-- `blank`: Minimales Design - Themeabhängig Hintergrund und Abrundung
-- `card`: Nutzt das Design der Karte
+### Überschriftenstruktur
+
+In der Variante `card` wird die Überschriftenebene über `_level` gesteuert. Mit den Werten `1` bis `6` wird die Beschriftung als Überschrift der entsprechenden Ebene ausgegeben und erscheint damit in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird keine Überschrift ausgegeben, sondern fett dargestellter Text. In der Variante `blank` hat `_level` keine Wirkung.
+
+<DialogPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{
+		_label: 'Dialog mit Überschrift',
+		_level: 2,
+		_variant: 'card',
+	}}
+/>
+
+### Breite
+
+Die Breite des Dialogs wird über `_width` mit einem CSS-Wert gesteuert (Standardwert `100%`). Ein modal geöffneter Dialog wird dabei nie breiter als der sichtbare Bereich.
+
+<DialogPreview
+	context="feature"
+	visibleProperties={['_width']}
+	initialProps={{
+		_label: 'Dialog mit Custom-Breite',
+		_width: '500px',
+	}}
+/>
+
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften des Dialogs:
+
+<DialogPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-Der Dialog kann mit der `_on`-Eigenschaft auf Events reagieren:
-
-```html
-<kol-dialog _label="Bestätigung" _on='{"onClose": () => console.log("Dialog closed")}'>
-	Inhalt des Dialogs
-</kol-dialog>
-```
-
-Der `onClose`-Callback wird aufgerufen, wenn der Dialog geschlossen wird (durch ESC, Klick außerhalb oder programmatisch).
-
-## API
+| Event    | Auslöser                                                                                                                         | Value                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `cancel` | `Escape` in einem modal geöffneten Dialog, bevor dieser schließt; mit `preventDefault()` bleibt der Dialog geöffnet              | `onCancel`: das native `cancel`-Event des `dialog`-Elements                              |
+| `close`  | Der Dialog wurde geschlossen (`Escape`, Schließen-Schaltfläche der Variante `card` oder `close()`)                              | –                                                                                        |
+| `toggle` | Der Dialog wurde geöffnet oder geschlossen                                                                                       | `onToggle`: `true` beim Öffnen, `false` beim Schließen                                   |
 
 <div lang="en">
 <Readme />
