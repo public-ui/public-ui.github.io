@@ -24,6 +24,10 @@ const IconPreview = (props: PreviewDefaults<JSX.KolIcon>) => {
 				_icons: <KolSelect _label="Icon" _options={PREDEFINED_ICONS.filter((icon) => icon.value !== '')} />,
 			}}
 			componentName="KolIcon"
+			// Der Standard-Code lässt leere Strings weg; ein leeres `_label` kennzeichnet aber ein dekoratives Icon.
+			sourceFormatter={(currentProps) =>
+				currentProps._label === '' ? `<KolIcon\n  _icons="${currentProps._icons}"\n  _label=""\n/>` : undefined
+			}
 			layout={PreviewLayout.CENTERED}
 		>
 			{(componentProps) => <KolIcon {...componentProps} />}
