@@ -263,6 +263,8 @@ Die Toolbar selbst hat kein `_on`. Die Events stammen von den Einträgen: Callba
 | `blur`      | Ein Button-Eintrag verliert den Fokus         | -                       |
 | `mousedown` | Maustaste wird auf einem Button-Eintrag gedrückt | -                    |
 
+Die Tabelle nennt die KoliBri-Events, die als `CustomEvent` mit dem Value in `detail` ausgelöst werden. Daneben erreichen auch die nativen Events der Buttons und Links die Toolbar, z.&nbsp;B. `focus`, `blur` und `mousedown` sowie bei Link-Einträgen ein zusätzliches `click`. Prüfen Sie in Listenern am Toolbar-Element daher mit `event instanceof CustomEvent`, ob es sich um ein KoliBri-Event handelt.
+
 <div lang="en">
 <Readme />
 </div>
