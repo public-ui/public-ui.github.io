@@ -16,6 +16,8 @@ import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
 import HideLabelFeature from './_shared/features/hide-label.md';
 import IconsFeature from './_shared/features/icons.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectSingleSelectOrComboboxFaq from './_shared/faq/select-single-select-or-combobox.md';
+import SelectionListOrOptionsFaq from './_shared/faq/selection-list-or-options.md';
 
 # Select
 
@@ -88,17 +90,12 @@ Standard-Auswahlliste ohne optional gesetzte Felder:
 
 ## FAQ
 
-**Wofür eignet sich die Select-Komponente?**  
-Für die Auswahl einer oder mehrerer Optionen aus einer vordefinierten Menge an Werten, etwa bei strukturierten Formulareingaben und standardisierter Datenerfassung. Verwenden Sie die Select-Komponente ausschließlich für vordefinierte Auswahlmöglichkeiten.
+<SelectSingleSelectOrComboboxFaq />
 
-**Wann eignet sich eine Combobox besser?**  
-Wenn freie Eingaben möglich sein sollen, bei einer Einfachauswahl eine Such- oder Filterfunktion benötigt wird, eine große Anzahl an Optionen zur Verfügung steht oder Nutzende gezielt nach Einträgen suchen sollen. Prüfen Sie daher bei umfangreichen Auswahllisten, ob eine **Combobox** die geeignetere Komponente ist.
-
-**Wann eignet sich eine Radio Group besser?**  
-Wenn genau eine Option aus einer kleinen Anzahl (ca. 1–5 Optionen) ausgewählt werden soll und alle Optionen gleichzeitig sichtbar sein können.
+<SelectionListOrOptionsFaq />
 
 **Wann sollte ich die Mehrfachauswahl verwenden?**  
-Nutzen Sie `_multiple` nur, wenn eine Mehrfachauswahl fachlich erforderlich ist. Die Mehrfachauswahl erfordert Tastenkombinationen, die vielen Nutzenden nicht bekannt sind (siehe [Tastatursteuerung](#tastatursteuerung)). Prüfen Sie, ob stattdessen eine **Checkbox Group** besser geeignet ist.
+Nutzen Sie `_multiple` nur, wenn eine Mehrfachauswahl fachlich erforderlich ist. Die Mehrfachauswahl erfordert Tastenkombinationen, die vielen Nutzenden nicht bekannt sind (siehe [Tastatursteuerung](#tastatursteuerung)). Prüfen Sie, ob stattdessen mehrere Checkboxen ([InputCheckbox](../components/input-checkbox)) besser geeignet sind.
 
 **Welche Werte erwartet `_value`?**  
 Bei der Einfachauswahl erwartet `_value` einen einzelnen Wert, bei der Mehrfachauswahl (`_multiple`) ein Array; passt die Form nicht dazu, wird der Wert nicht übernommen und ein Fehler in der Browser-Konsole ausgegeben. Werte, die in `_options` nicht vorkommen, werden verworfen. Ist bei der Einfachauswahl kein gültiger Wert gesetzt, wird – wie beim nativen `<select>` – automatisch die erste nicht deaktivierte Option ausgewählt.
@@ -112,7 +109,7 @@ Das hängt davon ab, ob es einen sinnvollen Standardwert gibt:
 - Gibt es **einen sinnvollen, unstrittigen Standardwert**, wählen Sie ihn über `_value` vor und verzichten Sie auf eine Leer-Option. Das spart Zeit und Klicks und vermeidet Mehrdeutigkeit.
 - Gibt es **keinen sinnvollen Standardwert** oder hat die **Auswahl rechtliche bzw. finanzielle Konsequenzen**, stellen Sie eine explizite, **klar beschriftete Leer-Option** (z.&nbsp;B. „Bitte auswählen“) bereit. So treffen Nutzende eine bewusste Entscheidung, werden nicht beeinflusst und können ihre Eingabe zurücksetzen.
 
-Treffen Sie keine automatische Vorauswahl personenbezogener Optionen (z.&nbsp;B. Anreden), sofern diese nicht fachlich begründet ist. Verwenden Sie stattdessen eine neutrale Option, damit Nutzende ihre Auswahl bewusst treffen, oder eine **Radio Group**.
+Treffen Sie keine automatische Vorauswahl personenbezogener Optionen (z.&nbsp;B. Anreden), sofern diese nicht fachlich begründet ist. Verwenden Sie stattdessen eine neutrale Option, damit Nutzende ihre Auswahl bewusst treffen, oder Radio-Buttons ([InputRadio](../components/input-radio)).
 
 **Wie setze ich eine Leer-Option um und wie verhält sie sich mit `_required`?**  
 Legen Sie die Leer-Option als erste Option in `_options` an, z.&nbsp;B. `{ label: 'Bitte auswählen', value: '' }`. Ohne gültigen `_value` wählt die Komponente bei der Einfachauswahl die erste nicht deaktivierte Option aus, also die Leer-Option; `getValue()` und die Events liefern dann deren `value`. Deaktivieren Sie die Leer-Option nicht – sonst wird sie übersprungen und die erste fachliche Option ist vorausgewählt. Auch die Leer-Option braucht ein nicht leeres `label`; eine Option mit leerem `label` macht die gesamte Optionsliste ungültig.
