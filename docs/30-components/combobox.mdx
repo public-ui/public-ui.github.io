@@ -8,6 +8,7 @@ import ComboboxPreview from '@site/src/components/previews/components/Combobox';
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectSingleSelectOrComboboxFaq from './_shared/faq/select-single-select-or-combobox.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import BasicFeature from './_shared/features/basic.md';
@@ -87,14 +88,7 @@ Standard-Combobox mit Vorschlagsliste:
 
 ## FAQ
 
-**Wann sollte ich Combobox, SingleSelect oder Select verwenden?**  
-Verwenden Sie die Combobox, wenn Nutzende einen Wert frei eingeben dürfen, dabei aber durch Vorschläge unterstützt werden sollen – etwa bei umfangreichen Vorschlagslisten mit vielen thematisch ähnlichen Einträgen oder wenn Nutzende den gesuchten Eintrag nicht vollständig kennen. Die Combobox ist die einzige der drei Komponenten, die freie Eingaben zulässt. Muss genau ein vordefinierter Wert gewählt werden, eignet sich bei umfangreichen Listen ein [SingleSelect](../components/single-select) (mit Filterung) und bei überschaubaren Listen ein [Select](../components/select).
-
-| Kriterium                  | Combobox                          | SingleSelect                      | Select             |
-| -------------------------- | --------------------------------- | --------------------------------- | ------------------ |
-| Freie Eingabe              | ja                                | nein                              | nein               |
-| Filtern per Texteingabe    | ja                                | ja                                | nein               |
-| Technische Grundlage       | natives `input` mit ARIA-Listbox  | natives `input` mit ARIA-Listbox  | natives `select`   |
+<SelectSingleSelectOrComboboxFaq />
 
 **Wie sollte ich die Vorschläge aufbauen?**  
 Übergeben Sie die Vorschläge über `_suggestions` als Liste von Zeichenketten. Stellen Sie nur relevante, eindeutig bezeichnete und unterscheidbare Vorschläge bereit und führen Sie häufig verwendete Vorschläge möglichst am Anfang der Liste auf.

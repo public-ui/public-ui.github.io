@@ -8,6 +8,7 @@ import InputCheckboxPreview from '@site/src/components/previews/components/Input
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectionListOrOptionsFaq from './_shared/faq/selection-list-or-options.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import BasicFeature from './_shared/features/basic.md';
@@ -76,8 +77,10 @@ Standard-Checkbox ohne optional gesetzte Felder:
 
 ## FAQ
 
-**Wann verwende ich InputCheckbox und wann eine andere Auswahlkomponente?**  
-Verwenden Sie Checkboxen, wenn mehrere Optionen unabhängig voneinander ausgewählt werden können. Verwenden Sie keine Checkbox, wenn sich Nutzende für genau eine von mehreren Optionen entscheiden müssen. Nutzen Sie hierfür die Komponente <kol-link _href="../components/input-radio" _label="InputRadio"></kol-link>. Prüfen Sie bei umfangreichen Auswahllisten, ob eine Mehrfachauswahl über die Komponente <kol-link _href="../components/select" _label="Select"></kol-link> besser geeignet ist.
+**Wann verwende ich InputCheckbox und wann InputRadio?**  
+Verwenden Sie Checkboxen, wenn mehrere Optionen unabhängig voneinander ausgewählt werden können. Verwenden Sie keine Checkbox, wenn sich Nutzende für genau eine von mehreren Optionen entscheiden müssen. Nutzen Sie hierfür die Komponente [InputRadio](../components/input-radio).
+
+<SelectionListOrOptionsFaq />
 
 **Wie formuliere ich Beschriftung, Vorauswahl und Hinweise?**  
 Formulieren Sie die Beschriftung so, dass der aktivierte Zustand eindeutig verständlich ist, beispielsweise „Newsletter abonnieren“ statt „Newsletter“. Setzen Sie Vorauswahlen (`_checked`) nur, wenn dies fachlich sinnvoll ist. Ergänzen Sie bei Bedarf Hinweise oder Validierungsnachrichten, um die Nutzung der Checkbox verständlich zu unterstützen (siehe [Hinweistexte und Fehlermeldungen](#hinweistexte-und-fehlermeldungen)).
