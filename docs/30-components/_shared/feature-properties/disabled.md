@@ -1,1 +1,1 @@
-`_disabled`: Deaktiviert das Feld. Deaktivierte Felder sind nicht fokussierbar und können nicht bearbeitet werden (mit Bedacht verwenden!).
+`_disabled`: Deaktiviert das Feld. Deaktivierte Felder sind nicht fokussierbar und daher nicht geeignet, relevante Informationen darzustellen.
