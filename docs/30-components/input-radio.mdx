@@ -7,6 +7,7 @@ import Readme from '@site/readmes/input-radio/readme.md';
 import InputRadioPreview from '@site/src/components/previews/components/InputRadio';
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectionListOrOptionsFaq from './_shared/faq/selection-list-or-options.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import FormAttributesFeature from './_shared/features/form-attributes.md';
@@ -87,8 +88,10 @@ Die Auswahl wird dabei nicht verändert.
 
 ## FAQ
 
-**Wann verwende ich InputRadio und wann eine andere Komponente?**  
-Verwenden Sie InputRadio, wenn genau eine von mehreren Optionen ausgewählt werden muss. Für unabhängig voneinander wählbare Optionen nutzen Sie die Komponente [InputCheckbox](/docs/components/input-checkbox). Begrenzen Sie die Anzahl der Optionen auf etwa 3–7. Für umfangreichere Auswahllisten sind die Komponenten [Select](/docs/components/select) oder [SingleSelect](/docs/components/single-select) besser geeignet.
+**Wann verwende ich InputRadio und wann InputCheckbox?**  
+Verwenden Sie InputRadio, wenn genau eine von mehreren Optionen ausgewählt werden muss. Für unabhängig voneinander wählbare Optionen nutzen Sie die Komponente [InputCheckbox](/docs/components/input-checkbox).
+
+<SelectionListOrOptionsFaq />
 
 **Wie lege ich die ausgewählte Option fest?**  
 Steuern Sie die ausgewählte Option über `_value`. Der Wert muss dem `value` einer Option aus `_options` strikt gleichen (Vergleich mit `===`): Eine Zahl wählt keine Option mit gleichlautendem String-Wert aus, und bei Objekten muss es dasselbe Objekt sein, nicht nur ein gleich aufgebautes.
