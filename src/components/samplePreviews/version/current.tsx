@@ -186,10 +186,6 @@ export const COMPONENTS_CURRENT = [
 		loadComponent: () => lazy(() => import('../Toolbar')),
 	},
 	{
-		name: 'tooltip',
-		loadComponent: () => lazy(() => import('../Tooltip')),
-	},
-	{
 		name: 'tree',
 		loadComponent: () => lazy(() => import('../Tree')),
 	},

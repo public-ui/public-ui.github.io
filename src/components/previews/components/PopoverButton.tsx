@@ -1,19 +1,59 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { AlignProperty, BooleanProperty, VariantProperty, IconsProperty, MultiLineTextProperty } from '../properties';
+import {
+	BooleanProperty,
+	IconsProperty,
+	MultiLineTextProperty,
+	SingleChoiceProperty,
+	alignOptions,
+	variantButtonOptions,
+} from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolInputText, KolPopoverButton } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
-import { variantButtonOptions } from '../properties/VariantProperty';
 
 interface PopoverButtonPreviewProps extends JSX.KolPopoverButton {
 	_slot?: string;
 }
 
-const PopoverButtonPreview: React.FC<PreviewDefaults<PopoverButtonPreviewProps>> = (props) => {
+type PopoverButtonPreviewComponentProps = PreviewDefaults<PopoverButtonPreviewProps> & {
+	/**
+	 * Öffnet das Popover einmalig, sobald die Schaltfläche vollständig im sichtbaren Bereich ist, damit ein
+	 * Feature-Beispiel den Popover-Inhalt ohne Klick zeigt. Erst beim Sichtbarwerden, weil das Popover sonst
+	 * vor dem Abschluss des Seitenlayouts positioniert wird. Nur für ein Beispiel pro Seite verwenden: Es kann
+	 * immer nur ein Popover gleichzeitig geöffnet sein.
+	 */
+	openWhenVisible?: boolean;
+};
+
+const PopoverButtonPreview: React.FC<PopoverButtonPreviewComponentProps> = ({ openWhenVisible, ...props }) => {
+	const popoverButtonRef = React.useRef<HTMLKolPopoverButtonElement>(null);
+
+	React.useEffect(() => {
+		const element = popoverButtonRef.current;
+		if (!openWhenVisible || !element || typeof IntersectionObserver === 'undefined') {
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					observer.disconnect();
+					// Erst nach der Registrierung ist `showPopover` die Methode der Komponente und nicht die native HTMLElement-Methode.
+					void customElements
+						.whenDefined('kol-popover-button')
+						.then(() => element.showPopover())
+						.catch(() => undefined);
+				}
+			},
+			{ threshold: 1 }
+		);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [openWhenVisible]);
+
 	const defaultProps = React.useMemo<PopoverButtonPreviewProps>(
 		() => ({
 			_label: translate({ id: 'preview.component.popover-button.label' }),
@@ -27,13 +67,14 @@ const PopoverButtonPreview: React.FC<PreviewDefaults<PopoverButtonPreviewProps>>
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_popoverAlign: <AlignProperty label="Popover Align" defaultValue="bottom" />,
-				_tooltipAlign: <AlignProperty label="Tooltip Align" defaultValue="top" />,
-				_variant: <VariantProperty label="Variant" defaultValue="normal" variantOptions={variantButtonOptions} />,
+				_popoverAlign: <SingleChoiceProperty label="Popover Align" defaultValue="bottom" options={alignOptions} />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
+				_variant: <SingleChoiceProperty label="Variant" defaultValue="normal" options={variantButtonOptions} />,
 				_icons: <IconsProperty label="Icons" />,
 				_slot: <MultiLineTextProperty label="Content" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
+				_inline: <BooleanProperty label="Inline" />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_shortKey: <KolInputText _label="Short Key" />,
 			}}
@@ -46,7 +87,7 @@ const PopoverButtonPreview: React.FC<PreviewDefaults<PopoverButtonPreviewProps>>
 				const sanitizedHtml = sanitizeHtml(_slot ?? '');
 				return (
 					<div className="min-h-44">
-						<KolPopoverButton {...popoverButtonProps}>
+						<KolPopoverButton {...popoverButtonProps} ref={popoverButtonRef}>
 							<div
 								style={{
 									border: '1px solid #d1d5db',

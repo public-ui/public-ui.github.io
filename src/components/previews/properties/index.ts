@@ -1,9 +1,5 @@
-export { default as AlignProperty } from './AlignProperty';
-export { default as AlertTypeProperty } from './AlertTypeProperty';
-export { default as AlertVariantProperty } from './AlertVariantProperty';
 export { default as BooleanProperty } from './BooleanProperty';
 export { default as BoundedNumberProperty } from './BoundedNumberProperty';
-export { default as VariantProperty } from './VariantProperty';
 export { default as ClampedNumberProperty } from './ClampedNumberProperty';
 export { default as CustomCssProperty } from './CustomCssProperty';
 export { default as IconsProperty } from './IconsProperty';
@@ -11,15 +7,25 @@ export { default as LevelProperty } from './LevelProperty';
 export { default as LinksProperty } from './LinksProperty';
 export { default as MsgProperty } from './MsgProperty';
 export { default as MultiLineTextProperty } from './MultiLineText';
-export { default as OrientationProperty } from './OrientationProperty';
 export { default as PaginationHasButtonsProperty } from './PaginationHasButtonsProperty';
-export { default as QuoteVariantProperty } from './QuoteVariantProperty';
 export { default as RadioOptionsProperty } from './RadioOptionsProperty';
 export { default as SelectOptionsProperty } from './SelectOptionsProperty';
 export { default as ResizeProperty } from './ResizeProperty';
+export {
+	default as SingleChoiceProperty,
+	alertTypeOptions,
+	alertVariantOptions,
+	alignOptions,
+	orientationOptions,
+	quoteVariantOptions,
+	tabBehaviorOptions,
+	variantButtonOptions,
+	variantDialogOptions,
+	variantLinkOptions,
+} from './SingleChoiceProperty';
+export type { SingleChoiceOption } from './SingleChoiceProperty';
 export { default as SmartButtonProperty } from './SmartButtonProperty';
 export { default as SuggestionsProperty } from './SuggestionsProperty';
-export { default as TabBehaviorProperty } from './TabBehaviorProperty';
 export { default as TabsProperty } from './TabsProperty';
 export { default as TableColumnsProperty } from './TableColumnsProperty';
 export { default as TreeItemsProperty } from './TreeItemsProperty';

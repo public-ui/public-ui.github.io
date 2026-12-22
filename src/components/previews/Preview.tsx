@@ -1,6 +1,6 @@
 import type { ReactNode, ReactElement } from 'react';
-import React, { useState, cloneElement } from 'react';
-import { KolCard, KolButton, KolDetails } from '@public-ui/react-v19';
+import React, { useLayoutEffect, useRef, useState, cloneElement } from 'react';
+import { KolButton, KolDetails } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
@@ -60,6 +60,14 @@ const TECHNICAL_PROPERTY_NAMES = new Set(['_name', '_customClass', '_customCss']
 
 const isSensibleProperty = (key: string): boolean => !key.startsWith('_aria') && !TECHNICAL_PROPERTY_NAMES.has(key);
 
+/**
+ * Breite der Preview in Pixeln, unter der die Eigenschaftenliste nicht mehr neben die Komponente passt. Die
+ * Liste belegt bis zu 400px, der Rest bleibt der Komponente. Maßgeblich ist die Breite der Preview und nicht die
+ * des Fensters, weil Seitennavigation und Inhaltsverzeichnis den verfügbaren Platz mitbestimmen. Komponenten in
+ * voller Größe (z. B. Tabellen) brauchen mehr Platz.
+ */
+const getMinWidthForSideBySide = (layout: PreviewLayout): number => (layout === PreviewLayout.FULL_SIZE ? 920 : 640);
+
 type PreviewProps<TProps> = {
 	children: (props: TProps) => ReactNode;
 	context: PreviewContext;
@@ -99,6 +107,34 @@ const Preview = <TProps,>({
 	const [currentProps, setCurrentProps] = useState<TProps>(initialProps);
 	const [codeOpen, setCodeOpen] = useState<boolean>(contextConfig.code === 'expanded');
 	const [copySuccess, setCopySuccess] = useState<boolean>(false);
+	const previewRef = useRef<HTMLDivElement>(null);
+	// `undefined`, solange die Breite noch nicht gemessen ist.
+	const [isNarrow, setIsNarrow] = useState<boolean | undefined>(undefined);
+	// Startet eingeklappt: Ein `_open`, das gesetzt wird, bevor `kol-details` geladen ist, bleibt als Attribut
+	// stehen und würde ein anschließendes Einklappen überstimmen.
+	const [propertiesOpen, setPropertiesOpen] = useState<boolean>(false);
+
+	useLayoutEffect(() => {
+		const element = previewRef.current;
+		if (!element) return;
+
+		const measure = () => {
+			// In ausgeblendeten Bereichen (z. B. inaktiven Tabs) ist die Breite 0 und sagt nichts über den Platz aus.
+			if (element.offsetWidth > 0) {
+				setIsNarrow(element.offsetWidth < getMinWidthForSideBySide(layout));
+			}
+		};
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(element);
+		return () => observer.disconnect();
+	}, [layout]);
+
+	useLayoutEffect(() => {
+		if (isNarrow !== undefined) {
+			setPropertiesOpen(!isNarrow);
+		}
+	}, [isNarrow]);
 
 	const updateProperty = (key: keyof TProps, value: unknown) => {
 		setCurrentProps((prev) => ({
@@ -117,6 +153,7 @@ const Preview = <TProps,>({
 			onInput: '_value', // For input components (text, number, range, etc.)
 			onToggle: '_open', // For accordion, details, drawer
 			onChange: '_checked', // For checkbox, radio (fallback)
+			onChangePage: '_page', // For pagination: it reports the target page instead of setting `_page` itself
 		};
 
 		// Create enhanced _on object with auto-updating handlers
@@ -271,39 +308,50 @@ const Preview = <TProps,>({
 
 	const renderPropertyComponents = (filteredEntries: ReturnType<typeof getPropertyEntries>) => {
 		return (
-			<KolCard _label={translate({ id: 'preview.props.heading' })} className="p-4">
-				<div className="flex flex-col flex-wrap gap-x-4 gap-y-2">
-					{filteredEntries.map(([key, component]) => {
-						if (!React.isValidElement(component)) return null;
+			<div className={`grid content-start ${isNarrow ? '' : 'p-4 border-2 border-solid border-gray-200 rounded-md'}`}>
+				<KolDetails
+					_label={translate({ id: 'preview.props.heading' })}
+					_open={propertiesOpen}
+					_on={{ onToggle: (_, open) => setPropertiesOpen(open) }}
+				>
+					<div className="flex flex-col flex-wrap gap-x-4 gap-y-2 p-2">
+						{filteredEntries.map(([key, component]) => {
+							if (!React.isValidElement(component)) return null;
 
-						// Get the current value for this property
-						const currentValue = currentProps[key];
+							// Get the current value for this property
+							const currentValue = currentProps[key];
 
-						// `_on` ist bei jedem Render ein neues Objekt. Property-Editoren dürfen es deshalb nicht in die
-						// Abhängigkeiten eines Effects aufnehmen, der `onInput` aufruft, sonst entsteht eine Endlosschleife.
-						return cloneElement(component, {
-							...component.props,
-							key: key as string,
-							_value: currentValue,
-							_on: {
-								...component.props?._on,
-								onInput: (event: Event, value: unknown) => {
-									updateProperty(key, value);
-									// Call original onInput if it exists
-									component.props?._on?.onInput?.(event, value);
+							// `_on` ist bei jedem Render ein neues Objekt. Property-Editoren dürfen es deshalb nicht in die
+							// Abhängigkeiten eines Effects aufnehmen, der `onInput` aufruft, sonst entsteht eine Endlosschleife.
+							return cloneElement(component, {
+								...component.props,
+								key: key as string,
+								_value: currentValue,
+								_on: {
+									...component.props?._on,
+									onInput: (event: Event, value: unknown) => {
+										updateProperty(key, value);
+										// Call original onInput if it exists
+										component.props?._on?.onInput?.(event, value);
+									},
 								},
-							},
-						});
-					})}
-				</div>
-			</KolCard>
+							});
+						})}
+					</div>
+				</KolDetails>
+			</div>
 		);
 	};
 
 	const propertyEntries = getPropertyEntries();
 	const hasProp = propertyEntries.length > 0;
 	return (
-		<div className={`preview ${hasProp ? 'props' : ''} gap-4 border-2 border-solid border-gray-200 rounded-md p-2`}>
+		<div
+			ref={previewRef}
+			className={`preview ${
+				hasProp && !isNarrow ? 'props' : ''
+			} gap-4 border-2 border-solid border-gray-200 rounded-md p-2`}
+		>
 			<div
 				className={`flex ${layout === PreviewLayout.CENTERED ? '' : 'items-center'} ${
 					layout === PreviewLayout.FULL_SIZE ? 'h-98' : ''
@@ -321,7 +369,7 @@ const Preview = <TProps,>({
 			</div>
 			{hasProp && renderPropertyComponents(propertyEntries)}
 			<KolDetails
-				className={`${hasProp ? 'col-span-2' : ''}`}
+				className="col-span-full"
 				_label={translate({ id: 'preview.sourceCode.heading' })}
 				_open={codeOpen}
 				_on={{ onToggle: (_, open) => setCodeOpen(open) }}

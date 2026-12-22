@@ -9,6 +9,7 @@ import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import ReadOnlyProp from './_shared/feature-properties/read-only.md';
 import RequiredProp from './_shared/feature-properties/required.md';
@@ -122,6 +123,8 @@ Die Komponente nutzt die nativen HTML5-Eingabetypen des Browsers. Darstellung un
 
 **Wird eine automatische Korrektur einer ungültigen Eingabe angekündigt?**  
 Nein. Gibt jemand beispielsweise beim Typ `date` einen ungültigen Tageswert ein (z.&nbsp;B. „33“ statt „03“), korrigiert der Browser diesen Wert nativ, ohne dass KoliBri diese Änderung derzeit per Sprachausgabe ankündigt. Screenreader-Nutzende können die stille Korrektur dadurch leicht übersehen. Validieren Sie eingegebene Werte daher zusätzlich auf Anwendungsebene. Details siehe <kol-link _href="https://github.com/public-ui/kolibri/issues/10542" _target="_blank" _label="GitHub Issue #10542"></kol-link>.
+
+<ReadOnlyInsteadOfDisabledFaq />
 
 ## Funktionalitäten
 

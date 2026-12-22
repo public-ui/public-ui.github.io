@@ -1,6 +1,12 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { AlertTypeProperty, AlertVariantProperty, BooleanProperty, MultiLineTextProperty } from '../properties';
+import {
+	BooleanProperty,
+	MultiLineTextProperty,
+	SingleChoiceProperty,
+	alertTypeOptions,
+	alertVariantOptions,
+} from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolAlert, KolInputText, KolSelect } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -17,7 +23,7 @@ const AlertPreview = (props: PreviewDefaults<AlertPreviewProps>) => {
 			_label: translate({ id: 'preview.component.alert.label' }),
 			_level: 3,
 			_type: 'info',
-			_variant: 'msg',
+			_variant: 'card',
 			_alert: false,
 			_hasCloser: false,
 			_slot: translate({ id: 'preview.component.alert.content' }),
@@ -30,8 +36,8 @@ const AlertPreview = (props: PreviewDefaults<AlertPreviewProps>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_type: <AlertTypeProperty label="Type" defaultValue="info" />,
-				_variant: <AlertVariantProperty label="Variant" defaultValue="msg" />,
+				_type: <SingleChoiceProperty label="Type" defaultValue="info" options={alertTypeOptions} />,
+				_variant: <SingleChoiceProperty label="Variant" defaultValue="card" options={alertVariantOptions} />,
 				_level: (
 					<KolSelect
 						_label="Heading Level"
