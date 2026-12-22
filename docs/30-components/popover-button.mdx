@@ -23,9 +23,17 @@ import EventsIntro from './_shared/api/events-intro.md';
 
 ## Beispiel
 
-Darstellung eines PopoverButtons mit Beispielinhalt im Popover. Ein Klick auf die Schaltfläche öffnet das Popover.
+Darstellung eines PopoverButtons als kleines Hamburger-Menü. Ein Klick auf die Schaltfläche öffnet das Menü mit Links zu den Kapiteln dieser Seite.
 
-<PopoverButtonPreview context="example" />
+<PopoverButtonPreview
+	context="example"
+	initialProps={{
+		_label: 'Menü',
+		_icons: 'fa-solid fa-bars',
+		_hideLabel: true,
+		_slot: '<nav aria-label="Kapitel dieser Seite"><ul style="margin:0; padding:0; list-style:none;"><li><a href="#barrierefreiheit" style="display:block; padding:8px 16px;">Barrierefreiheit</a></li><li><a href="#tastatursteuerung" style="display:block; padding:8px 16px;">Tastatursteuerung</a></li><li><a href="#faq" style="display:block; padding:8px 16px;">FAQ</a></li><li><a href="#playground" style="display:block; padding:8px 16px;">Playground</a></li></ul></nav>',
+	}}
+/>
 
 ## Barrierefreiheit
 
