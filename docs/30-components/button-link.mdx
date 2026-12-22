@@ -8,6 +8,7 @@ import ButtonLinkPreview from '@site/src/components/previews/components/ButtonLi
 import { ExampleLink } from '@site/src/components/ExampleLink';
 import EventsIntro from './_shared/api/events-intro.md';
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import LinkButtonVsButtonLink from './_shared/faq/link-button-vs-button-link.md';
 
 # ButtonLink
 
@@ -74,8 +75,7 @@ Die Wahl richtet sich nach der Funktion, nicht nach dem Erscheinungsbild. Button
 - [Link](./link.mdx): Semantisch und visuell ein Link – verwenden Sie diesen für Navigation.
 - ButtonLink: Semantisch ein Button, visuell ein Link – verwenden Sie diesen, wenn Sie ein Link-ähnliches Erscheinungsbild mit Button-Semantik benötigen.
 
-**Was ist der Unterschied zu LinkButton?**  
-ButtonLink ist semantisch ein Button mit Link-Styling. [LinkButton](./link-button.mdx) ist dagegen semantisch ein Link mit Button-Styling.
+<LinkButtonVsButtonLink />
 
 **Kann ich `_href` oder `_target` setzen?**  
 Nein. Anders als ein Link hat der ButtonLink kein Linkziel. Steuern Sie die Komponente über das `_on`-Property mit einem Click-Callback (siehe [Events](#events)). Soll tatsächlich zu einer anderen Seite navigiert oder ein neuer Tab geöffnet werden, verwenden Sie einen [Link](./link.mdx).

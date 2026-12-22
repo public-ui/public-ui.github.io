@@ -8,6 +8,7 @@ import LinkButtonPreview from '@site/src/components/previews/components/LinkButt
 import { ExampleLink } from '@site/src/components/ExampleLink';
 import EventsIntro from './_shared/api/events-intro.md';
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import LinkButtonVsButtonLink from './_shared/faq/link-button-vs-button-link.md';
 import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # LinkButton
@@ -74,8 +75,7 @@ Deaktivierte LinkButtons (`_disabled`) sind nicht Teil der Tab-Reihenfolge.
 **Wann sollte ich LinkButton statt Button verwenden?**  
 Die Wahl richtet sich nach der Funktion, nicht nach dem Erscheinungsbild. Verwenden Sie LinkButton nur, wenn Sie semantisch einen Link benötigen (Navigation), die Nutzenden aber eine Button-ähnliche Darstellung erwarten bzw. der Link mit Button-Styling betont werden soll. Für echte Aktionen (z.&nbsp;B. Speichern, Löschen oder Formularabsendung) verwenden Sie einen <kol-link _href="../components/button" _label="Button"></kol-link>.
 
-**Was ist der Unterschied zu ButtonLink?**  
-LinkButton ist semantisch ein Link mit Button-Styling. <kol-link _href="../components/button-link" _label="ButtonLink"></kol-link> ist dagegen semantisch ein Button mit Link-Styling.
+<LinkButtonVsButtonLink />
 
 **Wie formuliere ich die Beschriftung?**  
 Der Link-Text sollte das Ziel oder den Kontext der Navigation deutlich machen (z.&nbsp;B. „Zur Startseite“ statt „Hier“).
