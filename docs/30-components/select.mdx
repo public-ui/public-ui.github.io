@@ -3,6 +3,7 @@ title: Select
 description: Beschreibung, Spezifikation und Beispiele für die Select-Komponente.
 ---
 
+import { KolAccordion } from '@public-ui/react-v19';
 import Readme from '@site/readmes/select/readme.md';
 import SelectPreview from '@site/src/components/previews/components/Select';
 import LabelNote from './_shared/a11y-properties/label.md';
@@ -88,25 +89,44 @@ Standard-Auswahlliste ohne optional gesetzte Felder:
 
 ## FAQ
 
-**Wofür eignet sich die Select-Komponente?**  
+<KolAccordion _label="Wofür eignet sich die Select-Komponente?" _level={3}>
+
 Für die Auswahl einer oder mehrerer Optionen aus einer vordefinierten Menge an Werten, etwa bei strukturierten Formulareingaben und standardisierter Datenerfassung. Verwenden Sie die Select-Komponente ausschließlich für vordefinierte Auswahlmöglichkeiten.
 
-**Wann eignet sich eine Combobox besser?**  
+</KolAccordion>
+
+<KolAccordion _label="Wann eignet sich eine Combobox besser?" _level={3}>
+
 Wenn freie Eingaben möglich sein sollen, bei einer Einfachauswahl eine Such- oder Filterfunktion benötigt wird, eine große Anzahl an Optionen zur Verfügung steht oder Nutzende gezielt nach Einträgen suchen sollen. Prüfen Sie daher bei umfangreichen Auswahllisten, ob eine **Combobox** die geeignetere Komponente ist.
 
-**Wann eignet sich eine Radio Group besser?**  
+</KolAccordion>
+
+<KolAccordion _label="Wann eignet sich eine Radio Group besser?" _level={3}>
+
 Wenn genau eine Option aus einer kleinen Anzahl (ca. 1–5 Optionen) ausgewählt werden soll und alle Optionen gleichzeitig sichtbar sein können.
 
-**Wann sollte ich die Mehrfachauswahl verwenden?**  
+</KolAccordion>
+
+<KolAccordion _label="Wann sollte ich die Mehrfachauswahl verwenden?" _level={3}>
+
 Nutzen Sie `_multiple` nur, wenn eine Mehrfachauswahl fachlich erforderlich ist. Die Mehrfachauswahl erfordert Tastenkombinationen, die vielen Nutzenden nicht bekannt sind (siehe [Tastatursteuerung](#tastatursteuerung)). Prüfen Sie, ob stattdessen eine **Checkbox Group** besser geeignet ist.
 
-**Welche Werte erwartet `_value`?**  
+</KolAccordion>
+
+<KolAccordion _label="Welche Werte erwartet _value?" _level={3}>
+
 Bei der Einfachauswahl erwartet `_value` einen einzelnen Wert, bei der Mehrfachauswahl (`_multiple`) ein Array; passt die Form nicht dazu, wird der Wert nicht übernommen und ein Fehler in der Browser-Konsole ausgegeben. Werte, die in `_options` nicht vorkommen, werden verworfen. Ist bei der Einfachauswahl kein gültiger Wert gesetzt, wird – wie beim nativen `<select>` – automatisch die erste nicht deaktivierte Option ausgewählt.
 
-**Wie gestalte ich die Optionen?**  
+</KolAccordion>
+
+<KolAccordion _label="Wie gestalte ich die Optionen?" _level={3}>
+
 Stellen Sie die Optionen über `_options` als Array mit `label` und `value` bereit und verwenden Sie aussagekräftige und eindeutige Beschriftungen (`label`). Strukturieren Sie umfangreiche Auswahllisten mithilfe von [Optionsgruppen](#optionsgruppen). Vermeiden Sie deaktivierte Optionen, sofern dies fachlich möglich ist: Screenreader sagen sie mit an, sodass die Anzahl der angesagten Optionen von der Anzahl der tatsächlich auswählbaren Optionen abweichen kann.
 
-**Soll ich eine Option vorauswählen oder eine Leer-Option anbieten?**  
+</KolAccordion>
+
+<KolAccordion _label="Soll ich eine Option vorauswählen oder eine Leer-Option anbieten?" _level={3}>
+
 Das hängt davon ab, ob es einen sinnvollen Standardwert gibt:
 
 - Gibt es **einen sinnvollen, unstrittigen Standardwert**, wählen Sie ihn über `_value` vor und verzichten Sie auf eine Leer-Option. Das spart Zeit und Klicks und vermeidet Mehrdeutigkeit.
@@ -114,22 +134,39 @@ Das hängt davon ab, ob es einen sinnvollen Standardwert gibt:
 
 Treffen Sie keine automatische Vorauswahl personenbezogener Optionen (z.&nbsp;B. Anreden), sofern diese nicht fachlich begründet ist. Verwenden Sie stattdessen eine neutrale Option, damit Nutzende ihre Auswahl bewusst treffen, oder eine **Radio Group**.
 
-**Wie setze ich eine Leer-Option um und wie verhält sie sich mit `_required`?**  
+</KolAccordion>
+
+<KolAccordion _label="Wie setze ich eine Leer-Option um und wie verhält sie sich mit _required?" _level={3}>
+
 Legen Sie die Leer-Option als erste Option in `_options` an, z.&nbsp;B. `{ label: 'Bitte auswählen', value: '' }`. Ohne gültigen `_value` wählt die Komponente bei der Einfachauswahl die erste nicht deaktivierte Option aus, also die Leer-Option; `getValue()` und die Events liefern dann deren `value`. Deaktivieren Sie die Leer-Option nicht – sonst wird sie übersprungen und die erste fachliche Option ist vorausgewählt. Auch die Leer-Option braucht ein nicht leeres `label`; eine Option mit leerem `label` macht die gesamte Optionsliste ungültig.
 
 Setzen Sie `_required`, wenn eine Auswahl zwingend erforderlich ist. `_required` kennzeichnet das Feld als Pflichtfeld, prüft die Auswahl aber nicht: Ist die Leer-Option ausgewählt, zeigt die Komponente keine Fehlermeldung an. Prüfen Sie daher in der Anwendung, ob noch der Wert der Leer-Option ausgewählt ist, und zeigen Sie in diesem Fall über `_msg` eine Fehlermeldung an (siehe [Hinweistexte und Fehlermeldungen](#hinweistexte-und-fehlermeldungen)).
 
-**Gibt es einen Platzhalter für die Select-Komponente?**  
+</KolAccordion>
+
+<KolAccordion _label="Gibt es einen Platzhalter für die Select-Komponente?" _level={3}>
+
 Nein. Die Komponente unterstützt kein `_placeholder`. Nutzen Sie bei Bedarf eine klar beschriftete Leer-Option als erste Option (siehe oben).
 
-**Unterstützt die Komponente Optionsgruppen?**  
+</KolAccordion>
+
+<KolAccordion _label="Unterstützt die Komponente Optionsgruppen?" _level={3}>
+
 Ja, siehe [Optionsgruppen](#optionsgruppen).
 
-**Warum wirkt sich `_rows` bei meiner Auswahlliste nicht aus?**  
+</KolAccordion>
+
+<KolAccordion _label="Warum wirkt sich _rows bei meiner Auswahlliste nicht aus?" _level={3}>
+
 `_rows` wird nur in Verbindung mit `_multiple` ausgewertet. Bei der Einfachauswahl bleibt die Komponente ein aufklappbares Auswahlfeld.
 
-**Warum verwendet die Komponente das native HTML-Element `<select>`?**  
+</KolAccordion>
+
+<KolAccordion _label="Warum verwendet die Komponente das native HTML-Element <select>?" _level={3}>
+
 Das native HTML-Element `<select>` stellt die erforderliche Semantik sowie die Unterstützung für Tastaturbedienung, Fokusverwaltung und Screenreader bereits bereit. Die KoliBri-Komponente ergänzt daher keine eigenen ARIA-Rollen und nutzt bewusst das standardisierte Verhalten des Browsers. Zusätzliche ARIA-Rollen (z.&nbsp;B. `role="combobox"` oder `role="listbox"`) sind nicht erforderlich und sollten nicht ergänzt werden.
+
+</KolAccordion>
 
 ## Funktionalitäten
 
