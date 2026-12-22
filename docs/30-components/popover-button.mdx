@@ -8,6 +8,12 @@ import PopoverButtonPreview from '@site/src/components/previews/components/Popov
 import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 import EventsIntro from './_shared/api/events-intro.md';
 
+export const menuProps = {
+	_label: 'Menü',
+	_icons: 'fa-solid fa-bars',
+	_slot: '<nav aria-label="Kapitel dieser Seite"><ul style="margin:0; padding:0; list-style:none;"><li><a href="#barrierefreiheit" style="display:block; padding:8px 16px;">Barrierefreiheit</a></li><li><a href="#tastatursteuerung" style="display:block; padding:8px 16px;">Tastatursteuerung</a></li><li><a href="#faq" style="display:block; padding:8px 16px;">FAQ</a></li><li><a href="#playground" style="display:block; padding:8px 16px;">Playground</a></li></ul></nav>',
+};
+
 # PopoverButton
 
 **Synonyme:** Popover-Menü, Überlagerungsmenü, Context-Button, Popover Trigger, Dropdown Button
@@ -25,15 +31,7 @@ import EventsIntro from './_shared/api/events-intro.md';
 
 Darstellung eines PopoverButtons als kleines Hamburger-Menü. Ein Klick auf die Schaltfläche öffnet das Menü mit Links zu den Kapiteln dieser Seite.
 
-<PopoverButtonPreview
-	context="example"
-	initialProps={{
-		_label: 'Menü',
-		_icons: 'fa-solid fa-bars',
-		_hideLabel: true,
-		_slot: '<nav aria-label="Kapitel dieser Seite"><ul style="margin:0; padding:0; list-style:none;"><li><a href="#barrierefreiheit" style="display:block; padding:8px 16px;">Barrierefreiheit</a></li><li><a href="#tastatursteuerung" style="display:block; padding:8px 16px;">Tastatursteuerung</a></li><li><a href="#faq" style="display:block; padding:8px 16px;">FAQ</a></li><li><a href="#playground" style="display:block; padding:8px 16px;">Playground</a></li></ul></nav>',
-	}}
-/>
+<PopoverButtonPreview context="example" initialProps={{ ...menuProps, _hideLabel: true }} />
 
 ## Barrierefreiheit
 
@@ -100,11 +98,7 @@ Die Beschriftung der Schaltfläche wird über `_label` gesetzt (Pflichtfeld). De
 <PopoverButtonPreview
 	context="feature"
 	openWhenVisible
-	initialProps={{
-		_label: 'Menü',
-		_popoverAlign: 'right',
-		_slot: '<ul style="margin:0; padding:0; list-style:none;"><li style="padding:8px;">Bearbeiten</li><li style="padding:8px;">Duplizieren</li><li style="padding:8px;">Löschen</li></ul>',
-	}}
+	initialProps={{ ...menuProps, _popoverAlign: 'right' }}
 	visibleProperties={['_label', '_slot', '_popoverAlign']}
 />
 
@@ -118,15 +112,15 @@ Die Beschriftung der Schaltfläche wird über `_label` gesetzt (Pflichtfeld). De
 
 Die Darstellung der Schaltfläche wird über `_variant` gesteuert. Es stehen dieselben Varianten wie beim [Button](/docs/components/button#varianten) zur Verfügung.
 
-<PopoverButtonPreview context="feature" initialProps={{ _label: 'Optionen', _variant: 'primary' }} visibleProperties={['_variant']} />
+<PopoverButtonPreview context="feature" initialProps={{ ...menuProps, _variant: 'primary' }} visibleProperties={['_variant']} />
 
 ### Icons und ausgeblendete Beschriftung
 
-Mit `_icons` ergänzen Sie die Schaltfläche um Icons (z.&nbsp;B. `kolicon-cogwheel`). Mit `_hideLabel` wird nur das Icon angezeigt; die Beschriftung bleibt als zugänglicher Name erhalten und wird bei Maus-Hover und Tastaturfokus als Tooltip angezeigt. Die bevorzugte Position des Tooltips legen Sie mit `_tooltipAlign` fest. Solange das Popover geöffnet ist, wird der Tooltip ausgeblendet.
+Mit `_icons` ergänzen Sie die Schaltfläche um Icons (z.&nbsp;B. `fa-solid fa-bars`). Mit `_hideLabel` wird nur das Icon angezeigt; die Beschriftung bleibt als zugänglicher Name erhalten und wird bei Maus-Hover und Tastaturfokus als Tooltip angezeigt. Die bevorzugte Position des Tooltips legen Sie mit `_tooltipAlign` fest. Solange das Popover geöffnet ist, wird der Tooltip ausgeblendet.
 
 <PopoverButtonPreview
 	context="feature"
-	initialProps={{ _label: 'Einstellungen', _icons: 'kolicon-cogwheel', _hideLabel: true }}
+	initialProps={{ ...menuProps, _hideLabel: true }}
 	visibleProperties={['_icons', '_hideLabel', '_tooltipAlign']}
 />
 
@@ -136,7 +130,7 @@ Ein Icon ohne `label` gilt als dekorativ und wird von Screenreadern nicht ausgeg
 
 Mit `_disabled` wird die Schaltfläche deaktiviert. Sie ist dann nicht fokussierbar, und das Popover lässt sich weder durch Bedienen der Schaltfläche noch über `showPopover()` öffnen.
 
-<PopoverButtonPreview context="feature" initialProps={{ _label: 'Optionen', _disabled: true }} visibleProperties={['_disabled']} />
+<PopoverButtonPreview context="feature" initialProps={{ ...menuProps, _disabled: true }} visibleProperties={['_disabled']} />
 
 ### Tastenkürzel
 
@@ -147,7 +141,7 @@ Mit `_accessKey` und `_shortKey` weisen Sie auf ein Tastenkürzel hin. Es kann j
 
 <PopoverButtonPreview
 	context="feature"
-	initialProps={{ _label: 'Drucken', _accessKey: 'p' }}
+	initialProps={{ ...menuProps, _accessKey: 'm' }}
 	visibleProperties={['_accessKey', '_shortKey']}
 />
 
@@ -157,13 +151,13 @@ Mit `_inline` wird die Schaltfläche ohne Mindestgröße von 44 × 44 Pixeln dar
 
 <PopoverButtonPreview
 	context="feature"
-	initialProps={{ _label: 'Hilfe', _icons: 'kolicon-alert-info', _hideLabel: true, _inline: true }}
+	initialProps={{ ...menuProps, _hideLabel: true, _inline: true }}
 	visibleProperties={['_inline']}
 />
 
 ## Playground
 
-<PopoverButtonPreview context="playground" />
+<PopoverButtonPreview context="playground" initialProps={{ ...menuProps, _hideLabel: true }} />
 
 ## API
 
