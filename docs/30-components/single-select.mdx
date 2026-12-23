@@ -9,6 +9,7 @@ import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import EventsIntro from './_shared/api/events-intro.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
+import DisabledOptionsFaq from './_shared/faq/disabled-options.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import BasicFeature from './_shared/features/basic.md';
 import ClearButtonFeature from './_shared/features/clear-button.md';
@@ -57,7 +58,7 @@ Standard-SingleSelect mit Optionsliste:
 | SingleSelect ist ein eigenes Widget mit filterbarer Auswahlliste und kein natives `select`. | Das native `select`-Element bietet keine Filterung per Texteingabe, und seine Darstellung lässt sich nur eingeschränkt gestalten. Die eigene Umsetzung ermöglicht eine filterbare Auswahl mit konsistentem Verhalten über alle unterstützten Plattformen hinweg. |
 | Der Öffnen-/Schließen-Pfeil ist nicht Teil der Tab-Reihenfolge. | Er dient ausschließlich als zusätzliche Unterstützung für Maus- und Touch-Nutzende. Die gleiche Funktion steht über die Pfeiltasten im Eingabefeld zur Verfügung, sodass unnötige Tabstopps vermieden werden. |
 | Liefert die Filterung keinen Treffer, wird die Meldung „Keine Ergebnisse gefunden.“ unmittelbar angesagt. | Eine leere Liste wäre für Screenreader-Nutzende sonst nicht wahrnehmbar. |
-| Deaktivierte Optionen bleiben sichtbar, werden bei der Tastaturnavigation aber übersprungen. | Nutzende gelangen ohne Umwege zu auswählbaren Optionen, während die deaktivierten Optionen als Information sichtbar bleiben. |
+| Deaktivierte Optionen werden bei der Tastaturnavigation übersprungen. | Nutzende erreichen die auswählbaren Optionen wie beim nativen `<select>` mit weniger Tastendrücken. Screenreader zählen deaktivierte Optionen mit, auch wenn sie sie nicht vorlesen. |
 
 ### Links und Referenzen
 
@@ -118,8 +119,10 @@ Verwenden Sie klare, verständliche Beschriftungen (`_label`), die den Zweck der
 **Wie lang darf die Optionsliste sein?**  
 Gestalten Sie die Optionsliste nicht zu lang. SingleSelect selbst unterstützt keine Optionsgruppen – für gruppierte Optionen eignet sich das [Select](../components/select). Wie viele Optionen ohne Scrollen sichtbar sind, legen Sie mit `_rows` fest (siehe [Sichtbare Optionen](#sichtbare-optionen)).
 
+<DisabledOptionsFaq />
+
 **Wie gestalte ich die Auswahl im Formular nutzerfreundlich?**  
-Überlegen Sie, ob ein sinnvoller Standardwert gesetzt werden sollte, um Fehlbedienungen zu minimieren. Geben Sie aussagekräftige Validierungsfehlermeldungen über `_msg` vor. Setzen Sie deaktivierte Optionen nur sparsam ein und erläutern Sie – falls für das Verständnis nötig – über `_hint`, warum eine Option nicht verfügbar ist. Setzen Sie bei Bedarf einen expliziten Senden-/Absenden-Button, um Nutzenden Sicherheit zu geben.
+Überlegen Sie, ob ein sinnvoller Standardwert gesetzt werden sollte, um Fehlbedienungen zu minimieren. Geben Sie aussagekräftige Validierungsfehlermeldungen über `_msg` vor. Setzen Sie bei Bedarf einen expliziten Senden-/Absenden-Button, um Nutzenden Sicherheit zu geben.
 
 **Zeigt der Browser für das Eingabefeld eine Autovervollständigung an?**  
 Nein. KoliBri schaltet die Autovervollständigung des Browsers für das Eingabefeld ab (`autocomplete="off"`). Ein Property `_autoComplete` wie bei den Texteingabefeldern gibt es für SingleSelect nicht; es ist als <kol-link _href="https://github.com/public-ui/kolibri/issues/10498" _target="_blank" _label="Feature-Anfrage #10498"></kol-link> erfasst.
@@ -218,17 +221,18 @@ Die Properties werden 1:1 auf die gleichnamigen nativen HTML-Attribute des `inpu
 
 ### Deaktivierte Optionen
 
-Einzelne Optionen deaktivieren Sie über `disabled: true` im jeweiligen Options-Objekt. Deaktivierte Optionen bleiben in der Liste sichtbar, werden von Screenreadern als nicht verfügbar ausgegeben, bei der Tastaturnavigation übersprungen und lassen sich nicht auswählen.
+Einzelne Optionen deaktivieren Sie über `disabled: true` an der Option. Deaktivierte Optionen bleiben sichtbar, lassen sich aber nicht auswählen und werden bei der Tastaturbedienung übersprungen. Über die betroffenen Optionen und den Grund können Sie z.&nbsp;B. im Hinweistext (`_hint`) informieren, siehe [FAQ](#faq).
 
 <SingleSelectPreview
 	context="feature"
-	visibleProperties={['_options']}
+	visibleProperties={['_options', '_hint']}
 	initialProps={{
 		_label: 'Versandart',
+		_hint: 'Abholung ist derzeit nicht verfügbar.',
 		_options: [
 			{ label: 'Standardversand', value: 'standard' },
-			{ label: 'Expressversand', value: 'express', disabled: true },
-			{ label: 'Abholung', value: 'pickup' },
+			{ label: 'Expressversand', value: 'express' },
+			{ label: 'Abholung', value: 'pickup', disabled: true },
 		],
 	}}
 />
