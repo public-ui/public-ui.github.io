@@ -1,0 +1,2 @@
+**Sollte ich nicht verfügbare Optionen deaktivieren?**  
+Vermeiden Sie deaktivierte Optionen möglichst. Sie lassen sich mit der Tastatur nicht fokussieren und werden von Screenreadern nicht vorgelesen; Screenreader-Nutzende erfahren also nicht, dass es diese Optionen gibt. Zudem sind deaktivierte Optionen wegen ihres geringen Kontrasts schwer lesbar. Lässt sich eine Deaktivierung nicht vermeiden, informieren Sie außerhalb der Auswahlliste über die betroffenen Optionen und den Grund, z.&nbsp;B. im Hinweistext (`_hint`): „Abholung ist derzeit nicht verfügbar.“
