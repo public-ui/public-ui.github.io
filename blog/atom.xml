@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-    <id>https://public-ui.github.io/v5/blog</id>
+    <id>https://public-ui.github.io/blog</id>
     <title>KoliBri - Public UI Blog</title>
     <updated>2025-08-28T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
-    <link rel="alternate" href="https://public-ui.github.io/v5/blog"/>
+    <link rel="alternate" href="https://public-ui.github.io/blog"/>
     <subtitle>KoliBri - Public UI Blog</subtitle>
-    <icon>https://public-ui.github.io/v5/assets/favicon.ico</icon>
+    <icon>https://public-ui.github.io/assets/favicon.ico</icon>
     <entry>
         <title type="html"><![CDATA[CSS-Properties in Themes sicher nutzen]]></title>
-        <id>https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes</id>
-        <link href="https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes"/>
+        <id>https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes</id>
+        <link href="https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes"/>
         <updated>2025-08-28T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[KoliBri, auch bekannt als Public UI Components, ermöglicht durch adaptive Styles ein flexibles Theming. Über CSS-Properties lassen sich Farben, Abstände und weitere Designwerte zentral steuern. Allerdings greift der Schutz des Shadow DOMs hier nicht: CSS-Properties wirken global und können ungewollt mit Variablen der hostenden Seite kollidieren.]]></summary>
         <content type="html"><![CDATA[<p>KoliBri, auch bekannt als Public UI Components, ermöglicht durch adaptive Styles ein flexibles Theming. Über CSS-Properties lassen sich Farben, Abstände und weitere Designwerte zentral steuern. Allerdings greift der Schutz des Shadow DOMs hier nicht: CSS-Properties wirken global und können ungewollt mit Variablen der hostenden Seite kollidieren.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="problemstellung">Problemstellung<a href="https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes#problemstellung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="problemstellung">Problemstellung<a href="https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes#problemstellung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Wer in seinen Themes viele Custom Properties verwendet, riskiert Konflikte mit gleichnamigen Variablen auf der Root-Seite. Diese Überschneidungen können das Erscheinungsbild einer Anwendung unerwartet verändern und damit sowohl Nutzende als auch Entwickler<!-- -->:innen<!-- --> irritieren.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="strategien-zur-konfliktvermeidung">Strategien zur Konfliktvermeidung<a href="https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes#strategien-zur-konfliktvermeidung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="strategien-zur-konfliktvermeidung">Strategien zur Konfliktvermeidung<a href="https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes#strategien-zur-konfliktvermeidung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>Namensräume nutzen:</strong> Präfixe wie <code>--kolibri-</code> reduzieren die Wahrscheinlichkeit, dass sich Variablen überschneiden. Vollständige Sicherheit bietet dieser Ansatz jedoch nicht.</li>
 <li class=""><strong>Interne Werte in SCSS abbilden:</strong> Für Berechnungen und Zwischenschritte sollten SASS-Variablen (<code>$variable</code>) verwendet werden. Sie werden zur Build-Zeit aufgelöst und tauchen nicht mehr als globale CSS-Properties auf.</li>
 <li class=""><strong>Nur notwendige Properties exponieren:</strong> Externe Custom Properties sollten auf ein Minimum reduziert werden. Je weniger globale Variablen, desto geringer die Kollisionsgefahr.</li>
 </ul>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="handreichung">Handreichung<a href="https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes#handreichung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="handreichung">Handreichung<a href="https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes#handreichung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <ol>
 <li class=""><strong>Design Tokens als Basis:</strong> Übernehmt die in Figma definierten, bereits präfixierten Tokens als Ausgangspunkt.</li>
 <li class=""><strong>SCSS-Variablen einsetzen:</strong> Wandelt interne Custom Properties in SASS-Variablen um, um Berechnungen kapselnd zu halten.</li>
 <li class=""><strong>Dokumentation erweitern:</strong> Beschreibt klar, welche Properties extern verfügbar sind und welche ausschließlich intern genutzt werden.</li>
 </ol>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/v5/blog/2025/08/28/css-properties-in-themes#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/blog/2025/08/28/css-properties-in-themes#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Durch den bewussten Einsatz von SCSS und einem schlanken Satz an Custom Properties bleiben Themes wartbar und kollisionsfrei. Wer diese einfachen Regeln beachtet, schafft robuste und leicht integrierbare Designs.</p>]]></content>
         <author>
             <name>Martin Oppitz</name>
@@ -41,13 +41,13 @@
     </entry>
     <entry>
         <title type="html"><![CDATA[ButtonLink vs. LinkButton – Was zählt für Assistivität?]]></title>
-        <id>https://public-ui.github.io/v5/blog/button-link-vs-link-button</id>
-        <link href="https://public-ui.github.io/v5/blog/button-link-vs-link-button"/>
+        <id>https://public-ui.github.io/blog/button-link-vs-link-button</id>
+        <link href="https://public-ui.github.io/blog/button-link-vs-link-button"/>
         <updated>2025-08-22T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[In der Entwicklung barrierefreier Komponenten stehen wir oft vor spannenden Detailfragen, die mehr Wirkung haben, als man auf den ersten Blick denkt. Ein aktuelles Beispiel aus dem KoliBri-Projekt: Wie sollen unsere Hybrid-Komponenten ButtonLink und LinkButton von Screenreadern vorgelesen werden?]]></summary>
         <content type="html"><![CDATA[<p>In der Entwicklung barrierefreier Komponenten stehen wir oft vor spannenden Detailfragen, die mehr Wirkung haben, als man auf den ersten Blick denkt. Ein aktuelles Beispiel aus dem KoliBri-Projekt: Wie sollen unsere Hybrid-Komponenten <strong>ButtonLink</strong> und <strong>LinkButton</strong> von Screenreadern vorgelesen werden?</p>
 <hr>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="die-debatte">Die Debatte<a href="https://public-ui.github.io/v5/blog/button-link-vs-link-button#die-debatte" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="die-debatte">Die Debatte<a href="https://public-ui.github.io/blog/button-link-vs-link-button#die-debatte" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Es gibt zwei mögliche Ansätze:</p>
 <p><strong>1. Nach Design – "So wie es aussieht, wird es vorgelesen."</strong></p>
 <ul>
@@ -64,21 +64,21 @@
 <p><em>Vorteil</em>: Erwartungskonformität – Nutzer wissen, ob sie klicken oder navigieren.
 <em>Nachteil</em>: Das visuelle Signal passt nicht immer zum auditiven Signal.</p>
 <hr>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="die-entscheidung">Die Entscheidung<a href="https://public-ui.github.io/v5/blog/button-link-vs-link-button#die-entscheidung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="die-entscheidung">Die Entscheidung<a href="https://public-ui.github.io/blog/button-link-vs-link-button#die-entscheidung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Nach Diskussion mit Design- und Accessibility-Perspektive war klar:</p>
 <blockquote>
 <p><strong>Die Erwartung ist wichtiger als die Optik.</strong></p>
 </blockquote>
 <p>Screenreader-Nutzer verlassen sich darauf, dass Links navigieren und Buttons Aktionen auslösen. Selbst wenn das visuelle Erscheinungsbild abweicht, ist es entscheidender, dass Verhalten und Ansage übereinstimmen.</p>
 <hr>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="warum-ist-das-wichtig">Warum ist das wichtig?<a href="https://public-ui.github.io/v5/blog/button-link-vs-link-button#warum-ist-das-wichtig" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="warum-ist-das-wichtig">Warum ist das wichtig?<a href="https://public-ui.github.io/blog/button-link-vs-link-button#warum-ist-das-wichtig" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <ul>
 <li class=""><strong>Barrierefreiheit bedeutet Verlässlichkeit.</strong> Nutzer<!-- -->:innen<!-- --> sollen nicht raten müssen, ob ein "Link" eine Seite wechselt oder nur ein Formular absendet.</li>
 <li class=""><strong>Design kann täuschen, Verhalten nicht.</strong> Ein Button, der wie ein Link aussieht, bleibt eine Aktion. Ein Link, der wie ein Button aussieht, bleibt eine Navigation.</li>
 <li class=""><strong>Konsistenz schafft Vertrauen.</strong> Gerade beim Vorlesen durch Screenreader ist Klarheit das höchste Gut.</li>
 </ul>
 <hr>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/v5/blog/button-link-vs-link-button#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/blog/button-link-vs-link-button#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die Entscheidung im KoliBri-Projekt lautet:</p>
 <ul>
 <li class=""><strong>ButtonLink</strong> wird als <strong>Button</strong> vorgelesen.</li>
@@ -100,22 +100,22 @@
     </entry>
     <entry>
         <title type="html"><![CDATA[Komponenten-Paket, Themes und Peer Dependencies]]></title>
-        <id>https://public-ui.github.io/v5/blog/2025/08/19</id>
-        <link href="https://public-ui.github.io/v5/blog/2025/08/19"/>
+        <id>https://public-ui.github.io/blog/2025/08/19</id>
+        <link href="https://public-ui.github.io/blog/2025/08/19"/>
         <updated>2025-06-22T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[In unserem Projekt arbeiten mehrere NPM-Pakete zusammen, um wiederverwendbare Oberflächen zu schaffen. Das Herzstück ist das Components-Paket. Es liefert die Web Components mit ihrer Funktionalität, aber ohne festes Styling. Dadurch bleibt jede Komponente schlank und kann in unterschiedlichsten Designkonzepten eingesetzt werden.]]></summary>
         <content type="html"><![CDATA[<p>In unserem Projekt arbeiten mehrere NPM-Pakete zusammen, um wiederverwendbare Oberflächen zu schaffen. Das Herzstück ist das Components-Paket. Es liefert die Web Components mit ihrer Funktionalität, aber ohne festes Styling. Dadurch bleibt jede Komponente schlank und kann in unterschiedlichsten Designkonzepten eingesetzt werden.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="headless-komponenten">Headless Komponenten<a href="https://public-ui.github.io/v5/blog/2025/08/19#headless-komponenten" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="headless-komponenten">Headless Komponenten<a href="https://public-ui.github.io/blog/2025/08/19#headless-komponenten" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die Komponenten sind bewusst headless aufgebaut. Sie enthalten also keinerlei Vorgaben für Farben, Abstände oder Schriftarten. Diese Freiheit erlaubt es jeder Organisation, das Aussehen komplett selbst zu bestimmen und die Komponenten nahtlos in bestehende Designsysteme einzubetten.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="themes-bringen-das-styling">Themes bringen das Styling<a href="https://public-ui.github.io/v5/blog/2025/08/19#themes-bringen-das-styling" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="themes-bringen-das-styling">Themes bringen das Styling<a href="https://public-ui.github.io/blog/2025/08/19#themes-bringen-das-styling" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Das Aussehen kommt über separate Theme-Pakete ins Spiel. Ein Theme beschreibt die Gestaltung von Buttons, Formularfeldern oder Tabellen – kurz: es liefert das visuelle Auftreten. Wer die Komponenten nutzt, kann ein eigenes Theme schreiben und so denselben Funktionsumfang mit einer individuellen Oberfläche kombinieren.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="peer-dependencies-versionssicherheit">Peer Dependencies: Versionssicherheit<a href="https://public-ui.github.io/v5/blog/2025/08/19#peer-dependencies-versionssicherheit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="peer-dependencies-versionssicherheit">Peer Dependencies: Versionssicherheit<a href="https://public-ui.github.io/blog/2025/08/19#peer-dependencies-versionssicherheit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Damit klar ist, welche Theme-Version zu welcher Components-Version passt, setzen wir auf Peer Dependencies. In einem Theme-Paket steht als Peer Dependency der Versionsbereich des Components-Pakets, für den das Theme gedacht ist. Bei uns gilt eine einfache Regel: Eine Theme-Version gehört exakt zu einer Components-Version.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="installieren-und-prüfen">Installieren und Prüfen<a href="https://public-ui.github.io/v5/blog/2025/08/19#installieren-und-pr%C3%BCfen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="installieren-und-prüfen">Installieren und Prüfen<a href="https://public-ui.github.io/blog/2025/08/19#installieren-und-pr%C3%BCfen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Beim <code>npm install</code> prüft NPM automatisch, ob die Peer Dependencies erfüllt sind. Stimmen die Versionen nicht überein, erscheint eine Fehlermeldung. Dieser Hinweis ist gewollt, denn er verhindert, dass man eine Kombination installiert, die später Probleme macht.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="kein-legacy-modus">Kein Legacy-Modus<a href="https://public-ui.github.io/v5/blog/2025/08/19#kein-legacy-modus" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="kein-legacy-modus">Kein Legacy-Modus<a href="https://public-ui.github.io/blog/2025/08/19#kein-legacy-modus" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>NPM bietet die Option <code>legacy peer deps</code>, die diese Prüfung abschaltet. In unserem Setup darf dieser Modus nicht verwendet werden. Ohne die Fehlermeldungen würden leicht falsche oder kaputte Installationen entstehen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/v5/blog/2025/08/19#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/blog/2025/08/19#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <ul>
 <li class="">Components-Paket: liefert die funktionalen Bausteine ohne Styling.</li>
 <li class="">Theme-Paket: liefert das Aussehen.</li>
@@ -133,11 +133,11 @@
     </entry>
     <entry>
         <title type="html"><![CDATA[Formular-Handling mit React Hook Form]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/08/29</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/08/29"/>
+        <id>https://public-ui.github.io/blog/2023/08/29</id>
+        <link href="https://public-ui.github.io/blog/2023/08/29"/>
         <updated>2025-04-23T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Was ist React Hook Form?]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-react-hook-form">Was ist React Hook Form?<a href="https://public-ui.github.io/v5/blog/2023/08/29#was-ist-react-hook-form" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-react-hook-form">Was ist React Hook Form?<a href="https://public-ui.github.io/blog/2023/08/29#was-ist-react-hook-form" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>React Hook Form ist eine Bibliothek, die das Handling von Formularen in React vereinfacht. Sie ist sehr leichtgewichtig und hat keine Abhängigkeiten. Sie ist also eine gute Alternative zu Formik, das eine ähnliche Funktionalität bietet, aber deutlich mehr Code mit sich bringt.</p>
 <p>Im folgenden Video zeigen wir, wie man die populäre Bibliothek React Hook Form in einem React+KoliBri-Projekt einsetzen kann.</p>
 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0REpAEzopmA?si=y83MzWYcPpxh4zAw" title="YouTube video player - KoliBri meets React Hook Form" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="allowfullscreen"></iframe>]]></content>
@@ -148,8 +148,8 @@
     </entry>
     <entry>
         <title type="html"><![CDATA[Aria-Attributen bei Button- und Link]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/07/26</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/07/26"/>
+        <id>https://public-ui.github.io/blog/2023/07/26</id>
+        <link href="https://public-ui.github.io/blog/2023/07/26"/>
         <updated>2025-02-22T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Bei der Entwicklung von KoliBri ist die Frage aufgekommen, welche Aria-Attributen bei den Button- und Link-Komponenten unterstützen werden sollen.]]></summary>
         <content type="html"><![CDATA[<p>Bei der Entwicklung von KoliBri ist die Frage aufgekommen, welche Aria-Attributen bei den Button- und Link-Komponenten unterstützen werden sollen.</p>
@@ -167,22 +167,22 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
     </entry>
     <entry>
         <title type="html"><![CDATA[KoliBri - intuitiv erlernen]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/07/11</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/07/11"/>
+        <id>https://public-ui.github.io/blog/2023/07/11</id>
+        <link href="https://public-ui.github.io/blog/2023/07/11"/>
         <updated>2024-12-24T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Im Laufe der Jahre weisen die Benennung und Semantik in HTML teilweise große Unterschieden auf. Aufgrund der Abwärtskompatibilität von HTML sind Korrekturen und Änderungen nur äußerst schwierig umzusetzen. Diese Situation hat zu unzähligen Best Practices und How-to's geführt, die versuchen, auf unterschiedliche Weise ähnliche Anforderungen umzusetzen. Angesichts des wachsenden Bewusstseins für Barrierefreiheit und den damit verbundenen gesetzlichen Anforderungen gewinnt die Semantik jedoch eine immense Bedeutung. Hier kommt KoliBri ins Spiel, indem es einen barrierefreien Webcomponent-Standard auf HTML schafft und gleichzeitig für eine einheitlichere und somit leicht erlernbare Verwendung sorgt.]]></summary>
         <content type="html"><![CDATA[<p>Im Laufe der Jahre weisen die Benennung und Semantik in HTML teilweise große Unterschieden auf. Aufgrund der Abwärtskompatibilität von HTML sind Korrekturen und Änderungen nur äußerst schwierig umzusetzen. Diese Situation hat zu unzähligen Best Practices und How-to's geführt, die versuchen, auf unterschiedliche Weise ähnliche Anforderungen umzusetzen. Angesichts des wachsenden Bewusstseins für Barrierefreiheit und den damit verbundenen gesetzlichen Anforderungen gewinnt die Semantik jedoch eine immense Bedeutung. Hier kommt KoliBri ins Spiel, indem es einen barrierefreien Webcomponent-Standard auf HTML schafft und gleichzeitig für eine einheitlichere und somit leicht erlernbare Verwendung sorgt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-property-namen">Einheitliche Property-Namen<a href="https://public-ui.github.io/v5/blog/2023/07/11#einheitliche-property-namen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-property-namen">Einheitliche Property-Namen<a href="https://public-ui.github.io/blog/2023/07/11#einheitliche-property-namen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die Verwendung eines einzigen Property-Namens für gleichartige Eigenschaften ist ein wichtiger Grundsatz, der die Konsistenz in der Entwicklung fördert. Durch die einheitliche Benennung wird vermieden, dass Entwickler<!-- -->:innen<!-- --> nach unterschiedlichen Bezeichnungen für ähnliche Eigenschaften suchen müssen. Dies erhöht die Effizienz und die Erlernbarkeit des Codes erheblich.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-beschreibungen">Einheitliche Beschreibungen<a href="https://public-ui.github.io/v5/blog/2023/07/11#einheitliche-beschreibungen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-beschreibungen">Einheitliche Beschreibungen<a href="https://public-ui.github.io/blog/2023/07/11#einheitliche-beschreibungen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Wenn möglich, sollen gleiche Property-Namen auch einheitliche Beschreibungen haben. Klar formulierte und konsistente Beschreibungen erleichtern es Entwickler<!-- -->:innen<!-- -->, die Funktionalität einer Eigenschaft zu verstehen und richtig einzusetzen. Durch die Verwendung einheitlicher Beschreibungen wird die Dokumentation vereinfacht und die Fehleranfälligkeit reduziert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-typen">Einheitliche Typen<a href="https://public-ui.github.io/v5/blog/2023/07/11#einheitliche-typen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="einheitliche-typen">Einheitliche Typen<a href="https://public-ui.github.io/blog/2023/07/11#einheitliche-typen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Ähnlich wie bei den Beschreibungen ist es wünschenswert, dass gleiche Property-Namen auch einheitliche Typen haben, sofern dies möglich ist. Einheitliche Typen erleichtern die Verwendung und das Verständnis der Eigenschaften und tragen zur einheitlichen Handhabung bei.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="minimierung-der-unterschiede">Minimierung der Unterschiede<a href="https://public-ui.github.io/v5/blog/2023/07/11#minimierung-der-unterschiede" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="minimierung-der-unterschiede">Minimierung der Unterschiede<a href="https://public-ui.github.io/blog/2023/07/11#minimierung-der-unterschiede" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Um die Komplexität zu reduzieren und die Erlernbarkeit zu verbessern, ist es wichtig, die Anzahl der unterschiedlichen Eigenschaften, Beschreibungen und Typen zu minimieren. Durch eine bewusste Entscheidung, nur die notwendigen und relevanten Eigenschaften zu definieren, wird der Entwicklungsprozess schlanker und effizienter. Dies erleichtert auch die Wartung und Weiterentwicklung der Komponenten über die Zeit hinweg.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/v5/blog/2023/07/11#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="fazit">Fazit<a href="https://public-ui.github.io/blog/2023/07/11#fazit" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die Verwendung von einheitlichen Eigenschaften in der Entwicklung von Komponenten ist ein entscheidender Faktor für eine bessere Erlernbarkeit und Effizienz. Durch die Einhaltung der definierten Anforderungen, wie die Verwendung eines einzigen Property-Namens, einheitliche Beschreibungen und Typen sowie die Minimierung von Unterschieden, können Entwickler<!-- -->:innen<!-- --> einfacher und schneller mit den Komponenten arbeiten. Dies führt zu qualitativ hochwertigerem Code, einer verbesserten Zusammenarbeit und letztendlich zu einer besseren Benutzererfahrung. Indem wir die Bedeutung der Einheitlichkeit in der Entwicklung betonen, können wir die Barrierefreiheit und die Qualität unserer digitalen Lösungen weiter vorantreiben.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="ausblick">Ausblick<a href="https://public-ui.github.io/v5/blog/2023/07/11#ausblick" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="ausblick">Ausblick<a href="https://public-ui.github.io/blog/2023/07/11#ausblick" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Und das Beste ist, alle Verbesserungen fließen soweit möglich schon in Version 1 ein und bereiten damit eine möglichst harmonische Migration auf Version 2 vor.</p>]]></content>
         <author>
             <name>Martin Oppitz</name>
@@ -195,22 +195,22 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
     </entry>
     <entry>
         <title type="html"><![CDATA[React Native vs. Flutter]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/07/01</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/07/01"/>
+        <id>https://public-ui.github.io/blog/2023/07/01</id>
+        <link href="https://public-ui.github.io/blog/2023/07/01"/>
         <updated>2024-10-25T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Was ist React Native?]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-react-native">Was ist React Native?<a href="https://public-ui.github.io/v5/blog/2023/07/01#was-ist-react-native" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-react-native">Was ist React Native?<a href="https://public-ui.github.io/blog/2023/07/01#was-ist-react-native" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>React Native ist ein Open-Source-Framework, das es Entwicklern ermöglicht, native mobile Anwendungen für verschiedene Plattformen wie iOS, Android und andere mit Hilfe von JavaScript und der React-Bibliothek zu erstellen. Es wurde von Facebook entwickelt und erstmals im Jahr 2015 veröffentlicht.</p>
 <p>Mit React Native können Entwickler mobile Anwendungen entwickeln, die nativ aussehen und sich verhalten, indem sie wiederverwendbare UI-Komponenten erstellen. Es basiert auf dem Konzept von React, einer beliebten JavaScript-Bibliothek zur Erstellung von Benutzeroberflächen. React Native verwendet jedoch keine HTML- und CSS-Technologien wie bei Webanwendungen, sondern verwendet native UI-Komponenten, die direkt mit den nativen APIs des Betriebssystems interagieren.</p>
 <p>Ein großer Vorteil von React Native besteht darin, dass Entwickler den Großteil ihres Codes für verschiedene Plattformen wiederverwenden können, wodurch die Entwicklungseffizienz erhöht wird. Die Anwendung kann in JavaScript geschrieben werden und auf mehreren Plattformen ausgeführt werden, wobei React Native die jeweiligen UI-Komponenten für die Zielplattform bereitstellt.</p>
 <p>Dank der Kombination aus plattformübergreifender Entwicklung und der Verwendung nativer UI-Komponenten bietet React Native eine gute Balance zwischen Entwicklungsleistung, Code-Wiederverwendung und einer nativen Benutzererfahrung. Es ist eine beliebte Wahl für die Entwicklung mobiler Anwendungen, insbesondere für Teams, die sowohl für iOS als auch für Android entwickeln möchten.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-flutter">Was ist Flutter?<a href="https://public-ui.github.io/v5/blog/2023/07/01#was-ist-flutter" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-flutter">Was ist Flutter?<a href="https://public-ui.github.io/blog/2023/07/01#was-ist-flutter" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Flutter ist ein Open-Source-Framework, das von Google entwickelt wurde und es Entwicklern ermöglicht, plattformübergreifende mobile Anwendungen mit einer einzigen Codebasis zu erstellen. Flutter verwendet die Programmiersprache Dart, die ebenfalls von Google entwickelt wurde.</p>
 <p>Mit Flutter können Entwickler hochperformante und ansprechende Benutzeroberflächen für mobile Anwendungen auf verschiedenen Plattformen wie Android, iOS, Web und Desktop erstellen. Es ermöglicht die Erstellung von nativ aussehenden UI-Komponenten, indem es eine eigene Rendering-Engine verwendet, die die UI-Komponenten direkt auf der Bildschirmoberfläche rendert.</p>
 <p>Ein einzigartiges Merkmal von Flutter ist das sogenannte "Hot Reload", das Entwicklern ermöglicht, Änderungen im Code in Echtzeit zu sehen, während die Anwendung läuft. Dadurch wird der Entwicklungsprozess beschleunigt und die Iterationsschleife verkürzt.</p>
 <p>Flutter bietet eine umfangreiche Palette von Widgets und Tools, die Entwicklern helfen, interaktive Benutzeroberflächen zu erstellen, Benutzerinteraktionen zu verwalten, Daten zu verarbeiten und vieles mehr. Darüber hinaus ermöglicht Flutter den Zugriff auf plattformspezifische Funktionen und APIs, falls spezifische Anpassungen erforderlich sind.</p>
 <p>Dank seiner plattformübergreifenden Natur und der Möglichkeit, ansprechende Benutzeroberflächen zu erstellen, hat sich Flutter zu einem beliebten Framework für die Entwicklung mobiler Anwendungen entwickelt. Es wird von einer großen Entwicklergemeinschaft unterstützt und bietet eine wachsende Anzahl von Paketen und Erweiterungen, die die Entwicklung erleichtern und erweitern.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="vergleich-von-react-native-und-flutter">Vergleich von React Native und Flutter<a href="https://public-ui.github.io/v5/blog/2023/07/01#vergleich-von-react-native-und-flutter" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="vergleich-von-react-native-und-flutter">Vergleich von React Native und Flutter<a href="https://public-ui.github.io/blog/2023/07/01#vergleich-von-react-native-und-flutter" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Sowohl React Native als auch Flutter sind beliebte Frameworks für die Entwicklung plattformübergreifender mobiler Anwendungen. Hier ist ein Vergleich der beiden Frameworks:</p>
 <ol>
 <li class="">
@@ -230,7 +230,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Letztendlich hängt die Wahl zwischen React Native und Flutter von den individuellen Anforderungen des Projekts, den technischen Fähigkeiten des Entwicklerteams und den persönlichen Vorlieben ab. Beide Frameworks bieten die Möglichkeit, qualitativ hochwertige plattformübergreifende Anwendungen zu entwickeln, und die Entscheidung sollte basierend auf den spezifischen Anforderungen und Zielen des Projekts getroffen werden.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/v5/blog/2023/07/01#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/blog/2023/07/01#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Für die Betrachtung des Themas React Native vs. Flutter aus anderen Perspektiven sind auch folgende Artikel lesenswert:</p>
 <ul>
 <li class=""><kol-link></kol-link> (EN)</li>
@@ -247,19 +247,19 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
     </entry>
     <entry>
         <title type="html"><![CDATA[Web- und Native-Apps]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/06/30</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/06/30"/>
+        <id>https://public-ui.github.io/blog/2023/06/30</id>
+        <link href="https://public-ui.github.io/blog/2023/06/30"/>
         <updated>2024-08-26T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Motivation]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="motivation">Motivation<a href="https://public-ui.github.io/v5/blog/2023/06/30#motivation" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="motivation">Motivation<a href="https://public-ui.github.io/blog/2023/06/30#motivation" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Wir werden oft gefragt, ob KoliBri auch für die Entwicklung von Native Apps verwenden kann? Die Antwort lautet: Nein. Und das hat auch seine organisatorischen und technischen Gründe. Und was sind überhaupt Native Apps? Und was ist der Unterschied zu Web Apps? Diese Fragen wollen wir in diesem Artikel beantworten.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="begründung">Begründung<a href="https://public-ui.github.io/v5/blog/2023/06/30#begr%C3%BCndung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="organisatorisch">Organisatorisch<a href="https://public-ui.github.io/v5/blog/2023/06/30#organisatorisch" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="begründung">Begründung<a href="https://public-ui.github.io/blog/2023/06/30#begr%C3%BCndung" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="organisatorisch">Organisatorisch<a href="https://public-ui.github.io/blog/2023/06/30#organisatorisch" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Wer sich für eine Softwareverteilung über einen App-Store entscheidet, muss die Richtlinien der Store-Betreiber berücksichtigen. Bei Apple beispielsweise müssen alle Apps im App-Store die UI/UX-Prinzipien von iOS einhalten. Das eigene Corporate Design und Usability ist somit in der Regel nicht abbildbar. Sowohl das Corporate Design als auch die Usability werden eigentlich maßgeblich durch die Barrierefreiheitsanforderungen geprägt. Doch das obligt dem Gestaltungsraum der Betriebssystemhersteller.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="technisch">Technisch<a href="https://public-ui.github.io/v5/blog/2023/06/30#technisch" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="technisch">Technisch<a href="https://public-ui.github.io/blog/2023/06/30#technisch" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Ein entscheidender Grund eine Native App zu entwickeln, liegt in der Notwendigkeit Betriebssystem-nahen Funktionalität verwenden zu müssen. Diese Anforderung überwiegt dann in der Regel der Gestaltung der Benutzeroberfläche, da diese ja bei Native Apps das UI der Betriebssystem ist. Somit liegt der Fokus bei Nativen Apps nicht darauf eine Komponentenbibliothek für das Betriebssystem erstellen und darüber hinaus noch die Barrierefreiheit besser zu unterstützen. Die Umsetzung der Barrierefreiheit auf Basis der nativen Elemente ist Aufgabe der Betriebssystemhersteller.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="faqs">FAQs<a href="https://public-ui.github.io/v5/blog/2023/06/30#faqs" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-unterschiede-zwischen-web--und-native-apps">Was sind die Unterschiede zwischen Web- und Native-Apps?<a href="https://public-ui.github.io/v5/blog/2023/06/30#was-sind-die-unterschiede-zwischen-web--und-native-apps" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="faqs">FAQs<a href="https://public-ui.github.io/blog/2023/06/30#faqs" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-unterschiede-zwischen-web--und-native-apps">Was sind die Unterschiede zwischen Web- und Native-Apps?<a href="https://public-ui.github.io/blog/2023/06/30#was-sind-die-unterschiede-zwischen-web--und-native-apps" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Web-Apps und Native-Apps unterscheiden sich in mehreren Aspekten, darunter die Art der Entwicklung, das Benutzererlebnis, die Plattformunterstützung und die Performance. Hier sind die wichtigsten Unterschiede zwischen den beiden:</p>
 <ol>
 <li class="">
@@ -279,7 +279,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Die Wahl zwischen Web-Apps und Native-Apps hängt von den spezifischen Anforderungen des Projekts, dem gewünschten Benutzererlebnis, der Zielplattform und anderen Faktoren ab. Native-Apps eignen sich besonders gut für komplexe Anwendungen mit hohen Performanceanforderungen und umfassender Integration in das Betriebssystem, während Web-Apps eine plattformübergreifende Verfügbarkeit und eine einfachere Wartung bieten können.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="wann-sollte-ich-web-apps-und-wann-native-apps-entwickeln">Wann sollte ich Web-Apps und wann Native-Apps entwickeln?<a href="https://public-ui.github.io/v5/blog/2023/06/30#wann-sollte-ich-web-apps-und-wann-native-apps-entwickeln" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="wann-sollte-ich-web-apps-und-wann-native-apps-entwickeln">Wann sollte ich Web-Apps und wann Native-Apps entwickeln?<a href="https://public-ui.github.io/blog/2023/06/30#wann-sollte-ich-web-apps-und-wann-native-apps-entwickeln" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Die Entscheidung, ob Sie eine Web-App oder eine Native-App entwickeln sollten, hängt von verschiedenen Faktoren ab. Hier sind einige Überlegungen, die Ihnen bei der Entscheidung helfen können:</p>
 <p>Entwicklungsanforderungen: Wenn Sie eine plattformübergreifende Anwendung entwickeln möchten, die auf verschiedenen Betriebssystemen und Geräten läuft, kann eine Web-App die beste Wahl sein. Mit Webtechnologien wie HTML, CSS und JavaScript können Sie eine einzige Codebasis erstellen, die auf verschiedenen Plattformen funktioniert. Wenn Sie jedoch eine Anwendung mit einer umfassenden Integration in das Betriebssystem und den Zugriff auf native Funktionen benötigen, ist die Entwicklung einer Native-App erforderlich.</p>
 <p>Benutzererlebnis: Native-Apps bieten in der Regel ein nahtloses und optimiertes Benutzererlebnis, das speziell auf die Plattform abgestimmt ist. Wenn Sie ein hochgradig interaktives und reaktionsfähiges Benutzererlebnis wünschen, das auf native Funktionen zugreifen kann, kann eine Native-App die bessere Wahl sein. Web-Apps bieten hingegen ein plattformübergreifendes Design, das auf verschiedenen Geräten ähnlich aussieht und sich ähnlich verhält.</p>
@@ -287,7 +287,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 <p>Zielgruppe und Verbreitung: Überlegen Sie, wer Ihre Zielgruppe ist und auf welchen Plattformen Ihre Anwendung verfügbar sein sollte. Wenn Ihre Benutzer hauptsächlich mobile Geräte verwenden und Sie eine umfangreiche Integration in die Plattform wünschen, kann die Entwicklung von Native-Apps für iOS und Android sinnvoll sein. Wenn Sie hingegen eine breite Verfügbarkeit auf verschiedenen Plattformen wünschen und die Anwendung über eine URL zugänglich machen möchten, kann eine Web-App die beste Wahl sein.</p>
 <p>Budget und Zeitrahmen: Die Entwicklung von Native-Apps erfordert in der Regel mehr Ressourcen und Zeit, da separate Codebasen für jede Plattform entwickelt werden müssen. Wenn Sie ein begrenztes Budget haben oder Ihre Anwendung schnell auf den Markt bringen möchten, kann die Entwicklung einer Web-App kosteneffizienter und zeitsparender sein.</p>
 <p>Es ist wichtig, alle diese Faktoren zu berücksichtigen und die spezifischen Anforderungen Ihres Projekts zu bewerten, um die richtige Entscheidung zwischen Web-Apps und Native-Apps zu treffen. In einigen Fällen kann auch eine Kombination aus beiden Ansätzen in Form von Hybrid-Apps oder Progressive Web Apps (PWAs) eine geeignete Lösung sein.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="wie-häuftig-werden-web-apps-im-vergleich-zu-native-apps-entwickelt">Wie häuftig werden Web-Apps im Vergleich zu Native-Apps entwickelt?<a href="https://public-ui.github.io/v5/blog/2023/06/30#wie-h%C3%A4uftig-werden-web-apps-im-vergleich-zu-native-apps-entwickelt" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="wie-häuftig-werden-web-apps-im-vergleich-zu-native-apps-entwickelt">Wie häuftig werden Web-Apps im Vergleich zu Native-Apps entwickelt?<a href="https://public-ui.github.io/blog/2023/06/30#wie-h%C3%A4uftig-werden-web-apps-im-vergleich-zu-native-apps-entwickelt" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Web-Apps haben in den letzten Jahren an Beliebtheit gewonnen und werden zunehmend häufiger entwickelt. Der Anteil von Web-Apps im Vergleich zu Native-Apps hängt jedoch von verschiedenen Faktoren ab, einschließlich der Art der Anwendung, der Zielgruppe, der Plattformanforderungen und der Leistungsanforderungen.</p>
 <p>Hier sind einige Situationen, in denen Web-Apps häufiger entwickelt werden:</p>
 <ol>
@@ -314,7 +314,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Insgesamt hängt die Entscheidung zwischen Web-Apps und Native-Apps von den spezifischen Anforderungen des Projekts, der Zielgruppe und den verfügbaren Ressourcen ab. Beide Ansätze haben ihre Vor- und Nachteile und werden je nach Anwendungsfall unterschiedlich eingesetzt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/v5/blog/2023/06/30#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/blog/2023/06/30#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Für die Betrachtung des Themas Web- und Native-Apps aus anderen Perspektiven ist auch folgender Artikel lesenswert:</p>
 <ul>
 <li class=""><kol-link></kol-link></li>
@@ -330,16 +330,16 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
     </entry>
     <entry>
         <title type="html"><![CDATA[Komponentenbibliothek vs. Designsystem]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/06/28</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/06/28"/>
+        <id>https://public-ui.github.io/blog/2023/06/28</id>
+        <link href="https://public-ui.github.io/blog/2023/06/28"/>
         <updated>2024-06-27T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Was ist eine Komponentenbibliothek?]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-komponentenbibliothek">Was ist eine Komponentenbibliothek?<a href="https://public-ui.github.io/v5/blog/2023/06/28#was-ist-eine-komponentenbibliothek" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-komponentenbibliothek">Was ist eine Komponentenbibliothek?<a href="https://public-ui.github.io/blog/2023/06/28#was-ist-eine-komponentenbibliothek" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Eine Komponentenbibliothek ist eine Sammlung wiederverwendbarer Softwarekomponenten, die für die Entwicklung von Anwendungen verwendet werden können. Diese Komponenten sind in der Regel speziell auf eine bestimmte Technologie oder ein bestimmtes Framework ausgerichtet und bieten vorgefertigte Funktionen, Module oder Bausteine, die in verschiedenen Anwendungen eingesetzt werden können.</p>
 <p>Eine Komponentenbibliothek enthält typischerweise eine Vielzahl von vordefinierten Komponenten, wie z.B. Benutzeroberflächenelemente (z.B. Buttons, Eingabefelder, Dropdown-Menüs), Diagramme, Tabellen, Formulare und andere Funktionen, die in Anwendungen benötigt werden. Diese Komponenten sind in der Regel gut dokumentiert und folgen einem bestimmten Design- oder Programmierparadigma, um eine konsistente Entwicklung von Anwendungen zu ermöglichen.</p>
 <p>Die Verwendung einer Komponentenbibliothek kann die Entwicklung von Anwendungen beschleunigen, da Entwickler nicht jedes Mal von Grund auf neue Komponenten erstellen müssen. Stattdessen können sie auf die vorgefertigten Komponenten zurückgreifen, sie anpassen und in ihre Anwendungen integrieren. Dies spart Zeit und Aufwand und ermöglicht es den Entwicklern, sich auf die spezifischen Anforderungen ihrer Anwendung zu konzentrieren, anstatt sich mit der Implementierung grundlegender Komponenten auseinanderzusetzen.</p>
 <p>Komponentenbibliotheken werden häufig in der Web- und Softwareentwicklung eingesetzt, insbesondere in Frameworks wie React, Angular oder Vue.js, um die Entwicklung von benutzerfreundlichen und konsistenten Benutzeroberflächen zu erleichtern. Sie bieten eine Möglichkeit, modulare und skalierbare Anwendungen zu erstellen, indem sie die Wiederverwendung von Code und die Trennung von Aufgaben ermöglichen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-ein-designsystem">Was ist ein Designsystem?<a href="https://public-ui.github.io/v5/blog/2023/06/28#was-ist-ein-designsystem" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-ein-designsystem">Was ist ein Designsystem?<a href="https://public-ui.github.io/blog/2023/06/28#was-ist-ein-designsystem" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Ein Designsystem ist eine Sammlung von Richtlinien, Regeln, Prinzipien, Komponenten und Ressourcen, die dazu dienen, ein konsistentes und effizientes Design für eine Marke, eine Produktreihe oder eine Anwendung zu gewährleisten. Es bietet einen einheitlichen Rahmen und eine gemeinsame Designsprache, um das Erscheinungsbild, die Interaktionen und die Benutzererfahrung über verschiedene Plattformen und Kanäle hinweg zu harmonisieren.</p>
 <p>Ein Designsystem umfasst in der Regel verschiedene Elemente, wie beispielsweise:</p>
 <ol>
@@ -360,7 +360,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Der Zweck eines Designsystems besteht darin, die Effizienz und Konsistenz im Designprozess zu verbessern, die Markenidentität zu stärken, die Zusammenarbeit zwischen Designern und Entwicklern zu fördern und die Skalierbarkeit und Wartbarkeit von Designs über die Zeit zu gewährleisten. Indem es klare Richtlinien und wiederverwendbare Komponenten bereitstellt, erleichtert ein Designsystem die Umsetzung und Aktualisierung des Designs und trägt zur Schaffung einer nahtlosen und ansprechenden Benutzererfahrung bei.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-der-unterschied-zwischen-einer-komponentenbibliothek-und-einem-designsystem">Was ist der Unterschied zwischen einer Komponentenbibliothek und einem Designsystem<a href="https://public-ui.github.io/v5/blog/2023/06/28#was-ist-der-unterschied-zwischen-einer-komponentenbibliothek-und-einem-designsystem" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-der-unterschied-zwischen-einer-komponentenbibliothek-und-einem-designsystem">Was ist der Unterschied zwischen einer Komponentenbibliothek und einem Designsystem<a href="https://public-ui.github.io/blog/2023/06/28#was-ist-der-unterschied-zwischen-einer-komponentenbibliothek-und-einem-designsystem" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Eine Komponentenbibliothek und ein Designsystem sind zwei verwandte Konzepte, die jedoch unterschiedliche Schwerpunkte haben. Hier sind die Hauptunterschiede zwischen den beiden:</p>
 <ol>
 <li class="">
@@ -377,7 +377,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Insgesamt kann man sagen, dass eine Komponentenbibliothek ein praktischer Bestandteil eines Designsystems ist, während das Designsystem ein umfassenderes Konzept ist, das über die reine Bereitstellung von Komponenten hinausgeht und eine gemeinsame Designsprache, Richtlinien und Ressourcen für ein einheitliches Design und eine ansprechende Benutzererfahrung bietet.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-wichtigsten-5-merkmale-einer-komponentenbibliothek">Was sind die wichtigsten 5 Merkmale einer Komponentenbibliothek?<a href="https://public-ui.github.io/v5/blog/2023/06/28#was-sind-die-wichtigsten-5-merkmale-einer-komponentenbibliothek" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-wichtigsten-5-merkmale-einer-komponentenbibliothek">Was sind die wichtigsten 5 Merkmale einer Komponentenbibliothek?<a href="https://public-ui.github.io/blog/2023/06/28#was-sind-die-wichtigsten-5-merkmale-einer-komponentenbibliothek" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die wichtigsten fünf Merkmale einer Komponentenbibliothek sind:</p>
 <ol>
 <li class="">
@@ -397,7 +397,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Diese Merkmale tragen dazu bei, dass eine Komponentenbibliothek effektiv und nützlich ist, indem sie Entwicklern eine solide Grundlage für die Entwicklung von Anwendungen bietet und gleichzeitig die Konsistenz und Wiederverwendbarkeit fördert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-wichtigsten-5-merkmale-eines-designsystems">Was sind die wichtigsten 5 Merkmale eines Designsystems?<a href="https://public-ui.github.io/v5/blog/2023/06/28#was-sind-die-wichtigsten-5-merkmale-eines-designsystems" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="was-sind-die-wichtigsten-5-merkmale-eines-designsystems">Was sind die wichtigsten 5 Merkmale eines Designsystems?<a href="https://public-ui.github.io/blog/2023/06/28#was-sind-die-wichtigsten-5-merkmale-eines-designsystems" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die wichtigsten fünf Merkmale eines Designsystems sind:</p>
 <ol>
 <li class="">
@@ -417,7 +417,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Diese Merkmale ermöglichen es einem Designsystem, ein konsistentes und effizientes Design über verschiedene Anwendungen, Plattformen und Kanäle hinweg zu gewährleisten. Sie fördern die Zusammenarbeit zwischen Designern und Entwicklern und erleichtern die Skalierbarkeit und Wartung des Designs über die Zeit.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="sollte-man-eine-komponentenbibliothek-mit-einem-designsystem-vereinen-oder-getrennt-verwalten">Sollte man eine Komponentenbibliothek mit einem Designsystem vereinen oder getrennt verwalten?<a href="https://public-ui.github.io/v5/blog/2023/06/28#sollte-man-eine-komponentenbibliothek-mit-einem-designsystem-vereinen-oder-getrennt-verwalten" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="sollte-man-eine-komponentenbibliothek-mit-einem-designsystem-vereinen-oder-getrennt-verwalten">Sollte man eine Komponentenbibliothek mit einem Designsystem vereinen oder getrennt verwalten?<a href="https://public-ui.github.io/blog/2023/06/28#sollte-man-eine-komponentenbibliothek-mit-einem-designsystem-vereinen-oder-getrennt-verwalten" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Die Entscheidung, ob man eine Komponentenbibliothek mit einem Designsystem vereint oder getrennt verwaltet, hängt von verschiedenen Faktoren ab, einschließlich der Größe des Projekts, der Anforderungen des Designteams und der Organisationsstruktur. Es gibt Vor- und Nachteile für beide Ansätze:</p>
 <ol>
 <li class="">
@@ -462,7 +462,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Letztendlich sollte die Entscheidung auf Basis der spezifischen Anforderungen und Herausforderungen des Projekts getroffen werden. Eine enge Integration von Komponentenbibliothek und Designsystem kann Vorteile hinsichtlich Konsistenz und Effizienz bieten, erfordert jedoch möglicherweise eine sorgfältige Verwaltung. Eine getrennte Verwaltung bietet mehr Flexibilität, erfordert aber eine gute Koordination, um die Konsistenz sicherzustellen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="warum-sollte-man-ein-designsystem-von-einer-komponentenbibliothek-entkoppeln">Warum sollte man ein Designsystem von einer Komponentenbibliothek entkoppeln?<a href="https://public-ui.github.io/v5/blog/2023/06/28#warum-sollte-man-ein-designsystem-von-einer-komponentenbibliothek-entkoppeln" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="warum-sollte-man-ein-designsystem-von-einer-komponentenbibliothek-entkoppeln">Warum sollte man ein Designsystem von einer Komponentenbibliothek entkoppeln?<a href="https://public-ui.github.io/blog/2023/06/28#warum-sollte-man-ein-designsystem-von-einer-komponentenbibliothek-entkoppeln" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Das Entkoppeln eines Designsystems von einer Komponentenbibliothek bietet mehr Flexibilität und Skalierbarkeit. Hier sind einige Gründe:</p>
 <ol>
 <li class="">
@@ -482,7 +482,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </li>
 </ol>
 <p>Durch die Entkopplung des Designsystems von der Komponentenbibliothek kann man die Vorteile beider Ansätze optimal nutzen und ein flexibles, skalierbares und anpassungsfähiges Designsystem aufbauen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/v5/blog/2023/06/28#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="weitere-artikel-zum-thema">Weitere Artikel zum Thema<a href="https://public-ui.github.io/blog/2023/06/28#weitere-artikel-zum-thema" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Für die Betrachtung des Themas Komponentenbibliothek vs. Designsysteme aus anderen Perspektiven sind auch folgende Artikel lesenswert:</p>
 <ul>
 <li class=""><kol-link></kol-link> (EN)</li>
@@ -499,21 +499,21 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
     </entry>
     <entry>
         <title type="html"><![CDATA[SPA, PWA und Hyprid-Apps]]></title>
-        <id>https://public-ui.github.io/v5/blog/2023/06/21</id>
-        <link href="https://public-ui.github.io/v5/blog/2023/06/21"/>
+        <id>https://public-ui.github.io/blog/2023/06/21</id>
+        <link href="https://public-ui.github.io/blog/2023/06/21"/>
         <updated>2024-04-28T00:00:00.000Z</updated>
         <summary type="html"><![CDATA[Motivation]]></summary>
-        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="motivation">Motivation<a href="https://public-ui.github.io/v5/blog/2023/06/21#motivation" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+        <content type="html"><![CDATA[<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="motivation">Motivation<a href="https://public-ui.github.io/blog/2023/06/21#motivation" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Mit KoliBri können wir eine Web-App entwickeln, die auf allen Plattformen läuft. Das ist ein großer Vorteil, da wir uns nicht um die Entwicklung von Apps für verschiedene Plattformen kümmern müssen. Wir können uns auf die Entwicklung einer einzigen App konzentrieren, die auf allen Plattformen unter Verwendung der Webstandards läuft.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="grundlagen">Grundlagen<a href="https://public-ui.github.io/v5/blog/2023/06/21#grundlagen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-single-page-webanwendung-spa">Was ist eine Single-Page-Webanwendung (SPA)?<a href="https://public-ui.github.io/v5/blog/2023/06/21#was-ist-eine-single-page-webanwendung-spa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="grundlagen">Grundlagen<a href="https://public-ui.github.io/blog/2023/06/21#grundlagen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-single-page-webanwendung-spa">Was ist eine Single-Page-Webanwendung (SPA)?<a href="https://public-ui.github.io/blog/2023/06/21#was-ist-eine-single-page-webanwendung-spa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Eine Single-Page-Webanwendung (SPA) ist eine Art von Webanwendung, bei der der gesamte Inhalt einer Webseite in einer einzigen HTML-Seite geladen wird. Im Gegensatz zu herkömmlichen mehrseitigen Webanwendungen, bei denen für jede Aktion oder Seitenänderung eine separate HTML-Seite geladen wird, bleibt bei SPAs die Hauptseite unverändert, während nur bestimmte Teile der Seite dynamisch aktualisiert werden.</p>
 <p>Bei einer SPA wird die gesamte Logik und Interaktion im Front-End-Bereich abgewickelt, normalerweise mithilfe von JavaScript-Frameworks oder -Bibliotheken wie React, Angular oder Vue.js. Diese Frameworks ermöglichen es Entwicklern, komplexe Benutzeroberflächen zu erstellen und die Aktualisierung von Inhalten oder die Navigation zwischen verschiedenen Ansichten ohne vollständiges Neuladen der Seite zu steuern.</p>
 <p>Der Hauptvorteil einer SPA liegt in der schnelleren Benutzererfahrung, da nur der erforderliche Inhalt geladen und aktualisiert wird, ohne dass die gesamte Seite neu gerendert werden muss. Dies führt zu einem nahtlosen und reaktionsfähigen Benutzererlebnis, ähnlich wie bei Desktopanwendungen.</p>
 <p>Eine SPA kann auch eine bessere Trennung von Front-End- und Back-End-Entwicklung ermöglichen, da das Back-End in der Regel eine API bereitstellt, über die die SPA Daten abrufen und senden kann.</p>
 <p>Es ist wichtig anzumerken, dass SPAs ihre eigenen Herausforderungen haben, insbesondere in Bezug auf die Suchmaschinenoptimierung (SEO) und den initialen Ladevorgang, da die gesamte Anwendung zuerst heruntergeladen werden muss. Es erfordert auch sorgfältige Handhabung der Seitennavigation und des Zustandsmanagements, um sicherzustellen, dass die Anwendung korrekt funktioniert.</p>
 <p>Insgesamt bieten SPAs eine moderne Herangehensweise an die Webentwicklung, die ein interaktives und reibungsloses Benutzererlebnis ermöglicht, indem sie den traditionellen mehrseitigen Ansatz umgeht und den Fokus auf dynamische Aktualisierungen und schnelle Interaktionen legt.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-progressive-web-app-pwa">Was ist eine Progressive Web App (PWA)?<a href="https://public-ui.github.io/v5/blog/2023/06/21#was-ist-eine-progressive-web-app-pwa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-progressive-web-app-pwa">Was ist eine Progressive Web App (PWA)?<a href="https://public-ui.github.io/blog/2023/06/21#was-ist-eine-progressive-web-app-pwa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Eine Progressive Web App (PWA) ist eine Art von Webanwendung, die bestimmte Funktionen und Eigenschaften von nativen mobilen Apps und Webtechnologien kombiniert. PWAs sind darauf ausgelegt, ein besseres Benutzererlebnis auf verschiedenen Plattformen und Geräten zu bieten, unabhängig davon, ob der Benutzer über einen Webbrowser zugreift oder die Anwendung auf dem Startbildschirm seines mobilen Geräts installiert.</p>
 <p>Hier sind einige Merkmale und Vorteile von Progressive Web Apps:</p>
 <ol>
@@ -535,7 +535,7 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 </ol>
 <p>PWAs werden mit Webtechnologien wie HTML, CSS und JavaScript entwickelt und verwenden moderne APIs und Frameworks wie Service Workers, um die oben genannten Funktionen zu ermöglichen.</p>
 <p>Der Einsatz von PWAs bietet Unternehmen und Entwicklern die Möglichkeit, kostengünstig plattformübergreifende Anwendungen zu erstellen, die eine breite Reichweite haben und ein reibungsloses Benutzererlebnis bieten. PWAs werden zunehmend populär und von Unternehmen unterschiedlicher Branchen eingesetzt, um ihre Webpräsenz zu verbessern und Kunden besser zu erreichen.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-hybrid-app">Was ist eine Hybrid-App?<a href="https://public-ui.github.io/v5/blog/2023/06/21#was-ist-eine-hybrid-app" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-hybrid-app">Was ist eine Hybrid-App?<a href="https://public-ui.github.io/blog/2023/06/21#was-ist-eine-hybrid-app" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
 <p>Eine Hybrid-App ist eine Art von mobiler Anwendung, die sowohl webbasierte als auch native Elemente kombiniert. Sie wird mit Webtechnologien wie HTML, CSS und JavaScript entwickelt und verwendet anschließend ein sogenanntes Hybrid-Framework oder eine Hybrid-Plattform, um die Anwendung in eine native App zu verpacken. Hybrid-Apps können auf verschiedenen Plattformen wie iOS, Android und Windows laufen.</p>
 <p>Hier sind einige Merkmale und Vorteile von Hybrid-Apps:</p>
 <ol>
