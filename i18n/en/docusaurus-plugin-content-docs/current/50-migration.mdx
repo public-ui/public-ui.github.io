@@ -61,7 +61,7 @@ You can find more information about breaking changes in the documentation [BREAK
 
 ### Principle of the migration tool
 
-The migration tool knows neither your application nor its business domain. It therefore works generically:
+The migration tool knows neither your application nor its business domain. It therefore works generically, as described in the [README of the tool](https://github.com/public-ui/kolibri/blob/develop/packages/tools/kolibri-cli/README.md#principle-migrate-the-technology-keep-the-content):
 
 - It migrates as much as it can, so that the project builds and runs without errors.
 - It never deletes content of your application, such as texts, entries of lists, routes or usages of components. Where version 5 has no equivalent, it marks the code, comments it out or lists it in the report.
