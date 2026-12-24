@@ -1,6 +1,6 @@
 import React from 'react';
 import type { ButtonOrLinkOrTextWithChildrenProps } from '@public-ui/components';
-import { KolNav } from '@public-ui/react-v19';
+import { KolNav } from '@public-ui/react';
 
 export const LINKS: ButtonOrLinkOrTextWithChildrenProps[] = [
 	{

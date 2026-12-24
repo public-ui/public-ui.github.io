@@ -8,7 +8,7 @@ tags:
   - concept
 ---
 
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 
 ## Motivation
 

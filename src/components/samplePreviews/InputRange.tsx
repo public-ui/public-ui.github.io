@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolInputRange } from '@public-ui/react-v19';
+import { KolInputRange } from '@public-ui/react';
 
 const InputRange = () => (
 	<KolInputRange

@@ -1,5 +1,5 @@
 import type { TabButtonProps } from '@public-ui/components';
-import { KolInputNumber, KolInputText, KolButton, KolDrawer, KolCard, KolInputCheckbox, KolSingleSelect } from '@public-ui/react-v19';
+import { KolInputNumber, KolInputText, KolButton, KolDrawer, KolCard, KolInputCheckbox, KolSingleSelect } from '@public-ui/react';
 import React, { useEffect, useState } from 'react';
 import { translate } from '@docusaurus/Translate';
 import { PREDEFINED_ICONS } from './IconsProperty';

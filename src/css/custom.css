@@ -111,6 +111,16 @@ a[aria-current='page'] {
 	z-index: unset;
 }
 
+/*
+ * Das Mobil-Menü erbt keine Ebene: `.navbar` hat oben keinen z-index, und auf kleinen Viewports
+ * ist der Wrapper weder sticky noch gestapelt (#323). Ohne eigene Ebene liegen positionierte
+ * Inhalte der Seite (z. B. der Hero der Startseite mit `z-10`) über Menü und Abdunklung.
+ */
+.kolibri-navbar .navbar-sidebar,
+.kolibri-navbar .navbar-sidebar__backdrop {
+	z-index: var(--ifm-z-index-fixed);
+}
+
 .navbar__items {
 	flex: 0 0 auto;
 }

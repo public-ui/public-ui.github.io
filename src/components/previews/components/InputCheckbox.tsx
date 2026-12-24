@@ -2,7 +2,7 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import { BooleanProperty, InfoPopoverProperty, MsgProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputCheckbox, KolInputText, KolSelect } from '@public-ui/react-v19';
+import { KolInputCheckbox, KolInputText, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import IconsCheckboxProperty from '../properties/IconsCheckboxProperty';
 import type { PreviewDefaults } from '../utils';

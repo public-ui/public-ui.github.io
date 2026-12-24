@@ -1,4 +1,4 @@
-import { KolAccordion } from '@public-ui/react-v19';
+import { KolAccordion } from '@public-ui/react';
 import React from 'react';
 import type { AccordionPreviewProps } from '../components/Accordion';
 import { sanitizeHtml } from '../../../shares/sanitize';

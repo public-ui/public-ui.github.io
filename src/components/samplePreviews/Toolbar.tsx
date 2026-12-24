@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolToolbar } from '@public-ui/react-v19';
+import { KolToolbar } from '@public-ui/react';
 
 const Toolbar = () => (
 	<KolToolbar

@@ -203,12 +203,11 @@ Darüber hinaus unterstützt der LinkButton folgende Attribute:
 | ------------------ | -------------------------------------------------------------------------------------------------------------------- |
 | `_ariaDescription` | Ergänzende Beschreibung, die Screenreader zusätzlich zur Beschriftung ausgeben; sie wird nicht sichtbar dargestellt  |
 | `_ariaControls`    | Definiert, welche Elemente durch diesen LinkButton gesteuert werden (`aria-controls`)                                |
-| `_customClass`     | Zusätzliche CSS-Klasse, wenn `_variant="custom"` gesetzt ist                                                         |
 | `_inline`          | Displaymodus ohne Mindestgröße von 44px. |
 
 <LinkButtonPreview
 	context="feature"
-	visibleProperties={['_ariaDescription', '_ariaControls', '_customClass', '_inline']}
+	visibleProperties={['_ariaDescription', '_ariaControls', '_inline']}
 	initialProps={{ _label: 'Dokumentation', _href: '#', _ariaDescription: 'Navigiert zur Dokumentation' }}
 />
 

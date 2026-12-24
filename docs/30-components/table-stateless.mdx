@@ -67,8 +67,8 @@ TableStateless hat keine eingebaute Seitennummerierung. Kombinieren Sie die Tabe
 **Wie setze ich die Sortierung um?**
 Die Tabelle sortiert nicht selbst. Sie meldet den Klick auf eine Sortier-Schaltfläche, Ihre Anwendung sortiert die Daten und setzt `sortDirection` in `_headers` neu. Siehe [Sortierung](#sortierung).
 
-**Was muss ich bei `_headerCells` beachten?**
-`_headerCells` ist veraltet und wird in einer künftigen Version entfernt. Verwenden Sie stattdessen `_headers` mit demselben Aufbau. Sind beide gesetzt, gilt `_headers`.
+**Was ist aus `_headerCells` geworden?**
+`_headerCells` ist seit KoliBri 5 entfernt. Verwenden Sie `_headers` mit demselben Aufbau. `_headers` ist Pflicht, weil die Kopfzellen die Datenspalten festlegen.
 
 ## Funktionalitäten
 

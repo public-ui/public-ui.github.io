@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode } from 'react';
 import React from 'react';
-import { KolIcon, KolLink, KolLinkButton } from '@public-ui/react-v19';
+import { KolIcon, KolLink, KolLinkButton } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import Heading from '@theme/Heading';

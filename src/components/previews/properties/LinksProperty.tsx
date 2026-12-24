@@ -7,7 +7,7 @@ import {
 	KolDrawer,
 	KolSingleSelect,
 	KolCard,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import React, { useEffect, useState } from 'react';
 import { PREDEFINED_ICONS } from './IconsProperty';
 import { translate } from '@docusaurus/Translate';

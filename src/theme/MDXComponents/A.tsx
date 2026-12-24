@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import React, { Children, isValidElement } from 'react';
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 import { useHistory } from '@docusaurus/router';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';

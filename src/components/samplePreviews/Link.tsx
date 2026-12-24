@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 
 const Link = () => <KolLink _href="#" _label="Link" />;
 

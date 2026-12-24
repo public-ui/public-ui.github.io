@@ -1,4 +1,4 @@
-import { KolInputNumber } from '@public-ui/react-v19';
+import { KolInputNumber } from '@public-ui/react';
 import React from 'react';
 
 const ClampedNumberProperty = (props: {

@@ -2,7 +2,7 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import { BooleanProperty, ImageProperty, LevelProperty, MultiLineTextProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolCard, KolSelect } from '@public-ui/react-v19';
+import { KolInputText, KolCard, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { sanitizeHtml } from '../../../shares/sanitize';

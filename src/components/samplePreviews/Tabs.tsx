@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolTabs } from '@public-ui/react-v19';
+import { KolTabs } from '@public-ui/react';
 
 const tabs = [
 	{

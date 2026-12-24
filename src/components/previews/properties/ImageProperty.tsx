@@ -1,4 +1,4 @@
-import { KolInputText } from '@public-ui/react-v19';
+import { KolInputText } from '@public-ui/react';
 import React from 'react';
 
 const ImageProperty = (props: {

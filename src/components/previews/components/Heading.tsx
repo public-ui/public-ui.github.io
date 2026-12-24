@@ -2,7 +2,7 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import { LevelProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolHeading } from '@public-ui/react-v19';
+import { KolInputText, KolHeading } from '@public-ui/react';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
 

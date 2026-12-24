@@ -1,6 +1,6 @@
 import { translate } from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { KolKolibri, KolLink, KolLinkButton } from '@public-ui/react-v19';
+import { KolKolibri, KolLink, KolLinkButton } from '@public-ui/react';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import Heading from '@theme/Heading';
 import Layout from '@theme/Layout';

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { KolInputNumber, KolInputText, KolButton, KolDrawer, KolCard, KolInputCheckbox } from '@public-ui/react-v19';
+import { KolInputNumber, KolInputText, KolButton, KolDrawer, KolCard, KolInputCheckbox } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { KoliBriDataCompareFn, KoliBriTableDataType } from '@public-ui/components/dist/types/schema';
 import type { PlantRecord } from '../components/TableStateful';

@@ -1,6 +1,6 @@
 import React from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import { KolImage } from '@public-ui/react-v19';
+import { KolImage } from '@public-ui/react';
 
 const Modal = () => <KolImage _src={useBaseUrl('/assets/samples/modal.png')} _alt="" _sizes="20vw" />;
 
