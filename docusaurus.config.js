@@ -13,6 +13,11 @@ const { PUBLIC_BASE_URL, baseUrl } = docsVersion;
  */
 const versionDropdownItems = [];
 for (const version of docsVersion.VERSIONS) {
+	// Neuere Versionen gehören nicht ins Dropdown dieser Version - der Wechsel
+	// dorthin erfolgt nur über das Dropdown der jeweils neuesten Dokumentation.
+	if (version.major > docsVersion.major) {
+		continue;
+	}
 	const label = docsVersion.getLabel(version);
 	if (version.major === docsVersion.major) {
 		versionDropdownItems.push({

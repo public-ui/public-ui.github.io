@@ -10,7 +10,7 @@ import { useDocsVersion } from '@site/src/shares/version';
  */
 export default function DocumentationVersionHint(): ReactNode {
 	const { i18n } = useDocusaurusContext();
-	const { major, status, currentReleaseUrl } = useDocsVersion();
+	const { status, currentReleaseUrl } = useDocsVersion();
 
 	if (status === 'current') {
 		return null;
@@ -22,25 +22,22 @@ export default function DocumentationVersionHint(): ReactNode {
 					{
 						id: 'custom.docs-preview-hint',
 						message:
-							'Dies ist eine Vorschau der Dokumentation für KoliBri - Public UI {version}, das noch nicht veröffentlicht ist. Zur aktuellen Version: {link}.',
+							'Dies ist eine Vorschau der Dokumentation für die nächste Version von KoliBri - Public UI. Zur aktuellen Version: {link}.',
 					},
-					{ version: 'VERSION', link: 'LINK' }
+					{ link: 'LINK' }
 			  )
 			: translate(
 					{
 						id: 'custom.docs-version-hint',
-						message: 'Diese Dokumentation beschreibt KoliBri - Public UI {version}. Zur aktuellen Version: {link}.',
+						message: 'Diese Dokumentation beschreibt eine archivierte Version von KoliBri - Public UI. Zur aktuellsten Version: {link}.',
 					},
-					{ version: 'VERSION', link: 'LINK' }
+					{ link: 'LINK' }
 			  );
-	const [beforeVersion, afterVersion] = hint.split('VERSION');
-	const [beforeLink, afterLink] = afterVersion.split('LINK');
+	const [beforeLink, afterLink] = hint.split('LINK');
 	const href = `${currentReleaseUrl}${i18n.currentLocale === i18n.defaultLocale ? '' : `${i18n.currentLocale}/`}`;
 
 	return (
 		<p className="version-hint">
-			{beforeVersion}
-			<b>v{major}</b>
 			{beforeLink}
 			<KolLink
 				style={{
