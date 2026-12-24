@@ -27,10 +27,10 @@ const CURRENT_MAJOR = 4;
 
 /** @type {DocsVersion[]} */
 const VERSIONS = [
-	{ major: 5, path: '/v5/', label: 'Version 5 (Beta)', sampleAppUrl: 'https://develop--kolibri-public-ui.netlify.app' },
-	{ major: 4, path: '/', sampleAppUrl: 'https://release-4--kolibri-public-ui.netlify.app' },
+	{ major: 5, path: '/', sampleAppUrl: 'https://develop--kolibri-public-ui.netlify.app' },
+	{ major: 4, path: '/v4/', label: 'Version 4 (LTS)', sampleAppUrl: 'https://release-4--kolibri-public-ui.netlify.app' },
 	{ major: 3, path: '/v3/', sampleAppUrl: 'https://release-3--kolibri-public-ui.netlify.app' },
-	{ major: 2, path: '/v2/' },
+	{ major: 2, path: '/v2/', label: 'Version 2 (LTS)' },
 	{ major: 1, path: null },
 ];
 
