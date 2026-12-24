@@ -4,7 +4,7 @@ import { KolButton, KolInputText, KolDialog } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { JSX } from '@public-ui/components';
-import { MultiLineTextProperty, SingleChoiceProperty, variantDialogOptions } from '../properties';
+import { LevelProperty, MultiLineTextProperty, SingleChoiceProperty, variantDialogOptions } from '../properties';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
 
@@ -30,6 +30,7 @@ const DialogPreview: React.FC<PreviewDefaults<DialogPreviewProps>> = (props) => 
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
+				_level: <LevelProperty label="Heading Level" defaultValue={0} />,
 				_width: <KolInputText _label="Width" />,
 				_variant: <SingleChoiceProperty label="Variant" defaultValue="card" options={variantDialogOptions} />,
 				_slot: <MultiLineTextProperty label="Content" />,

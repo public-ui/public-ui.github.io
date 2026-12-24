@@ -10,6 +10,7 @@ import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import ReadOnlyProp from './_shared/feature-properties/read-only.md';
 import RequiredProp from './_shared/feature-properties/required.md';
@@ -93,6 +94,8 @@ Die Komponente nutzt die native Browservalidierung des HTML5-Eingabetyps `email`
 
 **Kann ich die native E-Mail-Validierung erweitern?**  
 Nicht über die Komponente. `_pattern` wird zwar als natives Attribut `pattern` gesetzt, das Ergebnis der Prüfung wird aber – wie das der nativen Formatprüfung – weder am Feld angezeigt noch beim Absenden ausgewertet (siehe [Zusätzliche Formatvorgaben](#zusätzliche-formatvorgaben)). Prüfen Sie fachlich notwendige zusätzliche Anforderungen, beispielsweise wenn ausschließlich E-Mail-Adressen einer bestimmten Domain zulässig sind, in Ihrer Anwendung und melden Sie Verstöße über `_msg`. Beschreiben Sie solche Anforderungen zusätzlich über `_hint`.
+
+<ReadOnlyInsteadOfDisabledFaq />
 
 ## Funktionalitäten
 

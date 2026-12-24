@@ -1,6 +1,12 @@
 import React, { useRef } from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BooleanProperty, MultiLineTextProperty, SingleChoiceProperty, alignOptions } from '../properties';
+import {
+	BooleanProperty,
+	LevelProperty,
+	MultiLineTextProperty,
+	SingleChoiceProperty,
+	alignOptions,
+} from '../properties';
 import type { JSX } from '@public-ui/components';
 import { KolButton, KolDrawer, KolInputText } from '@public-ui/react-v19';
 import { translate } from '@docusaurus/Translate';
@@ -32,6 +38,7 @@ const DrawerPreview = (props: PreviewDefaults<DrawerPreviewProps>) => {
 				_label: <KolInputText _label="Label" />,
 				_align: <SingleChoiceProperty label="Align" defaultValue="left" options={alignOptions} />,
 				_hasCloser: <BooleanProperty label="Has Closer" />,
+				_level: <LevelProperty label="Heading Level" defaultValue={0} />,
 				_slot: <MultiLineTextProperty label="Content" />,
 			}}
 			componentName="KolDrawer"

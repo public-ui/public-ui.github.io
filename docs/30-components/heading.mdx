@@ -10,55 +10,63 @@ import HeadingPreview from '@site/src/components/previews/components/Heading';
 
 **Synonyme:** Überschrift, Titel, Heading-Level, H1–H6
 
-**Beschreibung:** Die **Heading**-Komponente dient zur semantischen strukturierten Gliederung von Seiteninhalten. Sie ermöglicht es, verschiedene Überschriftenebenen (1–6) zu kombinieren und trennt dabei Styling von semantischer Bedeutung. Dies unterstützt die Barrierefreiheit und Suchmaschinenoptimierung.
+**Beschreibung:** Die **Heading**-Komponente dient zur semantischen strukturierten Gliederung von Seiteninhalten. Sie gibt eine Überschrift als natives HTML-Überschriftenelement (`h1`–`h6`) der gewählten Ebene aus; mit einer sekundären Überschrift werden Überschrift und Untertitel in einem `hgroup`-Element zusammengefasst. Dies unterstützt die Barrierefreiheit und Suchmaschinenoptimierung.
+
+**Anwendungsfälle:**
+- Hauptüberschrift einer Seite oder eines Inhaltsbereichs
+- Strukturierung längerer Inhalte in thematische Abschnitte
+- Überschriften für Modal-Fenster und Dialoge
+- Titel von Artikeln, Blogbeiträgen oder News-Items
+- Gliederung komplexer Inhalte in mehreren Ebenen
 
 ## Beispiel
 
-Darstellung einer Überschrift der Ebene 1 ohne optional gesetzte Felder. Code kann eingeblendet werden.
+Darstellung einer Überschrift der Ebene 1 ohne weitere optionale Felder. Code kann eingeblendet werden.
 
 <HeadingPreview context="example" initialProps={{ _label: 'Heading Level 1' }} />
 
 ## Barrierefreiheit
 
-- **Semantische Struktur**: Die Komponente nutzt echte HTML-Heading-Elemente (H1–H6), um die Dokumentstruktur für assistive Technologien korrekt abzubilden.
-- **Logische Verschachtelung**: Überschriften sollten logisch verschachtelt sein (H1 → H2 → H3 etc.), um eine konsistente Dokumentgliederung zu gewährleisten.
-- **Label-Attribut**: Das erforderliche Attribut `_label` enthält den Überschriftentext und wird von Screenreadern vorgelesen.
-- **Suchmaschinenoptimierung**: Richtig strukturierte Headings unterstützen die Suchmaschinenoptimierung und verbessern die Auffindbarkeit von Inhalten.
-- **Flexible Darstellung**: Mit `_level="0"` kann die Komponente als visuell Bold-Text dargestellt werden, während die Semantik neutral bleibt.
+- Mit `_level` von `1` bis `6` gibt die Komponente ein echtes HTML-Überschriftenelement der entsprechenden Ebene aus. Die Überschrift bildet damit die Dokumentstruktur für assistive Technologien ab und erscheint mit ihrer Ebene in der Überschriftennavigation von Screenreadern.
+- Ohne `_level` (Standardwert `0`) wird keine Überschrift ausgegeben, sondern hervorgehobener, fett dargestellter Text, der nicht in der Überschriftennavigation erscheint. Soll der Text als Überschrift wahrgenommen werden, muss `_level` gesetzt sein.
+- Das erforderliche Attribut `_label` enthält den Überschriftentext, der von Screenreadern vorgelesen wird. Enthält er Passagen in verschiedenen Sprachen, kann er in Abschnitte mit eigener Sprachangabe (`lang`) aufgeteilt werden, damit Screenreader jede Passage in der richtigen Sprache aussprechen.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                                 | Begründung                                                                                                                                                                                                                                                                  |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Die sekundäre Überschrift wird als Absatz innerhalb einer `hgroup` ausgegeben | Laut HTML-Standard bildet die Unterüberschrift in einer `hgroup` keine eigene Gliederungsebene. Früher wurde sie als Überschrift der nächsten Ebene ausgegeben und erzeugte so einen zusätzlichen Eintrag in der Überschriftenstruktur. |
 
 ### Links und Referenzen
 
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Techniques/aria/ARIA12" _target="_blank" _label="WCAG 2.1 - ARIA12: Using role=heading to identify headings"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/tutorials/page-structure/headings/" _target="_blank" _label="WAI Web Accessibility Tutorials - Headings"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements" _target="_blank" _label="MDN Web Docs - Heading Elements"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup" _target="_blank" _label="MDN Web Docs - hgroup"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/sections.html#the-hgroup-element" _target="_blank" _label="HTML Living Standard - The hgroup element"></kol-link>
 
-## Verwendung
+## FAQ
 
-### Best Practices / Empfehlungen
+**Wie baue ich eine korrekte Überschriftenstruktur auf?**  
+Beginnen Sie mit einer H1-Überschrift pro Seite und nutzen Sie H2, H3 etc. für Unterkategorien. Überschriften sollten logisch verschachtelt sein (H1 → H2 → H3 etc.), um eine konsistente Dokumentgliederung zu gewährleisten. Vermeiden Sie Sprünge in der Hierarchie (z.&nbsp;B. H1 direkt zu H3).
 
-- **Hierarchische Struktur**: Beginnen Sie mit einer H1-Überschrift pro Seite und nutzen Sie H2, H3 etc. für Unterkategorien. Vermeiden Sie Sprünge in der Hierarchie (z.&nbsp;B. H1 direkt zu H3).
-- **Aussagekräftige Texte**: Verwenden Sie klare, prägnante Überschriftentexte, die den Inhalt des folgenden Abschnitts präzise beschreiben.
-- **Nicht für Styling nutzen**: Verwenden Sie Headings nicht nur wegen ihrer visuellen Größe. Nutzen Sie dafür stattdessen CSS oder andere Komponenten für reine Designzwecke.
-- **Sekundäre Überschriften**: Die optionale `_secondaryHeadline` kann für Untertitel oder ergänzende Informationen genutzt werden.
-- **Suchmaschinen unterstützen**: Relevante Keywords in Headings können die Suchmaschinenoptimierung unterstützen, sollten aber nicht erzwungen wirken.
+**Was macht einen guten Überschriftentext aus?**  
+Verwenden Sie klare, prägnante Überschriftentexte, die den Inhalt des folgenden Abschnitts präzise beschreiben.
 
-### Anwendungsfälle
+**Darf ich Heading verwenden, um Text größer darzustellen?**  
+Nein. Verwenden Sie Headings nicht nur wegen ihrer visuellen Größe. Nutzen Sie dafür stattdessen CSS oder andere Komponenten für reine Designzwecke. Die Überschriftenebene richtet sich nach der Gliederung der Seite, nicht nach der gewünschten Optik.
 
-- **Seitenkopf**: Hauptüberschrift einer Seite oder eines Inhaltsbereichs
-- **Abschnittsgliederung**: Strukturierung längerer Inhalte in thematische Abschnitte
-- **Dialog- und Modal-Titel**: Überschriften für Modal-Fenster und Dialoge
-- **Artikelüberschriften**: Titel von Artikeln, Blogbeiträgen oder News-Items
-- **Unterabschnitte**: Gliederung komplexer Inhalte in mehreren Ebenen
+**Welche Rolle spielen Überschriften für Suchmaschinen?**  
+Richtig strukturierte Headings unterstützen die Suchmaschinenoptimierung und verbessern die Auffindbarkeit von Inhalten. Relevante Keywords in Headings können die Suchmaschinenoptimierung unterstützen, sollten aber nicht erzwungen wirken.
 
-## Playground
-
-<HeadingPreview context="playground" />
+**Kann ich eigenes HTML (z.&nbsp;B. Icons oder formatierten Text) in die Überschrift einfügen?**  
+Ja. Wird `_label` auf einen leeren String (`''`) gesetzt, rendert die Komponente stattdessen den Inhalt des [Expert-Slots](/docs/concepts/expert-slot) im Überschriftenelement. Für die Barrierefreiheit dieses Inhalts ist die einbindende Anwendung verantwortlich.
 
 ## Funktionalitäten
 
-### Standardüberschriften
+### Überschriftenebenen
 
-Überschriften mit verschiedenen Ebenen von Level 1 bis 6:
+Über `_level` wird die Ebene der Überschrift von `1` bis `6` festgelegt. Die Darstellung richtet sich im Theme nach der gewählten Ebene.
 
 <HeadingPreview
 	context="feature"
@@ -66,9 +74,9 @@ Darstellung einer Überschrift der Ebene 1 ohne optional gesetzte Felder. Code k
 	visibleProperties={['_level']}
 />
 
-### Mit sekundärer Überschrift
+### Sekundäre Überschrift
 
-Eine Hauptüberschrift kann mit einer sekundären Überschrift kombiniert werden:
+Über `_secondaryHeadline` kann eine Hauptüberschrift mit einer sekundären Überschrift für Untertitel oder ergänzende Informationen kombiniert werden. Die sekundäre Überschrift ist keine eigene Überschrift und erscheint nicht in der Überschriftennavigation von Screenreadern.
 
 <HeadingPreview
 	context="feature"
@@ -76,15 +84,19 @@ Eine Hauptüberschrift kann mit einer sekundären Überschrift kombiniert werden
 	visibleProperties={['_label', '_secondaryHeadline', '_level']}
 />
 
-### Heading ohne semantisches Level
+### Text ohne Überschriften-Semantik
 
-Mit `_level="0"` wird die Komponente ohne semantisches Heading-Element dargestellt und erscheint visuell als Bold-Text:
+Mit `_level` `0` (Standardwert) wird kein Überschriftenelement ausgegeben. Der Text erscheint als hervorgehobener, fett dargestellter Text (`strong`) und wird nicht in die Überschriftenstruktur der Seite aufgenommen.
 
 <HeadingPreview
 	context="feature"
 	initialProps={{ _label: 'Text ohne Heading-Semantik', _level: 0 }}
 	visibleProperties={['_level']}
 />
+
+## Playground
+
+<HeadingPreview context="playground" />
 
 ## API
 
