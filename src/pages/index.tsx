@@ -30,7 +30,7 @@ const HomepageButtons: FunctionComponent = () => {
 				_icons={{
 					right: 'codicon codicon-dashboard',
 				}}
-				_href="/docs/get-started/first-steps"
+				_href="/v3/docs/get-started/first-steps"
 				_label={translate({
 					id: 'custom.get-started-button',
 				})}
@@ -38,7 +38,7 @@ const HomepageButtons: FunctionComponent = () => {
 			></KolLinkButton>
 			<KolLinkButton
 				className="w-72"
-				_href="/docs"
+				_href="/v3/docs"
 				_label={translate({
 					id: 'custom.documentation-button',
 				})}

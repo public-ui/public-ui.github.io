@@ -52,7 +52,7 @@ export default function HomepageFeatures(): ReactElement {
 			button: (
 				<KolLinkButton
 					className="w-72"
-					_href="/docs/concepts/styling/theming"
+					_href="/v3/docs/concepts/styling/theming"
 					_label="Styling & Design"
 				></KolLinkButton>
 			),
@@ -71,7 +71,7 @@ export default function HomepageFeatures(): ReactElement {
 					</p>
 				</>
 			),
-			button: <KolLinkButton className="w-72" _href="/docs/get-started/frameworks" _label="Frameworks"></KolLinkButton>,
+			button: <KolLinkButton className="w-72" _href="/v3/docs/get-started/frameworks" _label="Frameworks"></KolLinkButton>,
 		},
 		{
 			icon: 'codicon codicon-layers',
@@ -93,7 +93,7 @@ export default function HomepageFeatures(): ReactElement {
 			button: (
 				<KolLinkButton
 					className="w-72"
-					_href="/docs/components"
+					_href="/v3/docs/components"
 					_label={translate({
 						id: 'custom.components',
 						message: 'Components',
