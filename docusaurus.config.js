@@ -52,7 +52,7 @@ const config = {
 			sampleAppUrl: docsVersion.sampleAppUrl,
 		},
 	},
-	stylesheets: [`${baseUrl}assets/fontawesome-free/css/all.min.css`, `${baseUrl}assets/kolicons/style.css`],
+	clientModules: [require.resolve('./src/clientModules/kolibri.ts')],
 	onBrokenLinks: 'throw',
 	trailingSlash: false,
 	favicon: 'assets/favicon.ico',

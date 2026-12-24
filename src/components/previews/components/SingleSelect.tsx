@@ -37,7 +37,7 @@ const SingleSelectPreview = (props: PreviewDefaults<JSX.KolSingleSelect>) => {
 				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_touched: <BooleanProperty label="Touched" />,
-				_rows: <KolInputRange _label="Rows" _max="3"></KolInputRange>,
+				_rows: <KolInputRange _label="Rows" _max={3}></KolInputRange>,
 			}}
 			componentName="KolSingleSelect"
 			layout={PreviewLayout.CENTERED}

@@ -14,6 +14,7 @@ import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults, TabDefault } from '../utils';
+import { variantTabsOptions } from '../properties/SingleChoiceProperty';
 
 /** Pflanzen aus der Tabellen-Preview (`TableStateful.tsx`): ein Tab je Pflanze mit Bild und kurzer Beschreibung. */
 const getPlants = () => [
@@ -41,7 +42,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 	const { withBaseUrl } = useBaseUrlUtils();
 	// Nur das Beispiel zeigt feste Inhalte. In den übrigen Abschnitten lassen sich Anzahl und Beschriftung der
 	// Tabs ändern, dort bleibt der Inhalt allgemein.
-	const plants = React.useMemo(() => (props.context === 'example' ? getPlants() : undefined), [props.context]);
+	const plants = React.useMemo(() => getPlants(), [props.context]);
 
 	const defaultProps: JSX.KolTabs = React.useMemo(
 		() => ({
@@ -75,6 +76,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 				),
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
 				_selected: <ClampedNumberProperty label="Selected Tab" min={0} max={Math.max(tabCount - 1, 0)} />,
+				_variant: <SingleChoiceProperty label="Variant" options={variantTabsOptions} defaultValue="none" />,
 			}}
 			componentName="KolTabs"
 			layout={PreviewLayout.DEFAULT}

@@ -21,6 +21,5 @@ export const COMPONENT_SYNONYMS: ComponentSynonyms = {
 	spin: ['Placeholder', 'Skeleton', 'Shimmer'],
 	table: ['Data Table', 'Details List', 'Data Grid'],
 	tabs: ['Navigation', 'Nav'],
-	toaster: ['Notification', 'Snackbar'],
 	tree: ['List', 'Navigation'],
 };

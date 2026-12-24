@@ -74,14 +74,14 @@ For the handling of events or callbacks, see <kol-link _label="Events" _href="..
 | `sort` | The sorting has changed | Object of type `SortEventPayload` with `key` and `currentSortDirection` |
 | `selectionChange` | The selection of table rows has changed | Array of selected IDs or selected ID for single selection |
 | `settingsChange` | The table settings were changed by the user. | Object of type `TableSettings` |
-| `changeHeaderCells` | The header cells were updated via `_on.onChangeHeaderCells`. | Updated header data as `TableHeaderCells`. |
+| `changeHeaderCells` | The header cells were updated via `_on.onChangeHeaderCells`. | Updated header data as `KoliBriTableHeaders`. |
 
 ## Example
 
 ```jsx
 <KolTableStateless
   _label="Table for demonstration purposes"
-  _headerCells={{
+  _headers={{
     horizontal: [
       [
         { key: 'value', label: 'Value', sortDirection: 'ASC' },

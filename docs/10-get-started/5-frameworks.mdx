@@ -44,8 +44,8 @@ Alle Pakete/Artefakte von KoliBri werden in der öffentlichen <KolLink _label="N
 			desc: 'Beinhaltet das Schema für die KoliBri-Basiskomponenten.',
 		},
 		{
-			name: '@public-ui/themes',
-			desc: 'Beinhaltet zahlreiche Themes für die KoliBri-Basiskomponenten.',
+			name: '@public-ui/theme-*',
+			desc: 'Je ein Paket pro Theme, etwa @public-ui/theme-default.',
 		},
 		{
 			name: '@public-ui/react-v19',
@@ -57,7 +57,7 @@ Alle Pakete/Artefakte von KoliBri werden in der öffentlichen <KolLink _label="N
 		},
 		{
 			name: '@public-ui/react',
-			desc: 'Adapter für React 16.4 bis 18 (kompatibel mit dem csr/react-vite Template).',
+			desc: 'Adapter für React 18 (kompatibel mit dem csr/react-vite Template).',
 		},
 		{
 			name: '@public-ui/solid',
@@ -81,7 +81,7 @@ Alle Pakete/Artefakte von KoliBri werden in der öffentlichen <KolLink _label="N
 		},
 		{
 			name: '@public-ui/vue',
-			desc: 'Adapter für das Framework Vue.',
+			desc: 'Adapter für das Framework Vue ab Version 3.4.38.',
 		},
 		{
 			name: '@public-ui/hydrate',
@@ -136,7 +136,16 @@ Importieren Sie Komponenten aus dem Adapter-Paket:
 import { KolButton } from '@public-ui/react-v19';
 ```
 
-Registrieren Sie das Theme vor dem Rendern:
+Registrieren Sie das Theme vor dem ersten Rendern. Die React-Adapter (`@public-ui/react-v19`, `@public-ui/react` und das darauf aufbauende `@public-ui/preact`) definieren die Elemente beim ersten Rendern selbst. Übergeben Sie deshalb keinen Loader, sondern eine leere Liste:
+
+```ts
+import { bootstrap } from '@public-ui/components';
+import { DEFAULT } from '@public-ui/theme-default';
+
+await bootstrap(DEFAULT, []);
+```
+
+Mit den übrigen Adaptern und ohne Framework registriert der Loader die Komponenten:
 
 ```ts
 import { register } from '@public-ui/components';
@@ -145,3 +154,5 @@ import { DEFAULT } from '@public-ui/theme-default';
 
 await register(DEFAULT, defineCustomElements);
 ```
+
+Zusätzlich bindet die Anwendung die Icon-Fonts ein, siehe [Icon-Fonts einbinden](./1-first-steps.mdx#icon-fonts-einbinden).

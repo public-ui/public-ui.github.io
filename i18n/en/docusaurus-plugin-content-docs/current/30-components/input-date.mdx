@@ -118,7 +118,7 @@ The `_min` and `_max` attributes define the valid date range. They only reliably
 
 ### Step size for time input
 
-For type `time`, the step size can be set via `_step`:
+For type `time`, the step size can be set in seconds via `_step`, here a quarter of an hour (`900`):
 
 <InputDatePreview
 	context="feature"
@@ -126,7 +126,7 @@ For type `time`, the step size can be set via `_step`:
 	initialProps={{
 		_label: 'Time',
 		_type: 'time',
-		_step: '15',
+		_step: 900,
 	}}
 />
 

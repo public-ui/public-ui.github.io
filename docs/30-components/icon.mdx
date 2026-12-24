@@ -91,16 +91,19 @@ Beispiele für Icon-Klassennamen:
 - Font Awesome: `fa-solid fa-user`, `fa-regular fa-heart`, `fa-brands fa-github`
 - Codicons: `codicon codicon-home`
 
-Die Schriftdateien selbst müssen zusätzlich im Dokument geladen werden: Binden Sie die CSS-Dateien der verwendeten Icon-Fonts in der `index.html` oder einem globalen Stylesheet ein. Ohne diese Einbindung werden die Icons nicht angezeigt. Die CSS-Dateien liegen in den Paketen `@public-ui/components` (`assets/kolicons`) und `@public-ui/theme-default` (`assets/fontawesome-free`, `assets/codicons`).
+Die Schriftdateien selbst müssen zusätzlich im Dokument geladen werden: Binden Sie die CSS-Dateien der verwendeten Icon-Fonts einmal auf Dokumentebene ein. Ohne diese Einbindung werden die Icons nicht angezeigt. Die Kolicons gehören zu `@public-ui/components`, Font Awesome 6 (`@fortawesome/fontawesome-free`) und Codicons (`@vscode/codicons`) sind Peer-Dependencies von `@public-ui/theme-default`.
 
-Beispiel für die Einbindung in `index.html`:
+Beispiel für die Einbindung im Einstiegspunkt der Anwendung:
 
-```html
-<!-- Kolicons -->
-<link rel="stylesheet" href="path/to/kolicons/style.css" />
+```ts
+// Kolicons
+import '@public-ui/components/assets/kolicons/style.css';
 
-<!-- Font Awesome -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+// Font Awesome
+import '@fortawesome/fontawesome-free/css/all.min.css';
+
+// Codicons
+import '@vscode/codicons/dist/codicon.css';
 ```
 
 ## Playground

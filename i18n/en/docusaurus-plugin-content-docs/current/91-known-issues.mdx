@@ -161,11 +161,3 @@ This is a limitation in Firefox’s ARIA implementation. Until it is resolved, a
 
 [🐞 GitHub issue #7076](https://github.com/public-ui/kolibri/issues/7076),
 [🐞 GitHub issue #7119](https://github.com/public-ui/kolibri/issues/7119)
-
-### Toaster
-
-Toasts are rendered in a container that's appended as first element of `<body>` and elevated using a high `z-index`.
-
-When using [modal Dialogs](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog) these are rendered above toasts on the
-[top layer](https://developer.mozilla.org/en-US/docs/Glossary/Top_layer). Hence, toast messages are always blocked by Modal Dialogs. We recommend completely
-avoiding Toasts in Modals and giving feedback within the modal directly.

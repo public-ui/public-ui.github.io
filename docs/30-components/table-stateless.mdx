@@ -58,16 +58,16 @@ Basale Tabelle mit horizontalen Spaltenüberschriften:
 
 ## FAQ
 
-**Wann verwende ich TableStateless und wann TableStateful?**  
+**Wann verwende ich TableStateless und wann TableStateful?**
 Nutzen Sie TableStateless, wenn Sie Sortierung, Paginierung oder Filterung selbst (z.&nbsp;B. über eine Backend-API) verwalten möchten. Die Komponente eignet sich besonders für sehr große Datenmengen, die paginiert oder lazy-loaded werden, und gibt Ihnen volle Kontrolle über Datenverwaltung und Benutzerinteraktionen. Verwenden Sie [TableStateful](/docs/components/table-stateful), wenn die Komponente Sortierung und Paginierung automatisch übernehmen soll.
 
-**Wie blättere ich durch große Datenmengen?**  
+**Wie blättere ich durch große Datenmengen?**
 TableStateless hat keine eingebaute Seitennummerierung. Kombinieren Sie die Tabelle mit der [Pagination-Komponente](/docs/components/pagination) und übergeben Sie in `_data` jeweils nur die Zeilen der aktuellen Seite.
 
-**Wie setze ich die Sortierung um?**  
+**Wie setze ich die Sortierung um?**
 Die Tabelle sortiert nicht selbst. Sie meldet den Klick auf eine Sortier-Schaltfläche, Ihre Anwendung sortiert die Daten und setzt `sortDirection` in `_headers` neu. Siehe [Sortierung](#sortierung).
 
-**Was muss ich bei `_headerCells` beachten?**  
+**Was muss ich bei `_headerCells` beachten?**
 `_headerCells` ist veraltet und wird in einer künftigen Version entfernt. Verwenden Sie stattdessen `_headers` mit demselben Aufbau. Sind beide gesetzt, gilt `_headers`.
 
 ## Funktionalitäten
