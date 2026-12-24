@@ -4,10 +4,43 @@
         <title>KoliBri - Public UI Blog</title>
         <link>https://public-ui.github.io/en/blog</link>
         <description>KoliBri - Public UI Blog</description>
-        <lastBuildDate>Thu, 28 Aug 2025 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[From version 1 straight to 5: upgrading with the KoliBri CLI]]></title>
+            <link>https://public-ui.github.io/en/blog/2026/12/24/migration-v5</link>
+            <guid>https://public-ui.github.io/en/blog/2026/12/24/migration-v5</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[With version 5, you don't have to upgrade one major at a time anymore. The migration tool @public-ui/kolibri-cli takes an application from version 1, 2, 3 or 4 to version 5 in a single run. I've tried it on four applications over the last few days, and this post covers how it works, what came out of it and what you can rely on.]]></description>
+            <content:encoded><![CDATA[<p>With version 5, you don't have to upgrade one major at a time anymore. The migration tool <code>@public-ui/kolibri-cli</code> takes an application from version 1, 2, 3 or 4 to version 5 in a single run. I've tried it on four applications over the last few days, and this post covers how it works, what came out of it and what you can rely on.</p>
+<!-- -->
+<p><img decoding="async" loading="lazy" alt="Cover: From v1 straight to v5. One run of the KoliBri CLI takes an application from version 1 straight to version 5, without deleted content." src="https://public-ui.github.io/en/assets/images/2026-12-24-migration-v5-3fcffa45ac0cb1229e7f25792ebe8ec9.jpg" width="1600" height="900" class="img_swRp"></p>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="how-the-upgrade-works">How the upgrade works<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#how-the-upgrade-works" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<ol>
+<li class="">Start from a clean Git state. The tool only runs without uncommitted changes and doesn't commit anything itself. <code>git reset --hard</code> is your way back.</li>
+<li class="">Install exactly the CLI version you want to reach, without a range: <code>npm i -g @public-ui/kolibri-cli@5.0.0</code>.</li>
+<li class="">Run <code>kolibri migrate . --dry-run</code> to see what would happen. The dry run works on a copy and shows the full diff and the report.</li>
+<li class="">Migrate with <code>kolibri migrate .</code>.</li>
+<li class="">Work through the report <code>kolibri-migration.md</code>. It names every open place with file, line, reason and a link to the documentation.</li>
+<li class="">Build, test and commit.</li>
+</ol>
+<p>Before it starts, the tool names what you should check: the right React adapter (<code>@public-ui/react-legacy</code> for React 18, <code>@public-ui/react</code> for React 19) and, if you use Webpack, the <code>file-loader</code>, which breaks the icon fonts. All options are in the <kol-link></kol-link>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="what-the-tool-never-does">What the tool never does<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#what-the-tool-never-does" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<p>The tool doesn't know your application. That's why it never deletes content: no texts, no list entries, no routes, no usages of components, no styles. Where version 5 has no equivalent, it marks the place, comments it out or lists it in the report. It only removes references to KoliBri itself that version 5 no longer has.</p>
+<p>For a feature that KoliBri dropped, your team decides on the alternative. The <kol-link></kol-link> describe the options.</p>
+<p>The tool also writes exact versions into the configuration of your package manager, so an untested release can't slip into the project through a version range later.</p>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="the-test-on-four-applications">The test on four applications<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#the-test-on-four-applications" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<p>As test cases I took the React sample applications from the release branches of versions 1 to 4 and migrated each one straight to version 5, using a release candidate from 24 December 2026. Claude ran them as my agent. I checked the results and decided what belonged in the tool.</p>
+<table><thead><tr><th>Start version</th><th>Files changed by the tool</th><th>Places in the report</th><th>Files changed by hand</th></tr></thead><tbody><tr><td>1.7.31</td><td>96</td><td>78</td><td>18</td></tr><tr><td>2.2.24</td><td>151</td><td>62</td><td>16</td></tr><tr><td>3.1.6</td><td>164</td><td>61</td><td>8</td></tr><tr><td>4.8.0</td><td>249</td><td>17</td><td>6</td></tr></tbody></table>
+<p>Lockfiles aren't counted. All four runs finished without errors. The application from version 1 built right away, the other three only after the manual work, because <code>ToasterService</code> is gone in version 5. The report named every one of those places.</p>
+<p>The manual work was the same kind everywhere: choosing a replacement for <code>ToasterService</code>, deleting the sample pages of removed components, taking a theme out of the selection that no longer exists, and two Webpack rules for the icon fonts in the application from version 1. Most of the manual lines were deletions I decided on deliberately. After that, all four applications built.</p>
+<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="what-the-tests-improved-in-the-tool">What the tests improved in the tool<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#what-the-tests-improved-in-the-tool" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
+<p>I ran four test rounds over two days, each with a newer release candidate. They turned up eight points in the tool and its documentation. All of them are fixed. For example, in version 5 the tool also reports a component tag that only appears as a text in the code.</p>
+<p>Four sample applications aren't your application. The report doesn't check callbacks, styles or properties set by a script, so your type check and tests stay part of the upgrade.</p>
+<p>Start with the dry run. It changes nothing and shows you how much work is ahead. If the tool misses something in your project, please open an <kol-link></kol-link> with the output of <code>kolibri info</code>.</p>]]></content:encoded>
+        </item>
         <item>
             <title><![CDATA[Using CSS Custom Properties Safely in Themes]]></title>
             <link>https://public-ui.github.io/en/blog/2025/08/28/css-properties-in-themes</link>
@@ -451,71 +484,6 @@ Zuständen (entweder "an" oder "aus") ist.</p><br><p><sup>2</sup> Das <code>_ari
 <li class=""><kol-link></kol-link> (EN)</li>
 <li class=""><kol-link></kol-link> (EN)</li>
 </ul>]]></content:encoded>
-        </item>
-        <item>
-            <title><![CDATA[SPA, PWA und Hyprid-Apps]]></title>
-            <link>https://public-ui.github.io/en/blog/2023/06/21</link>
-            <guid>https://public-ui.github.io/en/blog/2023/06/21</guid>
-            <pubDate>Sun, 28 Apr 2024 00:00:00 GMT</pubDate>
-            <description><![CDATA[TODO: Translate to English]]></description>
-            <content:encoded><![CDATA[<blockquote>
-<p>TODO: Translate to English</p>
-</blockquote>
-<!-- -->
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="motivation">Motivation<a href="https://public-ui.github.io/en/blog/2023/06/21#motivation" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
-<p>Mit KoliBri können wir eine Web-App entwickeln, die auf allen Plattformen läuft. Das ist ein großer Vorteil, da wir uns nicht um die Entwicklung von Apps für verschiedene Plattformen kümmern müssen. Wir können uns auf die Entwicklung einer einzigen App konzentrieren, die auf allen Plattformen unter Verwendung der Webstandards läuft.</p>
-<h2 class="anchor anchorTargetStickyNavbar_CpmA" id="grundlagen">Grundlagen<a href="https://public-ui.github.io/en/blog/2023/06/21#grundlagen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-single-page-webanwendung-spa">Was ist eine Single-Page-Webanwendung (SPA)?<a href="https://public-ui.github.io/en/blog/2023/06/21#was-ist-eine-single-page-webanwendung-spa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
-<p>Eine Single-Page-Webanwendung (SPA) ist eine Art von Webanwendung, bei der der gesamte Inhalt einer Webseite in einer einzigen HTML-Seite geladen wird. Im Gegensatz zu herkömmlichen mehrseitigen Webanwendungen, bei denen für jede Aktion oder Seitenänderung eine separate HTML-Seite geladen wird, bleibt bei SPAs die Hauptseite unverändert, während nur bestimmte Teile der Seite dynamisch aktualisiert werden.</p>
-<p>Bei einer SPA wird die gesamte Logik und Interaktion im Front-End-Bereich abgewickelt, normalerweise mithilfe von JavaScript-Frameworks oder -Bibliotheken wie React, Angular oder Vue.js. Diese Frameworks ermöglichen es Entwicklern, komplexe Benutzeroberflächen zu erstellen und die Aktualisierung von Inhalten oder die Navigation zwischen verschiedenen Ansichten ohne vollständiges Neuladen der Seite zu steuern.</p>
-<p>Der Hauptvorteil einer SPA liegt in der schnelleren Benutzererfahrung, da nur der erforderliche Inhalt geladen und aktualisiert wird, ohne dass die gesamte Seite neu gerendert werden muss. Dies führt zu einem nahtlosen und reaktionsfähigen Benutzererlebnis, ähnlich wie bei Desktopanwendungen.</p>
-<p>Eine SPA kann auch eine bessere Trennung von Front-End- und Back-End-Entwicklung ermöglichen, da das Back-End in der Regel eine API bereitstellt, über die die SPA Daten abrufen und senden kann.</p>
-<p>Es ist wichtig anzumerken, dass SPAs ihre eigenen Herausforderungen haben, insbesondere in Bezug auf die Suchmaschinenoptimierung (SEO) und den initialen Ladevorgang, da die gesamte Anwendung zuerst heruntergeladen werden muss. Es erfordert auch sorgfältige Handhabung der Seitennavigation und des Zustandsmanagements, um sicherzustellen, dass die Anwendung korrekt funktioniert.</p>
-<p>Insgesamt bieten SPAs eine moderne Herangehensweise an die Webentwicklung, die ein interaktives und reibungsloses Benutzererlebnis ermöglicht, indem sie den traditionellen mehrseitigen Ansatz umgeht und den Fokus auf dynamische Aktualisierungen und schnelle Interaktionen legt.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-progressive-web-app-pwa">Was ist eine Progressive Web App (PWA)?<a href="https://public-ui.github.io/en/blog/2023/06/21#was-ist-eine-progressive-web-app-pwa" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
-<p>Eine Progressive Web App (PWA) ist eine Art von Webanwendung, die bestimmte Funktionen und Eigenschaften von nativen mobilen Apps und Webtechnologien kombiniert. PWAs sind darauf ausgelegt, ein besseres Benutzererlebnis auf verschiedenen Plattformen und Geräten zu bieten, unabhängig davon, ob der Benutzer über einen Webbrowser zugreift oder die Anwendung auf dem Startbildschirm seines mobilen Geräts installiert.</p>
-<p>Hier sind einige Merkmale und Vorteile von Progressive Web Apps:</p>
-<ol>
-<li class="">
-<p>Zuverlässigkeit: PWAs sind in der Lage, auch bei schlechter Internetverbindung zu funktionieren, indem sie Mechanismen wie Caching und Offline-Speicherung nutzen. Dies ermöglicht den Benutzern den Zugriff auf Inhalte und Funktionen, auch wenn sie keine stabile Internetverbindung haben.</p>
-</li>
-<li class="">
-<p>Responsives Design: PWAs passen sich automatisch an verschiedene Bildschirmgrößen und Geräte an. Sie bieten ein reaktionsschnelles und konsistentes Benutzererlebnis auf Desktops, Tablets und Mobilgeräten.</p>
-</li>
-<li class="">
-<p>App-ähnliches Verhalten: PWAs können wie native Apps auf dem Startbildschirm des Geräts installiert werden und von dort aus gestartet werden. Sie können Benachrichtigungen senden, Offlinefunktionen nutzen und auf Gerätefunktionen wie Kamera, GPS und mehr zugreifen.</p>
-</li>
-<li class="">
-<p>Aktualisierungen: PWAs werden automatisch aktualisiert, ohne dass der Benutzer die Anwendung manuell aktualisieren oder im App Store nach Aktualisierungen suchen muss. Dadurch erhalten Benutzer immer die neueste Version der Anwendung.</p>
-</li>
-<li class="">
-<p>Suchmaschinenoptimierung (SEO): PWAs sind von Natur aus suchmaschinenfreundlich, da sie über eine URL zugänglich sind und von Suchmaschinen indexiert werden können. Dies erleichtert die Auffindbarkeit und Sichtbarkeit der Anwendung in Suchergebnissen.</p>
-</li>
-</ol>
-<p>PWAs werden mit Webtechnologien wie HTML, CSS und JavaScript entwickelt und verwenden moderne APIs und Frameworks wie Service Workers, um die oben genannten Funktionen zu ermöglichen.</p>
-<p>Der Einsatz von PWAs bietet Unternehmen und Entwicklern die Möglichkeit, kostengünstig plattformübergreifende Anwendungen zu erstellen, die eine breite Reichweite haben und ein reibungsloses Benutzererlebnis bieten. PWAs werden zunehmend populär und von Unternehmen unterschiedlicher Branchen eingesetzt, um ihre Webpräsenz zu verbessern und Kunden besser zu erreichen.</p>
-<h3 class="anchor anchorTargetStickyNavbar_CpmA" id="was-ist-eine-hybrid-app">Was ist eine Hybrid-App?<a href="https://public-ui.github.io/en/blog/2023/06/21#was-ist-eine-hybrid-app" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h3>
-<p>Eine Hybrid-App ist eine Art von mobiler Anwendung, die sowohl webbasierte als auch native Elemente kombiniert. Sie wird mit Webtechnologien wie HTML, CSS und JavaScript entwickelt und verwendet anschließend ein sogenanntes Hybrid-Framework oder eine Hybrid-Plattform, um die Anwendung in eine native App zu verpacken. Hybrid-Apps können auf verschiedenen Plattformen wie iOS, Android und Windows laufen.</p>
-<p>Hier sind einige Merkmale und Vorteile von Hybrid-Apps:</p>
-<ol>
-<li class="">
-<p>Entwicklungsansatz: Hybrid-Apps ermöglichen die Entwicklung einer einzigen Codebasis, die auf verschiedenen Plattformen läuft. Dadurch können Unternehmen Zeit und Ressourcen sparen, da sie nicht separate Teams für die Entwicklung nativer Apps für jede Plattform benötigen.</p>
-</li>
-<li class="">
-<p>Webbasierte Technologien: Hybrid-Apps nutzen Webtechnologien wie HTML, CSS und JavaScript, was bedeutet, dass Entwickler mit vorhandenem Webentwicklungswissen die Anwendungsentwicklung beschleunigen können.</p>
-</li>
-<li class="">
-<p>Zugriff auf native Funktionen: Hybrid-Apps können auf native Funktionen des Geräts zugreifen, wie z.B. Kamera, GPS, Kontakte und Benachrichtigungen, indem sie spezielle APIs oder Plugins verwenden. Dadurch können Entwickler Funktionen erstellen, die normalerweise nur in nativen Apps verfügbar sind.</p>
-</li>
-<li class="">
-<p>Plattformübergreifende Unterstützung: Hybrid-Frameworks bieten Unterstützung für plattformübergreifende Entwicklung, sodass Entwickler denselben Code auf verschiedenen Plattformen wiederverwenden können. Dadurch wird die Entwicklungszeit verkürzt und die Wartung der Anwendung vereinfacht.</p>
-</li>
-<li class="">
-<p>Vereinfachte Updates: Änderungen oder Updates an der Anwendung können in Echtzeit vorgenommen werden, ohne dass Benutzer die App aktualisieren müssen. Dies ermöglicht es Unternehmen, schnell auf Benutzerfeedback zu reagieren und neue Funktionen oder Fehlerbehebungen bereitzustellen.</p>
-</li>
-</ol>
-<p>Einige beliebte Hybrid-Frameworks und Plattformen sind Cordova/PhoneGap, Ionic und React Native. Diese Frameworks verwenden WebView-Komponenten, um den webbasierten Inhalt innerhalb einer nativen Container-App anzuzeigen.</p>
-<p>Es ist wichtig anzumerken, dass Hybrid-Apps im Vergleich zu nativen Apps möglicherweise nicht die gleiche Leistung oder nahtlose Integration in die Plattform bieten können. Die Wahl zwischen einer Hybrid-App und einer nativen App hängt von den spezifischen Anforderungen des Projekts, dem erforderlichen Grad an Plattformintegration und der Benutzererfahrung ab, die Sie erreichen möchten.</p>]]></content:encoded>
         </item>
     </channel>
 </rss>
