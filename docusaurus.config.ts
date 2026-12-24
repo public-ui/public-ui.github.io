@@ -76,13 +76,13 @@ const config: Config = {
 				},
 				items: [
 					{
-						label: 'Version 2',
+						label: 'Version 2 (LTS)',
 						position: 'right',
 						items: [
 							{
 								type: 'html',
 								className: 'dropdown-archived-versions',
-								value: '<strong class="dropdown__link">Version 2</strong>',
+								value: '<strong class="dropdown__link">Version 2 (LTS)</strong>',
 							},
 							{
 								type: 'html',
