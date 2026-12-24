@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { KolButton, KolInputText, KolDialog } from '@public-ui/react-v19';
+import { KolButton, KolInputText, KolDialog } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { JSX } from '@public-ui/components';

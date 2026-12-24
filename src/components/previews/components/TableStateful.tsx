@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolHeading, KolInputText, KolSelect, KolTableStateful, KolTextarea } from '@public-ui/react-v19';
+import { KolHeading, KolInputText, KolSelect, KolTableStateful, KolTextarea } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { BooleanProperty } from '../properties';
 import TableColumnsProperty from '../properties/TableColumnsProperty';

@@ -29,7 +29,7 @@ Die Render-Funktion erhält das Zellelement, die Zelle, den Datensatz der Zeile 
 
 4. **React-Komponenten (mit createReactRenderElement):**
 ```jsx
-import { createReactRenderElement } from '@public-ui/react-v19';
+import { createReactRenderElement } from '@public-ui/react';
 {
   render: (el) => {
     getRoot(createReactRenderElement(el)).render(

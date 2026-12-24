@@ -1,6 +1,6 @@
 import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import { KolLinkButton } from '@public-ui/react-v19';
+import { KolLinkButton } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 

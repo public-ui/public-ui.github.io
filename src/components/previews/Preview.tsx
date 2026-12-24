@@ -1,6 +1,6 @@
 import type { ReactNode, ReactElement } from 'react';
 import React, { useLayoutEffect, useRef, useState, cloneElement } from 'react';
-import { KolButton, KolDetails } from '@public-ui/react-v19';
+import { KolButton, KolDetails } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
@@ -56,7 +56,7 @@ export const PREVIEW_CONTEXT_CONFIG: Record<PreviewContext, PreviewContextConfig
  * (`_shortKey` ergaenzt einen Hinweis hinter der Beschriftung) und gehoeren damit in den
  * Playground.
  */
-const TECHNICAL_PROPERTY_NAMES = new Set(['_name', '_customClass', '_customCss']);
+const TECHNICAL_PROPERTY_NAMES = new Set(['_name', '_customCss']);
 
 const isSensibleProperty = (key: string): boolean => !key.startsWith('_aria') && !TECHNICAL_PROPERTY_NAMES.has(key);
 

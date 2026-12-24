@@ -3,7 +3,7 @@ import Preview, { PreviewLayout } from '../Preview';
 import { BooleanProperty, IconsProperty, InfoPopoverProperty, MsgProperty, SelectOptionsProperty } from '../properties';
 import { getPreviewDefaults, SelectOptionsDefault } from '../utils';
 import type { JSX } from '@public-ui/components';
-import { KolInputRange, KolInputText, KolSingleSelect } from '@public-ui/react-v19';
+import { KolInputRange, KolInputText, KolSingleSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 

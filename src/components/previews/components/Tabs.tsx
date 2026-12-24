@@ -9,7 +9,7 @@ import {
 } from '../properties';
 import TabsProperty from '../properties/TabsProperty';
 import type { JSX } from '@public-ui/components';
-import { KolImage, KolInputText, KolTabs } from '@public-ui/react-v19';
+import { KolImage, KolInputText, KolTabs } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import type { PreviewDefaults } from '../utils';

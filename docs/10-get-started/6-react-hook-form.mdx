@@ -1,8 +1,8 @@
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 
 # React Hook Form
 
-Das Paket `@public-ui/react-hook-form-adapter` verbindet die Formularbibliothek <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> mit den React-Komponenten aus `@public-ui/react-v19`. Für jede Formularkomponente gibt es eine Controller-Komponente, die intern den <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> von React Hook Form verwendet. Wert, Fehlermeldung, Touched- und Disabled-Zustand werden dabei automatisch an die KoliBri-Komponente übergeben.
+Das Paket `@public-ui/react-hook-form-adapter` verbindet die Formularbibliothek <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> mit den React-Komponenten aus `@public-ui/react`. Für jede Formularkomponente gibt es eine Controller-Komponente, die intern den <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> von React Hook Form verwendet. Wert, Fehlermeldung, Touched- und Disabled-Zustand werden dabei automatisch an die KoliBri-Komponente übergeben.
 
 ## Installation
 
@@ -15,7 +15,7 @@ Der Adapter setzt folgende Pakete als Peer-Dependencies voraus:
 | Paket                   | Version                          |
 | ----------------------- | -------------------------------- |
 | `@public-ui/components` | gleiche Version wie der Adapter  |
-| `@public-ui/react-v19`  | gleiche Version wie der Adapter  |
+| `@public-ui/react`      | gleiche Version wie der Adapter  |
 | `react`                 | 19.x                             |
 | `react-hook-form`       | 7.x                              |
 
@@ -59,7 +59,7 @@ Das folgende Beispiel zeigt ein Formular mit zwei Feldern. Zum Absenden wird `ha
 
 ```tsx
 import { KolInputCheckboxController, KolInputTextController } from '@public-ui/react-hook-form-adapter';
-import { KolButton, KolForm } from '@public-ui/react-v19';
+import { KolButton, KolForm } from '@public-ui/react';
 import type { BaseSyntheticEvent } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 

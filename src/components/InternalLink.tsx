@@ -1,6 +1,6 @@
 import type { ComponentProps, FC } from 'react';
 import React from 'react';
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 

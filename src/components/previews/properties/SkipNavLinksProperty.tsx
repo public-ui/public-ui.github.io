@@ -1,4 +1,4 @@
-import { KolButton, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolInputText } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import React, { useState } from 'react';
 

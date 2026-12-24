@@ -1,4 +1,4 @@
-import { KolSelect } from '@public-ui/react-v19';
+import { KolSelect } from '@public-ui/react';
 import React from 'react';
 
 const LevelProperty = (props: {

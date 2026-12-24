@@ -1,5 +1,5 @@
 import type { RadioOption } from '@public-ui/components';
-import { KolInputRadio } from '@public-ui/react-v19';
+import { KolInputRadio } from '@public-ui/react';
 import React from 'react';
 
 /**

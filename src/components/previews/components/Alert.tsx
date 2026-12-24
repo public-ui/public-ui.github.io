@@ -8,7 +8,7 @@ import {
 	alertVariantOptions,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolAlert, KolInputText, KolSelect } from '@public-ui/react-v19';
+import { KolAlert, KolInputText, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';

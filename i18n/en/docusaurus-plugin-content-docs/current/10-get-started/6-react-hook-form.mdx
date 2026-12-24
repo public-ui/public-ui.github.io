@@ -1,8 +1,8 @@
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 
 # React Hook Form
 
-The package `@public-ui/react-hook-form-adapter` connects the form library <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> with the React components from `@public-ui/react-v19`. For each form component there is a controller component that uses the React Hook Form <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> internally. Value, error message, touched and disabled state are passed to the KoliBri component automatically.
+The package `@public-ui/react-hook-form-adapter` connects the form library <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> with the React components from `@public-ui/react`. For each form component there is a controller component that uses the React Hook Form <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> internally. Value, error message, touched and disabled state are passed to the KoliBri component automatically.
 
 ## Installation
 
@@ -15,7 +15,7 @@ The adapter requires the following peer dependencies:
 | Package                 | Version                     |
 | ----------------------- | --------------------------- |
 | `@public-ui/components` | same version as the adapter |
-| `@public-ui/react-v19`  | same version as the adapter |
+| `@public-ui/react`      | same version as the adapter |
 | `react`                 | 19.x                        |
 | `react-hook-form`       | 7.x                         |
 
@@ -59,7 +59,7 @@ The following example shows a form with two fields. To submit, `handleSubmit` is
 
 ```tsx
 import { KolInputCheckboxController, KolInputTextController } from '@public-ui/react-hook-form-adapter';
-import { KolButton, KolForm } from '@public-ui/react-v19';
+import { KolButton, KolForm } from '@public-ui/react';
 import type { BaseSyntheticEvent } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 

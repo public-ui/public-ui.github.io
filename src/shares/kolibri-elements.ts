@@ -51,7 +51,7 @@ import { defineCustomElement as defineKolVersion } from '@public-ui/components/d
 
 /**
  * Definiert alle KoliBri-Elemente aus dem Custom-Elements-Build – demselben, den die Komponenten
- * aus `@public-ui/react-v19` verwenden. Der Lazy-Loader darf nicht zusätzlich registriert werden,
+ * aus `@public-ui/react` verwenden. Der Lazy-Loader darf nicht zusätzlich registriert werden,
  * weil seine Elemente die Props der React-Komponenten nicht erhalten. Definiert werden müssen die
  * Elemente trotzdem, weil MDX-Seiten und HTML-Strings `<kol-…>`-Tags auch direkt verwenden.
  *

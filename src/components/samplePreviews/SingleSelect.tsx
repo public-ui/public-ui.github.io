@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolSingleSelect } from '@public-ui/react-v19';
+import { KolSingleSelect } from '@public-ui/react';
 
 const COUNTRY_OPTIONS = [
 	{ label: 'Dänemark', value: 'dk' },

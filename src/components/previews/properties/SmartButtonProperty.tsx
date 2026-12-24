@@ -1,5 +1,5 @@
 import { translate } from '@docusaurus/Translate';
-import { KolInputCheckbox } from '@public-ui/react-v19';
+import { KolInputCheckbox } from '@public-ui/react';
 import React from 'react';
 
 const SmartButtonProperty = (props: {

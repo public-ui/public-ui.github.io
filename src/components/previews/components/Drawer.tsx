@@ -8,7 +8,7 @@ import {
 	alignOptions,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolButton, KolDrawer, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolDrawer, KolInputText } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';

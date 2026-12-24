@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolInputCheckbox } from '@public-ui/react-v19';
+import { KolInputCheckbox } from '@public-ui/react';
 
 const InputCheckbox = () => <KolInputCheckbox _label="Label" _value={false} _required />;
 
