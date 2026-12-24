@@ -10,7 +10,7 @@ const config = {
 	title: 'KoliBri - Public UI',
 	tagline: 'The accessible Web Component Library',
 	url: PUBLIC_BASE_URL,
-	baseUrl: '/v3/',
+	baseUrl: process.env.DOCS_BASE_URL || '/v3/',
 	onBrokenLinks: 'throw',
 	trailingSlash: false,
 	favicon: 'assets/favicon.ico',
@@ -95,7 +95,6 @@ const config = {
 						label: 'Version 3',
 						position: 'right',
 						items: [
-							{ to: `${PUBLIC_BASE_URL}`, label: 'Version 4' },
 							{
 								type: 'html',
 								className: 'dropdown-archived-versions',
