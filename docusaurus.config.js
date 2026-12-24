@@ -95,7 +95,6 @@ const config = {
 						label: 'Version 3',
 						position: 'right',
 						items: [
-							{ to: `${PUBLIC_BASE_URL}`, label: 'Version 4' },
 							{
 								type: 'html',
 								className: 'dropdown-archived-versions',
