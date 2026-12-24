@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunk_public_ui_docs_v3=globalThis.webpackChunk_public_ui_docs_v3||[]).push([[1903],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/pr-1007/8d2a801/blog","blogTitle":"Blog","authorsListPath":"/pr-1007/8d2a801/blog/authors"}')}}]);
