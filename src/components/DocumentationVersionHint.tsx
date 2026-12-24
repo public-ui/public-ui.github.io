@@ -3,6 +3,11 @@ import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { KolLink } from '@public-ui/react';
 import React, { type ReactNode } from 'react';
 
+/**
+ * Hinweisleiste über der Navbar für archivierte Versionen. Der Link zeigt
+ * immer auf das neueste Release (Root der Website) und nennt bewusst keine
+ * Version, damit dieser Hinweis bei einem neuen Major nicht angepasst werden muss.
+ */
 export default function DocumentationVersionHint(): ReactNode {
 	const { i18n } = useDocusaurusContext();
 	return (
@@ -19,7 +24,6 @@ export default function DocumentationVersionHint(): ReactNode {
 							_label={'https://public-ui.github.io'}
 						></KolLink>
 					),
-					version: <b>v2 (LTS)</b>,
 				}}
 			/>
 		</p>

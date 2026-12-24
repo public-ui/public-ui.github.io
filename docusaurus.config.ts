@@ -79,8 +79,6 @@ const config: Config = {
 						label: 'Version 2',
 						position: 'right',
 						items: [
-							{ to: `${PUBLIC_BASE_URL}/next/`, label: 'Version 4' },
-							{ to: `${PUBLIC_BASE_URL}/`, label: 'Version 3' },
 							{
 								type: 'html',
 								className: 'dropdown-archived-versions',
@@ -102,7 +100,6 @@ const config: Config = {
 						to: '/docs',
 						position: 'left',
 					},
-					{ to: `${PUBLIC_BASE_URL}/blog`, label: 'Blog', position: 'left' },
 					{ type: 'search', position: 'right' },
 					// {
 					// 	href: 'https://public-ui.github.io/designer',
@@ -130,12 +127,8 @@ const config: Config = {
 								to: '/docs',
 							},
 							{
-								label: 'Blog',
-								to: `${PUBLIC_BASE_URL}/blog`,
-							},
-							{
 								label: 'Impressum',
-								to: `${PUBLIC_BASE_URL}/docs/impressum`,
+								to: '/docs/impressum',
 							},
 						],
 					},
