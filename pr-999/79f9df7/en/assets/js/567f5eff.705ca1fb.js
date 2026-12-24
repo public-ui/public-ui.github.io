@@ -1,1 +1,0 @@
-"use strict";(globalThis.webpackChunk_public_ui_docs_v3=globalThis.webpackChunk_public_ui_docs_v3||[]).push([[5215],{17475(e){e.exports=JSON.parse('{"metadata":{"permalink":"/pr-999/79f9df7/en/blog","page":1,"postsPerPage":3,"totalPages":6,"totalCount":18,"nextPage":"/pr-999/79f9df7/en/blog/page/2","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
