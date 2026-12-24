@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v4=self.webpackChunk_public_ui_docs_v4||[]).push([[153],{50153:(s,_,e)=>{e.r(_),e.d(_,{default:()=>l});e(92990);var c=e(44214),u=e(51104),a=e(94686);const l=()=>(0,a.jsx)(u.I0,{_src:(0,c.Ay)("/assets/samples/drawer.png"),_alt:"",_sizes:"20vw"})}}]);

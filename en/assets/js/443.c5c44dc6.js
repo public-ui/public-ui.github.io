@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[443],{80443:(e,l,s)=>{s.r(l),s.d(l,{default:()=>c});s(92990);var _=s(89357),u=s(94686);const a=[{label:"Choose",value:"",disabled:!0}],c=()=>(0,u.jsx)(_.pg,{_options:a,_label:"Select field",_hideLabel:!0})}}]);

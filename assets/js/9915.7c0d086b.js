@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[9915],{19915:(s,_,c)=>{c.r(_),c.d(_,{default:()=>p});c(92990);var e=c(60553),u=c(89357),a=c(94686);const p=()=>(0,a.jsx)(u.I0,{_src:(0,e.Ay)("/assets/samples/skip-nav.png"),_alt:"",_sizes:"20vw"})}}]);
