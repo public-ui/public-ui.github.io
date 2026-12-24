@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[5423],{5423:(s,_,u)=>{u.r(_),u.d(_,{default:()=>l});u(92990);var c=u(60553),e=u(89357),t=u(94686);const l=()=>(0,t.jsx)(e.I0,{_src:(0,c.Ay)("/assets/samples/split-button.png"),_alt:"",_sizes:"20vw"})}}]);

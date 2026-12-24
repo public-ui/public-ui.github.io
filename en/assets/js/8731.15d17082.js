@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_public_ui_docs_v5=self.webpackChunk_public_ui_docs_v5||[]).push([[8731],{18731:(s,_,u)=>{u.r(_),u.d(_,{default:()=>i});u(92990);var c=u(44214),e=u(52501),a=u(94686);const i=()=>(0,a.jsx)(e.I0,{_src:(0,c.Ay)("/assets/abgrenzung.jpg"),_alt:"",_sizes:"20vw"})}}]);
