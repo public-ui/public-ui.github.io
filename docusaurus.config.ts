@@ -13,7 +13,7 @@ const config: Config = {
 	title: 'KoliBri - Public UI',
 	tagline: 'The accessible Web Component Library',
 	url: PUBLIC_BASE_URL,
-	baseUrl: '/v2/',
+	baseUrl: process.env.DOCS_BASE_URL || '/v2/',
 	onBrokenLinks: 'throw',
 	trailingSlash: false,
 	onBrokenMarkdownLinks: 'warn',

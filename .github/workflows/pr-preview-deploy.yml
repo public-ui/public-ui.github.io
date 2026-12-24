@@ -30,6 +30,9 @@ jobs:
         uses: ./.github/actions/build-artifacts
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        env:
+          # Die Preview liegt nicht unter /v#/ - die baseUrl muss dem Preview-Pfad folgen.
+          DOCS_BASE_URL: /pr-${{ github.event.pull_request.number }}/${{ steps.sha.outputs.short }}/
 
       - name: Add .nojekyll
         run: touch build/.nojekyll
