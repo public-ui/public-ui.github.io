@@ -1,0 +1,2 @@
+**Wie zeige ich einen Wert an, der nicht geändert werden darf?**  
+Am besten mit `_readOnly`. Das Feld lässt sich nicht bearbeiten, bleibt aber per Tastatur erreichbar und wird beim Fokussieren vorgelesen. `_disabled` wirkt ähnlich, hat aber Nachteile: Deaktivierte Felder werden beim Tabben übersprungen und oft kontrastarm dargestellt. Relevante Informationen gehören deshalb nicht in deaktivierte Felder.

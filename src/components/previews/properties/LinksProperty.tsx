@@ -15,10 +15,10 @@ import { labelToString } from '../utils';
 
 const LINKS_POOL = [
 	{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-house', _hideLabel: true },
-	{ _label: 'Unterseite 1', _href: '#/page-1' },
-	{ _label: 'Unterseite 1.1', _href: '#/page-1-1' },
-	{ _label: 'Unterseite 1.1.1', _href: '#/page-1-1-1' },
-	{ _label: 'Aktuelle Seite', _href: '#/current' },
+	{ _label: 'Dokumentation', _href: '#/docs' },
+	{ _label: 'Komponenten', _href: '#/docs/components' },
+	{ _label: 'Breadcrumb', _href: '#/docs/components/breadcrumb' },
+	{ _label: 'Beispiele', _href: '#/docs/components/breadcrumb/beispiele' },
 ];
 
 const LinksProperty = (props: {
@@ -28,7 +28,7 @@ const LinksProperty = (props: {
 	};
 }) => {
 	const [isEditing, setIsEditing] = useState(false);
-	const [linkCount, setLinkCount] = useState(3);
+	const [linkCount, setLinkCount] = useState(LINKS_POOL.length);
 	const [links, setLinks] = useState<BreadcrumbLinkProps[]>(LINKS_POOL);
 	const currentLinks = links.slice(0, linkCount) ?? [];
 

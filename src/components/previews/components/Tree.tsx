@@ -5,18 +5,58 @@ import { KolInputText, KolTree, KolTreeItem } from '@public-ui/react-v19';
 import TreeItemsProperty from '../properties/TreeItemsProperty';
 import type { TreeItemData } from '../properties/TreeItemsProperty';
 import { translate } from '@docusaurus/Translate';
-import type { PreviewDefaults} from '../utils';
-import { getPreviewDefaults, TreeItemsDefault } from '../utils';
+import type { PreviewDefaults } from '../utils';
+import { getPreviewDefaults } from '../utils';
 
 interface TreePreviewProps extends JSX.KolTree {
 	_items?: TreeItemData[];
 }
 
+/** Pflanzen aus der Tabellen-Preview (`TableStateful.tsx`), nach Pflanzentyp gruppiert. */
+const getPlantItems = (): TreeItemData[] => [
+	{
+		_label: translate({ id: 'preview.component.tree.category.herbs' }),
+		_href: '#/plants/herbs',
+		_open: true,
+		_children: [
+			{ _label: translate({ id: 'preview.component.table-stateful.plant.basil' }), _href: '#/plants/herbs/basil' },
+			{ _label: translate({ id: 'preview.component.table-stateful.plant.mint' }), _href: '#/plants/herbs/mint' },
+			{ _label: translate({ id: 'preview.component.table-stateful.plant.thyme' }), _href: '#/plants/herbs/thyme' },
+		],
+	},
+	{
+		_label: translate({ id: 'preview.component.tree.category.shrubs' }),
+		_href: '#/plants/shrubs',
+		_children: [
+			{ _label: translate({ id: 'preview.component.table-stateful.plant.rose' }), _href: '#/plants/shrubs/rose' },
+			{
+				_label: translate({ id: 'preview.component.table-stateful.plant.lavender' }),
+				_href: '#/plants/shrubs/lavender',
+			},
+			{
+				_label: translate({ id: 'preview.component.table-stateful.plant.rosemary' }),
+				_href: '#/plants/shrubs/rosemary',
+			},
+		],
+	},
+	{
+		_label: translate({ id: 'preview.component.tree.category.trees' }),
+		_href: '#/plants/trees',
+		_children: [
+			{ _label: translate({ id: 'preview.component.table-stateful.plant.oak' }), _href: '#/plants/trees/oak' },
+			{
+				_label: translate({ id: 'preview.component.table-stateful.plant.cherry-blossom' }),
+				_href: '#/plants/trees/cherry-blossom',
+			},
+		],
+	},
+];
+
 const TreePreview: React.FC<PreviewDefaults<TreePreviewProps>> = (props) => {
 	const defaultProps = React.useMemo<TreePreviewProps>(
 		() => ({
 			_label: translate({ id: 'preview.component.tree.label' }),
-			_items: TreeItemsDefault,
+			_items: getPlantItems(),
 		}),
 		[]
 	);

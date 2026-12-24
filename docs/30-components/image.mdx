@@ -5,12 +5,20 @@ description: Beschreibung, Spezifikation und Beispiele für die Image-Komponente
 
 import Readme from '@site/readmes/image/readme.md';
 import ImagePreview from '@site/src/components/previews/components/Image';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Image
 
-**Synonyme:** Img, Thumbnail
+**Synonyme:** Bild, Grafik, Img, Picture, Thumbnail
 
-**Beschreibung:** Die **Image**-Komponente stellt Bilder dar und unterstützt responsive Darstellung mit verschiedenen Auflösungen, Pixeldichten und Dateiformaten. Sie bietet optimiertes Laden durch Lazy Loading und gewährleistet volle Barrierefreiheit mit Alternativtexten.
+**Beschreibung:** Die **Image**-Komponente stellt Bilder über das native HTML-Element `img` dar. Sie unterstützt responsive Bilder in verschiedenen Auflösungen und Pixeldichten, steuert das Ladeverhalten (standardmäßig Lazy Loading) und verlangt einen Alternativtext.
+
+**Anwendungsfälle:**
+- Produktbilder und Galerien in E-Commerce-Anwendungen
+- Profilfotos und Avatare (in Verbindung mit anderen Komponenten)
+- Illustrationen und Icons zur Veranschaulichung von Inhalten
+- Hero-Bilder, Bannergrafiken und Markenelemente auf Landingpages
+- Responsive Bilder in Artikeln, Blogeinträgen oder Dokumentationen
 
 ## Beispiel
 
@@ -20,9 +28,17 @@ Grunddarstellung eines Bildes mit erforderlichem Alternativtext:
 
 ## Barrierefreiheit
 
-- **Alternativtext erforderlich**: Das Attribut `_alt` ist verpflichtend und wird von Screenreadern vorgelesen. Bei rein dekorativen Bildern kann es leer (`_alt=""`) sein, wird dann aber von assistiven Technologien ignoriert.
-- **Fallback bei fehlenden Bildern**: Der Alternativtext wird von Browsern angezeigt, wenn das Bild nicht geladen werden kann oder nicht verfügbar ist.
-- **Semantil korrekt**: Die Komponente nutzt native HTML5-`<img>`-Elemente und unterstützt alle Standard-Bildformate und Browser-Features.
+- Die Komponente gibt ein natives `img`-Element aus. Screenreader kündigen es als Grafik an und lesen den Alternativtext aus `_alt` als Bildbeschreibung vor.
+- Mit `_alt=""` gilt das Bild als dekorativ und wird von Screenreadern übergangen.
+- Ist `_alt` nicht gesetzt, verwendet die Komponente einen leeren Alternativtext. Das Bild wird dann ebenfalls als dekorativ übergangen – setzen Sie `_alt` deshalb bei jedem Bild, das Informationen trägt.
+- Kann das Bild nicht geladen werden, zeigt der Browser an seiner Stelle den Alternativtext an.
+
+### Konkrete Designentscheidungen
+
+| Entscheidung                                              | Begründung                                                                                                                                                                                      |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_alt` ist ein Pflicht-Property, ein leerer Wert ist erlaubt | Alternativtexte sind für die Barrierefreiheit von Bildern essenziell: Screenreader lesen sie vor ([WCAG 1.1.1 Nicht-Text-Inhalt]( https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html)). Ein leerer Wert kennzeichnet rein dekorative Bilder, die assistive Technologien überspringen. |
+| Standard-Ladeverhalten ist `lazy`                         | Bilder außerhalb des sichtbaren Bereichs werden erst geladen, wenn sie in die Nähe des Sichtbereichs kommen. Das verbessert die initiale Ladeleistung der Seite.                                 |
 
 ### Links und Referenzen
 
@@ -30,40 +46,19 @@ Grunddarstellung eines Bildes mit erforderlichem Alternativtext:
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img" _target="_blank" _label="MDN Web Docs – img Element"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/tutorials/images/" _target="_blank" _label="Web Accessibility Tutorials – Bilder"></kol-link>
 
-## Verwendung
+## FAQ
 
-### Best Practices / Empfehlungen
+**Wie formuliere ich einen guten Alternativtext?**  
+Schreiben Sie prägnante Beschreibungen, die den Inhalt und Zweck des Bildes vermitteln. Vermeiden Sie „Bild von …“ oder generische Beschreibungen. Lassen Sie `_alt` nur bei rein dekorativen Bildern leer, die keine inhaltliche Information tragen.
 
-- **Aussagekräftige Alternativtexte**: Schreiben Sie prägnante Beschreibungen, die den Inhalt und Zweck des Bildes vermitteln. Vermeiden Sie „Bild von..." oder generische Beschreibungen.
-- **Decorative Bilder**: Lassen Sie `_alt` leer für rein dekorative Bilder, die keine semantische Information tragen.
-- **Responsive Bilder**: Nutzen Sie `_srcset` und `_sizes` für verschiedene Geräteauflösungen und Pixeldichten, um Bandbreite zu sparen und scharfe Bilder auf hochauflösenden Displays zu liefern.
-- **Moderne Dateiformate**: Verwenden Sie `_srcset` mit verschiedenen Dateiformaten (z.&nbsp;B. WebP für moderne Browser, JPEG als Fallback), um Performance zu optimieren.
-- **Lazy Loading nutzen**: Setzen Sie `_loading="lazy"` für Bilder außerhalb des initialen Sichtbereichs, um die Seitenladeleistung zu verbessern.
-- **Eager Loading für kritische Bilder**: Nutzen Sie `_loading="eager"` nur für Bilder im sichtbaren Bereich (z.&nbsp;B. Logo, Hero-Bild), die sofort geladen werden sollen.
+**Wann sollte ich `_srcset` und `_sizes` verwenden?**  
+Nutzen Sie `_srcset`, wenn Sie dasselbe Bild in verschiedenen Auflösungen oder Größen bereitstellen möchten. Dadurch können Browser die beste Variante basierend auf Geräteauflösung und Betrachtungsgröße auswählen – das spart Bandbreite und liefert scharfe Bilder auf hochauflösenden Displays. Mit `_sizes` geben Sie an, wie breit das Bild bei welcher Viewport-Größe dargestellt wird (siehe [Responsive Bilder mit Srcset und Sizes](#responsive-bilder-mit-srcset-und-sizes)).
 
-### Anwendungsfälle
+**Was ist der Unterschied zwischen `_loading="eager"` und `_loading="lazy"`?**  
+`eager` lädt das Bild sofort beim Laden der Seite. `lazy` verzögert das Laden bis kurz bevor das Bild im Sichtbereich erscheint. `lazy` ist Standard und verbessert die Seitenladeleistung. Setzen Sie `_loading="eager"` nur für Bilder, die beim Aufruf der Seite sofort sichtbar sind (z.&nbsp;B. Logo, Hero-Bild).
 
-- Produktbilder und Galerien in E-Commerce-Anwendungen
-- Benutzerpfotos und Avatare (in Verbindung mit anderen Komponenten)
-- Illustrationen und Icons zur Veranschaulichung von Inhalten
-- Hero-Bilder und Bannergrafiken auf Landingpages
-- Responsive Bilder in Artikeln, Blogeinträgen oder Dokumentationen
-- Hintergrundbilder und Markenelemente
-
-### FAQ
-
-**Wann sollte ich `_srcset` verwenden?**
-Nutzen Sie `_srcset`, wenn Sie dasselbe Bild in verschiedenen Auflösungen oder Größen bereitstellen möchten. Dadurch können Browser die beste Variante basierend auf Geräteauflösung und Betrachtungsgröße auswählen.
-
-**Was ist der Unterschied zwischen `_loading="eager"` und `_loading="lazy"`?**
-`eager` lädt das Bild sofort beim Laden der Seite. `lazy` verzögert das Laden bis kurz bevor das Bild im Sichtbereich erscheint. `lazy` ist Standard und verbessert die Seitenladeleistung.
-
-**Kann ich beliebige Bildformate verwenden?**
-Ja, alle gängigen Formate werden unterstützt (PNG, JPEG, WebP, SVG, GIF usw.). Verwenden Sie `_srcset` mit verschiedenen Formaten für maximale Browser-Kompatibilität und Performance.
-
-## Playground
-
-<ImagePreview context="playground" />
+**Kann ich beliebige Bildformate verwenden?**  
+Es werden alle Formate unterstützt, die der Browser im `img`-Element darstellen kann (PNG, JPEG, WebP, SVG, GIF usw.). Eine Auswahl nach Dateiformat mit Ersatzformat (z.&nbsp;B. WebP mit JPEG als Fallback) ist mit `_srcset` nicht möglich: Der Browser wählt die Kandidaten aus `_srcset` nur nach Breite bzw. Pixeldichte aus, nicht nach Format. Verwenden Sie daher Formate, die alle von Ihrer Anwendung unterstützten Browser darstellen können.
 
 ## Funktionalitäten
 
@@ -81,15 +76,16 @@ Das erforderliche Attribut `_alt` bietet eine Textbeschreibung oder Alternative 
 
 ### Responsive Bilder mit Srcset und Sizes
 
-Mit `_srcset` können verschiedene Bildversionen für unterschiedliche Auflösungen, Pixeldichten und Dateiformate angegeben werden. Das Attribut `_sizes` hilft dem Browser zu verstehen, welche Breiten das Bild auf verschiedenen Viewport-Größen haben wird. 
-Achtung: der Browser wechselt das Bild nur von kleiner zu größer und nicht wieder zurück!
+Mit `_srcset` können verschiedene Bildversionen für unterschiedliche Auflösungen und Pixeldichten angegeben werden. Das Attribut `_sizes` hilft dem Browser zu verstehen, welche Breiten das Bild auf verschiedenen Viewport-Größen haben wird. Der Browser verwendet die erste Bedingung in `_sizes`, die zutrifft.
+
+Achtung: Der Browser wechselt das Bild nur von kleiner zu größer und nicht wieder zurück!
 
 <ImagePreview
 	context="feature"
 	visibleProperties={['_srcset', '_sizes']}
 	initialProps={{
 		_srcset: '/assets/image-small.png 600w, /assets/image-large.png 1200w',
-		_sizes: '(min-width: 600px) 600px, (min-width: 1200px) 1200px',
+		_sizes: '(min-width: 1200px) 1200px, (min-width: 600px) 600px, 100vw',
 	}}
 />
 
@@ -100,10 +96,26 @@ Das Attribut `_loading` steuert, wann das Bild vom Browser geladen wird. `lazy` 
 <ImagePreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: 'lazy' }} />
 
 **Verfügbare Werte:**
+
 - `lazy`: Ladeverschiebung bis zum Erreichen des Sichtbereichs (Standard)
 - `eager`: Sofortiges Laden beim Seiteneintritt
 
+## Playground
+
+<ImagePreview context="playground" />
+
 ## API
+
+### Events
+
+<EventsIntro />
+
+| Event   | Auslöser                         | Value                         |
+| ------- | -------------------------------- | ----------------------------- |
+| `load`  | Bild wurde geladen               | -                             |
+| `error` | Bild konnte nicht geladen werden | -                             |
+
+Über `_on` stehen die entsprechenden Callbacks `onLoad` und `onError` zur Verfügung; sie erhalten das native Event des Bildes. Beim DOM-Event steht das native Event in `detail`.
 
 <div lang="en">
 <Readme />

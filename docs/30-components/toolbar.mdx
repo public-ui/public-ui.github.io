@@ -5,86 +5,93 @@ description: Beschreibung, Spezifikation und Beispiele für die Toolbar-Komponen
 
 import Readme from '@site/readmes/toolbar/readme.md';
 import ToolbarPreview from '@site/src/components/previews/components/Toolbar';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Toolbar
 
-**Synonyme:** Symbolleiste, Werkzeugleiste, Funktionsspalte
+**Synonyme:** Symbolleiste, Werkzeugleiste, Funktionsspalte, Aktionsleiste
 
-**Beschreibung:** Die **Toolbar**-Komponente stellt eine Sammlung von Steuerelementen (Buttons und Links) dar, die in einer kompakten visuellen Form zusammengefasst sind. Sie ermöglicht es Nutzern, über Tastatursteuerung schnell zwischen den einzelnen Elementen zu navigieren und ist ideal für häufig genutzte Funktionen wie Formatierungswerkzeuge oder Navigationssteuerelemente.
+**Beschreibung:** Die **Toolbar**-Komponente stellt eine Sammlung von Steuerelementen (Buttons und Links) dar, die in einer kompakten visuellen Form zusammengefasst sind. Sie ermöglicht es Nutzenden, über Tastatursteuerung schnell zwischen den einzelnen Elementen zu navigieren und ist ideal für häufig genutzte Funktionen wie Formatierungswerkzeuge oder Navigationssteuerelemente.
+
+Die Komponente orientiert sich am **WAI-ARIA Toolbar Pattern**: Die Einträge sind native `button`- bzw. `a`-Elemente, die sich optional durch Trennlinien gliedern lassen. Die Toolbar bildet einen einzigen Halt in der Tab-Reihenfolge, innerhalb der Toolbar wird mit den Pfeiltasten navigiert.
+
+**Anwendungsfälle:**
+- Formatierungswerkzeuge in der Textbearbeitung, z.&nbsp;B. Fettdruck, Kursiv und Unterstreichen
+- Schaltflächen für „Zurück“ und „Weiter“ in mehrstufigen Prozessen
+- Dokumentfunktionen wie Speichern, Drucken oder Exportieren
+- Steuerung von Multimedia-Inhalten, z.&nbsp;B. Abspielen, Pausieren und Stoppen
+- Aktionen wie Hinzufügen, Bearbeiten oder Löschen von Datensätzen in Tabellen oder Listen
 
 ## Beispiel
 
-Darstellung der Toolbar mit verschiedenen Steuerelementen (Buttons und Links):
+Darstellung der Toolbar mit verschiedenen Steuerelementen (Buttons, Trennlinie und Link):
 
 <ToolbarPreview context="example" />
 
 ## Barrierefreiheit
 
-Die **Toolbar**-Komponente wurde mit Fokus auf Barrierefreiheit entwickelt:
+- Screenreader kündigen die Toolbar als Werkzeugleiste mit der Beschriftung aus `_label` an. Das `_label` wird nicht sichtbar angezeigt.
+- Die Toolbar ist mit `Tab` als ein einziger Halt erreichbar. Die Navigation zwischen den Elementen erfolgt über Pfeiltasten, was die Bedienbarkeit für Nutzende mit motorischen Einschränkungen verbessert.
+- Deaktivierte Einträge werden von Screenreadern als nicht verfügbar angekündigt.
+- Trennlinien gliedern die Einträge auch für Screenreader in Gruppen.
 
-- **Semantisches Label**: Das Attribut `_label` dient als `aria-label` und beschreibt den Zweck der Toolbar für Screenreader-Nutzer.
-- **Fokusmanagement**: Die Toolbar verwaltet den Fokus automatisch. Der erste aktive Element erhält standardmäßig den Fokus.
-- **Tastaturnavigation**: Die Navigation zwischen den Elementen erfolgt über Pfeiltasten, was die Bedienbarkeit für Nutzer mit motorischen Einschränkungen verbessert.
-- **Orientierungsflexibilität**: Durch die Möglichkeit, die Orientierung auf vertikal oder horizontal zu setzen, kann die Toolbar an verschiedene Anforderungen angepasst werden.
-- **Disabled-Status**: Deaktivierte Elemente werden von der Tastaturnavigation übersprungen und sind für Screenreader erkennbar.
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                                               | Begründung                                                                                                            |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| Deaktivierte Einträge und Trennlinien werden bei der Navigation mit den Pfeiltasten übersprungen | Ein Anhalten am ersten deaktivierten Eintrag würde alle dahinterliegenden Einträge für die Tastatur unerreichbar machen. |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role" _target="_blank" _label="MDN: toolbar role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/" _target="_blank" _label="WAI-ARIA Authoring Practices Guide: Toolbar"></kol-link>
+- [MDN: toolbar role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/toolbar_role)
+- [W3C WAI-ARIA Authoring Practices Guide (APG) – Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+Die Navigation mit den Pfeiltasten wird direkt von KoliBri umgesetzt. Für `Tab`, `Shift+Tab` sowie `Enter` und `Space` greift hingegen das Standardverhalten des Browsers über die nativen Buttons und Links innerhalb der Einträge.
 
-| Taste          | Funktion                                                                              |
-| -------------- | ------------------------------------------------------------------------------------- |
-| `Tab`          | Fokussiert die Toolbar (oder springt zum nächsten Element, wenn bereits fokussiert).  |
-| `Pfeil rechts` | Bewegt den Fokus zum nächsten aktiven Element in der Toolbar (horizontal).            |
-| `Pfeil links`  | Bewegt den Fokus zum vorherigen aktiven Element in der Toolbar (horizontal).          |
-| `Pfeil unten`  | Bewegt den Fokus zum nächsten aktiven Element in der Toolbar (vertikal).              |
-| `Pfeil oben`   | Bewegt den Fokus zum vorherigen aktiven Element in der Toolbar (vertikal).            |
+| Taste                       | Funktion                                                                                                                                       |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                       | Setzt den Fokus auf den ersten nicht deaktivierten Eintrag der Toolbar (nur er ist per `Tab` erreichbar) bzw. von dort auf das nächste fokussierbare Element nach der Toolbar. |
+| `Shift+Tab`                 | Setzt den Fokus auf das vorherige fokussierbare Element; von hinten kommend auf den ersten nicht deaktivierten Eintrag der Toolbar.            |
+| `Pfeil-Tasten (rechts/unten)` | Bewegt den Fokus zum nächsten aktiven Eintrag in der Toolbar.                                                                                 |
+| `Pfeil-Tasten (links/oben)`   | Bewegt den Fokus zum vorherigen aktiven Eintrag in der Toolbar.                                                                               |
+| `Enter`                     | Löst den fokussierten Button aus bzw. öffnet den fokussierten Link.                                                                            |
+| `Space`                     | Löst den fokussierten Button aus.                                                                                                              |
 
-### Best Practices / Empfehlungen
+Alle vier Pfeiltasten wirken unabhängig von der Ausrichtung (`_orientation`). Vom letzten Eintrag springen die Pfeiltasten zum ersten und umgekehrt; deaktivierte Einträge und Trennlinien werden übersprungen.
 
-- **Sinnvolle Gruppierung**: Nutzen Sie die Toolbar für zusammenhängende Funktionen, z.&nbsp;B. Formatierungswerkzeuge in einem Editor.
-- **Klare Labels**: Geben Sie jeder Toolbar ein aussagekräftiges `_label`, das ihren Zweck beschreibt.
-- **Konsistente Orientierung**: Wählen Sie eine Orientierung (horizontal oder vertikal) basierend auf dem verfügbaren Platz und der Nutzungsweise.
-- **Deaktivierte Elemente**: Nutzen Sie `_disabled` für die Elemente in `_items`, um Funktionen zu deaktivieren, die in bestimmten Kontexten nicht verfügbar sind.
-- **Intuitive Reihenfolge**: Ordnen Sie die Elemente in einer logischen Reihenfolge, die dem Workflow des Nutzers entspricht.
-- **Trennlinien**: Nutzen Sie die Trennlinien um zusammenhängende Funktionen von anderen Gruppen optisch abzutrennen.
-- **Icons mit Labels**: Verwenden Sie Icons in Kombination mit Labels oder Tooltips, um die Bedienbarkeit zu verbessern.
+Verlässt der Fokus die Toolbar, beginnt die Navigation beim nächsten Betreten wieder beim ersten nicht deaktivierten Eintrag. Das im WAI-ARIA Toolbar Pattern optional vorgesehene Zurückkehren zum zuletzt fokussierten Eintrag wird nicht unterstützt, ebenso wenig die optionalen Tasten `Pos1` und `Ende`.
 
-### Anwendungsfälle
+## FAQ
 
-- **Formatierungswerkzeuge**: Textbearbeitung mit Funktionen wie Fettdruck, Kursiv, Unterstreichen
-- **Navigation**: Schaltflächen für „Zurück" und „Weiter" in mehrstufigen Prozessen
-- **Dokumentesteuerung**: Funktionen wie Speichern, Drucken, Exportieren
-- **Medienkontrolle**: Play, Pause, Stop und weitere Kontrollen für Multimedia-Inhalte
-- **Datenbearbeitung**: Aktionen wie Hinzufügen, Bearbeiten, Löschen von Datensätzen in Tabellen oder Listen
+**Wofür sollte ich eine Toolbar verwenden?**  
+Nutzen Sie die Toolbar für zusammenhängende Funktionen, z.&nbsp;B. Formatierungswerkzeuge in einem Editor. Ordnen Sie die Elemente in einer logischen Reihenfolge, die dem Arbeitsablauf der Nutzenden entspricht. Nutzen Sie Trennlinien, um zusammenhängende Funktionen von anderen Gruppen optisch abzutrennen – zwischen den Gruppen, nicht am Anfang oder Ende der Toolbar (siehe [Trennlinien](#trennlinien)).
 
-### FAQ
+**Wie beschrifte ich die Toolbar und ihre Einträge?**  
+Geben Sie jeder Toolbar ein aussagekräftiges `_label`, das ihren Zweck beschreibt. Verwenden Sie Icons in Kombination mit Labels oder Tooltips, um die Bedienbarkeit zu verbessern: Ein mit `_hideLabel` ausgeblendetes Label eines Eintrags erscheint bei Maus-Hover und Tastaturfokus als Tooltip.
 
-**Welches Element ist standardmäßig fokussiert?**
-Der erste aktive (nicht deaktivierte) Element in der `_items`-Array erhält standardmäßig den Fokus.
+**Welche Ausrichtung sollte ich wählen?**  
+Wählen Sie eine Orientierung (horizontal oder vertikal) basierend auf dem verfügbaren Platz und der Nutzungsweise (siehe [Orientierung](#orientierung)).
 
-**Kann ich die Reihenfolge der Elemente ändern?**
-Ja, die Reihenfolge wird durch die `_items`-Array definiert. Ändern Sie die Reihenfolge der Objekte in dem Array, um die Reihenfolge der Elemente zu ändern.
+**Welches Element ist standardmäßig fokussiert?**  
+Die Toolbar setzt den Fokus nicht von sich aus. Wird sie per `Tab` betreten, erhält das erste aktive (nicht deaktivierte) Element im `_items`-Array den Fokus (siehe [Tastatursteuerung](#tastatursteuerung)). Programmatisch setzt die Methode `focus()` den Fokus auf den aktuell aktiven Eintrag, `click()` löst ihn aus.
 
-**Wie deaktiviere ich einzelne Elemente?**
-Setzen Sie die `_disabled`-Eigenschaft auf `true` für das betreffende Element in der `_items`-Array.
+**Kann ich die Reihenfolge der Elemente ändern?**  
+Ja, die Reihenfolge wird durch das `_items`-Array definiert. Ändern Sie die Reihenfolge der Objekte im Array, um die Reihenfolge der Elemente zu ändern.
 
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften der Toolbar-Komponente:
-
-<ToolbarPreview context="playground" />
+**Wie deaktiviere ich einzelne Elemente?**  
+Setzen Sie die `_disabled`-Eigenschaft für das betreffende Element im `_items`-Array auf `true`, z.&nbsp;B. für Funktionen, die in bestimmten Kontexten nicht verfügbar sind (siehe [Deaktivierte Elemente](#deaktivierte-elemente)).
 
 ## Funktionalitäten
 
 ### Grundlegende Toolbar mit mehreren Elementen
 
-Eine Toolbar mit einer Sammlung von Button- und Link-Elementen:
+`_label` beschriftet die Toolbar für assistive Technologien, `_items` definiert die Einträge. Jeder Eintrag legt über `type` fest, was dargestellt wird:
+
+- `button`: eine Schaltfläche mit den Properties von [Button](/docs/components/button), z.&nbsp;B. `_label`, `_icons`, `_hideLabel`, `_disabled`, `_value` und `_on`
+- `link`: ein Link mit den Properties von [Link](/docs/components/link), z.&nbsp;B. `_label` und `_href`
+- `hr`: eine Trennlinie (siehe [Trennlinien](#trennlinien))
 
 <ToolbarPreview
 	context="feature"
@@ -97,7 +104,7 @@ Eine Toolbar mit einer Sammlung von Button- und Link-Elementen:
 				_label: 'Speichern',
 				_icons: {
 					left: {
-						icon: 'kolicon-save',
+						icon: 'fa-solid fa-floppy-disk',
 					},
 				},
 			},
@@ -106,7 +113,7 @@ Eine Toolbar mit einer Sammlung von Button- und Link-Elementen:
 				_label: 'Drucken',
 				_icons: {
 					left: {
-						icon: 'kolicon-printer',
+						icon: 'fa-solid fa-print',
 					},
 				},
 			},
@@ -115,7 +122,7 @@ Eine Toolbar mit einer Sammlung von Button- und Link-Elementen:
 				_label: 'Löschen',
 				_icons: {
 					left: {
-						icon: 'kolicon-trash',
+						icon: 'fa-solid fa-trash',
 					},
 				},
 			},
@@ -123,9 +130,43 @@ Eine Toolbar mit einer Sammlung von Button- und Link-Elementen:
 	}}
 />
 
+### Trennlinien
+
+Einträge mit `type: 'hr'` trennen zusammengehörige Einträge optisch in Gruppen. Trennlinien sind nicht fokussierbar und werden bei der Navigation mit den Pfeiltasten übersprungen.
+
+<ToolbarPreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_label: 'Dokumentfunktionen',
+		_items: [
+			{
+				type: 'button',
+				_label: 'Speichern',
+				_hideLabel: true,
+				_icons: 'fa-solid fa-floppy-disk',
+			},
+			{
+				type: 'button',
+				_label: 'Drucken',
+				_hideLabel: true,
+				_icons: 'fa-solid fa-print',
+			},
+			{
+				type: 'hr',
+			},
+			{
+				type: 'link',
+				_label: 'Hilfe',
+				_href: '#trennlinien',
+			},
+		],
+	}}
+/>
+
 ### Orientierung
 
-Die Toolbar kann horizontal (Standard) oder vertikal ausgerichtet werden:
+Die Toolbar kann horizontal (Standard) oder vertikal ausgerichtet werden. Die Pfeiltasten funktionieren in beiden Ausrichtungen gleich (siehe [Tastatursteuerung](#tastatursteuerung)).
 
 <ToolbarPreview
 	context="feature"
@@ -160,7 +201,7 @@ Die Toolbar kann horizontal (Standard) oder vertikal ausgerichtet werden:
 
 ### Deaktivierte Elemente
 
-Einzelne Elemente können deaktiviert werden:
+Einzelne Elemente können über `_disabled` deaktiviert werden. Sie sind nicht bedienbar, nicht per Tastatur fokussierbar und werden bei der Navigation mit den Pfeiltasten übersprungen.
 
 <ToolbarPreview
 	context="feature"
@@ -173,7 +214,7 @@ Einzelne Elemente können deaktiviert werden:
 				_label: 'Fettdruck',
 				_icons: {
 					left: {
-						icon: 'kolicon-bold',
+						icon: 'fa-solid fa-bold',
 					},
 				},
 			},
@@ -183,7 +224,7 @@ Einzelne Elemente können deaktiviert werden:
 				_disabled: true,
 				_icons: {
 					left: {
-						icon: 'kolicon-italic',
+						icon: 'fa-solid fa-italic',
 					},
 				},
 			},
@@ -192,7 +233,7 @@ Einzelne Elemente können deaktiviert werden:
 				_label: 'Unterstreichen',
 				_icons: {
 					left: {
-						icon: 'kolicon-underline',
+						icon: 'fa-solid fa-underline',
 					},
 				},
 			},
@@ -200,7 +241,29 @@ Einzelne Elemente können deaktiviert werden:
 	}}
 />
 
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften der Toolbar-Komponente:
+
+<ToolbarPreview context="playground" />
+
 ## API
+
+### Events
+
+<EventsIntro />
+
+Die Toolbar selbst hat kein `_on`. Die Events stammen von den Einträgen: Callbacks werden je Eintrag über dessen `_on` gesetzt, die zugehörigen DOM-Events steigen bis zur Toolbar auf.
+
+| Event       | Auslöser                                      | Value                   |
+| ----------- | --------------------------------------------- | ----------------------- |
+| `click`     | Ein Button-Eintrag wird angeklickt bzw. bedient | `_value` des Eintrags   |
+| `click`     | Ein Link-Eintrag wird angeklickt bzw. bedient   | `_href` des Eintrags    |
+| `focus`     | Ein Button-Eintrag wird fokussiert            | -                       |
+| `blur`      | Ein Button-Eintrag verliert den Fokus         | -                       |
+| `mousedown` | Maustaste wird auf einem Button-Eintrag gedrückt | -                    |
+
+Die Tabelle nennt die KoliBri-Events, die als `CustomEvent` mit dem Value in `detail` ausgelöst werden. Daneben erreichen auch die nativen Events der Buttons und Links die Toolbar, z.&nbsp;B. `focus`, `blur` und `mousedown` sowie bei Link-Einträgen ein zusätzliches `click`. Prüfen Sie in Listenern am Toolbar-Element daher mit `event instanceof CustomEvent`, ob es sich um ein KoliBri-Event handelt.
 
 <div lang="en">
 <Readme />

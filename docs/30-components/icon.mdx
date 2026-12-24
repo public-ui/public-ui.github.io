@@ -9,9 +9,16 @@ import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Icon
 
-**Synonyme:** Grafik, Symbol, Piktogramm
+**Synonyme:** Grafik, Symbol, Piktogramm, Glyph, Icon Font
 
-**Beschreibung:** Die **Icon**-Komponente stellt Icons aus verschiedenen Icon-Font-Bibliotheken dar. Sie ermöglicht es, Symbole an beliebigen Positionen einzubinden und dabei den Anforderungen der Barrierefreiheit zu entsprechen, indem Icons durch beschreibende Labels versehen werden.
+**Beschreibung:** Die **Icon**-Komponente stellt Icons aus Icon-Font-Bibliotheken an beliebigen Positionen dar. Grundlage ist ein `i`-Element, dessen CSS-Klassen das Zeichen aus der Icon-Font auswählen. Über eine beschreibende Beschriftung wird das Icon für assistive Technologien zugänglich; rein dekorative Icons werden für sie ausgeblendet.
+
+**Anwendungsfälle:**
+- Navigation und Menüs (z.&nbsp;B. Haus-Icon für „Startseite")
+- Status- und Zustandsanzeigen (z.&nbsp;B. Häkchen für Erfolg)
+- Schaltflächen mit Symbolen (z.&nbsp;B. Lupe für Suche, Zahnrad für Einstellungen)
+- Visuelle Hervorhebungen und Gliederung in Listen, Tabellen und Inhalten
+- Interaktive Elemente wie Favoriten-Stern oder Benachrichtigungsglocke
 
 ## Beispiel
 
@@ -21,48 +28,43 @@ Darstellung eines Icons mit beschreibendem Label:
 
 ## Barrierefreiheit
 
-Icons erfordern eine barrierefreie Beschreibung für Nutzende mit Seheinschränkungen und assistiven Technologien:
+- Ein Icon mit Beschriftung (`_label`) wird von Screenreadern als Grafik mit dieser Beschriftung angesagt.
+- Ein Icon mit leerer Beschriftung (`_label=""`) gilt als dekorativ und wird von Screenreadern übergangen (siehe [Dekoratives Icon](#dekoratives-icon)).
+- Fehlt `_label`, wird das Icon ebenfalls von Screenreadern übergangen und KoliBri gibt eine Entwicklerwarnung in der Konsole aus. Beschriftungen mit weniger als zwei Zeichen sind ungültig, sofern sie nicht nur aus Ziffern bestehen. KoliBri ignoriert sie mit einer Warnung; ist schon die erste Beschriftung ungültig, wird das Icon wie ohne `_label` übergangen. Beschriftungen mit weniger als drei lesbaren Zeichen führen zu einem Barrierefreiheitshinweis in der Konsole.
+- Das Icon ist nicht interaktiv: Es ist nicht fokussierbar und löst keine Aktionen aus.
 
-- **Label erforderlich**: Jedes Icon muss über das Attribut `_label` eine aussagekräftige, kontextbezogene Beschreibung erhalten. Das Label wird von Screenreadern vorgelesen.
-- **Vermeidung von reinen Bildbeschreibungen**: Das Label sollte die Funktion oder Bedeutung des Icons beschreiben, nicht die grafische Darstellung (z.&nbsp;B. „Startseite" statt „Haus-Symbol").
-- **Sprechende Beschreibungen**: Nutzen Sie prägnante Texte, die den Nutzungskontext vermitteln.
-- **Icon-Fonts in HTML laden**: Die verwendeten Icon-Font-CSS-Dateien müssen in der `index.html` eingebunden sein, damit die Icons korrekt dargestellt werden.
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                                                                                                | Begründung                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Die CSS-Regeln der Icon-Fonts Font Awesome und Codicons liefert das Default-Theme einmal in seinem globalen Stylesheet für alle Komponenten. | Das globale Stylesheet wird in jeder Komponente als gemeinsames Stylesheet eingesetzt. So erreichen die Regeln jede Komponente, liegen aber nur einmal statt pro Komponente vor. |
 
 ### Links und Referenzen
 
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1: Nicht-Text-Inhalt (1.1.1)"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/" _target="_blank" _label="WAI-ARIA: Names and Descriptions"></kol-link>
 - <kol-link _href="https://www.w3.org/TR/wai-aria-1.2/#aria-label" _target="_blank" _label="ARIA: aria-label"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html" _target="_blank" _label="WCAG 2.1: Name, Role, Value"></kol-link>
 
-## Best Practices / Empfehlungen
+## FAQ
 
-- **Icons dekoverativ zurück zu Labels**: Icons funktionieren am besten, wenn sie neben Text stehen oder ein aussagekräftiges Label haben.
-- **Sinnvolle Icon-Wahl**: Nutzen Sie Icons, deren Bedeutung intuitiv verständlich ist oder die eine etablierte Konvention folgen (z.&nbsp;B. Lupe für Suche).
-- **Kontextbetrachtung**: Stellen Sie sicher, dass das Icon auch für Nutzende ohne weitere Kontextinformationen verständlich ist.
-- **Icon-Fonts sichern**: Nutzen Sie nur ausgetestete Icon-Font-Bibliotheken wie Kolicons oder Font Awesome.
-- **Konsistente Styling**: Verwenden Sie für themenübergreifend dieselben Icon-Fonts und Größen, um ein konsistentes Bild zu wahren.
-- **Fallbacks vorsehen**: Sollte ein Icon nicht laden, sollte das Label aussagekräftig genug sein, um die Funktion zu vermitteln.
+**Wie formuliere ich ein gutes Label?**  
+Beschreiben Sie die Funktion oder Bedeutung des Icons, nicht die grafische Darstellung (z.&nbsp;B. „Startseite" statt „Haus-Symbol"). Nutzen Sie prägnante Texte, die den Nutzungskontext vermitteln. Das Label sollte so aussagekräftig sein, dass die Funktion auch dann verständlich bleibt, wenn das Icon nicht geladen wird.
 
-## Anwendungsfälle
+**Wann sollte ich ein Icon dekorativ einbinden?**  
+Icons funktionieren am besten neben einem sichtbaren Text oder mit einem aussagekräftigen Label. Vermittelt der benachbarte Text bereits dieselbe Information, binden Sie das Icon dekorativ ein (siehe [Dekoratives Icon](#dekoratives-icon)), damit die Information nicht doppelt angesagt wird. Trägt das Icon eine eigene Bedeutung, braucht es ein Label.
 
-- Navigation und Menüs (z.&nbsp;B. Häuser-Icon für „Startseite")
-- Status- und Zustandsanzeigen (z.&nbsp;B. Häkchen für Erfolg)
-- Schaltflächen mit Symbolen (z.&nbsp;B. Lupe für Suche, Zahnrad für Einstellungen)
-- Visuelle Hervorhebungen in Listen und Tabellen
-- Inhaltsstrukturierung und Gliederung
-- Interaktive Elemente wie Favoriten-Stern oder Benachrichtigungsglocke
+**Welche Icons sollte ich wählen?**  
+Nutzen Sie Icons, deren Bedeutung intuitiv verständlich ist oder einer etablierten Konvention folgt (z.&nbsp;B. Lupe für Suche). Das Icon sollte auch ohne weitere Kontextinformationen verständlich sein. Verwenden Sie in der Anwendung durchgängig dieselben Icon-Fonts und Größen, um ein konsistentes Bild zu wahren.
 
-## Playground
-
-Testen Sie die verschiedenen Icon-Eigenschaften:
-
-<IconPreview context="playground" />
+**Welche Icon-Fonts sollte ich verwenden?**  
+Nutzen Sie nur ausgetestete Icon-Font-Bibliotheken wie Kolicons oder Font Awesome. Welche Icon-Fonts ohne weiteren Aufwand dargestellt werden und was dafür eingebunden werden muss, beschreibt der Abschnitt [Icon-Fonts einbinden](#icon-fonts-einbinden).
 
 ## Funktionalitäten
 
 ### Icon und Label
 
-Das Icon wird über die Property `_icons` mit Klassenamen definiert. Das Label wird über `_label` gesetzt und ist erforderlich für die Barrierefreiheit.
+Das Icon wird über die Property `_icons` mit den Klassennamen der Icon-Font definiert (z.&nbsp;B. `kolicon-house` oder `fa-solid fa-user`). Das Label wird über `_label` gesetzt und von Screenreadern angesagt.
 
 <IconPreview
 	context="feature"
@@ -70,35 +72,48 @@ Das Icon wird über die Property `_icons` mit Klassenamen definiert. Das Label w
 	initialProps={{ _label: 'Haus', _icons: 'kolicon-house' }}
 />
 
-### Verfügbare Icon-Fonts
+### Dekoratives Icon
 
-Aktuell werden folgende Icon-Font-Systeme unterstützt:
+Mit einem leeren Label (`_label=""`) wird das Icon als dekorativ gekennzeichnet. Es bleibt sichtbar, wird von Screenreadern aber übergangen. Das ist sinnvoll, wenn ein benachbarter Text dieselbe Information bereits vermittelt.
 
-- **Kolicons**: <SampleAppLink route="icon/all-kolicons" _label="Übersicht aller verfügbaren Kolicons" />
-- **Font Awesome**: <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome Icon Library"></kol-link>
-- **IcoFont**: <kol-link _href="https://icofont.com" _target="_blank" _label="IcoFont Icon Library"></kol-link>
+<IconPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '', _icons: 'kolicon-house' }} />
+
+### Icon-Fonts einbinden
+
+Die Komponente stellt ihr Icon in einem eigenen Shadow DOM dar. Die CSS-Regeln, die die Icon-Klassen einem Zeichen zuordnen, müssen daher von KoliBri bzw. vom Theme kommen – CSS-Regeln aus dem Dokument erreichen das Icon nicht. Mit dem Default-Theme werden folgende Icon-Fonts unterstützt:
+
+- **Kolicons** (Regeln in der Komponente enthalten): <SampleAppLink route="icon/all-kolicons" _label="Übersicht aller verfügbaren Kolicons" />
+- **Font Awesome** (Regeln im Theme enthalten): <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome Icon Library"></kol-link>
+- **Codicons** (Regeln im Theme enthalten): <kol-link _href="https://github.com/microsoft/vscode-codicons" _target="_blank" _label="Codicons Icon Library"></kol-link>
 
 Beispiele für Icon-Klassennamen:
-- Kolicons: `kolicon-house`, `kolicon-user`, `kolicon-menu`
+- Kolicons: `kolicon-house`, `kolicon-check`, `kolicon-cogwheel`
 - Font Awesome: `fa-solid fa-user`, `fa-regular fa-heart`, `fa-brands fa-github`
+- Codicons: `codicon codicon-home`
 
-### CSS-Einbindung erforderlich
-
-Wichtig: Die Glyph-Klassen bringt das Theme mit, die Schriftdateien der verwendeten Icon-Fonts muss die Anwendung aber einmal auf Dokumentebene einbinden. Ohne diese Einbindung werden die Icons nicht angezeigt. KolIcons gehören zu `@public-ui/components`, Font Awesome 6 ist eine Peer-Dependency von `@public-ui/theme-default`.
+Die Schriftdateien selbst müssen zusätzlich im Dokument geladen werden: Binden Sie die CSS-Dateien der verwendeten Icon-Fonts einmal auf Dokumentebene ein. Ohne diese Einbindung werden die Icons nicht angezeigt. Die Kolicons gehören zu `@public-ui/components`, Font Awesome 6 (`@fortawesome/fontawesome-free`) und Codicons (`@vscode/codicons`) sind Peer-Dependencies von `@public-ui/theme-default`.
 
 Beispiel für die Einbindung im Einstiegspunkt der Anwendung:
 
 ```ts
-// KolIcons
+// Kolicons
 import '@public-ui/components/assets/kolicons/style.css';
 
 // Font Awesome
 import '@fortawesome/fontawesome-free/css/all.min.css';
+
+// Codicons
+import '@vscode/codicons/dist/codicon.css';
 ```
+
+## Playground
+
+Testen Sie die verschiedenen Icon-Eigenschaften:
+
+<IconPreview context="playground" />
 
 ## API
 
 <div lang="en">
 <Readme />
 </div>
-
