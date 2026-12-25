@@ -110,6 +110,50 @@ stateDiagram-v2
 	</KolDetails>
 </p>
 
+## Custom theming at runtime with the KoliBriDevHelper
+
+Besides providing your own themes as NPM packages, already registered themes can also be extended at runtime. For this
+purpose, <KoliBri /> offers the <KolLink
+	_label="KoliBriDevHelper"
+	_href="https://github.com/public-ui/kolibri/blob/develop/packages/components/src/schema/utils/prop.validators.ts"
+	_target="_blank"
+/>. Its most important method is `patchTheme`: it overrides or extends the CSS of individual component tags within a
+theme — without the need for an own theme package.
+
+```tsx
+import { KoliBriDevHelper } from '@public-ui/components';
+
+/**
+ * Important: call this after bootstrap() so that the components and the theme are already registered.
+ */
+KoliBriDevHelper.patchTheme(
+	'default',
+	{
+		'KOL-BUTTON': `
+			button {
+				border: 1px solid red;
+			}`,
+	},
+	{
+		append: true,
+	},
+);
+```
+
+- **`name`** – the name of the registered theme (e.g. `default`).
+- **`map`** – object with the affected tags as uppercase keys (e.g. `KOL-BUTTON`) and the CSS as value.
+- **`options.append`** – if `true`, the CSS is appended to the theme; otherwise it replaces the existing CSS of the tag.
+
+A complete example with several tags (`KOL-BUTTON` and `KOL-SPIN`) can be found in the KoliBri sample application (
+<KolLink
+	_label="react.main.tsx"
+	_href="https://github.com/public-ui/kolibri/blob/develop/packages/samples/react/src/react.main.tsx"
+	_target="_blank"
+/>).
+
+Additionally, `patchThemeTag` is available to set or extend the CSS of a single tag, and `getCssStyle` to read the
+currently applied CSS.
+
 <KolAlert _heading="KoliBri-Factory" _type="info" _variant="card">
 	<p>
 		Own specific components, which are not provided by KoliBri and unfortunately do not fit to the KoliBri component
