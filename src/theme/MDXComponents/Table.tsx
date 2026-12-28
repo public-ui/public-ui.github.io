@@ -12,11 +12,12 @@ type TableElement = ReactElement<{ children?: ReactNode; style?: CSSProperties }
 type TableContent = { head: TableElement[]; labels: string[]; rows: TableElement[][] };
 type Layout = { label: string; widths: number[] };
 
-/** Innenabstand und Spaltenabstand einer Zelle in der KoliBri-Tabelle. */
-const CELL_SPACING = 24;
-/** Breitere Wörter im Fließtext dürfen getrennt werden, Code erst ab `MAX_CODE_WIDTH`. */
-const MAX_WORD_WIDTH = 136;
-const MAX_CODE_WIDTH = 280;
+/** Bis zu dieser Breite bleibt der Inhalt einer Spalte einzeilig. */
+const MAX_COLUMN_WIDTH = 320;
+/** Auf schmalen Bildschirmen passt eine Spalte immer ganz in den sichtbaren Bereich. */
+const MAX_COLUMN_SHARE = 0.8;
+/** Platz für das Icon, das KoliBri-Links hinter dem Text anzeigen. */
+const ICON_SPACE = '\u2003\u2003';
 
 /**
  * Das CSS der Seite wirkt nicht im Shadow DOM der Tabelle. Inline-Code bekommt hier dasselbe Aussehen wie im Fließtext.
@@ -101,39 +102,32 @@ const cloneWithLabels = (table: HTMLTableElement): HTMLTableElement => {
 	const clone = table.cloneNode(true) as HTMLTableElement;
 	const copies = Array.from(clone.querySelectorAll('*'));
 	Array.from(table.querySelectorAll<Element & { _label?: unknown }>('*')).forEach((element, index) => {
-		if (typeof element._label === 'string') copies[index].replaceWith(element._label);
+		if (typeof element._label === 'string') copies[index].replaceWith(element._label + ICON_SPACE);
 	});
 	return clone;
 };
 
 /**
- * `KolTableStateless` macht ohne `width` alle Spalten gleich breit. Übernommen wird deshalb das Verhältnis, das der Browser
- * für die native Tabelle ermittelt hat – so weit verkleinert, wie die längsten Wörter noch passen. Darüber hinaus wachsen
- * die Spalten mit der Tabelle, darunter wird die Tabelle scrollbar.
+ * `KolTableStateless` macht ohne `width` alle Spalten gleich breit. Hier bekommt jede Spalte so viel Platz, dass ihr Inhalt
+ * einzeilig bleibt, höchstens aber `MAX_COLUMN_WIDTH`. Reicht der Platz dafür nicht, wird die Tabelle seitlich scrollbar.
+ * Bleibt Platz übrig, geht er an die Spalten, deren Inhalt noch umbricht.
  */
 const measureWidths = (original: HTMLTableElement): number[] => {
-	const table = cloneWithLabels(original);
-	original.after(table);
-	const headCells = Array.from(table.rows[0].cells);
-	const natural = headCells.map((cell) => cell.offsetWidth);
+	const available = original.parentElement?.clientWidth ?? 0;
+	if (available === 0) return [];
 
-	Object.assign(table.style, {
-		display: 'table',
-		hyphens: 'manual',
-		overflowWrap: 'normal',
-		width: 'min-content',
-		wordBreak: 'normal',
-	});
-	const minimal = headCells.map((cell, index) => {
-		const codes = Array.from(table.querySelectorAll<HTMLElement>(`tr > :nth-child(${index + 1}) code`));
-		const codeWidth = Math.max(0, ...codes.map((code) => code.offsetWidth + CELL_SPACING));
-		return Math.max(Math.min(cell.offsetWidth, MAX_WORD_WIDTH), Math.min(codeWidth, MAX_CODE_WIDTH));
-	});
+	const table = cloneWithLabels(original);
+	Object.assign(table.style, { display: 'table', whiteSpace: 'nowrap', width: 'max-content' });
+	original.after(table);
+	const singleLine = Array.from(table.rows[0].cells).map((cell) => Math.ceil(cell.getBoundingClientRect().width));
 	table.remove();
 
-	if (natural.includes(0)) return [];
-	const scale = Math.min(1, Math.max(...natural.map((width, index) => minimal[index] / width)));
-	return natural.map((width, index) => Math.ceil(Math.max(width * scale, minimal[index])));
+	const limit = Math.min(MAX_COLUMN_WIDTH, available * MAX_COLUMN_SHARE);
+	const widths = singleLine.map((width) => Math.min(width, limit));
+	const missing = singleLine.map((width, index) => width - widths[index]);
+	const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+	const share = sum(missing) > 0 ? Math.min(1, Math.max(0, available - sum(widths)) / sum(missing)) : 0;
+	return widths.map((width, index) => Math.floor(width + missing[index] * share));
 };
 
 function KolMDXTable({ content, native }: { content: TableContent; native: ReactNode }): ReactNode {
