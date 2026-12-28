@@ -5,77 +5,295 @@ description: Description, specification and examples for the Select component.
 
 import Readme from '@site/readmes/select/readme.md';
 import SelectPreview from '@site/src/components/previews/components/Select';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import LabelNote from './_shared/a11y-properties/label.md';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import IconsFeature from './_shared/features/icons.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Select
 
-Synonyms: Datalist, Dropdown
+**Synonyms:** Dropdown, Dropdown list, Selection list, Select box, Picklist
 
-The **Select** component creates a selection list from which one or more predefined options can be selected.
+**Description:** With **Select**, users choose one or more options from a predefined list.
 
-## Construction
+The component is based on the native HTML element `<select>` and therefore benefits from its semantics and the standardized support provided by browsers and assistive technologies.
+
+It is suited to structured input where only known values are permitted and free text input is not intended. Depending on the configuration, the component supports **single selection** as an expandable select box or **multiple selection** as a list with several visible rows. The available options are provided via `_options` and can be structured logically using **option groups**.
+
+**Use cases:**
+- Selecting a federal state
+- Language selection
+- Selecting an organizational unit or a department
+- Category selection in forms
+- Selecting a status from several defined processing stages
+
+## Example
+
+Default selection list without any optional fields set:
+
+<SelectPreview context="example" />
+
+## Accessibility
+
+* <LabelNote />
+* <ErrorMessageNote />
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Use of the native HTML element `<select>` | Role, keyboard operation, focus management and announcement behavior come entirely from the native element and therefore match the familiar behavior of the respective browser. |
+| Disabled options remain perceivable for screen readers | Disabled options are not hidden from assistive technologies, because browsers ignore the hiding of individual options or because doing so led to faulty behavior. Screen readers therefore count and announce them as well, so the number of announced options may differ from the number of selectable options. |
+| Minimum size of options with multiple selection | In the permanently visible list used for multiple selection (`_multiple`), the options have a minimum height that corresponds to the accessible minimum size for controls. This means they can also be targeted reliably with mouse and touch. |
+| Check mark in front of selected options | In addition to being highlighted, selected options can be recognized by a preceding check mark. How they are displayed depends on whether the browser renders the option list with the styles of the component. |
+
+### Links and references
+
+- <kol-link _href="https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/select" _target="_blank" _label="MDN Web Docs: HTML select Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element" _target="_blank" _label="HTML Living Standard: The select element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/" _target="_blank" _label="WAI: Accessible Names and Descriptions"></kol-link>
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                    | Function                                                                                                                    |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                  | Moves focus to the selection list or to the next focusable element.                                                         |
+| `Shift+Tab`            | Moves focus to the previous focusable element.                                                                              |
+| `Arrow keys (up/down)` | Move between the options. Depending on the browser, the selection also changes directly while the selection list is closed. |
+| `Home` / `End`         | Jumps to the first or last option, respectively.                                                                            |
+| Letter keys            | Jump to the next option whose label starts with the character entered.                                                      |
+| `Space` / `Enter`      | Opens the selection list, or applies the highlighted option and closes the selection list.                                  |
+| `Alt+Arrow key down`   | Opens the selection list (on Windows, among others).                                                                        |
+| `Esc`                  | Closes the open selection list.                                                                                             |
+
+### With multiple selection (`_multiple`)
+
+| Key                    | Function                                                                         |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `Arrow keys (up/down)` | Move focus to the next or previous option and select only this option.           |
+| `Shift+Arrow keys`     | Extend the selection by adjacent options.                                        |
+| `Ctrl+Arrow keys`      | Move focus without changing the existing selection.                              |
+| `Ctrl+Space`           | Adds the focused option to the selection or removes it from the selection.       |
+
+**Note:** On macOS, the `Cmd` key is usually used instead of `Ctrl`.
+
+## FAQ
+
+**What is the Select component suited for?**  
+For selecting one or more options from a predefined set of values, for example for structured form input and standardized data collection. Use the Select component exclusively for predefined choices.
+
+**When is a Combobox the better choice?**  
+When free input should be possible, when a search or filter function is needed for single selection, when a large number of options is available, or when users should be able to search for specific entries. For extensive selection lists, therefore check whether a **Combobox** is the more suitable component.
+
+**When is a Radio Group the better choice?**  
+When exactly one option is to be selected from a small number (approx. 1–5 options) and all options can be visible at the same time.
+
+**When should I use multiple selection?**  
+Use `_multiple` only if multiple selection is functionally required. Multiple selection requires key combinations that many users are not familiar with (see [Keyboard control](#keyboard-control)). Check whether a **Checkbox Group** is a better fit instead.
+
+**Which values does `_value` expect?**  
+For single selection, `_value` expects a single value; for multiple selection (`_multiple`), it expects an array. If the shape does not match, the value is not applied and an error is logged to the browser console. Values that do not occur in `_options` are discarded. If no valid value is set for single selection, the first option that is not disabled is selected automatically, as with the native `<select>`.
+
+**How do I design the options?**  
+Provide the options via `_options` as an array with `label` and `value`, and use meaningful and unambiguous labels (`label`). Structure extensive selection lists using [option groups](#option-groups). Avoid disabled options where functionally possible: screen readers announce them as well, so the number of announced options may differ from the number of options that can actually be selected.
+
+**Should I preselect an option or offer an empty option?**  
+That depends on whether there is a sensible default value:
+
+- If there is **a sensible, undisputed default value**, preselect it via `_value` and do without an empty option. This saves time and clicks and avoids ambiguity.
+- If there is **no sensible default value**, or if the **selection has legal or financial consequences**, provide an explicit, **clearly labeled empty option** (e.g. "Please select"). This way, users make a conscious decision, are not influenced and can reset their input.
+
+Do not automatically preselect options relating to personal data (e.g. salutations) unless there is a functional reason to do so. Instead, use a neutral option so that users make their selection consciously, or use a **Radio Group**.
+
+**How do I implement an empty option and how does it behave with `_required`?**  
+Create the empty option as the first option in `_options`, e.g. `{ label: 'Please select', value: '' }`. Without a valid `_value`, a component with single selection selects the first option that is not disabled, i.e. the empty option; `getValue()` and the events then return its `value`. Do not disable the empty option – otherwise it is skipped and the first actual option is preselected. The empty option also needs a non-empty `label`; an option with an empty `label` makes the entire option list invalid.
+
+Set `_required` if a selection is mandatory. `_required` marks the field as a required field but does not validate the selection: if the empty option is selected, the component does not display an error message. Therefore, check in the application whether the value of the empty option is still selected and, if so, display an error message via `_msg` (see [Hints and error messages](#hints-and-error-messages)).
+
+**Is there a placeholder for the Select component?**  
+No. The component does not support `_placeholder`. If needed, use a clearly labeled empty option as the first option (see above).
+
+**Does the component support option groups?**  
+Yes, see [Option groups](#option-groups).
+
+**Why does `_rows` have no effect on my selection list?**  
+`_rows` is only evaluated in combination with `_multiple`. For single selection, the component remains an expandable select box.
+
+**Why does the component use the native HTML element `<select>`?**  
+The native HTML element `<select>` already provides the required semantics as well as support for keyboard operation, focus management and screen readers. The KoliBri component therefore does not add any ARIA roles of its own and deliberately uses the standardized behavior of the browser. Additional ARIA roles (e.g. `role="combobox"` or `role="listbox"`) are not necessary and should not be added.
+
+## Features
+
+### Basic selection list
+
+<BasicFeature />
+
+The Select component additionally requires the selectable options (`_options`). Each option consists of a label (`label`) and a value (`value`).
 
 <SelectPreview
 	context="feature"
-	visibleProperties={['_label', '_options', '_multiple', '_rows', '_disabled', '_required']}
+	visibleProperties={['_label', '_options']}
 />
 
-### Events
+### Form attributes
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<FormAttributesFeature />
 
-| Event | trigger | Value |
-|----------|-----------------------------|-----------------------------|
-| `click` | Input field is clicked | - |
-| `focus` | Input field is focused | - |
-| `blur` | Input field loses focus | - |
-| `input` | Option is selected | `value` attribute of option |
-| `change` | Option is selected | `value` attribute of option |
+- <DisabledProp />
+- <RequiredProp />
+- `_name`: Defines the technical name under which the value is submitted with the form.
 
-## Usage
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `select` element.
 
-The choices are passed to the component as an object or JSON string via the **`_options`** attribute. The values ​​**`label`** and **`value`** must be specified for each option.
+<SelectPreview
+	context="feature"
+	visibleProperties={['_disabled', '_required', '_name']}
+	initialProps={{
+		_label: 'Federal state',
+		_required: true,
+	}}
+/>
 
-Example of the construction of the JSON object:
+### Hints and error messages
 
-```json
-[
-        { "label": "Herr", "value": "Mr." },
-        { "label": "Frau", "value": "Mrs." },
-        { "label": "Firma", "value": "Company" }
-]
-```
+<HintAndMsgFeature />
 
-### Specify individual height
+<SelectPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Federal state',
+		_hint: 'Select the federal state of your main residence.',
+		_msg: { _description: 'Please select a federal state.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
 
-Using the **`_rows`** attribute you can switch from a selection menu to a selection field (like **`_multiple`**) and set its height.
+### Multiple selection
 
-### Best practices
+Use `_multiple` to allow several options to be selected. The component is then no longer displayed as an expandable select box but as a list with several visible rows. In this case, `_value` expects an array of the selected values.
 
-- Do not deactivate options of a select using `disabled`. Screen readers (tested with NVDA) count deactivated options and thus display a higher number of choices.
-- Often the first option is created as “Please select an option” and then deactivated to force a selection. This approach should be avoided.
-- Hiding a disabled option using `aria-hidden` is now blocked by modern browsers. If a wildcard option is needed, use a selectable option with an empty value instead.
-- Use validators to check whether a valid option has been chosen instead of disabling options without giving reasons.
+Use `_rows` to define how many options are visible at the same time. `_rows` is set as the native `size` attribute only in combination with `_multiple`.
 
-### Keyboard controls
+<SelectPreview
+	context="feature"
+	visibleProperties={['_multiple', '_rows']}
+	initialProps={{
+		_label: 'Federal states',
+		_multiple: true,
+		_rows: 5,
+	}}
+/>
 
-| button | Function |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab` | Focuses the selection field.                                                                                                                                                                                                   |
-| `Enter` | Opens or closes the selection list.                                                                                                                                                                                         |
-| `Arrow keys (up/down)` | Changes the activated element in the selection list. This function is also active when the selection list is collapsed. With multiple selection, you must also hold down the shift key to select several entries. |
+### Option groups
 
-**Why does Select return a list for a single value?**
-In single mode, Select returns an array with exactly one element. Use a custom value transformer to obtain the single value directly.
+Use option groups to structure extensive selection lists. An option group is specified in `_options` as an object with a `label` and its own `options` array, and is rendered as a native `optgroup` element. Screen readers announce the label of the group when users navigate through the options; the label itself cannot be selected.
 
-## Links and references
+Set `disabled: true` on an option group to disable all options in this group.
 
-- https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109
+<SelectPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Federal state',
+		_options: [
+			{ label: 'Please select', value: '' },
+			{
+				label: 'Northern Germany',
+				options: [
+					{ label: 'Bremen', value: 'HB' },
+					{ label: 'Hamburg', value: 'HH' },
+					{ label: 'Schleswig-Holstein', value: 'SH' },
+				],
+			},
+			{
+				label: 'Southern Germany',
+				options: [
+					{ label: 'Baden-Württemberg', value: 'BW' },
+					{ label: 'Bavaria', value: 'BY' },
+				],
+			},
+		],
+	}}
+/>
+
+### Disabled options
+
+Disable individual options via the `disabled` property of the respective option. Disabled options remain visible and are announced by screen readers but cannot be selected. Use disabled options sparingly (see [FAQ](#faq)).
+
+<SelectPreview
+	context="feature"
+	visibleProperties={['_options']}
+	initialProps={{
+		_label: 'Delivery method',
+		_options: [
+			{ label: 'Standard shipping', value: 'standard' },
+			{ label: 'Express shipping', value: 'express' },
+			{ label: 'Pickup (currently not available)', value: 'pickup', disabled: true },
+		],
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<SelectPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Federal state',
+		_hideLabel: false,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<SelectPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Federal state',
+		_icons: {
+			left: 'kolicon-house',
+		},
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the Select component:
+
+<SelectPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                | Value                                                                     |
+| --------- | -------------------------------------- | ------------------------------------------------------------------------- |
+| `click`   | Selection list is clicked              | -                                                                         |
+| `focus`   | Selection list receives focus          | -                                                                         |
+| `blur`    | Selection list loses focus             | -                                                                         |
+| `keydown` | A key is pressed in the selection list | -                                                                         |
+| `input`   | Selection is changed                   | Value of the selected option (with `_multiple`: array of selected values) |
+| `change`  | Selection has been completed           | Value of the selected option (with `_multiple`: array of selected values) |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="select" />
+</div>

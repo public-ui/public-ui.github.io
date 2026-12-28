@@ -1,0 +1,86 @@
+---
+title: Roadmap
+description: Development plan for the upcoming versions
+---
+
+# Roadmap
+
+## Legend
+
+| Symbol | Meaning                 |
+| :----: | ----------------------- |
+|   🕑   | Planned                 |
+|   👩‍💻   | In progress             |
+|   ✅   | Done                    |
+|   ❌   | Not planned for now     |
+|   ➕   | Available               |
+|   ➖   | Not available           |
+|   ⚠️   | Deprecated              |
+
+## To-do list
+
+| Type          | Project                                      | Status |   Version 1    |    Version 2    |
+| ------------- | -------------------------------------------- | :----: | :------------: | :-------------: |
+| Architecture  | Unification of all properties                |   ✅   |       ➕       |       ➕        |
+| Architecture  | Expert slot                                  |   ✅   | ➕<sup>1</sup> |       ➕        |
+| Architecture  | Moving out all federal government themes     |   👩‍💻   |       ➕       |       ➕        |
+| Feature       | Checkbox in tables                           |   👩‍💻   | ➕<sup>2</sup> |       ➕        |
+| Feature       | Tables with footer                           |   ✅   | ➕<sup>2</sup> |       ➕        |
+| Documentation | Migration tools (CLI)                        |   ✅   |       ➕       |       ➕        |
+| Documentation | Migration guide                              |   🕑   |       ➕       |       ➕        |
+| Documentation | Test results for all components              |   👩‍💻   |       ➕       |       ➕        |
+| Property      | Unify properties across components           |   👩‍💻   | ➕<sup>1</sup> |       ➕        |
+| Property      | Overview of unified properties               |   ✅   |       ➕       |       ➕        |
+| Theming       | Token-based theme (Default)                  |   ✅   |       ➕       |       ➕        |
+| Component     | Accordions (as Group)                        |   ❌   |       ➖       |       ➖        |
+| Component     | Avatar                                       |   ✅   | ➕<sup>2</sup> |       ➕        |
+| Component     | ButtonGroup (⚠️ Deprecated)                  |   ✅   |       ➕       |       ➕        |
+| Component     | LinkGroup (⚠️ Deprecated)                    |   ✅   |       ➕       |       ➕        |
+| Component     | IconFontAwesome (⚠️ Deprecated)              |   ✅   |       ➕       | ➖ <sup>3</sup> |
+| Component     | IconIcofont (⚠️ Deprecated)                  |   ✅   |       ➕       | ➖ <sup>3</sup> |
+| Component     | InputAdapterLeanup (Moving to other package) |   ✅   |       ➕       | ➕ <sup>3</sup> |
+| Component     | InputRadioGroup (⚠️ Deprecated)              |   ✅   |       ➕       | ➖ <sup>3</sup> |
+| Component     | Symbol (⚠️ Deprecated)                       |   ✅   |       ➕       | ➖ <sup>3</sup> |
+| Component     | ~~Carousel~~                                 |   ❌   |       ➖       |       ➖        |
+| Component     | ~~Cookie banner~~                            |   ❌   |       ➖       |       ➖        |
+| Component     | Toast container                              |   ✅   |       ➕       |       ➕        |
+| Component     | Dialog                                       |   ✅   | ➖<sup>4</sup> | ➖<sup>4</sup>  |
+| Component     | Image                                        |   ✅   | ➕<sup>2</sup> |       ➕        |
+| Component     | List                                         |   ❌   |       ➖       |       ➖        |
+| Component     | Split button / dropdown                      |   ✅   | ➕<sup>2</sup> |       ➕        |
+| Component     | Tabs (refactoring)                           |   ❌   |       ➖       |       ➖        |
+| Component     | ~~Timeline~~                                 |   ❌   |       ➖       |       ➖        |
+| Component     | ~~Tree~~                                     |   ❌   |       ➖       |       ➖        |
+
+> <small>
+> 	<sup>1</sup> This project will be implemented with backward compatibility as far as possible.
+> 	<br />
+> 	<sup>2</sup> This project will probably also be available in version 1.
+> 	<br />
+> 	<sup>3</sup> Caution: this component will be removed in version 2.
+> 	<br />
+> 	<sup>4</sup> This feature is dropped because the HTML standard is fully accessible and easy to use.
+> </small>
+
+## Loose can-do list
+
+- Documentation: Overview of all components in Storybook
+- Table: Also pass the sort direction to the sort function
+- Input, Textarea: Check onInput
+- Table: Optimize changing the sort direction using aria-live
+- Pagination: Optimize the aria-label of number buttons (button "1", button "Page 1")
+- Table: Split into self-managed and manually managed table
+- Input: Character counter for all text input fields
+- Checkbox: Checkbox also with any icon instead of the "border check mark"
+- Theming: Extend the Designer with a CDN feature
+- Theming: Separate CSS properties and "global CSS" in the Designer
+- Theming: Change the storage model of the Designer (meta & data)
+- Radio & SingleSelect: Merge?!
+- CheckboxGroup & MultiSelect: Merge?!
+- Tabs: Call the tab change callback as soon as the tab selection makes a correction
+- Tabs: Observe the behavior when switching tabs
+- Table: Pagination optionally at the top or bottom or both
+- Link, ButtonLink: Line break within the link text - display: inline instead of display: inline-flex
+- Theming: For the best possible style customizability, the surrounding HTML nodes must be extended with a CSS class for all conditions that change the construction of a component.
+- Alert: Check how a single EventCallback can also be changed individually.
+- Alert & Card: Check whether \_hasCloser and \_hasFooter are still necessary.

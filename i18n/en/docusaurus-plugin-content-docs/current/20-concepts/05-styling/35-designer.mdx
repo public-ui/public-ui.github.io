@@ -1,8 +1,8 @@
 import { KolCard, KolLink } from '@public-ui/react-v19';
 
-# Create a KoliBri theme
+# Creating a theme for KoliBri
 
-> Note: The former Designer is no longer available; themes are now maintained directly in code.
+> Note: The former Designer is no longer available; themes are now maintained directly in the code.
 
 <div className="grid grid-cols-2 gap-4">
 <KolCard _label="Theme guide" _level={2}>
@@ -10,16 +10,16 @@ import { KolCard, KolLink } from '@public-ui/react-v19';
 </KolCard>
 </div>
 
-Creating a custom theme now happens entirely in a Git repository. The approach follows the documentation in the [KERN Developer Kit](https://gitlab.opencode.de/kern-ux/kern-developer-kit/-/blob/main/CONTRIBUTING.en.md).
+Creating your own theme takes place entirely in a Git repository. The approach follows the documentation in the [KERN Developer Kit](https://gitlab.opencode.de/kern-ux/kern-developer-kit/-/blob/main/CONTRIBUTING.md).
 
-## Steps
+## Procedure
 
-1. **Fork an existing theme:** Use a current theme as a baseline and create your own repository from it (for example via a fork or `git clone`). This keeps the structure KoliBri expects for styling.
-2. **Apply your style guide:** Adapt the existing styles, variables, and tokens to your style guide. Work directly in the code of the forked theme to derive colors, spacing, typography, and component variants consistently.
-3. **Version the theme:** Commit your changes regularly and keep the theme repository well documented. This ensures the theme remains traceable and reusable over time.
-4. **Use the theme:** Consume the finished theme from your repository in your projects so applications can use the customized styles without the Designer.
+1. **Fork an existing theme:** Use a current theme as a starting point and create your own repository from it (e.g. via a fork or `git clone`). This way, you keep the structure that KoliBri expects for styling.
+2. **Apply your style guide:** Adapt the existing styles, variables and tokens to your style guide. Work directly in the code of the forked theme to derive colors, spacing, typography and component variants consistently.
+3. **Version the theme:** Commit your adjustments regularly and keep the theme repository well documented. This ensures that your theme remains traceable and reusable in the long term.
+4. **Use the theme:** Include the finished theme from your repository in your projects. This allows applications to use the customized styles without the Designer.
 
 ## Notes
 
-- If you need global CSS rules (for example for zoom levels, hyphenation, or spacing), add them directly in your theme.
-- For Sass workflows you can still use the [Scss approach](/docs/concepts/styling/scss) to organize your styles modularly.
+- If you need global CSS rules (e.g. for zoom levels, hyphenation or spacing), add them directly in your theme.
+- For Sass workflows, you can still use the [Scss approach](/docs/concepts/styling/scss) to organize your styles modularly.

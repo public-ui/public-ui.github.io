@@ -1,0 +1,1 @@
+Use `_suggestions` to suggest frequently used values to users and speed up input. The suggestions are provided through the native HTML element `datalist`. The appearance and operation of the suggestion list therefore depend on the browser.

@@ -5,85 +5,93 @@ description: Description, specification and examples for the Toolbar component.
 
 import Readme from '@site/readmes/toolbar/readme.md';
 import ToolbarPreview from '@site/src/components/previews/components/Toolbar';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Toolbar
 
-**Synonyms:** Toolstrip, Action Bar, Command Bar
+**Synonyms:** Icon bar, tool strip, action bar, command bar
 
-**Description:** The **Toolbar** component presents a collection of controls (buttons and links) grouped in a compact visual form. It enables users to navigate between individual elements quickly using keyboard controls and is ideal for frequently used functions such as formatting tools or navigation controls.
+**Description:** The **Toolbar** component presents a collection of controls (buttons and links) grouped in a compact visual form. It enables users to navigate quickly between the individual elements using the keyboard and is ideal for frequently used functions such as formatting tools or navigation controls.
+
+The component is based on the **WAI-ARIA Toolbar Pattern**: The items are native `button` or `a` elements that can optionally be structured with dividers. The toolbar forms a single stop in the tab order; within the toolbar, users navigate with the arrow keys.
+
+**Use cases:**
+- Formatting tools in text editing, e.g. bold, italic and underline
+- Buttons for "Back" and "Next" in multi-step processes
+- Document functions such as saving, printing or exporting
+- Control of multimedia content, e.g. play, pause and stop
+- Actions such as adding, editing or deleting records in tables or lists
 
 ## Example
 
-Toolbar with various controls (buttons and links):
+Display of the toolbar with various controls (buttons, divider and link):
 
 <ToolbarPreview context="example" />
 
 ## Accessibility
 
-The **Toolbar** component was developed with a focus on accessibility:
+- Screen readers announce the toolbar as a toolbar with the label from `_label`. The `_label` is not displayed visibly.
+- The toolbar can be reached with `Tab` as a single stop. Navigation between the elements takes place via the arrow keys, which improves usability for users with motor impairments.
+- Disabled items are announced by screen readers as unavailable.
+- Dividers structure the items into groups for screen readers as well.
 
-- **Semantic label**: The `_label` attribute serves as `aria-label` and describes the purpose of the toolbar for screen reader users.
-- **Focus management**: The toolbar manages focus automatically. The first active element receives focus by default.
-- **Keyboard navigation**: Navigation between elements is done using arrow keys, improving usability for users with motor impairments.
-- **Orientation flexibility**: By setting the orientation to vertical or horizontal, the toolbar can be adapted to different requirements.
-- **Disabled state**: Disabled elements are skipped during keyboard navigation and are recognizable by screen readers.
+### Specific design decisions
+
+| Decision                                                                        | Rationale                                                                                             |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Disabled items and dividers are skipped when navigating with the arrow keys     | Stopping at the first disabled item would make all items after it unreachable with the keyboard.      |
 
 ### Links and references
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/toolbar_role" _target="_blank" _label="MDN: toolbar role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/" _target="_blank" _label="WAI-ARIA Authoring Practices Guide: Toolbar"></kol-link>
+- [MDN: toolbar role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/toolbar_role)
+- [W3C WAI-ARIA Authoring Practices Guide (APG) – Toolbar Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/)
 
-## Usage
+## Keyboard control
 
-### Keyboard controls
+Navigation with the arrow keys is implemented directly by KoliBri. For `Tab`, `Shift+Tab`, `Enter` and `Space`, by contrast, the default behavior of the browser applies via the native buttons and links within the items.
 
-| Key             | Function                                                                               |
-| --------------- | -------------------------------------------------------------------------------------- |
-| `Tab`           | Focuses the toolbar (or moves to the next element if already focused).                  |
-| `Arrow right`   | Moves focus to the next active element in the toolbar (horizontal).                    |
-| `Arrow left`    | Moves focus to the previous active element in the toolbar (horizontal).                |
-| `Arrow down`    | Moves focus to the next active element in the toolbar (vertical).                      |
-| `Arrow up`      | Moves focus to the previous active element in the toolbar (vertical).                  |
+| Key                       | Function                                                                                                                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | Moves the focus to the first non-disabled item of the toolbar (only this item can be reached with `Tab`) or, from there, to the next focusable element after the toolbar.     |
+| `Shift+Tab`               | Moves the focus to the previous focusable element; when moving backwards into the toolbar, to its first non-disabled item.                                                   |
+| `Arrow keys (right/down)` | Moves the focus to the next active item in the toolbar.                                                                                                                      |
+| `Arrow keys (left/up)`    | Moves the focus to the previous active item in the toolbar.                                                                                                                  |
+| `Enter`                   | Triggers the focused button or opens the focused link.                                                                                                                       |
+| `Space`                   | Triggers the focused button.                                                                                                                                                 |
 
-### Best practices / Recommendations
+All four arrow keys work regardless of the orientation (`_orientation`). From the last item, the arrow keys jump to the first and vice versa; disabled items and dividers are skipped.
 
-- **Meaningful grouping**: Use the toolbar for related functions, e.g. formatting tools in an editor.
-- **Clear labels**: Give each toolbar a meaningful `_label` that describes its purpose.
-- **Consistent orientation**: Choose an orientation (horizontal or vertical) based on the available space and usage pattern.
-- **Disabled elements**: Use `_disabled` on items in `_items` to disable functions that are not available in certain contexts.
-- **Intuitive order**: Arrange elements in a logical order that matches the user's workflow.
-- **Icons with labels**: Use icons in combination with labels or tooltips to improve usability.
+If the focus leaves the toolbar, navigation starts again at the first non-disabled item the next time the toolbar is entered. Returning to the most recently focused item, which is optional in the WAI-ARIA Toolbar Pattern, is not supported, nor are the optional keys `Home` and `End`.
 
-### Use cases
+## FAQ
 
-- **Formatting tools**: Text editing with functions like bold, italic, underline
-- **Navigation**: Buttons for "Back" and "Next" in multi-step processes
-- **Document control**: Functions like save, print, export
-- **Media control**: Play, pause, stop and other controls for multimedia content
-- **Data editing**: Actions like add, edit, delete records in tables or lists
+**What should I use a toolbar for?**  
+Use the toolbar for related functions, e.g. formatting tools in an editor. Arrange the elements in a logical order that matches the workflow of the users. Use dividers to visually separate related functions from other groups – between the groups, not at the start or end of the toolbar (see [Dividers](#dividers)).
 
-### FAQ
+**How do I label the toolbar and its items?**  
+Give each toolbar a meaningful `_label` that describes its purpose. Use icons in combination with labels or tooltips to improve usability: an item label hidden with `_hideLabel` appears as a tooltip on mouse hover and keyboard focus.
+
+**Which orientation should I choose?**  
+Choose an orientation (horizontal or vertical) based on the available space and the way the toolbar is used (see [Orientation](#orientation)).
 
 **Which element is focused by default?**  
-The first active (non-disabled) element in the `_items` array receives focus by default.
+The toolbar does not set the focus on its own. If it is entered with `Tab`, the first active (non-disabled) element in the `_items` array receives the focus (see [Keyboard control](#keyboard-control)). Programmatically, the `focus()` method sets the focus to the currently active item, and `click()` triggers it.
 
-**Can I change the order of elements?**  
-Yes, the order is defined by the `_items` array. Change the order of objects in the array to change the order of elements.
+**Can I change the order of the elements?**  
+Yes, the order is defined by the `_items` array. Change the order of the objects in the array to change the order of the elements.
 
 **How do I disable individual elements?**  
-Set the `_disabled` property to `true` for the relevant element in the `_items` array.
+Set the `_disabled` property of the relevant element in the `_items` array to `true`, e.g. for functions that are not available in certain contexts (see [Disabled elements](#disabled-elements)).
 
-## Playground
+## Features
 
-Test the various properties of the Toolbar component:
+### Basic toolbar with several elements
 
-<ToolbarPreview context="playground" />
+`_label` labels the toolbar for assistive technologies, `_items` defines the items. Each item uses `type` to specify what is displayed:
 
-## Functionality
-
-### Basic toolbar with multiple elements
-
-A toolbar with a collection of button and link elements:
+- `button`: a button with the properties of [Button](/docs/components/button), e.g. `_label`, `_icons`, `_hideLabel`, `_disabled`, `_value` and `_on`
+- `link`: a link with the properties of [Link](/docs/components/link), e.g. `_label` and `_href`
+- `hr`: a divider (see [Dividers](#dividers))
 
 <ToolbarPreview
 	context="feature"
@@ -96,7 +104,7 @@ A toolbar with a collection of button and link elements:
 				_label: 'Save',
 				_icons: {
 					left: {
-						icon: 'kolicon-save',
+						icon: 'fa-solid fa-floppy-disk',
 					},
 				},
 			},
@@ -105,7 +113,7 @@ A toolbar with a collection of button and link elements:
 				_label: 'Print',
 				_icons: {
 					left: {
-						icon: 'kolicon-printer',
+						icon: 'fa-solid fa-print',
 					},
 				},
 			},
@@ -114,7 +122,7 @@ A toolbar with a collection of button and link elements:
 				_label: 'Delete',
 				_icons: {
 					left: {
-						icon: 'kolicon-trash',
+						icon: 'fa-solid fa-trash',
 					},
 				},
 			},
@@ -122,9 +130,43 @@ A toolbar with a collection of button and link elements:
 	}}
 />
 
+### Dividers
+
+Items with `type: 'hr'` visually separate related items into groups. Dividers cannot be focused and are skipped when navigating with the arrow keys.
+
+<ToolbarPreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_label: 'Document functions',
+		_items: [
+			{
+				type: 'button',
+				_label: 'Save',
+				_hideLabel: true,
+				_icons: 'fa-solid fa-floppy-disk',
+			},
+			{
+				type: 'button',
+				_label: 'Print',
+				_hideLabel: true,
+				_icons: 'fa-solid fa-print',
+			},
+			{
+				type: 'hr',
+			},
+			{
+				type: 'link',
+				_label: 'Help',
+				_href: '#dividers',
+			},
+		],
+	}}
+/>
+
 ### Orientation
 
-The toolbar can be aligned horizontally (default) or vertically:
+The toolbar can be oriented horizontally (default) or vertically. The arrow keys work the same in both orientations (see [Keyboard control](#keyboard-control)).
 
 <ToolbarPreview
 	context="feature"
@@ -159,7 +201,7 @@ The toolbar can be aligned horizontally (default) or vertically:
 
 ### Disabled elements
 
-Individual elements can be disabled:
+Individual elements can be disabled via `_disabled`. They cannot be operated, cannot be focused with the keyboard and are skipped when navigating with the arrow keys.
 
 <ToolbarPreview
 	context="feature"
@@ -172,7 +214,7 @@ Individual elements can be disabled:
 				_label: 'Bold',
 				_icons: {
 					left: {
-						icon: 'kolicon-bold',
+						icon: 'fa-solid fa-bold',
 					},
 				},
 			},
@@ -182,7 +224,7 @@ Individual elements can be disabled:
 				_disabled: true,
 				_icons: {
 					left: {
-						icon: 'kolicon-italic',
+						icon: 'fa-solid fa-italic',
 					},
 				},
 			},
@@ -191,7 +233,7 @@ Individual elements can be disabled:
 				_label: 'Underline',
 				_icons: {
 					left: {
-						icon: 'kolicon-underline',
+						icon: 'fa-solid fa-underline',
 					},
 				},
 			},
@@ -199,6 +241,30 @@ Individual elements can be disabled:
 	}}
 />
 
+## Playground
+
+Try out the various properties of the Toolbar component:
+
+<ToolbarPreview context="playground" />
+
 ## API
 
+### Events
+
+<EventsIntro />
+
+The toolbar itself has no `_on`. The events originate from the items: callbacks are set for each item via its `_on`, and the corresponding DOM events bubble up to the toolbar.
+
+| Event       | Trigger                                       | Value                 |
+| ----------- | --------------------------------------------- | --------------------- |
+| `click`     | A button item is clicked or activated         | `_value` of the item  |
+| `click`     | A link item is clicked or activated           | `_href` of the item   |
+| `focus`     | A button item receives focus                  | -                     |
+| `blur`      | A button item loses focus                     | -                     |
+| `mousedown` | Mouse button is pressed on a button item      | -                     |
+
+The table lists the KoliBri events that are dispatched as a `CustomEvent` with the value in `detail`. In addition, the native events of the buttons and links also reach the toolbar, e.g. `focus`, `blur` and `mousedown`, as well as an additional `click` for link items. In listeners on the toolbar element, therefore use `event instanceof CustomEvent` to check whether the event is a KoliBri event.
+
+<div lang="en">
 <Readme />
+</div>

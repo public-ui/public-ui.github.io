@@ -4,72 +4,269 @@ description: Description, specification and examples for the InputCheckbox compo
 ---
 
 import Readme from '@site/readmes/input-checkbox/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
 import InputCheckboxPreview from '@site/src/components/previews/components/InputCheckbox';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputCheckbox
 
-The input type **_Checkbox_** generates a rectangular box that is activated and deactivated again by clicking on it. When activated, there is a colored tick in the box.
+**Synonyms:** Checkbox, Check box, Tick box, Switch, Toggle
 
-## Construction
+**Description:** With **InputCheckbox**, users can activate or deactivate an option independently of other options. The component can be used on its own or as part of a group.
 
-<InputCheckboxPreview context="feature" visibleProperties={['_label', '_variant', '_checked', '_disabled']} />
+The component is based on the native HTML5 input type `checkbox` and therefore benefits from its semantics and the standardized support provided by browsers and assistive technologies.
 
-### Events
+**Use cases:**
+- Binary, mutually independent yes/no decisions, e.g. agreeing to privacy policies, terms of use or declarations of consent
+- Multiple selection from several independent options, for example interests, categories or filters – in contrast to InputRadio, which enforces an exclusive selection
+- Activating or deactivating individual settings that can be chosen independently of each other
+- "Select all" function with an indeterminate state, when a checkbox represents the selection status of a group of subordinate checkboxes
+- Forms in which the selection state should be submitted as a form value together with the other input
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+## Example
 
-| Event | trigger | Value |
-|----------|---------------------------------------------------------------------|----------------------------------------------------------------|
-| `focus` | Input field is focused | - |
-| `click` | Input field is clicked | - |
-| `input` | Checkbox is checked or unchecked (corresponds to native `input` event) | Defined `_value` if active, otherwise `null` |
-| `change` | Checkbox is checked or unchecked (corresponds to native `change` event) | Defined `_value` if active, otherwise `null` |
-| `blur` | Input field loses focus | - |
-| `keydown` | A key is pressed | - |
+Default checkbox without any optional fields set:
 
-## Usage
-
-Checkboxes are used as a single element or as a list of any number of checkboxes. They allow users to select one or more from a predefined number of options.
-
-### Variants
-
-Using the **`_variant`** attribute, the following variants can be selected (see examples above):
-
-- `button`: changes the icon depending on the status (example 3+4)
-- `switch`: turns the checkbox into a horizontal switch, where the right is considered active and the left is considered inactive. (Example 2)
-
-### Best practices
-
-- Use a single checkbox if you want a simple confirmation from users, e.g. accepting the data protection declaration.
-- Use a group of checkboxes to give users the opportunity to select one or more values.
+<InputCheckboxPreview context="example" initialProps={{ _label: 'I accept the terms of use' }} />
 
 ## Accessibility
 
-Avoid using many checkboxes on one page, as this will quickly make your content confusing and long. In such use cases, consider using a [Select box with **`_multiple`**](/docs/components/select).
+* The native semantics of the checkbox enable screen readers to announce the role and the selection state – checked, not checked or partially checked.
+* The component can be operated entirely by keyboard: Space changes the selection state, Enter submits the surrounding form (see [Keyboard control](#keyboard-control)).
+* <LabelNote />
+* <ErrorMessageNote />
+* The checkbox, state symbol and label form a shared clickable area that is at least as large as the accessible minimum size for controls.
 
-Make sure to assign a label to each checkbox, as this is read out by screen readers and thus enables the input field to be clearly identified.
+### Specific design decisions
 
-### Keyboard controls
+| Decision | Rationale |
+| -------- | --------- |
+| Native checkbox semantics regardless of `_variant` | Technically, all variants use a native checkbox. Screen readers therefore announce a checkbox in every variant; behavior and keyboard control remain identical. |
+| Deliberately no ARIA roles such as `role="switch"` | Screen readers support the native checkbox semantics more reliably across browsers and platforms than emulated widget roles. Additional ARIA roles would not add any value and could lead to inconsistent behavior. |
+| Indeterminate state only programmatically | The `_indeterminate` state can only be set via the API. When users interact with the checkbox, it is reset and `_checked` is toggled – in line with the behavior of native checkboxes. |
 
-| button | Function |
-| ------ | ------------------------------------------------------------------------------------------------------------------ |
-| `Tab` | Focuses the checkbox or allows you to switch between checkboxes in a list.                               |
-| `Empty` | Activates or deactivates the checkbox. The **_Indeterminate_** state cannot be established via the keyboard. |
+### Links and references
 
-## Links and references
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox" _target="_blank" _label="MDN Web Docs: Input Type Checkbox"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#checkbox-state-(type=checkbox)" _target="_blank" _label="HTML Living Standard: The input element - type checkbox"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/" _target="_blank" _label="WAI-ARIA APG: Checkbox Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/examples/checkbox-mixed/" _target="_blank" _label="WAI-ARIA APG: Checkbox (Mixed State) Example"></kol-link>
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#checkbox" _target="_blank"></kol-link>
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank"></kol-link>
+## Keyboard control
 
+<NativeKeyboardIntro />
+
+| Key         | Function                                                          |
+| ----------- | ----------------------------------------------------------------- |
+| `Tab`       | Moves focus to the checkbox or to the next focusable element.     |
+| `Shift+Tab` | Moves focus to the previous focusable element.                    |
+| `Space`     | Changes the selection state of the focused checkbox.              |
+| `Enter`     | Submits the surrounding form (KoliBri addition, see note).        |
+
+<SubmitOnEnterNote /> The selection state of the checkbox is not changed in the process.
+
+## FAQ
+
+**When do I use InputCheckbox and when a different selection component?**  
+Use checkboxes when several options can be selected independently of each other. Do not use a checkbox when users have to decide on exactly one of several options. Use the <kol-link _href="../components/input-radio" _label="InputRadio"></kol-link> component for this instead. For extensive selection lists, check whether multiple selection via the <kol-link _href="../components/select" _label="Select"></kol-link> component is more suitable.
+
+**How do I word the label, preselection and hints?**  
+Word the label so that the activated state is clearly understandable, for example "Subscribe to newsletter" instead of "Newsletter". Set preselections (`_checked`) only if this makes sense functionally. If needed, add hints or validation messages to help users understand how to use the checkbox (see [Hints and error messages](#hints-and-error-messages)).
+
+**When should I disable a checkbox?**  
+Disable checkboxes only if a selection is actually not possible, and explain the reason in the visible context where possible.
+
+**How do I group related checkboxes?**  
+Group related checkboxes logically and give groups a shared label, for example with a `fieldset` and a `legend`.
+
+**Does `_variant="switch"` change the screen reader announcement?**  
+No. All three variants (`default`, `switch` and `button`) technically remain a checkbox. Regardless of the variant chosen, screen readers announce a checkbox and not a switch. Therefore, choose the visual variant solely based on design requirements. Do not add any additional ARIA roles or ARIA attributes to change the behavior of native checkboxes.
+
+**How do I indicate a partial selection, e.g. for "Select all"?**  
+Use the `_indeterminate` state when only some of the subordinate options are selected in a "Select all" function. The state can only be set programmatically via `_indeterminate`, not by keyboard or click. When users interact with the checkbox, the state is reset and the selection state is toggled (see [States](#states)).
+
+**Which value does the checkbox return?**  
+Use `_value` to define which value is returned in the activated state (default: `true`). If the checkbox is not activated, the value is `null`. This applies to the `input` and `change` events, the corresponding `_on` callbacks and the `getValue()` method.
+
+## Features
+
+### Basic checkbox
+
+<BasicFeature />
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Subscribe to newsletter',
+	}}
+/>
+
+### Variants
+
+Use `_variant` to choose the visual appearance of the checkbox. Semantics and operation remain identical in all variants.
+
+The following variants are available:
+
+- `default`: Classic checkbox with a check mark (default)
+- `switch`: Horizontal switch
+- `button`: Button-like appearance in which the state symbol changes depending on the state
+
+In the `switch` and `button` variants, too, screen readers announce the component as a checkbox, not as a switch or button. In the `button` variant, the checkbox itself is not visible; the button remains focusable and operable by keyboard.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_variant']}
+	initialProps={{
+		_label: 'Enable notifications',
+		_variant: 'switch',
+	}}
+/>
+
+### States
+
+Use `_checked` and `_indeterminate` to control the selection state of the checkbox:
+
+- `_checked`: Activates the checkbox. The value is updated on interaction and can be read and written.
+- `_indeterminate`: Indicates a partial selection, for example for a parent "Select all" checkbox. The value of `_checked` remains unchanged. Assistive technologies announce the state as partially checked. When users interact with the checkbox, `_indeterminate` is reset.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_checked', '_indeterminate']}
+	initialProps={{
+		_label: 'Select all',
+		_indeterminate: true,
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element. Use `_name` to define the technical name under which the value from `_value` is submitted when the checkbox is activated.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_disabled', '_required', '_name']}
+	initialProps={{
+		_label: 'I accept the terms of use',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'I accept the terms of use',
+		_hint: 'Your consent is required for registration.',
+		_msg: { _description: 'Please accept the terms of use.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Select row',
+		_hideLabel: true,
+	}}
+/>
+
+### Label alignment
+
+Use `_labelAlign` to define whether the label is placed to the right (`right`, default) or to the left (`left`) of the checkbox. The reading and focus order follows the visible arrangement.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_labelAlign']}
+	initialProps={{
+		_label: 'Label on the left',
+		_labelAlign: 'left',
+	}}
+/>
+
+### State symbols (icons)
+
+For the checkbox, `_icons` does not place additional icons to the left or right of the field but defines the symbols for the individual selection states:
+
+- `checked`: Symbol in the activated state (default: `kolicon-check`)
+- `indeterminate`: Symbol in the indeterminate state (default: `kolicon-minus`)
+- `unchecked`: Symbol in the non-activated state (default: `kolicon-cross`)
+
+States that are not specified keep their default symbol. The symbols are purely decorative and hidden from assistive technologies; the state is conveyed via the native checkbox. Where and whether a symbol is visible depends on the variant: in the `default` variant, it only appears in the activated or indeterminate state.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_icons', '_checked', '_indeterminate', '_variant']}
+	initialProps={{
+		_label: 'With custom symbols',
+		_variant: 'button',
+		_icons: {
+			checked: 'kolicon-check',
+			unchecked: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+### Keyboard shortcuts
+
+Use `_accessKey` and `_shortKey` to point out keyboard shortcuts. Both are displayed as a hint after the label:
+
+- `_accessKey`: Is mapped to the native `accesskey` attribute. The key combination that triggers it depends on the browser and operating system.
+- `_shortKey`: Is passed to assistive technologies via `aria-keyshortcuts`. The key combination itself must be implemented by the application.
+
+<InputCheckboxPreview
+	context="feature"
+	visibleProperties={['_accessKey', '_shortKey']}
+	initialProps={{
+		_label: 'Save automatically',
+		_accessKey: 'S',
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputCheckbox component:
+
+<InputCheckboxPreview context="playground" initialProps={{ _label: 'Example checkbox' }} />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                       | Value                                              |
+| --------- | --------------------------------------------- | -------------------------------------------------- |
+| `focus`   | Checkbox receives focus                       | -                                                  |
+| `blur`    | Checkbox loses focus                          | -                                                  |
+| `keydown` | A key is pressed while the checkbox is focused | -                                                 |
+| `input`   | Checkbox is activated or deactivated          | Value from `_value` if activated, otherwise `null` |
+| `change`  | Checkbox is activated or deactivated          | Value from `_value` if activated, otherwise `null` |
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-checkbox" />
-
+</div>

@@ -5,94 +5,176 @@ description: Description, specification and examples for the Drawer component.
 
 import Readme from '@site/readmes/drawer/readme.md';
 import DrawerPreview from '@site/src/components/previews/components/Drawer';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Drawer
 
-Synonyms: Corner Dialog, Prompt
-Using the **Drawer** component, additional information or navigation elements can be displayed in a fold-out side window. An open drawer can be closed via ESC.
+**Synonyms:** Side panel, Navigation drawer, Off-canvas, Slide-over
 
-The **Drawer** component is hidden by default. It is usually only displayed after clicking on a button or other trigger or controlled with the `_open` attribute.
+**Description:** The **Drawer** component is a slide-out side panel that displays additional information or navigation elements. It slides in from one edge of the viewport and can be opened and closed by users or programmatically. Technically, the drawer is a native `dialog` element that can be opened modally or non-modally; the content is passed via the slot and displayed in a card with the label as its heading.
 
-## Construction
+**Use cases:**
+- Navigation menus and menu toggles in responsive designs
+- Filter and search options in lists or tables
+- Additional actions and settings
+- Context-dependent information and details
+- Navigation aids at the side (e.g. table of contents, categories)
+
+## Example
+
+Default drawer with label and content. The drawer is opened via the button.
 
 <DrawerPreview context="example" />
 
-## Usage
-
-To open and close the **Drawer** programmatically, use the **`open()`** and **`close()`** methods. Make sure the **`_label`** attribute is set to ensure accessibility. You can adjust the drawer's alignment using the **`_align`** attribute and the **left**, **top**, **right** or **bottom** values ​​to display it on the desired side of the screen. Use the **`_on`** attribute to perform custom actions when closing the drawer. An open **Drawer** can be closed via **ESC**.
-
 ## Accessibility
 
-The `_label` attribute provides a clear and understandable label for the drawer. This improves usability for people using screen readers, as the label acts as an **`aria-label`**, thus explaining the meaning and function of the drawer.
+- The label (`_label`) is displayed as the visible heading of the drawer and announced by screen readers as the name of the dialog.
+- When the drawer opens, the focus is automatically moved into the drawer to notify screen reader users that a new UI area is available. When it closes, the focus returns to the previously focused element, e.g. to the button that opened the drawer.
+- If the drawer is opened modally, all elements outside the drawer can be reached neither by keyboard nor by screen reader, in order to prevent unintended interactions with the background. The page in the background does not scroll along.
+- A drawer opened non-modally leaves the background operable; the focus moves out of the drawer into the rest of the page via `Tab`.
+- The component is fully operable with the keyboard (see [Keyboard control](#keyboard-control)).
 
-### Drawer
+### Specific design decisions
 
-When the **Drawer** is opened, the focus is automatically set to the contents of the drawer. This ensures that screen reader users immediately know that a new area has opened and can interact directly. When the drawer is closed, the focus returns to the previous active element, providing a seamless user experience.
+| Decision                                          | Rationale                                                                                                                                                                                    |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Implementation based on the native `dialog` element | A drawer is a dialog whose content slides in from one edge of the viewport. The native element provides the modal display, the top layer and the dimmed background. |
 
-The **Drawer** component supports full keyboard navigation. Users can use the Tab key to navigate through the interactive elements within the drawer. In addition, the **Drawer** can be closed quickly and easily with the ESC key, which makes it easier to use.
+### Links and references
 
-While the **Drawer** is open, all selectable elements outside the drawer are deactivated. This prevents unwanted interactions with the background content and draws users' attention to the **Drawer** content.
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank" _label="MDN - HTML dialog Element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" _target="_blank" _label="WAI-ARIA - Dialog (Modal) Pattern"></kol-link>
 
-### Keyboard controls
+## Keyboard control
 
-| button | Function |
-| ----------- | ------------------------------------------------------------------------------------------------ |
-| `Tab` | When the drawer is open, all focusable elements are accessed in order. |
-| `ESC key` | Closes the drawer.                                                                         |
+<NativeKeyboardIntro />
 
-## Animations
+| Key             | Function                                                                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Moves to the next focusable element. In a modal drawer, the focus does not reach any elements of the page outside the drawer; in a non-modal drawer, it moves on into the page. |
+| `Shift+Tab`     | Moves to the previous focusable element.                                                                                                                                     |
+| `Enter`/`Space` | Closes the drawer if the close button is focused.                                                                                                                            |
+| `Escape`        | Closes a drawer opened modally. If a tooltip is currently open (e.g. on the focused close button), the first press closes only the tooltip.                                  |
 
-Optionally, animations with keyframes can be added. It is important that the keyframes contain the names `slideIn` or `slideOut` and are defined on the `drawer__wrapper` class.
+A drawer opened non-modally cannot be closed with `Escape`, but only via the close button or programmatically.
 
-**Example:**
+## FAQ
+
+**When is a drawer not suitable?**  
+The drawer should not be used for critical primary content, but for secondary information or navigation aids. Limit the content to essential information to avoid distraction.
+
+**Which alignment should I choose?**  
+Adapt the alignment to the context via `_align`, e.g. `left` for navigation menus and `right` for secondary content (see [Alignment](#alignment)).
+
+**Do I need a close button?**  
+Enable `_hasCloser` to offer users a visible close button. Without it, users can close a modal drawer only with `Escape` and cannot close a non-modal drawer at all – in this case, the content itself must offer a way to close it (see [Close button](#close-button)).
+
+**How do I open and close the drawer programmatically?**  
+Use the methods `showModal()` or `show()` and `close()`, or the `_open` attribute. The `open()` method is deprecated. Use the `_on.onClose` callback or the `close` event to perform actions after closing. For details, see [Opening and closing](#opening-and-closing).
+
+**How do I animate the drawer sliding in and out in the theme?**  
+Animations are defined in the theme via keyframes on the element with the class `kol-drawer__wrapper`. When closing, this element additionally receives the class `kol-drawer__wrapper--is-closing`. If it has an animation in this state, the drawer closes only when an animation whose name contains `slideOut` ends. Without an animation, the drawer closes immediately.
 
 ```scss
-.drawer__wrapper {
+.kol-drawer__wrapper {
 	&--left {
 		animation: slideInLeft $duration forwards;
-		&.is-closing {
-			animation: slideOutLeft $duration forwards !important;
+		&.kol-drawer__wrapper--is-closing {
+			animation: slideOutLeft $duration forwards;
 		}
 	}
 	&--right {
 		animation: slideInRight $duration forwards;
-		&.is-closing {
+		&.kol-drawer__wrapper--is-closing {
 			animation: slideOutRight $duration forwards;
 		}
 	}
 	&--top {
 		animation: slideInTop $duration forwards;
-		&.is-closing {
+		&.kol-drawer__wrapper--is-closing {
 			animation: slideOutTop $duration forwards;
 		}
 	}
 	&--bottom {
 		animation: slideInBottom $duration forwards;
-		&.is-closing {
+		&.kol-drawer__wrapper--is-closing {
 			animation: slideOutBottom $duration forwards;
 		}
 	}
 }
 ```
 
-## Events
+## Features
 
-For handling events and callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+### Basic drawer with label and content
 
-| Event | Trigger | Value |
-| ----- | ------- | ----- |
-| `close` | The drawer is closed (by user or programmatically) | `undefined` |
+The label is set via `_label` (required) and displayed as the heading of the drawer. The content area is filled with any HTML via the slot.
 
-## Links and references
+<DrawerPreview
+	context="feature"
+	visibleProperties={['_label', '_slot']}
+	initialProps={{ _label: 'Drawer title', _align: 'left', _hasCloser: true }}
+/>
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/CSS/@keyframes" _target="_blank"></kol-link>
+### Heading structure
+
+The heading level of the label is controlled via `_level`. With the values `1` to `6`, the label is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead.
+
+<DrawerPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{ _label: 'Drawer with heading', _level: 2, _align: 'left', _hasCloser: true }}
+/>
+
+### Alignment
+
+`_align` defines from which edge of the viewport the drawer slides in: `top` (default value), `right`, `bottom` or `left`.
+
+<DrawerPreview
+	context="feature"
+	visibleProperties={['_align']}
+	initialProps={{ _label: 'Drawer', _align: 'right', _hasCloser: true }}
+/>
+
+### Close button
+
+`_hasCloser` displays a close button. It is an icon button whose label "Close" appears as a tooltip and is announced by screen readers. When the drawer opens, it receives the focus as the first focusable element.
+
+<DrawerPreview
+	context="feature"
+	visibleProperties={['_hasCloser']}
+	initialProps={{ _label: 'Drawer', _align: 'left', _hasCloser: true }}
+/>
+
+### Opening and closing
+
+The drawer can be opened modally or non-modally:
+
+- `showModal()` or `show(true)` opens the drawer modally: The background is not operable, the page does not scroll along and `Escape` closes the drawer.
+- `show()` opens the drawer non-modally: The background remains operable and scrollable.
+- `_open` opens or closes the drawer via an attribute, e.g. for control based on React state. If the drawer is initially opened via `_open`, it is modal. If users close the drawer, `_open` is not reset – synchronize the state via `_on.onClose` or `_on.onToggle`.
+- `close()` closes the drawer.
+
+The examples on this page open the drawer modally via the button.
+
+## Playground
+
+<DrawerPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                                                                      | Value                                                                                                          |
+| -------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `toggle` | The drawer is opened or closed (by users or programmatically)                | None; the `_on.onToggle` callback receives the new state (`true` = open) as a `boolean`                        |
+| `close`  | The drawer is closed (by users or programmatically)                          | None                                                                                                           |
+| `cancel` | `Escape` is pressed in a drawer opened modally, before it closes             | None; with `preventDefault()` on the event or in the `_on.onCancel(event)` callback, the drawer remains open   |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="drawer" />
+</div>

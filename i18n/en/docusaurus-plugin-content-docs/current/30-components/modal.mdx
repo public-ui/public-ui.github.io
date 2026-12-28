@@ -5,85 +5,139 @@ description: Description, specification and examples for the Modal component.
 
 import Readme from '@site/readmes/modal/readme.md';
 import ModalPreview from '@site/src/components/previews/components/Modal';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Modal
 
-**Synonyms:** dialogue, prompt
+<kol-alert _type="warning" _variant="card" _label="Deprecated: Modal is replaced by Dialog">
+	The **Modal** component is deprecated and is replaced by the [Dialog component](./dialog.mdx). Use `KolDialog` or `<kol-dialog>` for new implementations and migrate existing modals to Dialog (see [FAQ](#faq)).
+</kol-alert>
 
-> **⚠️ Deprecated:** This component has been superseded by the <kol-link _href="../components/dialog" _label="Dialog component"></kol-link>, which provides improved accessibility and conforms to the HTML dialog specification.
+**Synonyms:** Dialog, modal window, overlay, popup, modal dialog
 
-Using the **Modal** component, additional information or input forms can be displayed in a dialog window. An open **modal** can be closed via **ESC**.
-The **Modal** component is hidden by default. It is usually only displayed after clicking on a button or other trigger. The background of the window is deactivated and only the content of the modal window is active.
+**Description:** The **Modal** component displays any HTML content in a modal window on top of the page content. It is based on the native HTML element `dialog`: on opening, all elements outside the modal are blocked, and the browser provides focus and keyboard control. The modal is closed by default; it is opened via the methods `showModal()` or `show()` and closed via `close()`. Since KoliBri 4, Modal has been an alias of the Dialog component and behaves in the same way.
 
-### How it works
+**Use cases:**
+- Detailed information or explanations about input fields in forms
+- Supplementary content that is only displayed at the request of users
+- Confirmation messages or feedback after form input (e.g. "Thank you for your feedback")
+- Configuration or settings that differ significantly from the main content
+- Warnings or important messages that require attention
 
-The **Modal** creates the basis for barrier-free overlays and makes it possible to display any HTML content. For example, a Dialog component would be a composition of a Card component inserted into a **Modal** component.
+## Example
 
-As soon as a **modal** is opened, all selectable elements in the website are deactivated, except those within the active modal.
-
-### Construction
+The button opens a modal in the default variant `blank`. The content area can contain any HTML elements; in this variant, the label from `_label` is not visible but is only read aloud by screen readers.
 
 <ModalPreview context="example" />
 
-### Events
+## Accessibility
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+- When opened with `showModal()`, the focus is moved into the modal. Elements outside the modal are no longer focusable and cannot be reached by screen readers until the modal is closed.
+- After closing, the focus returns to the element that was focused before opening, e.g. the triggering button.
+- Screen readers announce the modal as a dialog with the label from `_label`. `_label` is therefore a required field and should describe the purpose of the modal in a meaningful way.
+- There is only ever one active modal: if several modals are opened on top of each other, only the one opened last can be operated.
+- The browser controls (e.g. address bar and menu) remain reachable; only the page content is blocked.
 
-| Event | Trigger | Value |
-| ----- | ------- | ----- |
-| `close` | Component is closing via `closeModal()` or ESC key | - |
+### Specific design decisions
 
-### Usage
-
-Use the **`_width`** attribute to specify the desired width of the modal box. It is always displayed in the middle of the screen in the selected size.
-
-Since the modal is decoupled from the actual page content but provides partial blocking of the content, it must also provide a way to enable closing (unblocking) from the modal context.
-
-<kol-alert _type="info">Es wird empfohlen einen Close-Button oben rechts einzubauen.</kol-alert>
-
-To open the modal you can use `openModal` method using a DOM reference, to close `closeModal`.
-
-#### Best practices
-
-- Use the modal box to display further information on a topic.
-- Use Modalbox to make large content visually more compact.
-- Avoid placing important information such as legal topics that users need to respond to in modal boxes.
-
-#### Use cases
-
-- Use the modal box to help explain individual input fields in forms.
-- Use the modal box to display additional information only after the user requests it.
-- Use the modal box to display feedback on save processes or similar, e.g. **_Thank you for your feedback_** after submitting a form.
-
-### Accessibility
-
-> The standard optical output of the component is optimized to implement accessibility. If you use your own custom styles, this may limit accessibility.
-
-The **modal** is implemented so that the focus is on it when it is opened. Elements outside the modal can then no longer be focused.
-
-For optimal output of the **Modal** component in screen readers, make sure to set the **`aria-label`** attribute correctly.
-
-Furthermore, there is only ever a maximum of one active modal, which deactivates all selectable elements except those within its own modal. It is important to note that KoliBri only disables elements that are in the browser side area. Focusing the browser menu is still possible.
-
-#### Keyboard controls
-
-| button | Function |
-| ----- | ----------------------------------------------------------------------------------------------- |
-| `Tab` | When the modal is open, all focusable elements are jumped to in order. |
-| `ESC` | Closes the modal.                                                                         |
+| Decision | Rationale |
+| -------- | --------- |
+| Implementation with the native HTML element `dialog` | The component thus complies with the HTML specification for dialogs. Methods such as `show()` therefore follow the native semantics: `show()` opens non-modally by default, `showModal()` modally. |
+| The page background cannot be scrolled while the modal is open modally | The native `showModal()` blocks operation of the background but does not prevent the document behind it from being scrolled. |
+| If a tooltip is open, `Escape` first closes only the tooltip | It must be possible to close tooltips inside a modal (e.g. on the close button of the card variant) with `Escape` without closing the modal at the same time ([public-ui/kolibri#8443](https://github.com/public-ui/kolibri/issues/8443)). |
+| No `_level` property: the label of the card variant is rendered as bold text instead of a heading | The component is deprecated, and its public API is no longer being extended. If a heading level is needed, use the [Dialog component](./dialog.mdx) with `_level`. |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#dialog_modal" _target="_blank"></kol-link>
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices-1.1/examples/dialog-modal/dialog.html" _target="_blank"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" _target="_blank" _label="ARIA Authoring Practices Guide - Modal Dialog"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank" _label="MDN Web Docs - dialog Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element" _target="_blank" _label="HTML Living Standard - The dialog element"></kol-link>
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key         | Function                                                                                                                                                 |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`       | Moves to the next focusable element in the open modal. After the last element, the focus moves to the browser controls, not to the page content.        |
+| `Shift+Tab` | Moves to the previous focusable element in the open modal.                                                                                               |
+| `Escape`    | Closes the modal if it was opened modally. If a tooltip is open, only the tooltip is closed first.                                                       |
+
+A modal opened non-modally with `show()` does not block the page content and cannot be closed with `Escape`.
+
+## FAQ
+
+**How do I migrate from Modal to Dialog?**  
+Replace the tag `<kol-modal>` with `<kol-dialog>` or `KolModal` with `KolDialog`. No functional API changes are planned; the properties `_label`, `_on`, `_variant` and `_width` remain the same, and Dialog additionally offers `_level`. The KoliBri migration tool (`@public-ui/kolibri-cli`) renames the tag automatically when migrating to version 4. When doing so, also replace the deprecated methods `openModal()` and `closeModal()` with `showModal()` and `close()`.
+
+**What is a modal suitable for, and what is it not suitable for?**  
+Use a modal to display further or additional information on a topic and to make content visually more compact without taking up space in the main area of the page. Avoid placing critical or legal information exclusively in modals if users have to respond to it.
+
+**How do I provide a way to close the modal?**  
+Include a clearly visible close button (e.g. at the top right or at the bottom in a footer) to make closing easy. The card variant already comes with such a close button; in the `blank` variant, you have to add it yourself and call `close()` in it.
+
+**Which width should I choose?**  
+Set `_width` to a value that makes sense for the content (e.g. `500px` or `80%`). The modal is always displayed centered (see [Width of the modal](#width-of-the-modal)).
+
+## Features
+
+### Label and content
+
+The label is set via `_label` (required field) and names the modal for screen readers. The content area is filled with any HTML via the default slot.
+
+<ModalPreview context="feature" visibleProperties={['_label', '_slot']} />
+
+### Opening and closing
+
+The modal is controlled via methods on the DOM reference:
+
+- `showModal()` opens the modal modally: the page content is blocked and cannot be scrolled.
+- `show()` opens the modal non-modally; `show(true)` is equivalent to `showModal()`.
+- `close()` closes the modal.
+
+The methods `openModal()` and `closeModal()` are deprecated and are equivalent to `showModal()` and `close()` respectively.
+
+```html
+<kol-button _label="Open modal" onclick="document.querySelector('#modal').showModal()"></kol-button>
+<kol-modal id="modal" _label="Note">
+	<p>Content of the modal</p>
+	<kol-button _label="Close" onclick="document.querySelector('#modal').close()"></kol-button>
+</kol-modal>
+```
+
+The previews on this page open the modal via a button with `showModal()` and close it via a button inside the modal with `close()`.
+
+### Width of the modal
+
+The width is controlled via `_width` (default: `100%`). The modal is at most as wide as the available space and is always displayed centered on the screen.
+
+<ModalPreview context="feature" visibleProperties={['_width']} initialProps={{ _width: '500px' }} />
+
+### Variants
+
+The `_variant` property defines how the modal is displayed:
+
+- `blank` (default): The modal shows only the content of the slot. The label from `_label` is not visible and is only read aloud by screen readers.
+- `card`: The modal is displayed as a card. The label from `_label` appears as bold text in the header and names the modal. A close button with the tooltip "Close" closes the modal.
+
+<ModalPreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'card' }} />
+
+## Playground
+
+<ModalPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                                                                                       | Value                                                                                           |
+| -------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `cancel` | `Escape` while the modal is open modally, before it is closed                                 | Native `cancel` event of the `dialog` element (`onCancel`); `preventDefault()` prevents closing |
+| `close`  | Modal is closed via `close()`, `Escape` or the close button of the card variant               | -                                                                                               |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="modal" />
-
+</div>

@@ -5,111 +5,162 @@ description: Description, specification and examples for the Accordion component
 
 import Readme from '@site/readmes/accordion/readme.md';
 import AccordionPreview from '@site/src/components/previews/components/Accordion';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import AccordionMultiplePreview from '@site/src/components/previews/components/AccordionMultiple';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Accordion
 
-**Synonyms:** Collapse, Drop-down menu
+**Synonyms:** Collapse, collapsible section, disclosure, expand/collapse, expandable list
 
-**Description:** The **Accordion** component organizes content into expandable and collapsible sections. It supports a compact layout, improves overview for longer content, and allows users to show details on demand.
+**Description:** The **Accordion** component divides content into individual sections whose detailed information can be shown or hidden. It supports a compact and structured presentation of larger amounts of information in limited space. Users decide for themselves which sections to open. This reduces cognitive load and keeps the page clearly structured.
+
+The component is based on the **WAI-ARIA Accordion Pattern**: the header is a native `button` element, placed inside a heading if `_level` is set, and the content area accepts any HTML via the slot. Each `KolAccordion` controls exactly one section; multiple sections are created by placing several accordions below one another.
+
+**Use cases:**
+- Structuring longer documentation or settings pages
+- Structuring content on small screens with limited space
+- Grouping extensive form sections or configuration pages with several input groups
+- FAQ sections with several questions that can be opened independently
+- Supplementary or optional details that users show themselves when needed
 
 ## Example
 
-Display of the component without optional fields set. Code can be shown.
+Several accordions without any optional fields set. Code can be shown.
 
-<AccordionPreview context="example" initialProps={{ _open: true }} />
+<AccordionMultiplePreview context="example" />
 
 ## Accessibility
 
-- The open/close icon is aligned to the left to support usability for users with limited field of vision.
-- The characters `+` and `-` are used for the "open" and "closed" states.
-- The use of characters such as `<` or `>` as status indicators is deliberately avoided.
-- The default view is designed for the highest possible contrast.
+- The header can be reached by keyboard and is announced by screen readers as a button with its current state (expanded/collapsed). State changes are therefore not conveyed by icons or colors alone.
+- For screen readers, the open content area can be navigated to as a separate region that is named after the label of the header.
+- When closed, the content can be reached neither by screen readers nor with `Tab`.
+- The focus remains on the header when opening and closing.
+- Opening and closing automatically respects the system setting "Reduce motion" (`prefers-reduced-motion`): if it is enabled, the animation does not run. The consuming application does not have to configure anything for this.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#accordion" _target="_blank"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/" _target="_blank"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG22/quickref/" _target="_blank"></kol-link>
+| Decision                                                              | Rationale                                                                                                                                                           |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use of a native `button` element for the header                       | The header deliberately uses a native, focusable `button` element instead of a custom element and thus benefits from its established keyboard control and screen reader support. |
+| Multiple accordions open and close independently of one another       | A grouped variant in which only one section can be open at a time was deliberately not built into the component. Whether several sections may be open in parallel depends on the use case and is the responsibility of the consuming application. |
+| Opening happens only when the header is actively operated             | Focus alone (e.g. when tabbing through) does not trigger automatic opening. This prevents unexpected context changes for keyboard and screen reader users. |
 
-## Usage
+### Links and references
 
-### Keyboard Controls
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/accordion/" _label="W3C WAI-ARIA Authoring Practices Guide (APG) – Accordion Pattern" _target="_blank"></kol-link>
 
-| Key     | Function                                             |
-| ------- | ---------------------------------------------------- |
-| `Tab`   | Moves focus to the individual Accordion tabs.        |
-| `Enter` | Opens or closes the focused Accordion tab.           |
+## Keyboard control
 
-### Best Practices / Recommendations
+<NativeKeyboardIntro />
 
-- Use an accordion for supplementary or secondary information that does not need to be permanently visible.
-- Structure longer content into clearly named sections and use concise headings via `_label`.
-- Do not place important primary content (e.g. key calls to action or legally relevant notices) exclusively in collapsed areas.
-- Do not place error messages only inside closed accordion areas.
-- Do not use an accordion as a primary selection or filter element.
+| Key             | Function                                                                                                      |
+| --------------- | ------------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Moves to the next focusable element: the next header or an element in the open content.                       |
+| `Shift+Tab`     | Moves to the previous focusable element.                                                                      |
+| `Enter`/`Space` | Opens or closes the focused accordion.                                                                        |
 
-### Use Cases
+The keys that the WAI-ARIA Accordion Pattern optionally provides for moving between headers (`Arrow keys (up/down)`, `Home`, `End`) are not supported.
 
-- FAQ sections with many questions and answers
-- Detail views of properties or variants of an element
-- Grouping of extensive form sections
-- Structuring content on small screens with limited space
-- Organizing longer documentation or settings pages
+## FAQ
 
-### FAQ
+**When is an accordion not suitable?**  
+An accordion is not suitable:
+- if content must be visible at the same time
+- if pieces of content have to be compared with each other
+- if users have to switch between sections frequently
+- for displaying error messages
+
+Do not use an accordion as a primary selection or filter element.
+
+**Can several accordions be open at the same time?**  
+Several accordions placed below one another open and close independently, so several items can be open in parallel. If only one item should be open at a time, the consuming application must close the other accordions via `_open` on the `toggle` event. KoliBri does not provide its own grouping for this.
+
+**Which heading levels are possible?**  
+With the values `1` to `6`, the header is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead. Choose a heading level that fits the heading structure of the page.
+
+**May an accordion be nested?**  
+Nesting is possible but should be used with care for accessibility reasons. Avoid nesting several accordions deeply.
 
 **When should an accordion be open by default?**  
-If content is likely to be needed immediately, a section can be initially opened using `_open`.
+If content is likely to be needed immediately or if it makes sense for functional reasons. Choose the initial state deliberately (open/closed). Use meaningful labels and supplementary hints to make the purpose clear.
 
-**Can I display arbitrary content in the accordion?**  
-Yes, the content area is provided via the slot.
+**How do I position the open/close icons?**  
+The icons can be positioned freely in the theme. However, it is recommended to align them to the left to support usability for users with a restricted field of vision.
 
-**What heading levels are available?**  
-Levels `1` to `6` are available via `_level`. According to the API, `0` is also possible.
+**How do I respond programmatically to an accordion being opened/closed?**  
+Use the `toggle` event, which is triggered each time the accordion is opened or closed and provides the new state (`true` = open). You can also set `_open` to control or query the state.
 
-## Playground
+## Features
 
-<AccordionPreview context="playground" />
+### Basic content and label
 
-## Functionality
+The visible heading is set via `_label` (required field). The content area is filled with any HTML via the slot.
 
-### Basic Content and Label
+<AccordionPreview
+	context="feature"
+	visibleProperties={['_label', '_slot']}
+	initialProps={{
+		_open: true,
+		_slot:
+			'Summer is the warmest season, with the longest days and shortest nights. The sun is higher in the sky, which leads to more intense radiation. Temperatures reach their highest values, and precipitation often occurs as short thunderstorms instead of prolonged rain. It is the main season for vegetation and agricultural growth.',
+		_label: 'Summer',
+	}}
+/>
 
-The visible heading is set via `_label`. The content area is filled via the slot.
+### Heading structure
 
-<AccordionPreview context="feature" visibleProperties={['_label', '_slot']} />
-
-### Heading Structure
-
-The heading level is controlled via `_level`.
+The heading level of the header is controlled via `_level`. With the values `1` to `6`, the header is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead.
 
 <AccordionPreview
 	context="feature"
 	visibleProperties={['_level']}
-	initialProps={{ _label: 'Accordion Element', _level: 2 }}
+	initialProps={{
+		_label: 'Autumn',
+		_level: 2,
+		_slot:
+			'In autumn, the days become noticeably shorter and temperatures gradually fall. Deciduous trees lose their green foliage due to the shortened photosynthesis period, which leads to the characteristic shades of brown and yellow. The harvest time for many crops falls in this season. Fog and later sunrises become more frequent.',
+	}}
 />
 
-### State Control
+### State control
 
-Initial opening is done via `_open`. For the non-interactive state, `_disabled` is available.
+The accordion is initially opened via `_open`; when the header is operated, the component updates `_open`. `_disabled` disables the header: it is then not focusable, and the accordion can no longer be opened or closed.
 
 <AccordionPreview
 	context="feature"
 	visibleProperties={['_open', '_disabled']}
-	initialProps={{ _label: 'Accordion Element', _open: true }}
+	initialProps={{
+		_label: 'Winter',
+		_open: true,
+		_slot:
+			'The cold season with the shortest days and longest nights. The low position of the sun results in low radiation intensity. Temperatures fall below freezing, which makes snow and ice possible in many regions. Plants are dormant, and many animals hibernate or migrate. The availability of natural light is at its lowest.',
+	}}
 />
 
-### Event Binding
+## Playground
 
-For event handling and callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-Example for the click event:
-
-| Event   | Trigger            | Value |
-| ------- | ------------------ | ----- |
-| `click` | Element is clicked | -     |
+<AccordionPreview
+	context="playground"
+	initialProps={{
+		_open: true,
+		_slot:
+			'Spring brings the transition from winter to summer. Temperatures rise slowly, the days grow longer, and nature awakens from hibernation: plants begin to bloom, trees sprout new buds, and many animal species activate their reproductive cycles. Changeable weather with warm, sunny periods and cooler rainy days is typical.',
+		_label: 'Spring',
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                          | Value                                         |
+| -------- | -------------------------------- | --------------------------------------------- |
+| `click`  | Header is clicked or operated    | New open state (`true` = open) as a `boolean` |
+| `toggle` | Header is clicked or operated    | New open state (`true` = open) as a `boolean` |
+
+<div lang="en">
 <Readme />
+</div>

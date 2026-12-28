@@ -3,12 +3,13 @@ import { KolAlert, KolLink } from '@public-ui/react-v19';
 # First steps
 
 <KolAlert _type="warning" _variant="card" _label="ITZBund starter repositories" style={{ marginBottom: '1rem' }}>
-	<p style={{margin:'0'}}>For projects at ITZBund, there is a predefined starter repository that can be requested via internal communication channels.</p>
+	<p style={{margin:'0'}}>For projects within the ITZBund, there is a prescribed starter repository that can be requested through the internal
+	communication channels.</p>
 </KolAlert>
 
-**KoliBri** is an open-source library for accessible web components, developed by the German Federal Government.
-The components are framework-independent, compliant with BITV 2.0 and WCAG 2.2, and can be used in almost any
-web-based project. This page provides a compact overview of how to get started.
+**KoliBri** is an open source library for accessible Web Components, developed by the German Federal Government.
+The components are framework-independent, comply with BITV 2.0 and WCAG 2.2, and can be used in almost any
+web-based project. This page gives you a compact overview of how to get started.
 
 > **⚠️ Prerequisites**
 > - A **modern browser** (Chrome, Firefox, Edge, Safari ≥ 16.4).
@@ -16,7 +17,7 @@ web-based project. This page provides a compact overview of how to get started.
 
 ## Static example (2 steps)
 
-The fastest way to try KoliBri is a static HTML file:
+The fastest way to try out KoliBri is a static HTML file:
 
 **Step 1:** Create an `index.html` file:
 
@@ -30,9 +31,9 @@ The fastest way to try KoliBri is a static HTML file:
     <h1>Hello KoliBri!</h1>
     <kol-button _label="Click me" onclick="handleClick()"></kol-button>
     <script type="module">
-      import { register } from "https://unpkg.com/@public-ui/components/dist/index.js";
-      import { defineCustomElements } from "https://unpkg.com/@public-ui/components/loader/index.mjs";
-      import { DEFAULT } from "https://unpkg.com/@public-ui/theme-default/dist/index.mjs";
+      import { register } from 'https://unpkg.com/@public-ui/components/dist/index.js';
+      import { defineCustomElements } from 'https://unpkg.com/@public-ui/components/loader/index.mjs';
+      import { DEFAULT } from 'https://unpkg.com/@public-ui/theme-default/dist/index.mjs';
 
       await register(DEFAULT, defineCustomElements);
 
@@ -53,13 +54,13 @@ npx -y serve
 
 Then open `http://localhost:3000` in your browser.
 
-> 💡 **Note:** KoliBri uses `_`.prefixed attributes (e.g., `_label`) for component properties to avoid conflicts with standard HTML attributes.
+> 💡 **Note:** KoliBri uses attributes prefixed with `_` (e.g. `_label`) for component properties to avoid conflicts with standard HTML attributes.
 
 ---
 
-## Create project from templates
+## Creating a project from templates
 
-For framework projects, you can use pre-built templates:
+For framework projects, you can use ready-made templates:
 
 ```bash
 npx degit public-ui/templates/csr/react-vite my-kolibri-app
@@ -68,23 +69,23 @@ npm i
 npm start
 ```
 
-Available templates can be found in the <KolLink _label="template repository" _href="https://github.com/public-ui/templates" _target="_blank" />.
+You can find the available templates in the <KolLink _label="template repository" _href="https://github.com/public-ui/templates" _target="_blank" />.
 
-## Register theme
+## Registering a theme
 
-KoliBri ships components **without fixed styling**. The visual appearance is determined by a **theme**
-passed during registration. The `@public-ui/themes` package contains several pre-built themes:
+KoliBri ships the components **without fixed styling**. The visual appearance is determined by a **theme**
+that is passed during registration. The package `@public-ui/themes` contains several ready-made themes:
 
-| Theme       | Export       | Description                                        |
+| Theme       | Export       | Description                                         |
 | ----------- | ------------ | --------------------------------------------------- |
-| Default     | `DEFAULT`    | The standard theme of KoliBri                      |
-| BWSt        | `BWSt`       | Federal Waterways and Shipping Administration; <KolLink _label="Styleguide" _href="https://wsv.bund.de" _target="_blank" /> |
-| Desy        | `DesyV11`    | Customs Design System (General Customs Directorate); <KolLink _label="Styleguide" _href="https://desy.zoll-portal.de" _target="_blank" /> |
-| ECL (EC)    | `ECL_EC`     | European Commission Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/ec" _target="_blank" /> |
-| ECL (EU)    | `ECL_EU`     | European Union Design System; <KolLink _label="Styleguide" _href="https://ec.europa.eu/component-library/eu" _target="_blank" /> |
-| KERN        | `KERN_V2`    | KERN-UX Standard Design System; <KolLink _label="Styleguide" _href="https://www.kern-ux.de" _target="_blank" /> |
+| Default     | `DEFAULT`    | The default theme of KoliBri                        |
+| BWSt        | `BWSt`       | Federal Waterways and Shipping Administration; <KolLink _label="Style guide" _href="https://wsv.bund.de" _target="_blank" /> |
+| Desy        | `DesyV11`    | Customs design system (Central Customs Authority); <KolLink _label="Style guide" _href="https://desy.zoll-portal.de" _target="_blank" /> |
+| ECL (EC)    | `ECL_EC`     | European Commission design system; <KolLink _label="Style guide" _href="https://ec.europa.eu/component-library/ec" _target="_blank" /> |
+| ECL (EU)    | `ECL_EU`     | European Union design system; <KolLink _label="Style guide" _href="https://ec.europa.eu/component-library/eu" _target="_blank" /> |
+| KERN        | `KERN_V2`    | KERN UX standard design system; <KolLink _label="Style guide" _href="https://www.kern-ux.de" _target="_blank" /> |
 
-### Register theme
+### Registering a theme
 
 The theme is passed as the first parameter when calling `register()`.
 
@@ -93,7 +94,7 @@ import { register } from '@public-ui/components@4.2.1';
 import { defineCustomElements } from '@public-ui/components@4.2.1/loader';
 import { DEFAULT } from '@public-ui/theme-default';
 
-// Register theme
+// Register the theme
 await register(DEFAULT, defineCustomElements);
 ```
 
@@ -104,44 +105,44 @@ await register(DEFAULT, defineCustomElements);
 > ```
 > Available themes: `@public-ui/theme-default`, `@public-ui/theme-bwst`, `@public-ui/theme-desy`, `@public-ui/theme-ecl-ec`, `@public-ui/theme-ecl-eu`, `@public-ui/theme-kern`
 
-### Create custom theme
+### Creating your own theme
 
-If none of the provided themes match your corporate design, you can create a **custom theme**.
-The approach follows the existing theme structure and is maintained entirely in code.
+If none of the included themes matches your corporate design, you can create **your own theme**.
+The procedure follows the existing theme structure, and the theme is maintained entirely in code.
 
 [Theming concept](/docs/concepts/styling/theming)
 
-## Use KoliBri with AI Assistants (MCP)
+## Using KoliBri with AI assistants (MCP)
 
-KoliBri provides a **Model Context Protocol (MCP) Server** that allows you to access the documentation and components directly in your AI environment (e.g., Cursor, Claude Code, or VS Code with MCP extensions).
+KoliBri offers a **Model Context Protocol (MCP) server** that lets you use the documentation and components directly in your AI environment (e.g. Cursor, Claude Code, or VS Code with MCP extensions).
 
-🔗 **[Try the MCP Server](https://public-ui-kolibri-mcp.vercel.app/)**
+🔗 **[Try out the MCP server](https://public-ui-kolibri-mcp.vercel.app/)**
 
 **Benefits:**
-- **Direct access** to KoliBri documentation and API.
-- **Context-aware help** for components, properties, and examples.
-- **Integrated into your development environment** (e.g., autocompletion, tooltips).
+- **Direct access** to the KoliBri documentation and API.
+- **Context-aware help** for components, properties and examples.
+- **Integrated into your development environment** (e.g. autocompletion, tooltips).
 
 **Example:**
 Ask your AI:
 > *"How do I use the kol-button with a custom theme?"*
-→ The AI uses the MCP server to provide **current and accurate answers** from the KoliBri documentation.
+→ The AI uses the MCP server to provide **up-to-date and accurate answers** from the KoliBri documentation.
 
 ## Frequently asked questions
 
 <details>
 <summary><strong>Components are not displayed?</strong></summary>
 
-Make sure `register()` is called **before** rendering and the promise is resolved.
+Make sure that `register()` was called **before** rendering and that the promise has been resolved.
 
 ```javascript
 // ✅ Correct
 await register(DEFAULT, defineCustomElements);
-// Now render components
+// Now render the components
 
 // ❌ Wrong
 register(DEFAULT, defineCustomElements); // Promise not awaited
-// App is rendered immediately - components missing
+// App is rendered immediately - components are missing
 ```
 
 </details>
@@ -150,29 +151,26 @@ register(DEFAULT, defineCustomElements); // Promise not awaited
 <summary><strong>Which theme should I use?</strong></summary>
 
 - **`DEFAULT`** – Neutral default theme (recommended for getting started)
-- **`ECL_EC`** / **`ECL_EU`** – European Commission / European Union Design System
-- **`KERN_V2`** – KERN-UX Standard Design System
-- An overview of all themes can be found above in the [Register theme](#register-theme) section.
-- [Create custom theme](/docs/concepts/styling/theming)
+- **`ECL_EC`** / **`ECL_EU`** – European Commission / European Union design system
+- **`KERN_V2`** – KERN UX standard design system
+- You can find an overview of all themes above in the section [Registering a theme](#registering-a-theme).
+- [Create your own theme](/docs/concepts/styling/theming)
 
 </details>
 
 <details>
 <summary><strong>TypeScript errors with properties?</strong></summary>
 
-Check:
+Check the following:
 
 1. `"moduleResolution": "Node"` in `tsconfig.json`
-2. Framework adapter installed (e.g., `@public-ui/react-v19`)
+2. Framework adapter installed (e.g. `@public-ui/react-v19`)
 3. Import components from the adapter (not from `@public-ui/components`)
 
 </details>
 
-
-
-
 ## Next steps: Components
 
 Once your project is set up and a theme is registered, you can use the KoliBri components.
-A complete overview of all available components — with examples, properties and events — can be
-found in the [component documentation](/docs/components).
+You can find a complete overview of all available components — with examples, properties and events — in
+the [component documentation](/docs/components).

@@ -6,102 +6,186 @@ description: Description, specification and examples for the Textarea component.
 import Readme from '@site/readmes/textarea/readme.md';
 import TextAreaPreview from '@site/src/components/previews/components/Textarea';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import LabelNote from './_shared/a11y-properties/label.md';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import CharacterCounterNote from './_shared/a11y-properties/character-counter.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import ReadOnlyProp from './_shared/feature-properties/read-only.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import IconsFeature from './_shared/features/icons.md';
+import CharacterCounterFeature from './_shared/features/character-counter.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Textarea
 
-**Synonyms:** Multi-line input field, text area, text input field
+**Synonyms:** Text Area, Multiline Text Field, Multiline Input, Multiline Text Box
 
-A **Textarea** is a multi-line input field that allows users to enter longer texts with line breaks. Unlike single-line input fields, the textarea provides enough space for extensive text content such as descriptions, comments, or structured information. The component supports various configuration options such as resizing, character limits, accessibility, and automatic height adjustment.
+**Description:** **Textarea** lets users enter and edit longer texts with line breaks, such as descriptions, comments or explanations.
+
+The component is based on the native HTML element `<textarea>` and thus benefits from its semantics and from standardized support by browsers and assistive technologies.
+
+Beyond the native element, the component offers automatic height adjustment to the content, resizing restricted to the vertical direction and an accessible character counter.
+
+**Use cases:**
+- Recording of comments, feedback or reviews
+- Entry of descriptions of products, articles or people
+- Recording of concerns, requests or explanations in forms
+- Entry of multi-line addresses, notes or instructions
+- Writing emails, messages or announcements
+- Entry of longer texts in documentation or content management systems
 
 ## Example
 
-Standard textarea with label and placeholder text:
+Default textarea without any optional fields set:
 
-<TextAreaPreview
-	context="example"
-	_value=""
-	initialProps={{ _label: 'Description', _placeholder: 'Please enter your description...', _hint: 'Additional hints for the input field', _rows: 4 }}
-/>
+<TextAreaPreview context="example" />
 
 ## Accessibility
 
-The **Textarea** component was developed with a focus on accessibility and supports various assistive technologies:
+* <LabelNote />
+* <ErrorMessageNote />
+* <CharacterCounterNote />
+* The textarea provides clear focus indicators.
 
-- **Label requirement**: Every textarea must have a visible label via the `_label` attribute. This ensures that screen reader users understand the purpose of the input field.
-- **Hint texts**: With `_hint`, additional information can be provided that is accessible to all users and read aloud by screen readers.
-- **Error messages**: Invalid input can be provided with meaningful error messages via the `_msg` attribute, which are recognized and read aloud by assistive technologies.
-- **Character counter**: When the character counter is enabled (`_has-counter`), the status is updated with a 500ms delay to avoid interrupting screen readers with every keystroke. Additionally, a hidden text visible only to assistive technologies is displayed (e.g., "You can enter up to 100 characters").
-- **Focus management**: The textarea is fully operable via keyboard and provides clear focus indicators.
-- **Required fields**: Fields marked with `_required` are correctly communicated to assistive technologies.
+### Specific design decisions
+
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML element `<textarea>` | The component deliberately uses the native element and thus benefits from its standardized support by browsers and assistive technologies, including keyboard operation. |
+| Optional automatic height adjustment (`_adjustHeight`) | With `_adjustHeight`, the field grows with its content so that the entire text is visible without an inner scrollbar. |
 
 ### Links and references
 
 - <ExampleLink component="textarea" />
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea" _target="_blank" _label="MDN Web Docs - textarea Element"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html" _target="_blank" _label="WCAG 2.1 - Error Identification"></kol-link>
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank" _label="Autofocus and Accessibility"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea" _target="_blank" _label="MDN Web Docs: textarea Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/form-elements.html#the-textarea-element" _target="_blank" _label="HTML Living Standard: The textarea element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1: Labels or Instructions"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html" _target="_blank" _label="WCAG 2.1: Error Identification"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Keyboard controls
+<NativeKeyboardIntro />
 
-The textarea supports the following keyboard shortcuts:
+| Key                      | Function                                                        |
+| ------------------------ | --------------------------------------------------------------- |
+| `Tab`                    | Sets the focus to the textarea or the next focusable element.   |
+| `Shift+Tab`              | Sets the focus to the previous focusable element.               |
+| `Arrow keys`             | Moves the cursor within the text.                               |
+| `Home` / `End`           | Moves to the beginning or end of the current line.              |
+| `Ctrl+Home` / `Ctrl+End` | Moves to the beginning or end of the entire text.               |
+| `Ctrl+A`                 | Selects the entire text in the textarea.                        |
+| `Enter`                  | Inserts a line break (in contrast to single-line input fields). |
 
-| Key           | Function                                                           |
-| ------------- | ------------------------------------------------------------------ |
-| `Tab`         | Focuses the textarea or switches to the next interactive element.  |
-| `Shift + Tab` | Switches to the previous interactive element.                      |
-| `Arrow keys`  | Navigation within the text content of the focused textarea.        |
-| `Home`        | Jumps to the beginning of the current line.                        |
-| `End`         | Jumps to the end of the current line.                              |
-| `Ctrl + A`    | Selects all text in the textarea.                                  |
-| `Enter`       | Inserts a line break (unlike single-line input fields).            |
+**Note:** `Tab` does not insert a tab character but leaves the field. This way, keyboard users do not get trapped in the textarea.
 
-### Best Practices / Recommendations
+Unlike in single-line input fields, `Enter` does not submit the surrounding form.
 
-- **Choose a sensible height**: Start with a few rows (e.g., `_rows="4"`) and allow resizing via `_resize` if needed, but avoid horizontal scrolling.
-- **Sensible maximum length**: Set a technically justified maximum character length and make it transparent with `_has-counter` and `_max-length`. For softer limits, use `_max-length-behavior="soft"`.
-- **Provide help texts**: Provide format specifications or hints via the `_hint` attribute before input, not only after an error.
-- **Leave control to the user**: Do not force capitalization. Users retain control over the entered text.
-- **Transparency with truncation**: Never truncate or modify content without notice. Communicate clearly when truncation occurs.
-- **Choose the right component**: For short, single-line input, use the <kol-link _href="../components/input-text" _label="Input-Text component"></kol-link> instead. Textareas are intended for multi-line content.
-- **Meaningful labels**: Use clear and precise labels that clearly communicate the purpose of the input field.
-- **Error messages**: For validation errors, provide specific, understandable hints via the `_msg` attribute.
+## FAQ
 
-### Use cases
+**When do I use Textarea and when InputText?**  
+Use the textarea for multi-line content. For short, single-line input, use the <kol-link _href="../components/input-text" _label="InputText component"></kol-link>.
 
-- **Comments and feedback**: Capturing user comments, feedback, or reviews.
-- **Descriptions**: Entering product, article, or person descriptions.
-- **Form fields**: Capturing requests, inquiries, or justifications in forms.
-- **Structured data**: Entering multi-line addresses, notes, or instructions.
-- **Messages**: Composing emails, messages, or communications.
-- **Documentation**: Entering longer texts for documentation or content management systems.
+**How do I choose a suitable height?**  
+Use `_rows` to define an initial height that suits the expected amount of text, and start with a few rows (e.g. `_rows` with the value `4`). If necessary, allow resizing via `_resize` or automatic height adjustment via `_adjustHeight`, but avoid horizontal scrolling.
 
-## Playground
+**Can the textarea be enlarged horizontally?**  
+No. Horizontal resizing has not been offered since version 3. `_resize` only supports `vertical` and `none`.
 
-Test the various properties of the Textarea component:
+**How do I define a sensible maximum length?**  
+Limit the input length with `_maxLength` only if this is functionally necessary, and choose a maximum number of characters that is justified by the functional requirements. Make the limit transparent with `_hasCounter`. For soft limits, use `_maxLengthBehavior="soft"`.
 
-<TextAreaPreview
-	context="playground"
-	_value=""
-	initialProps={{ _label: 'Description', _placeholder: 'Please enter a description...', _hint: 'Hint text', _rows: 4 }}
-/>
+**Is the character limit enforced with `_maxLengthBehavior="soft"`?**  
+No. With `soft`, characters can still be entered; the counter (`_hasCounter`) then shows by how many characters the limit has been exceeded. Validation must take place at application level.
 
-## Functionalities
+**Can I display a character counter without a character limit?**  
+Yes. With `_hasCounter` and without `_maxLength`, the number of characters entered is displayed.
 
-### Simple Textarea
+**May the application change the entered text?**  
+Do not enforce upper or lower case – users retain control over the text they enter. Never truncate content without notice, and do not change it without users noticing. Communicate any truncation clearly.
 
-Standard textarea without special configuration:
+**How do I support users during input?**  
+Use clear and precise labels (`_label`) that make the purpose of the field obvious. Provide format requirements or hints via `_hint` before the input, not only after an error. In the event of validation errors, give specific, understandable guidance via `_msg`.
 
-<TextAreaPreview context="feature" initialProps={{ _label: 'Description' }} visibleProperties={[]} />
+<ReadOnlyInsteadOfDisabledFaq />
 
-### Automatic height adjustment
+## Features
 
-The textarea automatically adjusts its height to the content:
+### Basic input field
+
+<BasicFeature />
 
 <TextAreaPreview
 	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Description',
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <ReadOnlyProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `textarea` element.
+
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_disabled', '_readOnly', '_required']}
+	initialProps={{
+		_label: 'Description',
+		_value: 'This is a sample text.',
+		_required: true,
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Reason',
+		_hint: 'Briefly describe why you are submitting the application.',
+		_msg: { _description: 'Please enter a reason.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Number of rows
+
+Use `_rows` to define the visible height of the textarea in rows. The value is transferred to the native `rows` attribute. If neither `_rows` nor `_adjustHeight` is set, the textarea starts with one row.
+
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_rows']}
+	initialProps={{
+		_label: 'Description',
+		_rows: 6,
+	}}
+/>
+
+### Automatic height adjustment
+
+With `_adjustHeight`, the textarea adapts its number of rows to the content on the initial render and on every input, so that the entire text is visible without an inner scrollbar. It grows with longer texts and shrinks again when text is deleted, but never falls below the number of rows defined via `_rows`.
+
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_adjustHeight']}
 	initialProps={{
 		_label: 'Description',
 		_value: `Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat.
@@ -111,130 +195,112 @@ Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie co
 Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.`,
 		_adjustHeight: true,
 	}}
-	visibleProperties={['_adjustHeight']}
 />
 
-### Form attributes
+### Resizing
 
-Standard attributes for forms:
+Use `_resize` to specify whether users can change the height of the textarea themselves. Horizontal resizing is not offered.
+
+Available values are:
+
+- `vertical`: The height can be increased and decreased (default).
+- `none`: Users cannot resize the textarea.
 
 <TextAreaPreview
 	context="feature"
-	_value=""
-	visibleProperties={['_label', '_value', '_msg', '_hint', '_disabled', '_readOnly', '_required', '_hideLabel']}
-	initialProps={{ _label: 'Description' }}
-/>
-
-**Available attributes:**
-- `_msg`: Error messages or validation hints
-- `_hint`: Additional hints for the input
-- `_disabled`: Disables the input field (use with justification!)
-- `_readOnly`: Prevents editing of the field
-- `_required`: Marks required fields
-- `_hideLabel`: Visually hides the label (remains visible to assistive technologies)
-
-### Placeholder
-
-The placeholder text is displayed when the input field is empty:
-
-<TextAreaPreview
-	context="feature"
-	_value=""
-	visibleProperties={['_placeholder']}
-	initialProps={{ _label: 'Description', _placeholder: 'Please enter a description...' }}
-/>
-
-**Note**: The placeholder should only serve as supplementary help and should not contain mandatory information, as the text disappears when typing.
-
-### Read-only mode
-
-The textarea is read-only but not editable:
-
-<TextAreaPreview
-	context="feature"
-	_value="This is a read-only text area."
-	visibleProperties={['_readOnly']}
-	initialProps={{ _label: 'Description', _readOnly: true }}
-/>
-
-### Resize
-
-The textarea can be resized using the `_resize` attribute:
-
-<TextAreaPreview
-	context="feature"
-	_value=""
 	visibleProperties={['_resize']}
-	initialProps={{ _label: 'Description', _resize: 'vertical' }}
-/>
-
-**Available values:**
-- `vertical`: Only vertically resizable (default)
-- `none`: No resizing possible
-
-### Number of rows
-
-The initial height of the textarea can be specified in rows using the `_rows` attribute:
-
-<TextAreaPreview
-	context="feature"
-	_value=""
-	visibleProperties={['_rows']}
-	initialProps={{ _label: 'Description', _rows: 6 }}
+	initialProps={{
+		_label: 'Description',
+		_resize: 'vertical',
+	}}
 />
 
 ### Character limit and character counter
 
-With the attributes `_max-length`, `_max-length-behavior` and `_has-counter`, the input length can be flexibly limited and at the same time provide visual feedback:
+<CharacterCounterFeature />
 
 <TextAreaPreview
 	context="feature"
-	initialProps={{ _label: 'Description', _hasCounter: true, _maxLength: 100, _value: 'Initial text', _rows: 3 }}
 	visibleProperties={['_hasCounter', '_maxLength', '_maxLengthBehavior']}
+	initialProps={{
+		_label: 'Description',
+		_hasCounter: true,
+		_maxLength: 100,
+		_value: 'Initial text',
+		_rows: 3,
+	}}
 />
 
-#### Attributes
+### Placeholder
 
-| Attribute              | Type               | Default  | Description                                                                                                                                                                                                                                                              |
-| ---------------------- | ------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `_has-counter`         | `boolean`          | `false`  | Global switch for the character counter. Only if this attribute is **set (= true)** will a counter be output.                                                                                                                                                            |
-| `_max-length`          | `number`           | —        | Maximum number of characters allowed. Effective only if `_has-counter` is active.                                                                                                                                                                                       |
-| `_max-length-behavior` | `"hard" \| "soft"` | `"hard"` | Specifies how the limit is handled **if** `_max-length` is set:<br />- **hard**: Additionally sets the native `maxlength` attribute and prevents further input.<br />- **soft**: Allows further input; the counter shows remaining or exceeded characters. |
+<PlaceholderFeature />
 
-#### Output variants
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_placeholder']}
+	initialProps={{
+		_label: 'Description',
+		_placeholder: 'e.g. delivery to the back door',
+	}}
+/>
 
-| Case | `_has-counter`       | `_max-length` | `_max-length-behavior` | Visible text                                                        |
-| ---: | -------------------- | ------------- | ---------------------- | ------------------------------------------------------------------- |
-| 1    | *(empty)* or `false` | —             | —                      | — (no counter)                                                      |
-| 2    | `true`               | *(empty)*     | —                      | `n characters`                                                      |
-| 3    | `true`               | 100           | *(empty)* or `hard`    | `n/100 characters`                                                  |
-| 4    | `true`               | 100           | `soft`                 | `50 characters still available`<br />*(or `5 characters too many`)* |
+### Hiding the label
 
-**Note**: If `_max-length-behavior="soft"` is used, **the native `maxlength` attribute is *not* set** – so the input field is not hard-limited.
+<HideLabelFeature />
 
-#### Accessibility of the character counter
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Description',
+		_hideLabel: true,
+	}}
+/>
 
-- The counter updates with a delay of **500ms** so that screen reader events are bundled and do not interrupt typing.
-- For screen readers, a hidden text visible only to assistive technologies is additionally displayed, such as: *"You can enter up to 100 characters."*
+### Icons
 
-#### Summary
+<IconsFeature />
 
-- Without `_has-counter` there is **never** a counter.
-- With `_has-counter` **and without** `_max-length` only the currently entered number of characters is displayed.
-- With `_has-counter` **and** `_max-length`, `_max-length-behavior` determines whether the limit is implemented hard (`hard`) or softly (`soft`).
+<TextAreaPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Description',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the Textarea component:
+
+<TextAreaPreview
+	context="playground"
+	initialProps={{
+		_label: 'Description',
+		_placeholder: 'Please enter a description …',
+		_hint: 'Hint text',
+		_rows: 4,
+	}}
+/>
 
 ## API
 
-<Readme />
-
 ### Events
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event    | Trigger                   | Value                            |
-| -------- | ------------------------- | -------------------------------- |
-| `click`  | Input field is clicked    | -                                |
-| `focus`  | Input field is focused    | -                                |
-| `blur`   | Input field loses focus   | -                                |
-| `input`  | Value is changed by input | Current value of the input field |
-| `change` | Input has been completed  | Current value of the input field |
+| Event     | Trigger                          | Value                         |
+| --------- | -------------------------------- | ----------------------------- |
+| `click`   | Textarea is clicked              | -                             |
+| `focus`   | Textarea receives focus          | -                             |
+| `blur`    | Textarea loses focus             | -                             |
+| `keydown` | A key is pressed in the textarea | -                             |
+| `input`   | Value is changed by input        | Current value of the textarea |
+| `change`  | Input has been completed         | Current value of the textarea |
+
+<div lang="en">
+<Readme />
+</div>

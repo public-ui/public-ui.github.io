@@ -1,108 +1,156 @@
 ---
 title: Toaster
-description: Description, specification and examples for the Toast component.
+description: Description, specification and examples for the Toaster component.
 ---
-
-import { ExampleLink } from '@site/src/components/ExampleLink';
 
 # Toaster
 
-Synonyms: notification, snack bar
+<kol-alert _label="Toaster will be removed with version 5" _level="1" _type="error" _variant="card">
+	We at KoliBri will remove the Toaster component and the ToasterService with version 5, as it is not compatible with the existing accessibility requirements.
+	Instead of investing even more resources in a concept that will probably never be accessible, we want to direct our energy towards developing and documenting robust, accessible alternatives. <br/>
+	See also <kol-link _href="https://github.com/public-ui/kolibri/issues/8372" _target="_blank" _label="the discussion in our GitHub #8372"></kol-link>. <br/>
+	In the coming weeks, we will switch our examples and documentation to recommended alternatives, e.g. inline feedback, ARIA-compliant status messages, dialogs for critical information.
+</kol-alert>
 
-With the **Toast** service you give visual feedback to the users. It will appear at the top of the browser window
-until it is closed. If several toasts are opened without the previous ones being closed, they will be displayed one below the other.
+**Synonyms:** Notification, Snackbar, Toast
 
-## Construction
+**Description:** The **Toaster** service offers a way to give users visual feedback. Toasts are displayed at the top of the browser window and can be closed. If several toasts are displayed in succession without the previous ones having been closed, they are shown one below the other.
 
-The Toast components are not used directly, but are always constructed via the ToasterService.
+## Example
 
-### Code
+Basic use of the ToasterService to display a toast message:
 
-```js
+```ts
 import { ToasterService } from '@public-ui/components';
 
-// Get the toaster instance for the current HTML document.
+// Get the toaster instance for the current HTML document
 const toaster = ToasterService.getInstance(document);
 
-// Enqueue a new toast to the toaster to display:
+// Add a new toast to the queue
 toaster.enqueue({
 	label: 'This is the title',
-	description: 'Magna eu sit adipisicing cillum amet esse in aute quis in dolore.',
+	description: 'This is the body text of the toast message.',
 	type: 'info',
 });
 ```
 
-### Other service methods
+## Accessibility
 
-- `closeAll`: Closes all toasts
-- `dispose`: Removes the toast container. The Toaster instance can no longer be used.
+⚠️ **Important**: The Toaster has known accessibility problems and will therefore be removed with version 5. Its use is not recommended.
 
-## Usage
+The component does not meet the standards for accessible notifications:
+- Toasts are often not announced by screen readers
+- There is no reliable way to alert screen reader users to new toasts
+- The timed display and automatic hiding can be problematic for people with vestibular disorders
 
-### Headline
+### Links and references
 
-Use the **`_label`** attribute to determine the heading of the toast.
+- <kol-link _href="https://github.com/public-ui/kolibri/issues/8372" _target="_blank" _label="Discussion on the Toaster deprecation"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html" _target="_blank" _label="WCAG 2.1 – Status Messages"></kol-link>
+- <kol-link _href="https://www.nngroup.com/articles/toast-notification-list/" _target="_blank" _label="Best practices for toast notifications (Nielsen Norman Group)"></kol-link>
 
-### Contents
+## Features
 
-Use the **`_description`** attribute to determine the text content of the toast.
+### Service initialization
 
-As an alternative to the static description, you can define your own render function using the **`_render`** attribute. This is provided with a reference to
-HTMLElement of the Toast component called. An object is also passed that provides a `close` function to close the toast.
+The Toaster is not an HTML element and is not used directly. Instead, the `ToasterService` is used to create and manage a toaster instance:
 
 ```ts
-const closeToast = toaster.enqueue({
-	render: (element: HTMLElement, { close }) => {
-		element.textContent = 'Mein Inhalt';
-		const customCloseButton = document.createElement('button');
-		customCloseButton.textContent = 'Toast schließen';
-		element.appendChild(customCloseButton);
-		customCloseButton.addEventListener('click', close, { once: true });
+import { ToasterService } from '@public-ui/components';
+
+// Create a toaster instance for the current document
+const toaster = ToasterService.getInstance(document);
+```
+
+### Adding a toast
+
+Toasts are added to the queue via the `enqueue()` method:
+
+```ts
+const closeToastFn = await toaster.enqueue({
+	label: 'Title of the toast message',
+	description: 'Descriptive text',
+	type: 'info', // 'default', 'info', 'success', 'warning', 'error'
+	onClose: () => {
+		console.log('Toast was closed');
 	},
 });
 
-/* Optional: Toast wieder schließen mit `closeToast()` */
+// Close the toast programmatically later
+closeToastFn();
 ```
 
-### Toast display option
+#### Parameters of the `enqueue()` method
 
-In KoliBri we differentiate between two relevant configuration levels for toasts:
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `label` | `string` | Yes | Title or heading of the toast message |
+| `description` | `string` | No | Descriptive body text of the toast message |
+| `type` | `"default" \| "info" \| "success" \| "warning" \| "error"` | No | Semantic kind of the message (determines the appearance) |
+| `variant` | `"card"` | No | **Deprecated.** The variant is always `"card"`; this property will be removed in a future version. |
+| `render` | `(element: HTMLElement, { close: Function }) => void` | No | Alternative to `description`: custom render function |
+| `onClose` | `() => void` | No | Callback function that is called when the toast is closed |
+
+### Custom rendering
+
+Instead of using a static `description` text, you can provide a custom render function:
+
+```ts
+const closeToastFn = await toaster.enqueue({
+	label: 'Custom toast',
+	render: (element: HTMLElement, { close }) => {
+		// Create your own HTML content
+		element.innerHTML = '<p>This is custom content</p>';
+
+		// Add a custom close button
+		const button = document.createElement('button');
+		button.textContent = 'Close';
+		button.addEventListener('click', close, { once: true });
+		element.appendChild(button);
+	},
+});
+```
+
+### Service management
+
+The ToasterService offers additional methods for managing toasts:
+
+#### `closeAll(immediate?: boolean): void`
+
+Closes all currently displayed toasts.
+
+```ts
+// Close all toasts with animation (default)
+toaster.closeAll();
+
+// Close all toasts immediately without animation
+toaster.closeAll(true);
+```
+
+#### `dispose(): void`
+
+Removes the toast container from the DOM. The toaster instance can no longer be used afterwards. All displayed toasts are closed.
+
+```ts
+toaster.dispose();
+// Further toaster calls are no longer possible now
+```
+
+### Toast types and their meaning
+
+In KoliBri, we distinguish three levels of toast configuration:
 
 - **`type`** → defines the **semantic meaning** of the message.
-  Possible values: `"default"`, `"info"`, `"success"`, `"warning"`, `"error"`.
+  Possible values: `"default"`, `"info"`, `"success"`, `"warning"`, `"error"`
 
-- **`variant`** → controls the **visual appearance**. **Deprecated** – the only valid and always-applied variant is `"card"`.
+- **`variant`** → controls the **visual appearance**. **Deprecated** – the only valid and always used variant is `"card"`.
 
-## API
+#### Usage recommendations by type
 
-### Methods
-
-#### closeAll
-
-Closes all toasts.
-
-**Parameters**
-
-| Name | Type | Description |
+| Type | Recommendation | Example |
 | --- | --- | --- |
-| immediate | boolean | Whether to close the toasts immediately|
-
-**Returns**
-
-Type: `void`
-
-Adds a toast to the queue.
-
-**Parameters**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| toast | \{ description?: string \| undefined; render?: ToastRenderFunction \| undefined; label: string; type: "default" \| "info" \| "success" \| "warning" \| "error"; variant?: "card" \| undefined (**deprecated**); onClose?: (() => void) \| undefined; \} | The toast object to enqueue |
-
-**Returns**
-
-Type: `Promise<() => void>`
-
-## Examples
-
-<ExampleLink component="toast" />
+| `"info"` | Neutral informative messages | "File has been uploaded" |
+| `"success"` | Successful operations | "Changes saved" |
+| `"warning"` | Important notes that require attention | "This action cannot be undone" |
+| `"error"` | Errors or critical problems | "Error while saving: network not available" |
+| `"default"` | Neutral messages without specific semantics | General notifications |

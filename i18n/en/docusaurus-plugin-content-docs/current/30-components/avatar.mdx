@@ -8,95 +8,107 @@ import AvatarPreview from '@site/src/components/previews/components/Avatar';
 
 # Avatar
 
-**Synonyms:** Persona, Profile Picture, User Avatar
+**Synonyms:** Persona, Profile picture, User avatar, User image, Initials
 
-**Description:** The **Avatar** component displays either a small image of a user or their initials if no image is available. It is typically used in user profiles, comment sections, or user listings to enable quick visual identification.
+**Description:** The **Avatar** component displays either a small image of a person or, if no image is available, their initials. It enables quick visual identification of people. There is no native HTML element for this: Assistive technologies receive the avatar as a single image named via `_label`.
+
+**Use cases:**
+- User profiles and account information
+- Comment sections, discussion forums and activity feeds with details of people
+- Lists of people and team areas
+- Chat applications and messaging systems
+- Sharing permissions and collaboration features
 
 ## Example
 
-Standard view of the component. Code can be shown.
+Display of the component in the default view. Code can be shown.
 
 <AvatarPreview context="example" initialProps={{ _label: 'Max Mustermann' }} />
 
 ## Accessibility
 
-- **Semantic Name**: The component is labeled with the `_label` attribute, which contains the user's name and is read by screen readers.
-- **Familiar Initials**: If no image is available, initials are automatically generated from the `_label` and displayed as a visual element.
-- **Initials Hidden**: The automatically generated initials are purely visual and are intentionally hidden from assistive technologies, since the semantic information is already available via `_label`.
+- Screen readers present the avatar as one image and read "Avatar of" followed by the `_label` aloud (e.g. "Avatar of Max Mustermann").
+- Neither the initials nor the image are read aloud additionally – screen reader users hear only the name from `_label`, regardless of whether initials or an image are displayed.
+- The avatar is not interactive and does not receive keyboard focus.
+- In forced colors mode (e.g. contrast mode in Windows), the outline of the avatar remains visible.
 
-### Links and References
+### Specific design decisions
+
+| Decision                                                                                                       | Rationale                                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The automatically generated initials are hidden from assistive technologies                                    | The initials are purely visual; the semantic information is already available via the `_label`.                                                                        |
+| The foreground color is automatically adjusted to a contrast of 7:1 with the background color – even for a color pair you specify yourself | The initials should remain readable with any choice of color. 7:1 corresponds to the enhanced contrast for normal text according to WCAG 1.4.6 (level AAA). |
+| The size is set with ordinary CSS (`width`/`height`) on the `kol-avatar` element, not via a dedicated property | The avatar fills its host element like any other block element. The default size is an internal initial value and not a public interface.                              |
+
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 - Non-Text Content"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html" _target="_blank" _label="WCAG 2.1 - Contrast (Enhanced)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.1 - Use of Color"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/img_role" _target="_blank" _label="MDN - ARIA: img role"></kol-link>
 
-## Usage
+## FAQ
 
-### Best Practices / Recommendations
+**What should I specify as `_label`?**  
+Always use `_label` with the real name of the person or a meaningful description. This is essential for accessibility and comprehension: Both the name read aloud and the displayed initials are derived from `_label`. The component adds the prefix "Avatar of" itself – do not include it in `_label`.
 
-- **Set label with real name**: Always use the `_label` attribute with the user's real name or a meaningful description. This is essential for accessibility and user comprehension.
-- **Consistent colors**: Use the `_color` attribute to distinguish different users by color. This improves visual readability and recognition.
-- **Fallback to initials**: If user images are not always available, rely on automatic initials display as a fallback.
-- **Size compatibility**: The component is suitable for various contexts – from compact lists to larger profile views.
+**Do I have to provide an image for every person?**  
+No. If images are not always available, you can rely on the automatic display of the [initials](#initials) as a fallback. However, the initials appear only if `_src` is not set. If an image specified via `_src` cannot be loaded, the avatar shows neither image nor initials – in this case, reset `_src` in the application.
 
-### Use Cases
+**How do I distinguish people by color?**  
+Use `_color` to distinguish different people by color (see [Color](#color)). This improves visual readability and recognizability. However, color must not be the only distinguishing feature (WCAG 1.4.1) – the name from `_label` remains the actual information.
 
-- User profiles and account information
-- Comment sections and discussion forums
-- User lists and team areas
-- Chat applications and messaging systems
-- Sharing permissions and collaboration features
-- Activity feeds with user information
+**How do I change the size of the avatar?**  
+The component can be used in various contexts – from compact lists to larger profile views. By default, the avatar is `6.25rem` (100&nbsp;px with a base font size of 16&nbsp;px) wide and high. Set `width` and/or `height` on the `kol-avatar` element via CSS; the font size of the initials adapts automatically. To display the avatar smaller than the default size, set `width` – `height` alone is not sufficient for this. If the values for `width` and `height` differ, the avatar remains square and uses the larger of the two values.
 
-## Playground
+## Features
 
-Test the various properties of the Avatar component:
+### Initials
 
-<AvatarPreview context="playground" initialProps={{ _label: 'Max Mustermann', _color: '#5A5FEE' }} />
-
-## Functionalities
-
-### Standalone Avatar with Initials
-
-Display of the component without an image – initials are automatically generated from the name:
+Without an image, the component automatically displays the initials from `_label`: the first letter of the first and of the last word in capital letters. If `_label` consists of only one word, one letter is displayed.
 
 <AvatarPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Anna Schmidt' }} />
 
-### Avatar with Image
+### Image
 
-Display of an avatar image via the `_src` attribute:
+`_src` displays an image instead of the initials. Screen readers still read only the name from `_label` aloud; the image itself does not need its own alternative text.
 
 <AvatarPreview
 	context="feature"
 	visibleProperties={['_src']}
 	initialProps={{
-		_label: 'The image shown is a standard avatar from Font Awesome',
+		_label: 'Max Mustermann',
 		_src: 'https://gravatar.com/avatar/12345?d=mp&s=256',
 	}}
 />
 
-### Colored Initials
+### Color
 
-Using the `_color` attribute to distinguish users by color. The attribute accepts either a simple color value or an object with separate background and foreground colors:
+`_color` sets the background color as a hex value. From this, the component automatically calculates the foreground color of the initials so that a contrast of 7:1 is reached. If this is not possible with background colors of medium brightness, the foreground color with the highest achievable contrast is used – ultimately black or white.
 
-<AvatarPreview
-	context="feature"
-	visibleProperties={['_color']}
-	initialProps={{ _label: 'Peter Meyer', _color: '#FF6B6B' }}
-/>
+<AvatarPreview context="feature" visibleProperties={['_color']} initialProps={{ _label: 'Peter Meyer', _color: '#FF6B6B' }} />
 
-### Avatar with Separate Colors
+### Background and foreground color
 
-Precise control over background and foreground color:
+Alternatively, `_color` accepts an object with separate background and foreground colors (`backgroundColor`, `foregroundColor`, each as a hex value). The specified foreground color is recalculated as with a single color value: If it does not reach a contrast of 7:1, the component adjusts it. Even a foreground color that already reaches the contrast may be changed slightly in the process.
 
 <AvatarPreview
 	context="feature"
 	visibleProperties={['_color']}
 	initialProps={{
 		_label: 'Julia Wolf',
-		_color: { backgroundColor: '#4ECDC4', foregroundColor: '#FFFFFF' },
+		_color: { backgroundColor: '#003366', foregroundColor: '#FFFFFF' },
 	}}
 />
 
+## Playground
+
+Try out the various properties of the Avatar component:
+
+<AvatarPreview context="playground" initialProps={{ _label: 'Max Mustermann', _color: '#5A5FEE' }} />
+
 ## API
 
+<div lang="en">
 <Readme />
+</div>

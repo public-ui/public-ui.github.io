@@ -1,99 +1,98 @@
 # Architecture
 
-## Develop and change
+## Developing and changing
 
-For development, `pnpm` is used as package manager with `lerna` as monorepo manager.
+Development uses `pnpm` as the package manager together with `lerna` as the monorepo manager.
 
-### Install all
+### Installing everything
 
 `pnpm i`
 
-> Due to the non-public KoliBri packages, the `pnpm i` command and the `pnpm :publish` command must be run alternately until all packages are once in the local registry (verdaccio) (`pnpm i` runs completely through).
+> Because some KoliBri packages are not publicly available, the `pnpm i` command and the `pnpm :publish` command must be run alternately until all packages have been placed in the local registry (verdaccio) once (`pnpm i` runs through completely).
 
 Once everything is installed, the individual modules can be modified and built.
 
-The modules `library` and `storybook` in particular can be accessed and displayed in the browser using `npm start`.
+The modules `library` and `storybook` in particular can be started with `npm start` and viewed in the browser.
 
-### Clear all
+### Cleaning everything
 
 `pnpm clean`
 
-### Web Component module (library)
+### Web component module
 
-The Web Component module is located in the package directory (`packages/library`). After the general installation, the overview page of all components can be started with `npm start`. This is also used to build or modify components.
+The web component module is located in the package directory (`packages/components`). After the general installation, the overview page of all components can be started with `npm start`. This page is also used to build or modify components.
 
 `npm start`
 
 ## Modularization
 
-The aim of modularization is to limit the technical scope of each module to its core task and thus also to simplify maintenance and further development.
+The aim of modularization is to limit the technical scope of each module to its core task, which also simplifies maintenance and further development.
 
-In the core are functionalities which proved with the time for helpful with the conversion of components and in principle in each Web Component Lib potentially to use could.
+The core contains functionality that has proven helpful over time when implementing components and that could, in principle, be used in any web component library.
 
-The schema, the components and Themes represent a concrete component library. Of it there could be several, which build onion-like from the inside (KoliBri) outward on each other (see below).
+The schema, the components and the themes represent a specific component library. There could be several of these, building on each other like the layers of an onion from the inside (KoliBri) to the outside (see below).
 
-This practice promotes the emergence of new basic components from the subject-specific projects - which can be adopted and shared with others through a process in KoliBri after checking the qualities and standard.
+This practice encourages new basic components to emerge from domain-specific projects. After their quality and compliance with the standard have been checked, they can be adopted into KoliBri through a process and shared with others.
 
 ### Simple
 
-The following illustration shows the basic structure of a component library (UI-Lib):
+The following diagram shows the basic structure of a component library (UI-Lib):
 
 ```mermaid
   flowchart BT
     subgraph UI-Lib
-      Components --> Schema
-      Components .-> Themes
+      Themes .-> Components
       Themes --> Schema
+      Components --> Schema
     end
     Schema --> Core
-    FW-Adapter --> Components
     App/Storybook .-> Components
     App/Storybook .-> FW-Adapter
     App/Storybook --> Themes
+    FW-Adapter --> Components
 ```
 
-| Module     | Description                                                                                                                                                                                                                                                                                                                                                                                                                |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Core       | The _Core_ module contains the overall architecture (Generic Types) and useful functionalities (Utils) for Web Components.                                                                                                                                                                                                                                                                                                 |
-| UI-Lib     | The component library module contains its schema and the components and theme(s) associated with the schema.                                                                                                                                                                                                                                                                                                               |
-| Schema     | The _Schema_ module is used for typed assurance that independently created themes are always compatible with the schema-specific components. **Note**: It seems obvious to the simplicity of the modules _Schema_ and _Components_ together. However, since the _Themes_ (then dependent on the _Components_ module) are helpful in implementing the components, this would lead to a technical dependency problem (loop). |
-| Components | The _Components_ module contains the implementation of the Web Components.                                                                                                                                                                                                                                                                                                                                                 |
-| App        | The app module represents a concrete application implementation based on the component library (UI lib).                                                                                                                                                                                                                                                                                                                   |
-| Storybook  | The Storybook module serves as documentation and sample presentation for all stakeholders.                                                                                                                                                                                                                                                                                                                                 |
+| Module     | Explanation |
+| ---------- | ----------- |
+| Core       | The _Core_ module contains the overall architecture (generic types) and useful functionality (utils) for web components. |
+| UI-Lib     | The component library module contains its schema as well as the components and theme(s) that belong to the schema. |
+| Schema     | The _Schema_ module uses types to ensure that independently created themes are always compatible with the schema-specific components. <br/> **Note:** It may seem obvious to merge the _Schema_ and _Components_ modules for the sake of simplicity. However, since the _Themes_ (which would then depend on the _Components_ module) are helpful when implementing the components, this would lead to a technical dependency problem (loop). |
+| Components | The _Components_ module contains the implementation of the web components. |
+| App        | The app module represents a specific application implementation based on the component library (UI-Lib). |
+| Storybook  | The Storybook module serves as documentation and as a showcase of examples for all stakeholders. |
 
 ### Advanced
 
-In the extended representation of the modularization it becomes visible, how by the decoupling “onion-like” more specific becoming component libraries can be strung together under an overall architecture.
+The advanced diagram of the modularization shows how, thanks to the decoupling, increasingly specific component libraries can be lined up "like the layers of an onion" under one overall architecture.
 
 ```mermaid
   flowchart BT
+    OtherCustomLibComponents -.-o CustomLibComponents
     subgraph CustomLib
-      CustomLibComponents --> CustomLibSchema
       CustomLibThemes --> CustomLibSchema
-      CustomLibComponents .-> CustomLibThemes
+      CustomLibThemes .-> CustomLibComponents
+      CustomLibComponents --> CustomLibSchema
     end
     subgraph OtherCustomLib
-      OtherCustomLibComponents -->OtherCustomLibSchema
+      OtherCustomLibThemes .-> OtherCustomLibComponents
       OtherCustomLibThemes --> OtherCustomLibSchema
-      OtherCustomLibComponents .-> OtherCustomLibThemes
+      OtherCustomLibComponents -->OtherCustomLibSchema
     end
     subgraph KoliBri
-      KoliBriComponents --> KoliBriSchema
+      KoliBriThemes .-> KoliBriComponents
       KoliBriThemes --> KoliBriSchema
-      KoliBriComponents .-> KoliBriThemes
+      KoliBriComponents --> KoliBriSchema
     end
     subgraph Core
       Utils
       Types
     end
-	OtherCustomLibComponents -.-o CustomLibComponents
-	CustomLibComponents -.-o KoliBriComponents
-
+    CustomLibComponents -.-o KoliBriComponents
     KoliBriSchema --> Core
     CustomLibSchema --> Core
     OtherCustomLibSchema --> Core
-    App/Storybook --> CustomLibComponents
     App/Storybook --> CustomLibThemes
+    App/Storybook --> CustomLibComponents
     App/Storybook --> OtherCustomLibComponents
     App/Storybook --> OtherCustomLibThemes
     App/Storybook --> KoliBriComponents
@@ -102,18 +101,18 @@ In the extended representation of the modularization it becomes visible, how by 
 
 ## Design system / style guides (UX)
 
-It is important to understand that within a component library (UI-Lib) a uniform operating behavior applies to the components, since these are implemented only once concretely and according to the requirements.
+It is important to understand that the components within a component library (UI-Lib) share a uniform operating behavior, because they are implemented only once, specifically and in line with the requirements.
 
-Within a component library, however, the possibility exists of creating several themes (styles). The theme is defined for this component-specific and loaded later with the components in pairs together.
+Within a component library, however, it is possible to create several themes (styles). For this purpose, the theme is defined for each specific component and later loaded in pairs with the components.
 
-### Where is the design system / style guide?
+### Where is the design system / the style guide?
 
-A theme represents a concrete combination of the components and a theme. This combination represents a concrete design system or style guide.
+A theme stands for a specific combination of the components and a theme. It is exactly this combination that then represents a specific design system or a specific style guide.
 
 ```mermaid
   flowchart LR
     subgraph Design System / Styleguide
-				direction LR
+        direction LR
       Components --- Theme
     end
 ```
@@ -122,18 +121,18 @@ A theme represents a concrete combination of the components and a theme. This co
 
 The starting point of the explanation is the fact that HTML and CSS are already decoupled according to their specification.
 
-Within a component library, the HTML is defined by the component implementation and the CSS through the style information.
+Within a component library, the HTML is defined by the component implementation and the CSS by the style information.
 
-**Why the modular separation then?**
+**So why the modular separation?**
 
-The claim of the total architecture and the quality criteria connected with it aim at the fact that the basic components are implemented semantically only once, tested and accepted.
+The ambition of the overall architecture and the associated quality criteria are aimed at semantically implementing, testing and approving the basic components only once.
 
-Here, the aim is to achieve the best possible structure (HTML) of the components between minimalism and flexibility and full compliance with HTML semantics. This premise pays into optimal compatibility with all devices and assistive technologies.
+The goal is the best possible structure (HTML) of the components, balancing minimalism and flexibility while fully complying with HTML semantics. This premise contributes to optimal compatibility with all devices and assistive technologies.
 
-Concluding from this premise, it is clear that not all different aesthetic ideas and operating concepts from design systems and style guides can be implemented.
+It clearly follows from this premise that not all the different aesthetic ideas and operating concepts from design systems and style guides can be implemented.
 
-> It often happens that initial design systems and style guides had to be adapted later in the realization due to accessibility requirements, so that in the end they come very close again in many points that were seen critically at the beginning.
+> **Note:** It is common for initial design systems and style guides to require later adjustments during implementation due to accessibility requirements, so that in the end they are very close to each other again in many points that were initially viewed critically.
 
-In the end, the web components are displayed on the devices of the users through a technical realization. The technology has, however, with all creativity borders and gaps. To fathom these additionally under all requirements, to delimit and to find solutions is particularly complex.
+Ultimately, the web components are displayed on users' devices by a technical implementation. For all the creativity involved, however, technology has its limits and gaps. Exploring and delimiting these as well, under all requirements, and finding solutions is particularly time-consuming.
 
-**In the end, the aim is to standardize at least all complex basic components that represent a hurdle in terms of accessibility and to offer the best possible designability in the process.**
+**Ultimately, the aim is to standardize at least all complex basic components that pose an accessibility hurdle, while offering the best possible design flexibility.**
