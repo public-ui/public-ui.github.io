@@ -12,24 +12,31 @@ type TableElement = ReactElement<{ children?: ReactNode; style?: CSSProperties }
 type TableContent = { head: TableElement[]; labels: string[]; rows: TableElement[][] };
 type Layout = { label: string; widths: number[] };
 
-const CHAR_WIDTH = 9;
-const CELL_PADDING = 16;
-const MAX_WORD_WIDTH = 120;
+/** Innenabstand und Spaltenabstand einer Zelle in der KoliBri-Tabelle. */
+const CELL_SPACING = 24;
+/** Breitere Wörter im Fließtext dürfen getrennt werden, Code erst ab `MAX_CODE_WIDTH`. */
+const MAX_WORD_WIDTH = 136;
+const MAX_CODE_WIDTH = 280;
 
 /**
  * Das CSS der Seite wirkt nicht im Shadow DOM der Tabelle. Inline-Code bekommt hier dasselbe Aussehen wie im Fließtext.
  * Die Beschriftung wiederholt die Überschrift über der Tabelle und ist deshalb nur für Screenreader da. Sie erhält bei
  * scrollbaren Tabellen den Fokus und muss im Scrollbereich verankert sein, damit die Pfeiltasten ihn scrollen.
+ * Die Meldung „Daten … wurden geladen“ entfällt, sonst würde sie beim Öffnen einer Seite für jede Tabelle angesagt.
  */
 const SHADOW_CSS = `
 code {
 	background-color: var(--ifm-code-background);
 	border: 0.1rem solid rgba(0, 0, 0, 0.1);
 	border-radius: var(--ifm-code-border-radius);
-	font-family: var(--ifm-font-family-monospace);
+	font-family: inherit;
 	font-size: var(--ifm-code-font-size);
+	hyphens: manual;
 	padding: var(--ifm-code-padding-vertical) var(--ifm-code-padding-horizontal);
 	vertical-align: middle;
+}
+.kol-table__scroll-container > [role='alert'] {
+	display: none;
 }
 .kol-table__scroll-container {
 	position: relative;
@@ -107,17 +114,26 @@ const cloneWithLabels = (table: HTMLTableElement): HTMLTableElement => {
 const measureWidths = (original: HTMLTableElement): number[] => {
 	const table = cloneWithLabels(original);
 	original.after(table);
-	const rows = Array.from(table.rows);
-	const measured = Array.from(rows[0].cells).map((cell) => cell.offsetWidth);
-	table.remove();
-	if (measured.includes(0)) return [];
-	const scales = measured.map((width, index) => {
-		const words = rows.flatMap((row) => row.cells[index]?.textContent?.split(/\s+/) ?? []);
-		const longest = Math.max(...words.map((word) => word.length));
-		return (Math.min(longest * CHAR_WIDTH, MAX_WORD_WIDTH) + CELL_PADDING) / width;
+	const headCells = Array.from(table.rows[0].cells);
+	const natural = headCells.map((cell) => cell.offsetWidth);
+
+	Object.assign(table.style, {
+		display: 'table',
+		hyphens: 'manual',
+		overflowWrap: 'normal',
+		width: 'min-content',
+		wordBreak: 'normal',
 	});
-	const scale = Math.min(1, Math.max(...scales));
-	return measured.map((width) => Math.round(width * scale));
+	const minimal = headCells.map((cell, index) => {
+		const codes = Array.from(table.querySelectorAll<HTMLElement>(`tr > :nth-child(${index + 1}) code`));
+		const codeWidth = Math.max(0, ...codes.map((code) => code.offsetWidth + CELL_SPACING));
+		return Math.max(Math.min(cell.offsetWidth, MAX_WORD_WIDTH), Math.min(codeWidth, MAX_CODE_WIDTH));
+	});
+	table.remove();
+
+	if (natural.includes(0)) return [];
+	const scale = Math.min(1, Math.max(...natural.map((width, index) => minimal[index] / width)));
+	return natural.map((width, index) => Math.ceil(Math.max(width * scale, minimal[index])));
 };
 
 function KolMDXTable({ content, native }: { content: TableContent; native: ReactNode }): ReactNode {
