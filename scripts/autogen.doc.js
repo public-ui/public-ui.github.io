@@ -110,6 +110,12 @@ function filterMdFiles(dir) {
 const DOC_FOLDERS = ['readmes'];
 const README_PATHS = filterMdFiles(path.relative(process.cwd(), 'node_modules/@public-ui/components/doc'));
 
+/**
+ * MDX-Layout für die generierten Readmes: Ihre Tabellen sind sehr lang und werden deshalb nicht als `KolTableStateless`
+ * gerendert (siehe `src/theme/MDXComponents/Table.tsx`).
+ */
+const README_LAYOUT = `export { default } from '@site/src/components/NativeTables';\n\n`;
+
 const mkDirs = (dirs, index = 0) => {
 	if (Array.isArray(dirs) && index >= 0 && index < dirs.length) {
 		index++;
@@ -149,7 +155,8 @@ rimraf(rimrafPatterns, { glob: true }).then(() => {
 					`$1$2
 
 \`$2`
-				),
+				)
+				.replace(/^/, README_LAYOUT),
 			'utf-8'
 		);
 	});
