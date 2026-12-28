@@ -120,7 +120,10 @@ const TableColumnsProperty = (props: {
 									}}
 								/>
 								<KolInputCheckbox
-									_label="Sortierung aktivieren"
+									_label={translate({
+										id: 'preview.component.table-stateful.columns.sortable',
+										message: 'Sortierung aktivieren',
+									})}
 									_checked={col.compareFn ? true : false}
 									_on={{
 										onInput: () => {

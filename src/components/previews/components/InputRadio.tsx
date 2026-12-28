@@ -19,9 +19,9 @@ const InputRadioPreview = (props: PreviewDefaults<JSX.KolInputRadio>) => {
 		() => ({
 			_label: translate({ id: 'preview.component.input-radio.label' }),
 			_options: [
-				{ label: 'Herr', value: 'Herr' },
-				{ label: 'Frau', value: 'Frau' },
-				{ label: 'Firma', value: 'Firma' },
+				{ label: translate({ id: 'preview.component.input-radio.options.mr', message: 'Herr' }), value: 'Herr' },
+				{ label: translate({ id: 'preview.component.input-radio.options.ms', message: 'Frau' }), value: 'Frau' },
+				{ label: translate({ id: 'preview.component.input-radio.options.company', message: 'Firma' }), value: 'Firma' },
 			] satisfies SelectOption<string>[],
 		}),
 		[]
