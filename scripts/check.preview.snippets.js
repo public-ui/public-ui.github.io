@@ -7,7 +7,7 @@
  * `generateSourceCode` in `src/components/previews/Preview.tsx` und die `sourceFormatter` der einzelnen
  * Previews). Docusaurus rendert die Seiten beim Build vor, die Snippets stehen daher im Zustand beim Laden der
  * Seite im HTML unter `build/`. Das Skript liest sie dort aus und prüft jedes Snippet mit dem TypeScript-Compiler
- * als React-Code gegen die Typen von `@public-ui/react-v19` – so, wie es in einer Anwendung eingefügt würde.
+ * als React-Code gegen die Typen von `@public-ui/react` – so, wie es in einer Anwendung eingefügt würde.
  *
  * Voraussetzung ist ein vorheriges `pnpm run build`.
  *
@@ -103,7 +103,7 @@ function collectSnippets() {
 function toModule(code) {
 	const components = [...new Set([...code.matchAll(COMPONENT_PATTERN)].map((match) => match[1]))].sort();
 	const header = [
-		`import { ${components.join(', ')} } from '@public-ui/react-v19';`,
+		`import { ${components.join(', ')} } from '@public-ui/react';`,
 		'declare const HIDDEN_VALUE: any;',
 		'export const Snippet = () => (',
 		'<>',

@@ -29,7 +29,7 @@ This command generates static content into the `build` directory and can be serv
 $ pnpm run check:preview-snippets
 ```
 
-Checks the generated source code of every preview (section "Quellcode") on the built pages: each snippet is type-checked as React code against `@public-ui/react-v19`, as if pasted into an application. Errors point to the preview in the MDX file. Exceptions need a reason in [`scripts/check.preview.snippets.exceptions.js`](scripts/check.preview.snippets.exceptions.js); an exception that no longer matches a failing snippet fails the check. CI runs it after the build.
+Checks the generated source code of every preview (section "Quellcode") on the built pages: each snippet is type-checked as React code against `@public-ui/react`, as if pasted into an application. Errors point to the preview in the MDX file. Exceptions need a reason in [`scripts/check.preview.snippets.exceptions.js`](scripts/check.preview.snippets.exceptions.js); an exception that no longer matches a failing snippet fails the check. CI runs it after the build.
 
 ## Versions & branches
 
