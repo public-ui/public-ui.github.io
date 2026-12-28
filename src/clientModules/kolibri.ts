@@ -1,4 +1,5 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import i18n from '@generated/i18n';
 import { bootstrap } from '@public-ui/components';
 import { DEFAULT } from '@public-ui/theme-default';
 
@@ -17,5 +18,8 @@ import '@public-ui/components/assets/kolicons/style.css';
  * der Hydration. Die übrigen Elemente definiert `Root` nach der Hydration (`defineKolibriElements`).
  */
 if (ExecutionEnvironment.canUseDOM) {
-	bootstrap(DEFAULT, []).catch(console.warn);
+	// Ohne Angabe verwendet KoliBri für seine eigenen Texte (z. B. „Einträge 1 bis 5 von 100“) immer Deutsch.
+	bootstrap(DEFAULT, [], {
+		translation: { name: i18n.currentLocale === 'en' ? 'en' : 'de' },
+	}).catch(console.warn);
 }

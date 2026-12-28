@@ -4,150 +4,234 @@ description: Description, specification and examples for the Button component.
 ---
 
 import Readme from '@site/readmes/button/readme.md';
-import { Configurator } from '@site/src/components/Configurator';
-import { LiveEditorCompact } from '@site/src/components/LiveEditorCompact';
+import ButtonPreview from '@site/src/components/previews/components/Button';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import ButtonOrLinkFaq from './_shared/faq/button-or-link.md';
 import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Button
 
-**Buttons** are used to show users choices for actions and to arrange them in a clear hierarchy. They help users find the most important actions on a page or within a viewport and enable them to carry out these actions. The button label is used to clearly show users which action is triggered. Buttons allow users to confirm a change, complete steps in a task, or make decisions.
+**Synonyms:** Push button, Command button, Call to action (CTA), Action button
 
-## Construction
+**Description:** The **Button** component provides buttons that users can use to trigger actions. It is based on the native HTML element `button`. Different variants support visual prioritization and make it easier for users to find their way around an application.
 
-### Code
+**Use cases:**
+- Submitting a form or starting a search
+- Saving, editing or deleting data or data records
+- Opening or closing a dialog
+- Confirming or canceling an action
+- Starting a process or workflow and navigating within wizards or multi-step processes
 
-```html
-<kol-button _label="Primary" _variant="primary"></kol-button>
-<kol-button _label="Secondary" _variant="secondary"></kol-button>
-<kol-button _label="Normal" _variant="normal"></kol-button>
-<kol-button _label="Danger" _variant="danger"></kol-button>
-<kol-button _label="Ghost" _variant="ghost"></kol-button>
-```
+## Example
 
-### Events
+Display of the component with a default label and without any optional fields set.
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event | Value |
-|---------------|:-----------------:|
-| `onClick` | `_value` property |
-| `onMouseDown` | - |
-| `onFocus` | - |
-| `onBlur` | - |
-
-### Example
-
-default
-
-<div class="flex flex-wrap gap-2">
-	<kol-button _label="Primary" _variant="primary"></kol-button>
-	<kol-button _label="Secondary" _variant="secondary"></kol-button>
-	<kol-button _label="Normal" _variant="normal"></kol-button>
-	<kol-button _label="Danger" _variant="danger"></kol-button>
-	<kol-button _label="Ghost" _variant="ghost"></kol-button>
-</div>
-
-Disabled
-
-<div class="flex flex-wrap gap-2">
-	<kol-button _label="Primary" _variant="primary" _disabled></kol-button>
-	<kol-button _label="Secondary" _variant="secondary" _disabled></kol-button>
-	<kol-button _label="Normal" _variant="normal" _disabled></kol-button>
-	<kol-button _label="Danger" _variant="danger" _disabled></kol-button>
-	<kol-button _label="Ghost" _variant="ghost" _disabled></kol-button>
-</div>
-
-## Usage
-
-### Caption
-
-To clearly label the button, use the **`_label`** attribute.
-`_label="Button label"`
-
-### Icons
-
-Icons (**`_icons`**) can be specified either as a string or as an object.
-Pass the icon class as a string (e.g.: `_icons="kolicon-house`); the icon is displayed to the left of the text.
-The object is of type `KoliBriAllIcon`, so it can have one or more of the keys `top`, `right`, `bottom` and `left`. These are then either a string (see above) or an object of type `KoliBriCustomIcon`, which consists of `icon` (string, see above) and `style` (optional, style object).
-
-<SampleAppLink route="icon/all-kolicons" _label="Kolicons overview" />
-
-### Button without text
-
-Using **`_hide-label`** the button will only show the icon (<kol-link _href="#icon" _label="see icon"></kol-link>)
-
-<kol-alert _type="info">Beachten Sie, dass das Attribut **`_label`** auch dann gesetzt werden muss, wenn nur ein Icon angezeigt werden soll, dieses wird von Screenreadern vorgelesen und in den Tooltip gesetzt.</kol-alert>
-
-### Specify representation
-
-To control the display, use the **`_variant`** attribute. The default value is `primary`, alternatively `primary`, `secondary`, `normal`, `danger`, `ghost`, or `custom` can also be set.<br/>
-
-You can choose your own display by passing your own class names to `_variant`, several separated by a space (e.g. `_variant="primary cta"`).
-
-### Best practices
-
-- Use a primary button for the next best action. Remaining calls to action should be presented as a secondary button.
-- Use buttons in consistent locations in the interface to improve user experience.
-- Use only one primary button per viewport. A button style can appear any number of times throughout the page.
-- The button label must describe the action the button performs. It should contain a verb (e.g. save). Use concise, specific, self-explanatory labels.
-- Button labels should always include a noun when there is room for interpretation about what the verb is responsible for. Do not use generic terms such as "OK", especially in the event of an error. Mistakes are never “OK”.
-- Do not use multiple buttons in the “primary” style within a grouping.
-- Do not use buttons as a link or as a navigation element.
+<ButtonPreview context="example" initialProps={{ _label: 'Submit form' }} />
 
 ## Accessibility
 
-For people with a limited field of vision, positioning the **icon** in the button to the left of the label is optimal.
+- The visible label is also the accessible name of the button. Screen readers therefore announce the same text that sighted users read; decorative icons and the keyboard shortcut hint are not read out.
+- Regardless of the length of its label, the button is at least 44 × 44 pixels in size and thus meets the target size defined in WCAG 2.5.5.
+- The component provides a visible focus state.
+- In the contrast mode of the operating system (e.g. "Contrast themes" on Windows), the button, focus ring and disabled state are displayed in the system colors and therefore remain distinguishable.
 
-Problems with Disabled status
+### Specific design decisions
 
-- Display contrasts
-- Possibility of user feedback
+| Decision                                          | Rationale                                                                                                                                    |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Use of the native HTML element `button`           | Native buttons already provide the required semantics, keyboard operation and support by assistive technologies.                             |
+| `_label` is mandatory                             | Every button needs an accessible name so that screen readers can recognize its function.                                                     |
+| Icon-only buttons are supported only with a label | An accessible name is still required even if the label is hidden. This keeps the button understandable for screen readers.                   |
+| Alignment with native keyboard behavior           | Users benefit from familiar operating patterns and consistent interaction across different applications.                                     |
+| Disabled buttons are not focusable                | The behavior corresponds to the native HTML standard and reduces unnecessary focus targets during keyboard navigation.                       |
 
-### ARIA properties
+### Links and references
 
-The button supports the following ARIA attributes:
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" _target="_blank" _label="WAI-ARIA Authoring Practices Guide: Button Pattern"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button" _target="_blank" _label="MDN Web Docs: HTML Button Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element" _target="_blank" _label="HTML Living Standard: Button Element"></kol-link>
+- <ExampleLink component="button" />
 
-| Property | Description |
-| --- | --- |
-| `_ariaControls` | Defines which elements are controlled by this button (`aria-controls`). |
-| `_ariaDescription` | Sets the `aria-description` attribute for an extended description read by screen readers. |
-| `_ariaExpanded` | Indicates whether the button controls an expanded element (`aria-expanded`). |
-| `_ariaSelected` | Indicates whether the interactive element is selected, e.g. for `role="tab"` (`aria-selected`). |
+## Keyboard control
 
-### Keyboard controls
+<NativeKeyboardIntro />
 
-| button | Function |
-| ------- | ---------------------------------------------------------------- |
-| `Tab` | Jumps to the individual button and focuses on it.          |
-| `Enter` | Executes the focused button's onClick method. |
+| Key               | Function                                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `Tab`             | Moves focus to the button or to the next focusable element.                                                                          |
+| `Shift+Tab`       | Moves focus to the previous focusable element.                                                                                       |
+| `Enter` / `Space` | Activates the button. With `_type="submit"` or `"reset"`, it acts on the surrounding form (see [Button type](#button-type)).         |
 
-## Links and references
+In addition to the native behavior, `Escape` closes the tooltip of a button with a hidden label (`_hideLabel`) while it is displayed.
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#button" _target="_blank"></kol-link>
+Disabled buttons (`_disabled`) are not part of the tab order.
 
+## FAQ
+
+<ButtonOrLinkFaq />
+
+**How do I word the label?**  
+The label (`_label`) must describe the action to be performed as clearly as possible. Use verbs such as "Save", "Submit" or "Delete" instead of generic terms such as "OK" or "Next". The property is mandatory because it provides the accessible name of the button, which is announced by screen readers – this prevents unlabeled buttons that are hard to understand.
+
+**May a button consist of an icon only?**  
+Yes. The visible label can be hidden with `_hideLabel` (see [Icon-only button](#icon-only-button)); a meaningful `_label` is still required. Use icon-only buttons only if the function remains clearly recognizable without visible text. Otherwise, use icons to complement the label, not to replace it.
+
+**Where should an icon be placed next to the label?**  
+For people with a limited field of vision, placing icons to the **left** of the label is optimal.
+
+**Why is the label displayed as a tooltip when `_hideLabel` is set?**  
+The function remains comprehensible even without a visible label: sighted users get additional orientation, and the accessible name is preserved for assistive technologies.
+
+**How many primary buttons should be used within one area?**  
+As a rule, only one primary button per context. Within an area, highlight only the most important action as a primary button and display further buttons as secondary buttons. Several primary buttons within one group make it harder to prioritize actions.
+
+**How do I arrange several buttons?**  
+The component is suitable for single actions as well as for groups of actions within a shared context. Group related actions spatially and visually.
+
+**Can buttons be distinguished by color alone?**  
+This is not recommended. Information should not be conveyed by color alone. The label, position or other visual characteristics should additionally support the meaning.
+
+**Are custom keyboard shortcuts supported?**  
+No. The component supports the standard keyboard operation of native HTML buttons. With `_accessKey` and `_shortKey`, you can point out a keyboard shortcut (see [Keyboard shortcuts](#keyboard-shortcuts)); additional keyboard shortcuts – including the one announced via `_shortKey` – must be implemented by the application.
+
+**Are `_name` and `_value` submitted with the form?**  
+No. The button does not contribute anything to the form data. Instead, `_value` is passed to the `click` event and the `onClick` callback when the button is clicked (see [Events](#events)).
+
+## Features
+
+### Label
+
+The visible label is set via `_label`:
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{ _label: 'Button label' }}
+/>
+
+### Variants
+
+The appearance is controlled via `_variant`. The themes determine which variants are available and which one is the default. You can see <SampleAppLink route="button/variants?theme=default" _label="the other themes and their respective variants" /> here. Below, we only show the Default theme.
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_variant']}
+	initialProps={{ _label: 'Button', _variant: 'primary' }}
+/>
+
+**Available variants in the Default theme:**
+- `primary` – Primary call to action
+- `secondary` – Secondary action
+- `normal` – Standard variant (default)
+- `danger` – Dangerous or destructive action
+- `ghost` – Subtle variant
+- `tertiary` – Tertiary action
+
+### Icons
+
+Icons can be added via `_icons`. If you pass the icon class as a string (e.g. `kolicon-house`), the icon is displayed to the left of the text:
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{ _label: 'Home', _icons: 'kolicon-house' }}
+/>
+
+Icons can also be specified as an object with the positions `top`, `right`, `bottom` and `left`, each with an icon class or as an object with `icon` and, optionally, `label` and `style`.
+
+An icon without a `label` is considered decorative and is not announced by screen readers. If an icon carries information that is not already evident from the label, pass it as an object with `label`.
+
+### Icon-only button
+
+With `_hideLabel`, only the icon is displayed and the label is shown as a tooltip:
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_hideLabel', '_icons', '_tooltipAlign']}
+	initialProps={{ _label: 'Home', _icons: { left: 'kolicon-house' }, _hideLabel: true }}
+/>
+
+**Note:** The `_label` attribute must be set even if only an icon is displayed – it is used for screen readers and the tooltip.
+
+The tooltip appears after a short delay as soon as the button is hovered with the mouse or focused with the keyboard. It remains visible as long as the mouse pointer is over the button or the tooltip, and it can be closed with `Escape`. After a click, it is hidden until the user leaves the button and returns to it. Use `_tooltipAlign` to set the preferred position (`top` (default), `right`, `bottom`, `left`); if there is not enough space, the tooltip switches to another side.
+
+### Button type
+
+The HTML button type is controlled via `_type`:
+
+<ButtonPreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Button', _type: 'submit' }} />
+
+**Available types:**
+- `button` – Standard button (default)
+- `submit` – Submits the form
+- `reset` – Triggers a reset of the form
+
+Since the native `button` element is located in the shadow DOM of the component, KoliBri adds the connection to the form: with `submit` and `reset`, the button looks for the surrounding `form` or `kol-form` element – even across shadow DOM boundaries – and triggers the submission or the `reset` event there.
+
+### Disabled state
+
+The button is disabled with `_disabled`. Disabled buttons can neither be focused nor activated and do not trigger any events; the behavior corresponds to the native HTML button. If `_hideLabel` is set as well, the tooltip with the label can therefore not be opened with the keyboard.
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_disabled']}
+	initialProps={{ _label: 'Disabled', _disabled: true }}
+/>
+
+### Keyboard shortcuts
+
+Use `_accessKey` and `_shortKey` to point out a keyboard shortcut. Both are displayed as a hint after the label; the matching letter in the label is also underlined. Only one of the two properties can be set at a time.
+
+- `_accessKey`: Defines the key combination for triggering or focusing the button. It is passed on to the native `accesskey` attribute; which modifier keys have to be pressed depends on the browser and operating system.
+- `_shortKey`: Defines a visual shortcut hint and has it read out by screen readers. The key combination itself must be implemented by the application.
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_accessKey', '_shortKey']}
+	initialProps={{ _label: 'Save', _shortKey: 's' }}
+/>
+
+### Further properties
+
+The button also supports the following attributes:
+
+| Property           | Description                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `_name`            | Technical name of the button; it is not submitted with the form data                                                          |
+| `_value`           | Value that is passed to the `click` event and the `onClick` callback on click                                                 |
+| `_inline`          | Display mode without a minimum size of 44px. By way of exception, the button retains the minimum size in KoliBri 4.5.0.        |
+| `_ariaControls`    | Defines which elements are controlled by this button (`aria-controls`)                                                        |
+| `_ariaDescription` | Supplementary description that screen readers announce in addition to the label; it is not displayed visibly                  |
+| `_ariaExpanded`    | Indicates whether the button controls an expanded element (`aria-expanded`)                                                   |
+| `_ariaSelected`    | Indicates whether the interactive element is selected, e.g. with `role="tab"` (`aria-selected`)                               |
+
+<ButtonPreview
+	context="feature"
+	visibleProperties={['_name', '_value', '_inline', '_ariaControls', '_ariaDescription', '_ariaExpanded', '_ariaSelected']}
+	initialProps={{ _label: 'Details', _ariaDescription: 'Opens the detail view of the data record', _ariaExpanded: false }}
+/>
+
+## Playground
+
+<ButtonPreview context="playground" />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+| Event       | Trigger                                      | Value             |
+| ----------- | -------------------------------------------- | ----------------- |
+| `click`     | Button is clicked or activated               | `_value` property |
+| `mousedown` | Mouse button is pressed over the button      | -                 |
+| `focus`     | Button receives focus                        | -                 |
+| `blur`      | Button loses focus                           | -                 |
+
+The corresponding callbacks `onClick`, `onMouseDown`, `onFocus` and `onBlur` are available via `_on`. `onClick` is only called with `_type="button"`; with `submit` and `reset`, only the `click` event is triggered.
+
+<div lang="en">
 <Readme />
-
-<ExampleLink component="button" />
-
-## Live editor
-
-<LiveEditorCompact component="button" />
-
-## Examples
-
-### Buttons
-
-<Configurator component="button" sample="basic" />
-
-### Icon buttons
-
-<Configurator component="button" sample="icon-only" />
-
-### Button with icons
-
-<Configurator component="button" sample="icons" />
-
-### Buttons with uniform width
-
-<Configurator component="button" sample="width" />
+</div>

@@ -174,7 +174,7 @@ const ToolbarItemsProperty = (props: ToolbarItemsPropertyProps) => {
 			<KolButton _label={props.label} _variant="secondary" _on={{ onClick: () => setIsEditing(!isEditing) }} />
 
 			<KolDrawer
-				_label="Items Bearbeiten"
+				_label={translate({ id: 'preview.component.toolbar.items.edit', message: 'Items bearbeiten' })}
 				_open={isEditing}
 				_align="right"
 				_hasCloser
@@ -193,7 +193,11 @@ const ToolbarItemsProperty = (props: ToolbarItemsPropertyProps) => {
 
 					<KolButton _label="+ Item" _variant="secondary" _on={{ onClick: addItem }} />
 
-					<KolButton _label="Schließen" _variant="primary" _on={{ onClick: () => setIsEditing(false) }} />
+					<KolButton
+						_label={translate({ id: 'preview.component.toolbar.items.closeedit', message: 'Bearbeitung schließen' })}
+						_variant="primary"
+						_on={{ onClick: () => setIsEditing(false) }}
+					/>
 				</div>
 			</KolDrawer>
 		</div>

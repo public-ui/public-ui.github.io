@@ -8,10 +8,10 @@ import { KolAlert, KolLink, KolTableStateful } from '@public-ui/react';
 
 ## Installation
 
-All packages/artifacts of KoliBri are provided versioned in the public <KolLink _label="NPM-Registry" _href="https://www.npmjs.com/search?q=%40public-ui" _target="_blank" />.
+All KoliBri packages/artifacts are published as versioned releases in the public <KolLink _label="NPM registry" _href="https://www.npmjs.com/search?q=%40public-ui" _target="_blank" />.
 
 <KolTableStateful
-	_caption="Packages overview"
+	_label="Overview of the packages"
 	_headers={{
 		horizontal: [
 			[
@@ -29,11 +29,11 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 	_data={[
 		{
 			name: 'create-kolibri',
-			desc: 'CLI to create new project based on KoliBri.',
+			desc: 'CLI for creating new projects based on KoliBri.',
 		},
 		{
 			name: '@public-ui/components',
-			desc: 'Includes the accessible Web Components without styling.',
+			desc: 'Contains the accessible Web Components without styling.',
 		},
 		{
 			name: '@public-ui/theme-*',
@@ -49,19 +49,11 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 		},
 		{
 			name: '@public-ui/react-legacy',
-			desc: 'Deprecated adapter for React 18, removed with KoliBri 6. Use @public-ui/react for React 19.',
+			desc: 'Deprecated adapter for React 18, will be removed with KoliBri 6. Use @public-ui/react for React 19.',
 		},
 		{
 			name: '@public-ui/solid',
 			desc: 'Adapter for the Solid framework.',
-		},
-		{
-			name: '@public-ui/vue',
-			desc: 'Adapter for the Vue framework, version 3.4.38 or newer.',
-		},
-		{
-			name: '@public-ui/preact',
-			desc: 'Adapter for the Preact framework.',
 		},
 		{
 			name: '@public-ui/angular-v20',
@@ -72,8 +64,16 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 			desc: 'Adapter for the Angular v21 framework.',
 		},
 		{
+			name: '@public-ui/preact',
+			desc: 'Adapter for the Preact framework.',
+		},
+		{
+			name: '@public-ui/vue',
+			desc: 'Adapter for the Vue framework from version 3.4.38.',
+		},
+		{
 			name: '@public-ui/hydrate',
-			desc: 'Contains functions to generate HTML strings of the components (SSR).',
+			desc: 'Contains functions for generating HTML strings of the components (SSR).',
 		},
 	]}
 ></KolTableStateful>
@@ -110,7 +110,7 @@ npm i @public-ui/solid @public-ui/theme-default
 npm i @public-ui/preact @public-ui/theme-default
 ```
 
-> 💡 **Note:** Use `--legacy-peer-deps` flag if you encounter peer dependency conflicts.
+> 💡 **Note:** Use the flag `--legacy-peer-deps` if you encounter peer dependency conflicts.
 
 ## Usage
 
@@ -120,7 +120,7 @@ Import components from the adapter package:
 import { KolButton } from '@public-ui/react';
 ```
 
-Then register the theme before the first render. The React adapters (`@public-ui/react`, `@public-ui/react-legacy` and `@public-ui/preact`, which builds on it) define the elements themselves on their first render. Therefore pass no loader, but an empty list:
+Register the theme before the first render. The React adapters (`@public-ui/react`, `@public-ui/react-legacy` and `@public-ui/preact`, which is based on it) define the elements themselves on the first render. Therefore, do not pass a loader but an empty list:
 
 ```ts
 import { bootstrap } from '@public-ui/components';
@@ -139,4 +139,4 @@ import { DEFAULT } from '@public-ui/theme-default';
 await register(DEFAULT, defineCustomElements);
 ```
 
-In addition, the application includes the icon fonts, see [Include icon fonts](./1-first-steps.mdx#include-icon-fonts).
+In addition, the application includes the icon fonts, see [Including icon fonts](./1-first-steps.mdx#including-icon-fonts).

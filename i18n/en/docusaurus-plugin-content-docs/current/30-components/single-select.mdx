@@ -5,195 +5,286 @@ description: Description, specification and examples for the SingleSelect compon
 
 import Readme from '@site/readmes/single-select/readme.md';
 import SingleSelectPreview from '@site/src/components/previews/components/SingleSelect';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import ClearButtonFeature from './_shared/features/clear-button.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
+import ListboxFocusModel from './_shared/keyboard/listbox-focus-model.md';
 
 # SingleSelect
 
-**Synonyms:** Dropdown, Selection field, Simple selection
+**Synonyms:** Dropdown, Select box, Single selection, Selection list with search, Searchable select
 
-**Description:** The **SingleSelect** component creates a selection box that allows users to select exactly one predefined option from a list. The input field combines the functionality of a text field with a dropdown list and optionally offers a search function to filter the available options.
+**Description:** With **SingleSelect**, users choose exactly one option from a predefined list. The list can be filtered by typing text, so that the right entry can be found quickly even in extensive lists. Free input is not accepted as a value.
+
+The component is based on a native text input field (`input type="text"`), which KoliBri combines with its own selection list (listbox) following the WAI-ARIA pattern **"Editable Combobox with List Autocomplete"**. It deliberately does not use a native `select` element; KoliBri implements roles, states and keyboard control itself.
+
+The input field displays the label (`label`) of the selected option; the value of the component (`_value`) corresponds to the `value` of this option.
+
+**Use cases:**
+- Selecting a title, salutation or gender in forms
+- Choosing a country, federal state or region
+- Selecting a category or a status, e.g. as a filter by a single criterion
+- Selecting a date or time from predefined values
+- Single selection in settings or configurations
 
 ## Example
 
-Rendering of the component with the essential properties. Code can be displayed.
+Default SingleSelect with a list of options:
 
-<SingleSelectPreview
-	context="example"
-	initialProps={{
-		_label: 'Select',
-		_placeholder: 'Please select an option',
-	}}
-/>
+<SingleSelectPreview context="example" />
 
 ## Accessibility
 
-The **SingleSelect** component was developed with a focus on accessibility:
+* <LabelNote />
+* <ErrorMessageNote />
+* The selection list can be operated entirely by keyboard – from filtering and navigating the list to making a selection (see [Keyboard control](#keyboard-control)).
+* The selected state is communicated correctly to assistive technologies.
 
-- **Label requirement**: Every instance must have a unique description via the `_label` attribute. This ensures that screen reader users understand what selection they are making.
-- **Hint texts**: With `_hint`, additional information can be provided that is read aloud by screen readers.
-- **Error messages**: With `_msg`, error messages can be output that are automatically linked to the input field.
-- **Keyboard navigation**: The component is fully operable via keyboard with intuitive navigation through the options list.
-- **Status display**: The selected state is correctly communicated to assistive technologies.
-- **Required fields**: Fields marked with `_required` are signalled to assistive technologies.
+### Specific design decisions
 
-### Links and References
+| Decision | Rationale |
+| -------- | --------- |
+| SingleSelect is a custom widget with a filterable selection list and not a native `select`. | The native `select` element does not offer filtering by text input, and its appearance can only be customized to a limited extent. The custom implementation provides a filterable selection with consistent behavior across all supported platforms. |
+| The open/close arrow is not part of the tab order. | It serves solely as additional support for mouse and touch users. The same function is available via the arrow keys in the input field, which avoids unnecessary tab stops. |
+| If filtering returns no match, the message "No results found." is announced immediately. | Otherwise, an empty list would not be perceivable for screen reader users. |
+| Disabled options remain visible but are skipped during keyboard navigation. | Users reach selectable options without detours, while the disabled options remain visible as information. |
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" _target="_blank" _label="WAI-ARIA APG - Combobox Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role" _target="_blank" _label="MDN - ARIA: combobox role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html" _target="_blank" _label="WCAG 2.1 - Error Identification"></kol-link>
+### Links and references
 
-## Usage
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" _target="_blank" _label="WAI-ARIA APG: Combobox Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/" _target="_blank" _label="WAI-ARIA APG: Editable Combobox with List Autocomplete"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" _target="_blank" _label="WAI-ARIA APG: Listbox Pattern"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role" _target="_blank" _label="MDN Web Docs – ARIA: combobox role"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 – Labels or Instructions"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html" _target="_blank" _label="WCAG 2.1 – Error Identification"></kol-link>
 
-### Keyboard Control
+## Keyboard control
 
-| Key               | Function                                                                |
-| ----------------- | ----------------------------------------------------------------------- |
-| `Tab`             | Focuses the SingleSelect field or moves to the next element.            |
-| `Shift + Tab`     | Moves to the previous interactive element.                              |
-| `Space` / `Enter` | Opens the dropdown list or selects the focused option.                  |
-| `Arrow up`        | Navigates to the previous option in the list.                           |
-| `Arrow down`      | Navigates to the next option in the list.                               |
-| `Home`            | Jumps to the first option in the list.                                  |
-| `End`             | Jumps to the last option in the list.                                   |
-| `Escape`          | Closes the dropdown list without saving.                                |
-| `Character`       | Filters the options by input (when search function is enabled).         |
+<CustomKeyboardIntro />
 
-### Best Practices / Recommendations
+| Key                         | Function                                                                    |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `Tab`                       | Moves focus to the input field or to the next focusable element. An open list is closed without making a selection. |
+| `Shift+Tab`                 | Moves focus to the previous focusable element. An open list is closed without making a selection. |
+| `Arrow key down`            | Opens the list and moves focus to the next entry. After the last entry, focus returns to the first. |
+| `Arrow key up`              | If the list is closed: opens the list and moves focus to the last entry. If the list is open: moves focus to the previous entry; before the first entry, focus returns to the last. |
+| `Home`/`End`                | If the list is open, moves focus to the first/last entry. |
+| `Page keys (up/down)`       | If the list is open, moves focus up/down by ten entries. If this goes past the end or the beginning of the list, focus jumps to the first or last entry, respectively. |
+| `Enter`                     | If an option is focused, it is selected, the selection list is closed and focus moves to the input field. If the list is closed, it is opened; an option that is already selected receives focus. If focus is on the clear button, the selection is removed. |
+| `Space`                     | If an option is focused, it is selected, the selection list is closed and focus moves to the input field. If the list is closed, it is opened; an option that is already selected receives focus. If focus is on the clear button, the selection is removed. If the list is open and no entry is focused (e.g. during text input), a space is entered. |
+| `Esc`                       | Closes the list without making a selection and moves focus to the input field. The text entered is retained. |
+| `Character input` (focus in the input field) | Filters the list according to the input. |
+| `Letter or digit` (focus on an entry) | Moves focus to the first entry whose label starts with the character entered. The character is not added to the input field. Only the letters A–Z and digits are taken into account (no umlauts). |
 
-- **Meaningful labels**: Use clear, understandable descriptions that make the purpose of the selection obvious.
-- **Sensible options**: Do not make the options list too long; use grouping or pagination if needed.
-- **Use placeholder wisely**: The placeholder should only serve as supplementary help, not as an instruction.
-- **Check default value**: Consider whether a reasonable default value should be set to minimise user errors.
-- **Concrete error messages**: Provide meaningful validation error messages via `_msg`.
-- **Clear grouping**: For many options (more than 15), consider a different component such as a table or [Combobox](../components/combobox).
-- **Clear button**: If needed, set an explicit submit button to give users confidence.
+**Note:** Disabled options are skipped by the arrow keys, `Home`/`End`, the page keys and the character search.
 
-### Use Cases
+**Note:** `Enter` does not submit the surrounding form; instead, it opens the selection list or selects the focused option.
 
-- Selection of title, salutation or gender in forms
-- Selection of a country or region
-- Selection of a category or status
-- Filtering by a single criterion
-- Selection of a date or time from predefined values
-- Single selection in settings or configurations
+<ListboxFocusModel />
 
-## Playground
+## FAQ
 
-Test the various properties of the SingleSelect component:
+**When do I use SingleSelect and when a different selection component?**  
+Use SingleSelect when exactly one option is to be chosen from a predefined list. If there are only a few options, radio buttons ([InputRadio](../components/input-radio)) can be clearer, since all options are visible without opening a list. For very complex and extensive options, consider a different component such as a table. If free input should be possible in addition to predefined values, use the [Combobox](../components/combobox).
 
-<SingleSelectPreview context="playground" />
+**How does SingleSelect differ from Select?**  
+[Select](../components/select) is based on the native `select` element. SingleSelect is a custom widget that additionally offers filtering by text input and is therefore particularly suitable for extensive lists.
 
-## Functionality
+**Can I enter my own value that is not in the list?**  
+No. The text entered is only used to filter the options. Only the `value` of a selected option is accepted as the value. For free input with suggestions, use the [Combobox](../components/combobox).
 
-### Simple Selection
+**How do I pass the options and which value does the component return?**  
+Pass the options via `_options` as a list of objects with `label` (displayed label), `value` (value) and optionally `disabled` (see [Disabled options](#disabled-options)). The value (`_value`) corresponds to the `value` of the selected option. Without a selection, or after the selection has been removed, it is `null`.
 
-Standard selection with label and options list:
+**Is the selection retained if I delete the input text?**  
+Yes. Text input is used solely to filter the options. Emptying the input field, for example with the `Backspace` or `Delete` key, does not remove the selection: the value (`_value`) remains set and no events are triggered. To remove the selection, use the clear button (see [Clear button](#clear-button)).
+
+**How are the options filtered?**  
+Clicking the input field or the arrow opens or closes the selection list. During input, the options are filtered using a case-insensitive **substring search**, and the search term is highlighted in the matching options. If no option matches the input, "No results found." is displayed and immediately announced by screen readers. If focus leaves the field and the text entered exactly matches the label of an option (ignoring case), this option is selected automatically.
+
+**How do I word the label, options and placeholder?**  
+Use clear, understandable labels (`_label`) that make the purpose of the selection obvious. Word the labels of the options unambiguously and make them easy to distinguish – they are used both for filtering and for the character search. Use the placeholder (`_placeholder`) only as supplementary help, not as a substitute for the label or hint.
+
+**How long may the list of options be?**  
+Do not make the list of options too long. SingleSelect itself does not support option groups – [Select](../components/select) is suitable for grouped options. Use `_rows` to define how many options are visible without scrolling (see [Visible options](#visible-options)).
+
+**How do I make the selection user-friendly in a form?**  
+Consider whether a sensible default value should be set to minimize user errors. Provide meaningful validation error messages via `_msg`. Use disabled options only sparingly and – if necessary for understanding – explain via `_hint` why an option is not available. If needed, provide an explicit submit button to give users confidence.
+
+**Does the browser show autocomplete for the input field?**  
+No. KoliBri turns off the browser's autocomplete for the input field (`autocomplete="off"`). Unlike the text input fields, SingleSelect does not have an `_autoComplete` property; this is recorded as <kol-link _href="https://github.com/public-ui/kolibri/issues/10498" _target="_blank" _label="feature request #10498"></kol-link>.
+
+**Can I use SingleSelect in tables or scrollable areas?**  
+Yes, but note the following: the open selection list is displayed within the page below the input field and is not placed on top of surrounding containers. In containers with a limited height and `overflow`, e.g. in the last rows of a table, the list is cut off or can only be reached by scrolling the container (<kol-link _href="https://github.com/public-ui/kolibri/issues/10616" _target="_blank" _label="KoliBri issue #10616"></kol-link>).
+
+**Why can the open/close arrow not be reached with Tab?**  
+The open/close arrow serves solely as additional support for mouse and touch users. The selection list can be opened and operated entirely by keyboard, so no additional tab stop is required.
+
+## Features
+
+### Basic selection
+
+<BasicFeature />
 
 <SingleSelectPreview
 	context="feature"
 	visibleProperties={['_label', '_options']}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element. If SingleSelect is disabled, the clear button is also hidden and the selection list cannot be opened.
+
+<SingleSelectPreview
+	context="feature"
+	visibleProperties={['_disabled', '_required']}
 	initialProps={{
-		_label: 'Select',
+		_label: 'Federal state',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<SingleSelectPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Federal state',
+		_hint: 'Select the federal state of your place of residence.',
+		_msg: { _description: 'Please select a federal state.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
 	}}
 />
 
 ### Placeholder
 
-A placeholder text is displayed when no option has been selected yet:
+<PlaceholderFeature />
 
 <SingleSelectPreview
 	context="feature"
 	visibleProperties={['_placeholder']}
 	initialProps={{
-		_label: 'Select',
+		_label: 'Federal state',
 		_placeholder: 'Please select an option',
 	}}
 />
 
-### Form Attributes
+### Hiding the label
 
-Standard attributes for forms:
-
-<SingleSelectPreview
-	context="feature"
-	visibleProperties={['_label', '_required', '_disabled', '_hideLabel', '_msg', '_hideMsg']}
-	initialProps={{
-		_label: 'Select',
-	}}
-/>
-
-**Available attributes:**
-- `_required`: Marks the field as required
-- `_disabled`: Disables the input field
-- `_hideLabel`: Hides the label visually (remains visible to assistive technologies)
-- `_msg`: Error messages or validation hints
-- `_hideMsg`: Hides the error message visually but keeps it in the DOM for `aria-describedby`
-
-### Clear Button
-
-The clear button allows the current selection to be deleted:
+<HideLabelFeature />
 
 <SingleSelectPreview
 	context="feature"
-	visibleProperties={['_hasClearButton']}
+	visibleProperties={['_label', '_hideLabel']}
 	initialProps={{
-		_label: 'Select',
-		_hasClearButton: true,
+		_label: 'Federal state',
+		_hideLabel: false,
 	}}
 />
 
 ### Icons
 
-Icons can be displayed to the left and right of the input field:
+<IconsFeature />
 
 <SingleSelectPreview
 	context="feature"
 	visibleProperties={['_icons']}
 	initialProps={{
-		_label: 'Select',
-		_icons: 'fa-solid fa-location-dot',
+		_label: 'Federal state',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
 	}}
 />
 
-### Hint Text and Error Message
+### Disabled options
 
-Hint texts can be provided before input, error messages after invalid selection:
+Disable individual options via `disabled: true` in the respective option object. Disabled options remain visible in the list, are announced by screen readers as unavailable, are skipped during keyboard navigation and cannot be selected.
 
 <SingleSelectPreview
 	context="feature"
-	visibleProperties={['_hint', '_msg']}
+	visibleProperties={['_options']}
 	initialProps={{
-		_label: 'Select',
-		_hint: 'Additional hints for the selection',
+		_label: 'Shipping method',
+		_options: [
+			{ label: 'Standard shipping', value: 'standard' },
+			{ label: 'Express shipping', value: 'express', disabled: true },
+			{ label: 'Pickup', value: 'pickup' },
+		],
 	}}
 />
 
-### Dropdown Height
+### Clear button
 
-The maximum number of visible options is controlled via `_rows`:
+<ClearButtonFeature />
+
+After the selection has been removed, the selection list is opened and focus moves to the input field, so that a new option can be chosen right away. The `input` and `change` events are triggered in the process.
+
+<SingleSelectPreview
+	context="feature"
+	visibleProperties={['_hasClearButton']}
+	initialProps={{
+		_label: 'Federal state',
+		_hasClearButton: true,
+		_value: 'BY',
+	}}
+/>
+
+### Visible options
+
+Use `_rows` to define how many options are visible at the same time in the open selection list. Users can reach further options by scrolling or using the keyboard. If not specified, five options are visible.
 
 <SingleSelectPreview
 	context="feature"
 	visibleProperties={['_rows']}
 	initialProps={{
-		_label: 'Select',
+		_label: 'Federal state',
 		_rows: 3,
 	}}
 />
 
-### Events
+## Playground
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Try out the various properties of the SingleSelect component:
 
-| Event    | Trigger                  | Value                       |
-| -------- | ------------------------ | --------------------------- |
-| `click`  | Input field is clicked   | -                           |
-| `focus`  | Input field is focused   | -                           |
-| `blur`   | Input field loses focus  | -                           |
-| `input`  | Option is selected       | `value` attribute of option |
-| `change` | Option is selected       | `value` attribute of option |
+<SingleSelectPreview context="playground" />
 
 ## API
 
-<Readme />
+### Events
 
+<EventsIntro />
+
+| Event     | Trigger                                                     | Value                                  |
+| --------- | ----------------------------------------------------------- | -------------------------------------- |
+| `click`   | Input field is clicked                                      | -                                      |
+| `focus`   | Component receives focus                                    | -                                      |
+| `blur`    | Component loses focus                                       | -                                      |
+| `keydown` | A key is pressed in the input field                         | -                                      |
+| `input`   | A different option is selected or the selection is removed  | `value` of the selected option; when the selection is removed, `{ value: null }` (see [Clear button](#clear-button)) |
+| `change`  | A different option is selected or the selection is removed  | `value` of the selected option; when the selection is removed, `{ value: null }` (see [Clear button](#clear-button)) |
+
+Entering text to filter the options does not trigger an `input` event. If the option that is already selected is chosen again, no events are triggered.
+
+<div lang="en">
+<Readme />
+</div>

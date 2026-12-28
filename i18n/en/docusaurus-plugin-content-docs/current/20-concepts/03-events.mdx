@@ -1,16 +1,13 @@
 ---
 title: Events
-description: Handle KoliBri events using DOM Events with listeners or Callbacks via the _on property.
-tags:
-  - Events
-  - Callbacks
+description: Handling KoliBri events via DOM events with listeners or via callback functions in the _on property.
 ---
 
-Events in KoliBri können als DOM Events oder als Callbacks verarbeitet werden.
+Events in KoliBri can be processed as DOM events or as callbacks.
 
 ### DOM Events
 
-Events der Komponente können über Event Listener behandelt werden, die ggf. mit einem `details`-Parameter aufgerufen werden:
+The component's events can be handled using event listeners, which may be called with a `details` parameter:
 
 ```js
 kolibriElement.addEventListener('kolFocus', (event) => {
@@ -25,7 +22,7 @@ kolibriElement.addEventListener('kolInput', (event, { detail: value }) => {
 
 ### Callbacks
 
-Callbacks der Komponente können über eine `_on`-Property behandelt werden, die aus einem Objekt mit verschiedenen Callback-Funktionen besteht:
+The component's callbacks can be handled using an `_on` property, which consists of an object with various callback functions:
 
 ```js
 kolibriElement._on = {

@@ -4,69 +4,237 @@ description: Description, specification and examples for the InputColor componen
 ---
 
 import Readme from '@site/readmes/input-color/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
 import InputColorPreview from '@site/src/components/previews/components/InputColor';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # InputColor
 
-The input type **Color** creates a selection field for defining any color. The color can be entered in hexadecimal notation, in RGB notation or in HSL notation. It is possible to select a color using a picker or to enter exact color values.
+**Synonyms:** Color Input, Color Picker, Color Field, Color Selection, Color Chooser
 
-## Construction
+**Description:** With **InputColor**, a color can be selected via the browser's color picker. The component is based on the native HTML5 input type `color`: the color field displays the currently selected color and opens the color picker of the browser or operating system on click or via the keyboard.
 
-<InputColorPreview context="feature" visibleProperties={['_label', '_icons', '_disabled', '_hideLabel']} />
+**Use cases:**
+- Selecting a primary or secondary color in configuration interfaces
+- Defining background, text or accent colors
+- Adjusting design or theme settings
+- Configuring individual color profiles or color schemes
+- Choosing colors in forms or administration interfaces
 
-### Events
+## Example
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Simple color field with a label and a preset color:
 
-| Event | trigger | Value |
-|----------|----------------------------------|---------------------------------|
-| `click` | Input field is clicked | - |
-| `focus` | Input field is focused | - |
-| `blur` | Input field loses focus | - |
-| `input` | Value is changed by entering | Current value of the input field |
-| `change` | Entry has been completed | Current value of the input field |
-
-## Usage
-
-Set the default color using the `_value` attribute. Use hexadecimal notation (#xxxxxx) for this.
-
-### Best practices
-
-- Make sure to set `id` and `name` correctly so that the data is sent when you submit the form.
+<InputColorPreview context="example" initialProps={{ _label: 'Favorite color' }} />
 
 ## Accessibility
 
-Note that the **InputColor** component is not fully accessible. Selecting a color is possible via keyboard control. However, the output of the selected color via screen readers is technically limited.
-See also: [https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.md#input-color](Known Issues).
+* <LabelNote />
+* <ErrorMessageNote />
+* The native color picker has known barriers in combination with screen readers. For example, the field is sometimes not announced as an input field, and selecting a color in the dialog is not reliably possible with screen readers. Since the dialog is provided by the browser or operating system, KoliBri cannot influence this. For details, see [Known issues: kol-input-color](/docs/known-issues#kol-input-color).
 
-For complete accessibility, consider using a ready-made color selection list, e.g. via checkboxes or select fields.
+### Specific design decisions
 
-### Keyboard controls
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML5 input type `color` | The component deliberately uses the native HTML5 input type `color` and thus benefits from its standardized support by browsers and assistive technologies. |
+| No custom color picker and no additional text field | With the text field for HEX values that existed up to version 4.3, the color field was not reachable by keyboard, so the color picker could not be opened by keyboard. Since HEX values can also be entered in the native color picker, the text field was removed again (see <kol-link _href="https://github.com/public-ui/kolibri/issues/10666" _target="_blank" _label="#10666"></kol-link>). Since then, colors are selected exclusively via the native dialog of the browser or operating system. |
+| Adoption of the browser default value | If no `_value` is set, the component adopts the default value of the native color field (`#000000`) after loading, so that the display and the value of the component match. |
 
-| button | Function |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab` | Focuses the input field. When the dialog box is open, you can use the Tab key to switch between the control fields.                  |
-| `Enter` | Opens or closes the component's dialog box. When the pipette is focused, the **_Pipette_** function is started using the Enter key. |
-| `ESC` | Ends the pipette function. Closes the dialog box if the eyedropper function is not active.                                           |
-| `Arrow keys (right/left)` | Move the selection point when the **_color spectrum_** field is focused.                                                                      |
-| `Arrow keys (up/down)` | Changes the selection when the **_color system_** field is focused.                                                                                  |
+### Links and references
 
-## Links and references
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/color" _target="_blank" _label="MDN Web Docs: Input Type Color"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#color-state-(type=color)" _target="_blank" _label="HTML Living Standard: The input element - type color"></kol-link>
+- [Known issues: kol-input-color](/docs/known-issues#kol-input-color)
 
-- <kol-link _href="https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.md#input-color" _target="_blank" _label="Known Issues - InputColor"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/color-contrast.html" _target="_blank" _label="WCAG 2.1 - Color Contrast"></kol-link>
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                   | Function                                                          |
+| --------------------- | ----------------------------------------------------------------- |
+| `Tab`                 | Moves focus to the color field or the next focusable element.     |
+| `Shift+Tab`           | Moves focus to the previous focusable element.                    |
+| `Enter` / `Space`     | Opens the color picker when the color field has focus.            |
+| `Esc`                 | Closes the open color picker.                                     |
+
+Operation within the open color picker is determined entirely by the browser or operating system.
+
+## FAQ
+
+**Which color values does the component support?**  
+The value is passed and returned in the format `#rrggbb`. KoliBri passes `_value` unchanged to the native color field. Browsers handle other notations such as `#fff` or color names differently: depending on the browser, they are converted to the format `#rrggbb` or replaced by `#000000`. Therefore, always use `#rrggbb`. The browser's native color picker can – depending on the browser and operating system – offer further input options such as RGB or HSL; the value of the component is not affected by this.
+
+**How can I preset a color?**  
+Via `_value`, see [Preset color value](#preset-color-value). Which value applies without `_value` is described under [Specific design decisions](#specific-design-decisions).
+
+**Is there a text field for entering HEX values directly?**  
+No. Up to version 4.3, the component additionally included a text field for HEX values. Since version 4.4, only the native color field is used.
+
+**Can I mark the color selection as required or read-only?**  
+No, the component supports neither `_required` nor `_readOnly`. Whether a color selection is mandatory must be validated by the application and communicated via `_msg`. In the error message, describe clearly how users can fix the error.
+
+**How do I label the color field clearly?**  
+Use a meaningful label (`_label`) so that users can recognize what the color is used for (e.g. "Primary color" or "Background color"). Avoid `_hideLabel` where possible, since some screen readers do not reliably announce the label of the native color field. Use `_hint` to provide additional hints, for example on the use of the color or on contrast requirements.
+
+**When should I not use InputColor?**  
+If only a limited number of colors is permitted, use a selection of predefined colors instead, for example with <kol-link _href="./select" _label="Select"></kol-link> or <kol-link _href="./input-radio" _label="InputRadio"></kol-link>. In that case, also describe the colors in text form (e.g. "Dark blue").
+
+**Why does the color picker look different depending on the browser?**  
+The component uses the browser's native color picker. Its appearance, operation and range of functions are determined by the browser and operating system.
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Choose a color',
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+
+The property is passed 1:1 to the native HTML attribute of the same name on the `input` element.
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_disabled']}
+	initialProps={{
+		_label: 'Saved color',
+		_value: '#3498db',
+		_disabled: true,
+	}}
+/>
+
+### Preset color value
+
+Use `_value` to specify the preselected color in the format `#rrggbb` (e.g. `#d4fcf4`).
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_value']}
+	initialProps={{
+		_label: 'Accent color',
+		_value: '#ff6b6b',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Text color',
+		_hint: 'Make sure there is sufficient contrast with the background color.',
+		_msg: { _description: 'The selected color does not achieve sufficient contrast.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Background color',
+		_hideLabel: false,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Primary color',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+### SmartButton
+
+<SmartButtonFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{
+		_label: 'With SmartButton',
+		_smartButton: { _label: 'Action' },
+	}}
+/>
+
+### Suggestions
+
+<SuggestionsFeature />
+
+<InputColorPreview
+	context="feature"
+	visibleProperties={['_suggestions']}
+	initialProps={{
+		_label: 'Brand color',
+		_suggestions: ['#005ea8', '#e30613', '#ffcc00'],
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputColor component:
+
+<InputColorPreview
+	context="playground"
+	initialProps={{
+		_value: '#d4fcf4',
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                | Value                                         |
+| --------- | -------------------------------------- | --------------------------------------------- |
+| `click`   | Color field is clicked                 | -                                             |
+| `focus`   | Color field receives focus             | -                                             |
+| `blur`    | Color field loses focus                | -                                             |
+| `keydown` | A key is pressed in the color field    | -                                             |
+| `input`   | Color is changed in the color picker   | Current color value in the format `#rrggbb`   |
+| `change`  | Color selection has been completed     | Current color value in the format `#rrggbb`   |
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-color" />
+</div>

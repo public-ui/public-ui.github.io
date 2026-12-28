@@ -4,111 +4,306 @@ description: Description, specification and examples for the InputText component
 ---
 
 import Readme from '@site/readmes/input-text/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
 import InputTextPreview from '@site/src/components/previews/components/InputText';
+import CharacterCounterNote from './_shared/a11y-properties/character-counter.md';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import ReadOnlyProp from './_shared/feature-properties/read-only.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import CharacterCounterFeature from './_shared/features/character-counter.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputText
 
-Synonyms: Text Field
+**Synonyms:** Text Input, Text Field, Text Box, Input Field, Search Field
 
-The input type **Text** creates an input field for normal text, search terms, URLs or phone numbers.
+**Description:** **InputText** lets users enter and edit short texts and text-based values. The component is based on the native HTML5 element `input` and supports the input types `text` (default), `search`, `url` and `tel` via `_type`. It thus benefits from their semantics and from standardized support by browsers and assistive technologies.
 
-The component has known issues regarding browser dependency and accessibility. Further information can be found at [KNOWN_ISSUES.md](https://github.com/public-ui/kolibri/blob/develop/KNOWN_ISSUES.md).
+**Use cases:**
+- Entry of short texts, for example names or addresses
+- Search fields
+- Entry of phone numbers
+- Entry of Internet addresses (URLs)
+- Entry of postal codes, customer or file numbers and other identifiers that are not processed mathematically
 
-## Construction
+## Example
 
-<InputTextPreview
-	context="feature"
-	initialProps={{ _label: 'Texteingabe'  }}
-	visibleProperties={[
-    '_label',
-    '_type',
-    '_msg',
-    '_icons',
-    '_disabled',
-    '_readOnly',
-    '_smartButton'
-  ]}
-/>
+Default input field for text without any optional fields set:
 
-### Events
-
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event | trigger | Value |
-|----------|----------------------------------|---------------------------------|
-| `click` | Input field is clicked | - |
-| `focus` | Input field is focused | - |
-| `blur` | Input field loses focus | - |
-| `input` | Value is changed by entering | Current value of the input field |
-| `change` | Entry has been completed | Current value of the input field |
-
-## Usage
-
-### Best practices
-
-- Make sure to set `id` and `name` correctly so that the data is sent when you submit the form.
-- Set `_auto-complete` deliberately: the default is `'off'`. Use `'on'` or a specific token (e.g. `'email'`) when browser autofill is desired.
-- Use `_hide-msg` to hide the error message visually while keeping it in the DOM for screen readers via `aria-describedby`.
-- Use `_short-key` to display a visual keyboard shortcut hint after the label (also announced by screen readers).
-- Use `_spell-check` to control whether the browser activates spell checking for the input field.
+<InputTextPreview context="example" />
 
 ## Accessibility
 
-### Keyboard controls
+* <LabelNote />
+* <ErrorMessageNote />
+* <SuggestionsNote />
+* <CharacterCounterNote />
 
-| button | Function |
-| ----- | ------------------------------------- |
-| `Tab` | Focuses the input field.           |
-| `ESC` | Deletes the content (Type = Search only). |
+### Specific design decisions
 
-## Character limit and character counter
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML5 element `input` | The component deliberately uses the native HTML5 element and thus benefits from its standardized support by browsers and assistive technologies. |
+| Restriction of `_type` to `text`, `search`, `url` and `tel` | The specialized components InputEmail, InputPassword and InputNumber are available for email addresses, passwords and numbers. |
+| No automatic adoption of the native format validation | Results of the native format validation (e.g. via `_pattern`, `_required` or the input type `url`) are not displayed as an error message at the field. The error state is controlled exclusively via `_msg` in combination with `_touched`. |
 
-With the three attributes `_max-length`, `_max-length-behavior` and `_has-counter`, the input length can be flexibly limited and at the same time provide visual feedback.
+### Links and references
 
-### Attributes
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text" _target="_blank" _label="MDN Web Docs: Input Type Text"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/search" _target="_blank" _label="MDN Web Docs: Input Type Search"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/url" _target="_blank" _label="MDN Web Docs: Input Type URL"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/tel" _target="_blank" _label="MDN Web Docs: Input Type Tel"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist" _target="_blank" _label="MDN Web Docs: Datalist"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#the-input-element" _target="_blank" _label="HTML Living Standard: The input element"></kol-link>
 
-| Attribute | Type | Default | Description |
-| ---------------------- | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_has-counter` | `boolean` | `false` | Global switch for the character counter. Only if this attribute is **set (= true)** will a counter be output.                                                                                                                                                           |
-| `_max-length` | `number` | — | Maximum number of characters allowed. Effective only if `_has-counter` is active.                                                                                                                                                                                                              |
-| `_max-length-behavior` | `"hard" \| "soft"` | `"hard"` | Specifies how the limit is handled **if** `_max-length` is set:<br />- **hard**: Additionally sets the native `maxlength` attribute and prevents further input.<br />- **soft**: Allows further input; the counter shows remaining or exceeded characters. |
+## Keyboard control
 
-### Output variants
+<NativeKeyboardIntro />
 
-| case | `_has-counter` | `_max-length` | `_max-length-behavior` | Visible text |
-| ---: | --------------------- | ------------- | ---------------------- | -------------------------------------------------------- |
-| 1 | *(empty)* or `false` | — | — | — (no counter) |
-| 2 | `true` | *(empty)* | — | `n character` |
-| 3 | `true` | 5 | *(empty)* or `hard` | `n/5 characters` |
-| 4 | `true` | 5 | `soft` | `3 characters still available`<br />*(or `3 characters too many`)* |
+| Key                       | Function                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| `Tab`                     | Sets the focus to the input field or the next focusable element.                         |
+| `Shift+Tab`               | Sets the focus to the previous focusable element.                                        |
+| `Arrow keys (left/right)` | Moves the cursor within the input value.                                                 |
+| `Arrow keys (up/down)`    | If suggestions (`_suggestions`) are set: Opens the suggestion list and moves through it. |
+| `Home` / `End`            | Sets the cursor to the beginning or end of the input value.                              |
+| `Enter`                   | Submits the surrounding form.                                                            |
 
-> If `_max-length-behavior="soft"` is used, **the native `maxlength` attribute is *not* set** - so the input field is not hard-limited.
+<SubmitOnEnterNote />
 
-### Accessibility
+**Note:** With the input type `search`, the "Clear search" button is reachable with `Tab` and is triggered with `Enter` or `Space`. Whether the `Esc` key also clears the field depends on the browser.
 
-* The counter updates with a **500ms** delay so that screen reader events are concentrated and do not interrupt typing.
-* For screen readers, a hidden text that is only visible to assistive technologies is also displayed, such as:
-*“You can enter up to 10 characters.”*
+## FAQ
 
-### Summary
+**Which input type should I choose?**  
+Use `_type` to choose the input type that matches the expected input value, for example `url` for Internet addresses or `tel` for phone numbers. This allows mobile browsers to offer a suitable on-screen keyboard. The available types are described under [Input types](#input-types).
 
-* Without `_has-counter` there is **never** a counter.
-* With `_has-counter` **and without** `_max-length` only the currently entered number of characters is displayed.
-* With `_has-counter` **and** `_max-length`, `_max-length-behavior` determines whether the limit is implemented hard (`hard`) or softly (`soft`).
+**What should I not use InputText for?**  
+For email addresses, passwords and numbers, dedicated specialized components are available: <kol-link _href="../components/input-email" _label="InputEmail"></kol-link>, <kol-link _href="../components/input-password" _label="InputPassword"></kol-link> and <kol-link _href="../components/input-number" _label="InputNumber"></kol-link>. For longer free texts, use the <kol-link _href="../components/textarea" _label="Textarea component"></kol-link> instead of InputText.
 
-## Links and references
+**How can I validate input?**  
+Use the native attributes `_required`, `_pattern` and `_maxLength` to define requirements for the input; `_pattern` specifies the format the input must match. However, do not rely on the browser's native format validation: it does not affect the error display of the component; the error message and `aria-invalid` are controlled exclusively via `_msg` in combination with `_touched`. An unmet requirement does not prevent the surrounding form (`form` or `kol-form`) from being submitted either. Therefore, evaluate the validation in your application and provide an understandable error message via `_msg` together with `_touched`.
 
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank"></kol-link>
-- <kol-link _href="https://www.jotform.com/blog/html5-datalists-what-you-need-to-know-78024/" _target="_blank"></kol-link>
+**When should I use `_hideLabel`?**  
+Use `_hideLabel` only if the purpose of the input field is clear from the immediate visual context. How the hidden label continues to be provided is described under [Hiding the label](#hiding-the-label).
 
+**Can I display suggestions?**  
+Yes, suggestions can be provided via `_suggestions`, see [Suggestions](#suggestions). Since support for `datalist` varies depending on the browser and assistive technology, suggestions should only be used as a supplementary input aid.
+
+**What is the difference between `_maxLength` and `_maxLengthBehavior`?**  
+`_maxLength` defines the maximum number of characters. `_maxLengthBehavior` controls whether the input is limited natively (`'hard'`, default – even without a character counter) or whether further input is allowed and the counter shows the excess (`'soft'`). Choose the behavior that suits your use case; the output variants of the counter can be found under [Character limit and character counter](#character-limit-and-character-counter).
+
+**Why does the browser not suggest any saved values?**  
+`_autoComplete` is set to `'off'` by default. If the browser is to suggest saved values, `_autoComplete` must be set explicitly – ideally with a suitable autocomplete token. For personal information, use suitable autocomplete tokens (e.g. `name`, `street-address`, `tel`) so that browsers and assistive technologies can support the input.
+
+**Should I enable spell checking?**  
+Enable or disable `_spellCheck` depending on the use case, for example for free-text fields or technical input.
+
+**Can I clear a search field by keyboard?**  
+Yes. With the input type `search`, KoliBri provides its own "Clear search" button as soon as the field contains a value. It is reachable by keyboard and returns the focus to the input field after clearing, see [Input types](#input-types). Whether `Esc` also clears the field depends on the browser.
+
+<ReadOnlyInsteadOfDisabledFaq />
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'First name',
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <ReadOnlyProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element.
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_disabled', '_readOnly', '_required']}
+	initialProps={{
+		_label: 'Last name',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Username',
+		_hint: 'At least 3 characters',
+		_msg: { _description: 'Please enter a username.' },
+		_infoPopover: { _label: 'additional info', _content: 'Choose a name with 3 to 15 characters. Letters, numbers and underscores are allowed.', _icons: 'kolicon-alert-info' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Input types
+
+Use `_type` to specify which native input type is used. Depending on the type, browsers can offer a suitable on-screen keyboard or their own format validation.
+
+Available types are:
+
+- `text` (default): Entry of any text
+- `search`: Search field with a "Clear search" button
+- `url`: Entry of Internet addresses
+- `tel`: Entry of phone numbers
+
+With the input type `search`, KoliBri adds a "Clear search" button that removes the value with a single action. The browser's own clear button is hidden for this purpose. The button is displayed as an icon button without a visible label; KoliBri provides its accessible name in translated form (English default: "Clear search"). It is reachable by keyboard, is only displayed while the field contains a value, and is hidden when the field is disabled (`_disabled`) or read-only (`_readOnly`). After clearing, the focus is back in the input field.
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_type']}
+	initialProps={{
+		_label: 'Search',
+		_type: 'search',
+		_value: 'KoliBri',
+	}}
+/>
+
+### Character limit and character counter
+
+<CharacterCounterFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_hasCounter', '_maxLength', '_maxLengthBehavior']}
+	initialProps={{
+		_label: 'Short description',
+		_hasCounter: true,
+		_maxLength: 50,
+	}}
+/>
+
+### Autocomplete and spell checking
+
+Use `_autoComplete` to control whether the browser may suggest saved values. The default value is `'off'`. Besides `'on'`, you can specify an autocomplete token such as `name`, `street-address` or `tel` so that the browser can match suitable values. Use `_spellCheck` to enable or disable the browser's spell checking (native attribute `spellcheck`).
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_autoComplete', '_spellCheck']}
+	initialProps={{
+		_label: 'Full name',
+		_autoComplete: 'name',
+		_spellCheck: false,
+	}}
+/>
+
+### Placeholder
+
+<PlaceholderFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_placeholder']}
+	initialProps={{
+		_label: 'City',
+		_placeholder: 'e.g. Berlin',
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Search term',
+		_hideLabel: false,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Website',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+### SmartButton
+
+<SmartButtonFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{ _label: 'With SmartButton', _placeholder: 'Placeholder', _smartButton: { _label: 'Action' } }}
+/>
+
+### Suggestions
+
+<SuggestionsFeature />
+
+<InputTextPreview
+	context="feature"
+	visibleProperties={['_suggestions']}
+	initialProps={{
+		_label: 'Form of address',
+		_suggestions: ['Mr.', 'Ms.', 'Company'],
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputText field:
+
+<InputTextPreview context="playground" />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                             | Value                            |
+| --------- | ----------------------------------- | -------------------------------- |
+| `click`   | Input field is clicked              | -                                |
+| `focus`   | Input field receives focus          | -                                |
+| `blur`    | Input field loses focus             | -                                |
+| `keydown` | A key is pressed in the input field | -                                |
+| `input`   | Value is changed by input           | Current value of the input field |
+| `change`  | Input has been completed            | Current value of the input field |
+
+**Note:** Clearing the field via the "Clear search" button (input type `search`) also triggers `input` and `change`, each with the empty value.
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-text" />
+</div>

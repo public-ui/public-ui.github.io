@@ -1,0 +1,1 @@
+Use `_hideLabel` to visually hide the label and make the field more compact. For assistive technologies, the label remains available as the accessible name (`aria-label`); sighted users see it as a tooltip on mouse hover and keyboard focus.

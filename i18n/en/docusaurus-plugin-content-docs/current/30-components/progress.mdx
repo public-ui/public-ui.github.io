@@ -8,107 +8,131 @@ import ProgressPreview from '@site/src/components/previews/components/Progress';
 
 # Progress
 
-**Synonyms:** Progress indicator, progress bar
+**Synonyms:** Progress Bar, Progress Indicator, Progress Display, Loading Bar
 
-**Description:** The **Progress** component visualizes the progress or completion of a process or task. It allows users to understand the current status in relation to a defined goal.
+**Description:** The **Progress** component visualizes the progress or completion of a process or task. It allows users to understand the current status in relation to a defined goal. It is based on the native HTML element `progress`, which is displayed either as a bar or as a circle.
+
+**Use cases:**
+- Progress when uploading or downloading files
+- Completion status of multi-step forms or checklists
+- Loading bars for longer-running background processes
+- Utilization of resources such as battery, storage space or CPU
+- Number of completed tasks in a list or degree of achievement of an overall goal
 
 ## Example
 
-Display of the component with a horizontal progress bar and label.
+Display of the component as a horizontal progress bar with a label.
 
-<ProgressPreview context="example" initialProps={{ _label: 'Progress', _value: 65, _max: 100, _variant: 'bar' }} />
+<ProgressPreview context="example" initialProps={{ _label: 'Progress', _value: 65, _max: 100 }} />
 
 ## Accessibility
 
-The **Progress** component was developed with a focus on accessibility:
+- Screen readers recognize the component as a progress indicator and announce its name and the current progress. `_label` serves as the name. Without `_label`, the component is given the generic name "Progress". Therefore, always set `_label`, especially if there are several progress indicators on a page.
+- The label, graphic, value and unit are hidden from screen readers so that they are not announced twice. In browse mode, the value can still appear a second time as text because it is also available for the automatic announcement.
+- When navigating, screen readers usually announce the progress as a percentage, regardless of `_unit`.
+- If `_value` changes, screen readers announce the new status automatically without interrupting the current output. The component checks every five seconds whether the value has changed. Intermediate values within this period are skipped.
+- The announcement contains the value with its unit: with the default unit `%`, the rounded percentage (e.g. "65 %"), otherwise the value in relation to the maximum (e.g. "8 of 12 tasks").
+- If a process ends within five seconds or the component is removed immediately after reaching `_max`, the final announcement may not be made. In this case, communicate the completion additionally, e.g. via an Alert component.
+- The animation of the fill level automatically respects the system setting "Reduce motion" (`prefers-reduced-motion`). If it is enabled, the display jumps to the new value without a transition. The consuming application does not need to configure anything for this.
+- The component is not interactive and therefore not focusable by keyboard.
 
-- **Semantic structure**: The component uses the ARIA attribute `role="progressbar"` to correctly identify it to assistive technologies.
-- **Label**: The `_label` attribute is rendered as an `aria-label` or similar label and informs users of assistive technologies about the purpose of the progress bar.
-- **Values**: The current and maximum values are communicated via `aria-valuenow` and `aria-valuemax`.
-- **Transparency**: Progress is always calculated and displayed as a percentage to ensure transparency.
+### Specific design decisions
 
-### Links and References
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML element `progress` as the basis | The component deliberately uses the native element instead of its own ARIA attributes. The role, value and maximum are thus conveyed to assistive technologies in a standardized way. Since the native element can only be styled to a limited extent across browsers, a separate graphic that is hidden from screen readers handles the display. |
+| Values outside `0` to `_max` are set to the nearest limit | As a result, the graphic, the displayed value and the value conveyed to screen readers always match. A fill level above `_max` or below `0` cannot occur. |
+| Generic name "Progress" if `_label` is missing | Screen reader users cannot make sense of a progress indicator without a name. The fallback name ensures that the component is always named. It does not replace a meaningful label. |
+| Automatic announcement at intervals of five seconds instead of on every value change | Progress values often change in quick succession. If every change were announced, the announcements would overlap. The fixed interval limits them to a comprehensible frequency. |
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/progressbar/" _target="_blank" _label="ARIA Authoring Practices Guide - Progress Bar"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role" _target="_blank" _label="MDN Web Docs - progressbar role"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress" _target="_blank" _label="MDN Web Docs - progress Element"></kol-link>
+### Links and references
 
-## Usage
+- [ARIA Authoring Practices Guide - Progress Bar](https://www.w3.org/WAI/ARIA/apg/patterns/progressbar/)
+- [MDN Web Docs - progressbar role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/progressbar_role)
+- [MDN Web Docs - progress Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress)
+- [HTML Living Standard: The progress element](https://html.spec.whatwg.org/multipage/form-elements.html#the-progress-element)
 
-### Best Practices / Recommendations
+## FAQ
 
-- **Meaningful labels**: Use clear descriptions for `_label` that convey which task or process is loading (e.g. "File is being uploaded" rather than just "Upload").
-- **Realistic value ranges**: Choose `_max` based on the actual task. For example, for a task with 12 steps you can use `_max="12"` instead of normalizing to 100.
-- **Visual clarity**: Use `_variant="bar"` for horizontal contexts and `_variant="cycle"` for compact displays.
-- **Communicate unit information clearly**: When `_unit` is set, it is processed internally, but communicate clearly what the unit means (e.g. via `_label`).
-- **Limit values**: Values outside the range `[0, max]` are automatically clamped. Validate input values before passing them to the component.
-- **Variant selection**: Use `_variant="bar"` for longer processes and `_variant="cycle"` for fast or space-constrained operations.
+**What happens to values outside the range from `0` to `_max`?**  
+They are not displayed beyond `_max`: values greater than `_max` are limited to `_max`, negative values to `0`. Nevertheless, validate input values before passing them to the component.
 
-### Use Cases
+**Which value should I choose for `_max`?**  
+Choose `_max` based on the actual task. For example, for a task with 12 steps you can use `_max="12"` instead of normalizing to 100. `_max` must be greater than `0`.
 
-- **File uploads/downloads**: Displaying the progress of uploading or downloading files.
-- **Form completion**: Visualization of steps in multi-step forms or checklists.
-- **Process progress**: Displaying progress bars for longer-running background processes.
-- **Resource usage**: Showing utilization (e.g. battery charge, storage space, CPU).
-- **Task completion**: Tracking completed tasks in a list or towards an overall goal.
+**Which variant should I choose?**  
+Use `_variant="bar"` for horizontal contexts and longer processes, `_variant="cycle"` for compact displays and quick or space-constrained operations.
 
-### FAQ
+**How do I write a good label?**  
+For `_label`, use clear descriptions that convey which task or process is currently loading (e.g. "File is being uploaded" instead of just "Upload").
 
-**Can I display intermediate values that exceed `_max`?**  
-Yes, the value is automatically clamped to `_max` in the display. This is intentional to preserve the integrity of the visualization.
+**Is `_unit` displayed?**  
+Yes. The unit is displayed next to the value and is included in the announcement for screen readers (see [Unit and value display](#unit-and-value-display)). Choose a unit that is understandable without further context, or make its meaning clear via `_label`.
 
-**Is `_unit` displayed anywhere?**  
-No, `_unit` is not displayed visually, but can be communicated via `_label`.
+**Can I use decimal numbers as `_value` or `_max`?**  
+Yes, the Progress component also processes decimal numbers, for example `_value="5.5"` with `_max="10"`. With the default unit `%`, the percentage is displayed rounded to a whole number.
 
-**Can I use decimal numbers for `_value` or `_max`?**  
-Yes, the Progress component also processes decimal numbers, for example `_value="5.5"` with `_max="10"`.
+## Features
+
+### Progress bar
+
+The horizontal bar is the default variant and is suitable for display in larger contexts. In addition to the graphic, the current value and the unit are displayed as text.
+
+<ProgressPreview
+	context="feature"
+	visibleProperties={['_label', '_value', '_max']}
+	initialProps={{ _label: 'Progress', _value: 45, _max: 100 }}
+/>
+
+### Circular display
+
+With `_variant="cycle"`, the progress is displayed as a circle, also with the label, value and unit as text. The variant is compact and suitable for small areas or as an indicator for quick processes.
+
+<ProgressPreview
+	context="feature"
+	visibleProperties={['_variant', '_value']}
+	initialProps={{ _label: 'Progress', _value: 65, _max: 100, _variant: 'cycle' }}
+/>
+
+### Label
+
+Use `_label` to describe which process is displayed. The label is visibly displayed in both variants.
+
+<ProgressPreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{ _label: 'File is being uploaded', _value: 30, _max: 100 }}
+/>
+
+### Unit and value display
+
+`_unit` specifies the unit of the value (default: `%`).
+
+- With `%`, the value is displayed and announced as a rounded percentage of `_max` – `_value` 250 with `_max` 500 appears as "50 %".
+- With any other unit, `_value` is displayed unchanged with the unit (e.g. "250 MB"). Screen reader users additionally hear the maximum ("250 of 500 MB").
+
+<ProgressPreview
+	context="feature"
+	visibleProperties={['_value', '_max', '_unit']}
+	initialProps={{ _label: 'Download', _value: 250, _max: 500, _unit: 'MB' }}
+/>
+
+### Value range
+
+`_value` and `_max` determine the progress; the range always starts at `0`. Values outside the range are limited to `0` or `_max`. The example shows 8 of 12 completed tasks, which are displayed as 67 % with the default unit.
+
+<ProgressPreview
+	context="feature"
+	visibleProperties={['_value', '_max']}
+	initialProps={{ _label: 'Tasks completed', _value: 8, _max: 12 }}
+/>
 
 ## Playground
 
 <ProgressPreview context="playground" />
 
-## Functionality
-
-### Horizontal Progress Bar
-
-The horizontal bar is the default variant and is suitable for display in larger contexts.
-
-<ProgressPreview
-	context="feature"
-	visibleProperties={['_label', '_value', '_max', '_variant']}
-	initialProps={{ _label: 'Progress', _value: 45, _max: 100, _variant: 'bar' }}
-/>
-
-### Circular Progress Bar
-
-The circular variant is compact and suitable for small areas or as an indicator for fast processes.
-
-<ProgressPreview
-	context="feature"
-	visibleProperties={['_label', '_value', '_max', '_variant']}
-	initialProps={{ _label: 'Cycle', _value: 65, _max: 100, _variant: 'cycle' }}
-/>
-
-### Label and Unit
-
-Use `_label` to describe the progress; `_unit` can be used internally for calculations.
-
-<ProgressPreview
-	context="feature"
-	visibleProperties={['_label', '_value', '_max', '_unit']}
-	initialProps={{ _label: 'Download speed', _value: 250, _max: 500, _unit: 'MB' }}
-/>
-
-### Task Tracking
-
-Example use case: tracking completed tasks from a list.
-
-<ProgressPreview
-	context="feature"
-	visibleProperties={['_label', '_value', '_max']}
-	initialProps={{ _label: 'Tasks completed', _value: 8, _max: 12 }}
-/>
-
 ## API
 
+<div lang="en">
 <Readme />
+</div>

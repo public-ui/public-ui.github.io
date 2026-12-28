@@ -5,16 +5,30 @@ description: Description, specification and examples for the InputRadio componen
 
 import Readme from '@site/readmes/input-radio/readme.md';
 import InputRadioPreview from '@site/src/components/previews/components/InputRadio';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputRadio
 
-**Synonyms:** Choice Group, Radio Buttons, Selection Group
+**Synonyms:** Option button, Radio button, Radio group, Selection group, Choice group
 
-**Description:** The **InputRadio** component consists of a collection of radio elements and represents a choice between different values. Only a single value can be selected at a time.
+**Description:** With **InputRadio**, users choose exactly one option from a group of mutually exclusive options. The component is based on the native HTML5 input type `radio`, groups the options in a native `fieldset` and therefore benefits from their semantics and the standardized support provided by browsers and assistive technologies.
+
+**Use cases:**
+- Information provided during registration, for example salutation, gender or customer type (private individual or company)
+- Choosing between payment methods, for example credit card, bank transfer or PayPal
+- Selecting delivery options, for example express, standard or economy
+- Answering single-choice questions in surveys
+- Setting priority levels in ticketing systems
 
 ## Example
 
-Simple radio selection group with three options:
+Default selection group with three options and without any optional fields set:
 
 <InputRadioPreview
 	context="example"
@@ -30,54 +44,192 @@ Simple radio selection group with three options:
 
 ## Accessibility
 
-- **Grouped radio elements:** The component groups multiple radio elements into a selection group. Only one option can be selected at a time.
-- **Label required:** Every InputRadio component must have a description via the `_label` attribute that clarifies the purpose of the selection group.
-- **Keyboard control:** All radio elements are fully operable via keyboard. After focusing the group, navigation between options is possible.
-- **Focus management:** The component clearly marks the currently focused element and supports intuitive navigation with arrow keys.
-- **Hint texts:** Using `_hint`, additional information can be provided that is read by screen readers.
-- **Error messages:** Validation errors can be communicated meaningfully via `_msg`. The `_hideMsg` property hides the error message visually while keeping it in the DOM for screen readers.
+* The selection group must have a meaningful label (`_label`). Each option also needs an unambiguous label (`label` in `_options`).
+* <ErrorMessageNote />
+* The radio button and label of an option form a shared clickable area that is at least as large as the accessible minimum size for controls.
+* The selected state also remains visible in the contrast mode of the operating system (forced colors).
+* The component clearly marks the currently focused element.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/radio-group/" _target="_blank" _label="WAI-ARIA Radio Group APG Pattern"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio" _target="_blank" _label="MDN Web Docs - Input Type Radio"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
+| Decision | Rationale |
+| -------- | --------- |
+| Grouping with `fieldset` and `legend` | The component uses the native HTML elements for grouping form fields. Screen readers announce the group name when users enter the group. |
+| Native keyboard operation | The browser handles operation with the Tab and arrow keys: the group forms a single tab stop, and the arrow keys change the selection. KoliBri only adds submitting the form with `Enter`. |
+| Group label remains visible | The label of the group is not hidden even with `_hideLabel`. `_hideLabel` only affects the labels of the individual options. |
+| Hint and error texts on the group | Hints and error messages refer to the group as a whole and are announced when users enter the group. In the event of an error, each radio button is announced as invalid. |
+| Focus on the selected option | The `focus()` method sets focus to the selected option or – if no option or a disabled option is selected – to the first option that is not disabled. This corresponds to the entry point that the Tab key also chooses. The `click()` method acts on the same option and therefore selects the first option that is not disabled if there is no existing selection. |
 
-## Usage
+### Links and references
 
-### Keyboard Controls
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio" _target="_blank" _label="MDN Web Docs: Input Type Radio"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/fieldset" _target="_blank" _label="MDN Web Docs: The Field Set element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/" _target="_blank" _label="WAI-ARIA APG: Radio Group Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1: Labels or Instructions"></kol-link>
 
-| Key               | Function                                                                                 |
-| ----------------- | ---------------------------------------------------------------------------------------- |
-| `Tab`             | Focuses the radio selection group.                                                       |
-| `Shift + Tab`     | Switches to the previous interactive element.                                            |
-| `Arrow keys ↑↓`   | Navigates between radio options in the group.                                            |
-| `Arrow keys ←→`   | Navigates horizontally between radio options (when orientation is "horizontal").         |
-| `Space` / `Enter` | Selects the currently focused radio option.                                              |
+## Keyboard control
 
-### Best Practices / Recommendations
+<NativeKeyboardIntro />
 
-- **Descriptive labels:** Use a clear, concise label for the selection group that clearly indicates its purpose (e.g., "Salutation", "Gender").
-- **Sensible options:** Limit the number of radio options to 3–7 choices. For many options, a <kol-link _href="../components/select" _label="Select component"></kol-link> is better suited.
-- **Descriptive option labels:** Each radio option should have an understandable label with a concise description.
-- **Default value:** Pre-select a sensible default value to support user guidance.
-- **Consider orientation:** Use `_orientation="vertical"` for more options and easier list scanning. `_orientation="horizontal"` saves space for fewer options.
-- **Form integration:** Set `_name` correctly so form data is sent when the form is submitted.
-- **Hint texts:** Provide additional explanations via `_hint` when the options are not self-explanatory.
-- **Avoid disabling:** Avoid disabling radio elements without explanation – use <kol-link _href="../components/combobox" _label="Combobox"></kol-link> or other components for dynamic filtering instead.
+| Key          | Function                                                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`        | Moves focus into the group – to the selected option, or to the first option that is not disabled if none is selected yet – or leaves the group. |
+| `Shift+Tab`  | Moves focus to the previous focusable element. When entering the group from behind, focus moves to the selected option or, without a selection, to the last option that is not disabled. |
+| `Arrow keys` | Move focus to the next or previous option and select it – regardless of `_orientation`.                                                   |
+| `Space`      | Selects the focused option if it is not selected yet.                                                                                     |
+| `Enter`      | Submits the surrounding form (KoliBri addition, see note).                                                                                |
 
-### Use Cases
+Disabled options are skipped when using the arrow keys. At the end of the group, the selection jumps to the first option; at the beginning, it jumps to the last.
 
-- Selecting a salutation or gender
-- Choosing between payment methods (credit card, bank transfer, PayPal)
-- Selecting shipping options (express, standard, economy)
-- Answering single-choice questions in surveys
-- Business type selection during registration (private person, company)
-- Priority levels in ticketing systems
+<SubmitOnEnterNote />
+
+The selection is not changed in the process.
+
+## FAQ
+
+**When do I use InputRadio and when a different component?**  
+Use InputRadio when exactly one of several options must be selected. For options that can be selected independently of each other, use the [InputCheckbox](/docs/components/input-checkbox) component. Limit the number of options to about 3–7. For more extensive selection lists, the [Select](/docs/components/select) or [SingleSelect](/docs/components/single-select) components are more suitable.
+
+**How do I set the selected option?**  
+Control the selected option via `_value`. The value must be strictly equal to the `value` of an option in `_options` (comparison with `===`): a number does not select an option whose string value reads the same, and objects must be the same object, not just one with the same structure.
+
+**Should I preselect an option?**  
+Preselect an option only if there is a functionally sensible default value; such a default value helps guide users. For mandatory information that should be provided consciously, do without a preselection.
+
+**How do I word labels and hints?**  
+Use a clear, precise label for the group that makes the purpose of the selection obvious, for example "Salutation" or "Shipping method". Keep the labels of the options short, unambiguous and distinguishable from each other. Provide additional explanations via `_hint` if the options are not self-explanatory.
+
+**When should I arrange the options below each other and when side by side?**  
+Use `_orientation="vertical"` if there are several options, to make the list easier to scan. `_orientation="horizontal"` is suitable for a few short options.
+
+**Does keyboard operation change with horizontal alignment?**  
+No. `_orientation` only changes the arrangement. In both alignments, users can switch between the options with all arrow keys.
+
+**When should I disable individual options?**  
+Disable individual options only if they are actually unavailable, and explain the reason in the visible context where possible. Otherwise, it is better to hide unavailable options. For dynamic filtering, use the [Combobox](/docs/components/combobox) or other components instead of disabled radio elements.
+
+**Can I hide the label of the group?**  
+No. The label of the group (`legend`) always remains visible. `_hideLabel` only visually hides the labels of the individual options (see [Hiding the option labels](#hiding-the-option-labels)).
+
+**Which value is passed with the events?**  
+The `input` and `change` events pass the `value` of the selected option from `_options` – not the technical `value` attribute of the native radio button.
+
+## Features
+
+### Options and label
+
+Every selection group needs a label (`_label`), which is rendered as the `legend` of the group. Define the options via `_options` as an array of objects with `label` and `value`. Each option is linked to its radio button as a native `label` element.
+
+<InputRadioPreview
+	context="feature"
+	visibleProperties={['_label', '_options']}
+	initialProps={{
+		_label: 'Shipping method',
+		_options: [
+			{ label: 'Express (1–2 days)', value: 'express' },
+			{ label: 'Standard (3–5 days)', value: 'standard' },
+			{ label: 'Economy (5–10 days)', value: 'economy' },
+		],
+	}}
+/>
+
+### Alignment
+
+Use `_orientation` to define whether the options are arranged below each other (`vertical`, default) or side by side (`horizontal`). Keyboard operation is not affected.
+
+<InputRadioPreview
+	context="feature"
+	visibleProperties={['_orientation']}
+	initialProps={{
+		_label: 'Payment method',
+		_options: [
+			{ label: 'Credit card', value: 'card' },
+			{ label: 'Bank transfer', value: 'transfer' },
+			{ label: 'Direct debit', value: 'directdebit' },
+		],
+		_orientation: 'horizontal',
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <RequiredProp />
+
+`_disabled` disables all options of the group; disable individual options via `disabled: true` in `_options`. `_required` is mapped to the native `required` attribute of the radio buttons. Use `_name` to define the technical name under which the value is submitted.
+
+<InputRadioPreview
+	context="feature"
+	visibleProperties={['_disabled', '_required', '_name']}
+	initialProps={{
+		_label: 'Salutation',
+		_options: [
+			{ label: 'Mr.', value: 'male' },
+			{ label: 'Ms.', value: 'female' },
+			{ label: 'Company', value: 'company', disabled: true },
+		],
+	}}
+/>
+
+### Hints and error messages
+
+Use `_hint` and `_msg` to give users additional guidance on the selection and to make validation errors visible directly on the group:
+
+- `_hint`: Supplementary hints on the selection (always displayed and linked to the group via `aria-describedby`)
+- `_msg`: Error messages or validation hints (displayed **only in combination with `_touched`**)
+- `_touched`: Indicates whether users have already interacted with the group and thus controls whether `_msg` becomes visible
+- `_hideMsg`: Visually hides the error message on the group if it is displayed elsewhere
+
+**Note:** `_msg` is only shown once `_touched` is set to `true`. This way, validation errors are not displayed on first render but only after an interaction. If the message is an error message, all radio buttons of the group are additionally marked as invalid via `aria-invalid`.
+
+**Important:** `_hideMsg` only hides the error message visually. For assistive technologies, it remains linked to the group via `aria-describedby` but is not announced as an alert; the marking via `aria-invalid` is retained. Therefore, make sure at application level that the error message is perceivable for all users – visibly and, since the group no longer announces it as an alert, also for users of assistive technologies.
+
+<InputRadioPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Shipping method',
+		_hint: 'The delivery time starts upon receipt of payment.',
+		_msg: { _description: 'Please select a shipping method.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+		_options: [
+			{ label: 'Express (1–2 days)', value: 'express' },
+			{ label: 'Standard (3–5 days)', value: 'standard' },
+			{ label: 'Economy (5–10 days)', value: 'economy' },
+		],
+	}}
+/>
+
+### Hiding the option labels
+
+In InputRadio, `_hideLabel` does not visually hide the label of the group but the labels of the individual options. For assistive technologies, the label of each option remains available as the accessible name (`aria-label`); sighted users see it as a tooltip on mouse hover and keyboard focus. The `legend` of the group remains visible.
+
+**Use this only if the meaning of the individual options is unambiguous from the visual context.**
+
+<InputRadioPreview
+	context="feature"
+	visibleProperties={['_hideLabel']}
+	initialProps={{
+		_label: 'Satisfaction (very dissatisfied to very satisfied)',
+		_hideLabel: true,
+		_orientation: 'horizontal',
+		_options: [
+			{ label: 'Very dissatisfied', value: 1 },
+			{ label: 'Dissatisfied', value: 2 },
+			{ label: 'Neutral', value: 3 },
+			{ label: 'Satisfied', value: 4 },
+			{ label: 'Very satisfied', value: 5 },
+		],
+	}}
+/>
 
 ## Playground
 
-Test the various properties of the InputRadio component:
+Try out the various properties of the InputRadio component:
 
 <InputRadioPreview
 	context="playground"
@@ -91,73 +243,22 @@ Test the various properties of the InputRadio component:
 	}}
 />
 
-## Features
-
-### Basic Options and Labels
-
-The selection options are defined via `_options` as an array of objects with `label` and `value`:
-
-<InputRadioPreview
-	context="feature"
-	visibleProperties={['_label', '_options']}
-	initialProps={{
-		_label: 'Gender',
-		_options: [
-			{ label: 'Male', value: 'male' },
-			{ label: 'Female', value: 'female' },
-			{ label: 'Diverse', value: 'diverse' },
-		],
-	}}
-/>
-
-### Orientation
-
-The alignment of the radio elements can be horizontal or vertical:
-
-<InputRadioPreview
-	context="feature"
-	visibleProperties={['_orientation']}
-	initialProps={{
-		_label: 'Payment method',
-		_options: [
-			{ label: 'Credit card', value: 'card' },
-			{ label: 'Bank transfer', value: 'transfer' },
-			{ label: 'PayPal', value: 'paypal' },
-		],
-		_orientation: 'horizontal',
-	}}
-/>
-
-### Hint Texts and Form Attributes
-
-Hint texts and validation feedback can be provided via `_hint` and `_msg`:
-
-<InputRadioPreview
-	context="feature"
-	visibleProperties={['_label', '_hint', '_msg', '_hideMsg', '_disabled', '_required', '_hideLabel']}
-	initialProps={{
-		_label: 'Shipping method',
-		_hint: 'Select your preferred shipping method.',
-		_options: [
-			{ label: 'Express (1–2 days)', value: 'express' },
-			{ label: 'Standard (3–5 days)', value: 'standard' },
-			{ label: 'Economy (5–10 days)', value: 'economy' },
-		],
-	}}
-/>
+## API
 
 ### Events
 
-For handling events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event    | Trigger                      | Value                        |
-| -------- | ---------------------------- | ---------------------------- |
-| `focus`  | Radio option is focused      | —                            |
-| `blur`   | Radio option loses focus     | —                            |
-| `input`  | Option is selected           | `value` attribute of option  |
-| `change` | Option is selected           | `value` attribute of option  |
-| `click`  | Option is clicked            | —                            |
+The `focus` and `blur` events refer to the group as a whole: moving focus between the options does not trigger them again.
 
-## API
+| Event     | Trigger                                   | Value                          |
+| --------- | ----------------------------------------- | ------------------------------ |
+| `focus`   | Focus enters the selection group          | -                              |
+| `blur`    | Focus leaves the selection group          | -                              |
+| `keydown` | A key is pressed while an option is focused | -                            |
+| `input`   | Option is selected                        | `value` of the selected option |
+| `change`  | Option is selected                        | `value` of the selected option |
 
+<div lang="en">
 <Readme />
+</div>

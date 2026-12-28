@@ -295,6 +295,10 @@ const config = {
 						from: '/docs/get-started/erste-schritte',
 						to: '/docs/get-started/first-steps',
 					},
+					{
+						from: '/docs/concepts/testprocedure',
+						to: '/docs/concepts/test',
+					},
 				],
 			},
 		],

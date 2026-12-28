@@ -5,138 +5,167 @@ description: Description, specification and examples for the Dialog component.
 
 import Readme from '@site/readmes/dialog/readme.md';
 import DialogPreview from '@site/src/components/previews/components/Dialog';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Dialog
 
-**Synonyms:** Modal, Modal Window, Overlay
+**Synonyms:** Modal, modal window, overlay, dialog box, pop-up
 
-**Description:** The **Dialog** is a modal overlay element that appears above all page content and blocks interaction with other elements until the dialog is dismissed. It is typically used for confirmations, notifications, or focused user input that requires immediate attention.
+**Description:** The **Dialog** is an overlay element that is placed on top of the page content. As a modal dialog, it blocks interaction with all other elements of the page until it is closed. It is typically used for confirmations, notifications or focused user input that requires immediate attention.
+
+The component is based on the native HTML element `dialog` and follows the **WAI-ARIA Dialog (Modal) Pattern**. The dialog is opened and closed via the methods `showModal()`, `show()` and `close()`; the content is provided via the slot.
+
+**Use cases:**
+- Confirmation prompts ("Are you sure you want to continue?") before irreversible actions
+- Important messages for users that cannot be skipped
+- Collecting small inputs such as codes, passwords or short texts
+- Critical error messages that require immediate attention
+- Warning about the loss of data or unsaved changes
 
 ## Example
 
-Standard dialog with a label and content:
+Default dialog with label and content. The dialog is opened via the button.
 
-<DialogPreview context="example" initialProps={{}} />
+<DialogPreview context="example" />
 
 ## Accessibility
 
-The **Dialog** component was developed with a focus on accessibility:
+- The dialog is announced by screen readers as a dialog and carries the name set via `_label`. In the `card` variant, the visible heading of the dialog is also its name.
+- On opening, the focus is automatically moved into the dialog; on closing, it returns to the element that was focused before opening (usually the triggering button).
+- A dialog opened modally is announced by screen readers as modal. The rest of the page can then be reached neither by keyboard nor by mouse or screen reader; the overlay thus signals the importance of the dialog.
+- A dialog opened modally can be closed with the `Escape` key.
 
-- **Label required**: The `_label` property is required and is used as the ARIA label to communicate the dialog's purpose to screen reader users.
-- **Focus management**: Focus is automatically moved to the dialog when opened and returned to the triggering element when closed.
-- **Escape key**: The dialog can be closed using the Escape key.
-- **Modal context**: The overlay blocks interaction with the background, signalling its importance.
-- **Content flexibility**: The slot allows arbitrary content, including forms and input fields.
+### Specific design decisions
 
-### Links and References
+| Decision                                             | Rationale                                                                                                                                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Locking scrolling in the background                  | Native modal opening makes the rest of the page inactive but does not prevent it from scrolling. KoliBri therefore additionally locks scrolling as long as at least one dialog is open modally. |
+
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" _target="_blank" _label="WAI-ARIA Dialog (Modal) Pattern"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" _target="_blank" _label="MDN: The dialog element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element" _target="_blank" _label="HTML Living Standard: The dialog element"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/focus-order" _target="_blank" _label="WCAG 2.1 - Focus Order"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible" _target="_blank" _label="WCAG 2.1 - Focus Visible"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Keyboard Control
+<NativeKeyboardIntro />
 
-| Key | Function |
-| --- | -------- |
-| `Tab` | Navigate between interactive elements within the dialog |
-| `Shift + Tab` | Navigate backwards between interactive elements |
-| `Escape` | Closes the dialog (if enabled) |
+| Key         | Function                                                                                                                 |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `Tab`       | Moves to the next focusable element. If a dialog is open modally, elements of the page in the background are skipped.     |
+| `Shift+Tab` | Moves to the previous focusable element. If a dialog is open modally, elements of the page in the background are skipped. |
+| `Escape`    | Closes a dialog opened modally.                                                                                          |
 
-### Best Practices / Recommendations
+If a tooltip is open in the dialog (e.g. on the close button of the `card` variant), `Escape` first closes the tooltip, and only pressing `Escape` again closes the dialog. A dialog opened non-modally (`show()`) is not closed with `Escape`.
 
-- **Only for important actions**: Use a dialog only for truly important information or actions that require immediate attention.
-- **Clear label**: The `_label` property should clearly describe the purpose or action of the dialog.
-- **Simple content**: Keep the dialog content focused and concise. Complex forms are better presented on a separate page.
-- **Clear close option**: Always provide an unambiguous way to close the dialog (e.g. a close button or Escape key).
-- **Focus fallback**: Ensure a focusable element exists in the dialog (e.g. a button).
-- **Choose variants wisely**: Use `_variant="card"` for content with padding, `_variant="blank"` for full-width layout.
+## FAQ
 
-### Use Cases
+**When should I use a dialog?**  
+Use a dialog only for truly important information or actions that require immediate attention. Keep the content focused and concise; complex forms are better presented on a separate page.
 
-- **Confirmations**: "Are you sure you want to proceed?" dialogs before irreversible actions.
-- **Notifications**: Important, non-skippable messages for the user.
-- **Small inputs**: Capturing codes, passwords, or short text inputs.
-- **Error handling**: Critical error messages that require immediate attention.
-- **Data loss confirmation**: Warning about data loss or unsaved changes.
+**How do I choose a good label?**  
+The `_label` property should clearly describe the purpose or action of the dialog, because screen readers read it aloud as the name of the dialog when it opens.
 
-### FAQ
+**How do I make sure that users can close the dialog?**  
+Always provide an unambiguous way to close the dialog. The `card` variant comes with a close button; in the `blank` variant, you place a button in the content yourself that calls `close()`. In addition, `Escape` closes a dialog opened modally. Clicking outside the dialog does not close it.
 
-**Can I open multiple nested dialogs?**
-This is not recommended, as it can lead to focus and accessibility issues. Use a single dialog instance instead.
+**Does the dialog have to contain a focusable element?**  
+Make sure that the dialog contains a focusable element (e.g. a button). On opening, the focus is set to the first focusable element in the dialog.
 
-**How do I close the dialog programmatically?**
-Use the `closeModal()` method on the dialog element reference or trigger the `_on.onClose` callback.
+**How do I open the dialog programmatically?**  
+Use the `showModal()` method on the dialog element reference to open the dialog modally. `show()` opens it non-modally: the page in the background then remains operable and scrollable, and `Escape` does not close the dialog. `show(true)` is equivalent to `showModal()`. The `openModal()` method is deprecated.
 
-**How do I open the dialog programmatically?**
-Use the `openModal()` method on the dialog element reference.
+**How do I close the dialog programmatically?**  
+Use the `close()` method on the dialog element reference. The `closeModal()` method is deprecated. Calling the `_on.onClose` callback does not close the dialog; the callback is only triggered after the dialog has been closed.
 
-## Playground
+**Can I prevent closing with `Escape`?**  
+Yes. If you call `preventDefault()` in the `onCancel` callback or in the `cancel` event, the dialog stays open. In this case, provide another unambiguous way to close it.
 
-Test the various properties of the dialog:
-
-<DialogPreview context="playground" initialProps={{}} />
+**Can I open several nested dialogs?**  
+This is possible but not recommended, as it can lead to focus and accessibility problems. Use a single dialog instance instead.
 
 ## Features
 
-### Label and Content
+All examples are opened via the button.
 
-The label is set via `_label`. The content is provided via the slot:
+### Label and content
+
+The label is set via `_label` (required field). The content is filled with any HTML via the slot, including forms and input fields.
 
 <DialogPreview
 	context="feature"
 	visibleProperties={['_label', '_slot']}
 	initialProps={{
-		_label: 'Dialog Title',
+		_label: 'Dialog title',
 		_slot: '<p>This is the dialog content.</p>',
 	}}
 />
 
 ### Variants
 
-The dialog supports two variants:
+The dialog supports two variants, which are selected via `_variant`:
+
+- `blank` (default value): The content is displayed without a heading and without a close button. `_label` is only perceivable by screen readers as the name of the dialog.
+- `card`: The content is displayed in a card. `_label` appears as a visible heading that also names the dialog. The card contains a close button that shows only an icon; its label "Close" is read aloud by screen readers and appears as a tooltip.
 
 <DialogPreview
 	context="feature"
 	visibleProperties={['_variant']}
 	initialProps={{
-		_label: 'Dialog with Card Variant',
+		_label: 'Dialog with card variant',
 		_variant: 'card',
 	}}
 />
 
-**Available variants:**
-- `blank`: Full width, minimal styling (default)
-- `card`: With padding and card design
+### Heading structure
+
+In the `card` variant, the heading level is controlled via `_level`. With the values `1` to `6`, the label is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead. In the `blank` variant, `_level` has no effect.
+
+<DialogPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{
+		_label: 'Dialog with heading',
+		_level: 2,
+		_variant: 'card',
+	}}
+/>
 
 ### Width
 
-The width of the dialog is controlled via `_width`:
+The width of the dialog is controlled via `_width` with a CSS value (default value `100%`). A dialog opened modally never becomes wider than the visible area.
 
 <DialogPreview
 	context="feature"
 	visibleProperties={['_width']}
 	initialProps={{
-		_label: 'Dialog with Custom Width',
+		_label: 'Dialog with custom width',
 		_width: '500px',
 	}}
 />
 
-**Note:** The maximum width is limited to 100%.
+## Playground
 
-### Callback Handling
+Try out the various properties of the dialog:
 
-The dialog can respond to events using the `_on` property:
-
-```html
-<kol-dialog _label="Confirmation" _on='{"onClose": () => console.log("Dialog closed")}'>
-	Dialog content
-</kol-dialog>
-```
-
-The `onClose` callback is called when the dialog is closed (via ESC, clicking outside, or programmatically).
+<DialogPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                                                                                                              | Value                                                              |
+| -------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `cancel` | `Escape` in a dialog opened modally, before it closes; with `preventDefault()`, the dialog stays open                | `onCancel`: the native `cancel` event of the `dialog` element      |
+| `close`  | The dialog has been closed (`Escape`, close button of the `card` variant or `close()`)                               | –                                                                  |
+| `toggle` | The dialog has been opened or closed                                                                                 | `onToggle`: `true` on opening, `false` on closing                  |
+
+<div lang="en">
 <Readme />
+</div>

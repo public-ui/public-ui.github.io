@@ -1,49 +1,45 @@
 ---
 title: Servicestandard
-description: How KoliBri operationalises the quality requirements of the Servicestandard (DIN SPEC 66336) for digital public services through standardised and accessible components.
-tags:
-  - accessibility
-  - standards
-  - DIN SPEC 66336
+description: How KoliBri operationalizes the quality requirements of the Servicestandard (DIN SPEC 66336) for digital public services through standardized and accessible components.
 ---
 
 # Servicestandard (DIN SPEC 66336)
 
-The **Servicestandard** (DIN SPEC 66336 _"Quality Requirements for Online Services and Portals of Public Administration"_) defines verifiable quality requirements for digital public services. It was published in March 2025, initiated by the Federal Ministry of the Interior and Community (BMI), and builds on the OZG Service Standard from 2020. Through the planned Online Access Standard Ordinance ([OZG-SV]) it is intended to become legally binding for new online services. The standard comprises 13 quality principles across the phases analysis, implementation, operation, and further development.
+The **Servicestandard** (DIN SPEC 66336 _"Quality Requirements for Online Services and Portals of Public Administration"_) defines verifiable quality requirements for digital public services. It was published in March 2025, was initiated by the Federal Ministry of the Interior and Community (BMI) and builds on the OZG Servicestandard from 2020. The planned Online Access Standard Ordinance ([OZG-SV]) is intended to make it legally binding for new online services. The standard comprises 13 quality principles across the phases of analysis, implementation, operation and further development.
 
-KoliBri was developed with the goal of technically translating the requirements for accessible, user-centred, and reusable user interfaces set out in the **Servicestandard** (DIN SPEC 66336) into standardised components. Instead of having every project re-justify accessibility, KoliBri already operationalises the relevant principles by construction.
+KoliBri was developed with the goal of translating the requirements of the **Servicestandard** (DIN SPEC 66336) for accessible, user-centered and reusable user interfaces into standardized components on a technical level. Instead of every project having to establish accessibility from scratch, KoliBri already operationalizes the relevant principles by design.
 
-## Relationship to the quality principles
+## Relation to the quality principles
 
-The Servicestandard defines 13 principles. The following four are key for KoliBri:
+The Servicestandard defines 13 principles. The following four are decisive for KoliBri:
 
-**Principle 5 – Reuse what exists and shape the new together**
-KoliBri provides a library of reusable, standardised components. Instead of reinventing accessible solutions in every project, projects can fall back on tested building blocks.
+**Principle 5 – Reuse what exists and design new things together**
+KoliBri provides a library of reusable, standardized components. Instead of reinventing accessible solutions in every project, teams can rely on tested building blocks.
 
 **Principle 6 – Ensure accessible use and strengthen participation**
-The standard requires a uniform level of accessibility according to [BITV 2.0] – beyond the state (Länder) regulations – as well as an accessibility statement (EzB) and a feedback mechanism. Easy Language must be offered according to DIN SPEC 33429, Plain Language according to DIN 85811. KoliBri components are designed to reliably achieve this level (see [Technical implementation](#technical-implementation-of-accessibility)).
+The standard requires a uniform level of accessibility in accordance with [BITV 2.0] – beyond the regulations of the federal states – as well as an accessibility statement (EzB) including a feedback mechanism. Easy Language must be offered in accordance with DIN SPEC 33429 and Plain Language in accordance with DIN 85811. KoliBri components are designed to reach this level reliably (see [Technical implementation](#technical-implementation-of-accessibility)).
 
 **Principle 7 – Observe open standards and provide interfaces**
-KoliBri is based on open web standards: the components are implemented as Web Components (Custom Elements) and can therefore be used in a technology- and domain-agnostic way across frameworks.
+KoliBri is based on open web standards: The components are implemented as Web Components (Custom Elements). They are therefore technology-agnostic and domain-agnostic and can be used across frameworks.
 
 **Principle 10 – Use open source and share code**
-KoliBri is an open-source component library. Code and insights can be shared, reused, and developed further together.
+KoliBri is an open source component library. Code and insights can be shared, reused and developed further together.
 
 ## Technical implementation of accessibility
 
-For principle 6, the Servicestandard (DIN SPEC 66336) requires compliance with [BITV 2.0]. This implements the European standard [EN 301 549], which in turn includes [WCAG 2.1] (level AA). KoliBri meets these requirements through the construction of the components:
+For principle 6, the Servicestandard (DIN SPEC 66336) requires compliance with [BITV 2.0]. BITV 2.0 implements the European standard [EN 301 549], which in turn includes [WCAG 2.1] (level AA). KoliBri meets these requirements through the way its components are built:
 
-- **Semantically correct HTML:** The components use native HTML elements and their semantics.
-- **Keyboard operability:** All interactive components are fully operable via keyboard and have comprehensible focus behaviour.
-- **ARIA roles and states:** Standardised ARIA roles, states, and properties ensure correct output for assistive technologies such as screen readers.
-- **Contrast-checked themes:** The themes maintained by the ITZBund are checked for sufficient colour contrast.
-- **Usability according to DIN EN ISO 9241-110:** The dialogue design follows the recognised ergonomic principles.
+- **Semantically correct HTML:** The components use the native HTML elements and their semantics.
+- **Keyboard operability:** All interactive components can be operated entirely by keyboard and have comprehensible focus behavior.
+- **ARIA roles and states:** Standardized ARIA roles, states and properties ensure correct output to assistive technologies such as screen readers.
+- **Contrast-tested themes:** The themes maintained by the ITZBund are tested for sufficient color contrast.
+- **Usability in accordance with DIN EN ISO 9241-110:** The dialog design follows the recognized ergonomic principles.
 
-Compliance is regularly verified through the BITV-Test. The current results are published under [Test results](/docs/test-results).
+Compliance is checked regularly with the BITV test. The current results are published under [Test results](/docs/test-results).
 
 ## Conclusion
 
-KoliBri makes the requirements of the **Servicestandard** (DIN SPEC 66336) directly applicable for developers: those who use KoliBri components fall back on tested, reusable, and accessible building blocks and thereby fulfil central quality principles of the Servicestandard. The underlying guidelines can be found in the [Manifesto](/docs/manifest).
+KoliBri makes the requirements of the **Servicestandard** (DIN SPEC 66336) directly applicable for developers: If you use KoliBri components, you rely on tested, reusable and accessible building blocks and thereby fulfill key quality principles of the Servicestandard. The underlying guidelines can be found in the [Manifesto](/docs/manifest).
 
 [DIN SPEC 66336]: https://servicestandard.gov.de/din-spec-66336/
 [OZG-SV]: https://www.gesetze-im-internet.de/ozg-sv/

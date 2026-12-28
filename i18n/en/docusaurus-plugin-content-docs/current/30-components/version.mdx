@@ -8,57 +8,68 @@ import VersionPreview from '@site/src/components/previews/components/Version';
 
 # Version
 
-**Synonyms:** Version number, release label
+**Synonyms:** Version number, Release name, Release tag, Version badge
 
-**Description:** The **Version** component displays a version number or release label as a compact inline element. It is well suited for showing version information next to pages, components, or features and automatically prefixes the value with `v`.
+**Description:** The **Version** component displays a version number or release name as a badge preceded by a version icon. It is not based on a native HTML element of its own, but renders the version text together with a labeled icon and is not interactive.
+
+**Use cases:**
+- Displaying the current software version in the header or footer
+- Marking document versions or revisions
+- Comparing several versions side by side
+- Indicator for release channels (e.g. `1.0.0-beta`, `2.1.0-staging`)
 
 ## Example
 
-Rendering the component with a simple version number:
+Display of the component with a simple version number:
 
 <VersionPreview context="example" initialProps={{ _label: '1.2.3' }} />
 
 ## Accessibility
 
-The **Version** component is a semantic inline element and is exposed as such to assistive technology:
+- Before the version text, screen readers read the meaning of the icon aloud ("Version number" or, in German, "Versionsnummer", depending on the configured language). The information is thus recognizable as a version number even without visual context.
+- In the browse mode of NVDA, the version is read aloud as one coherent element.
+- Text and background color are fixed; the text color is derived from the background color with sufficient contrast (about 7:1 by default).
+- The component is not interactive and cannot be focused with the keyboard.
 
-- **Label output**: The text defined via `_label` is read by screen readers and communicates the version value.
-- **Inline positioning**: The component flows within surrounding text and does not introduce interactive behavior.
-- **Clear prefixing**: The automatically added `v` prefix makes the content recognizable as a version string.
+### Specific design decisions
+
+| Decision                                       | Rationale                                                                                                                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Preceding version icon with a translated label | Screen readers announce the meaning of the icon together with the version text, so that recognizing the information does not depend on the visual design alone. |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or instructions"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 – Non-text Content"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
 
-## Usage
+## FAQ
 
-### Best practices
+**Which format should the version number have?**  
+Use standardized version numbers, e.g. following semantic versioning, such as `1.2.3`. The label `_label` is required and must be at least two characters long; pure digit sequences such as `1` are also permitted. With fewer than three readable characters (except pure digits) and with more than 80 characters, KoliBri outputs a note in the console.
 
-- **Use meaningful version strings**: Prefer standardized version identifiers such as semantic versions like `1.2.3`.
-- **Place versions contextually**: Show the version where users need to understand the current state quickly, for example in a header or status area.
-- **Avoid redundancy**: Do not repeat the same version string unnecessarily in the same context.
-- **Preserve readability**: The component is inline by default and should be used where it integrates cleanly into the text flow.
+**Do I have to put a "v" in front of the version number?**  
+No. The component does not add a prefix; the labeled icon identifies the text as a version. An additional "v" in the label is read aloud by screen readers after "Version number".
 
-### Use cases
+**Where should I place the version?**  
+Place the version where users need to grasp the current state quickly (e.g. in the header or in the status bar). Do not display the version several times in succession.
 
-- Displaying the current software version in a header or footer
-- Marking document revisions or release states
-- Comparing multiple versions side by side
-- Indicating release channels such as `1.0.0-beta` or `2.1.0-staging`
+**Can I use the version in body text?**  
+Only to a limited extent. The component is not an inline element: The badge takes up the available width and stands on a line of its own. The layout of the consuming application is responsible for arranging it next to other content.
+
+## Features
+
+### Version number
+
+The visible version number is defined via `_label` and displayed after the version icon.
+
+<VersionPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '2.0.0' }} />
 
 ## Playground
 
 <VersionPreview context="playground" />
 
-## Features
-
-### Basic version number
-
-The visible version number is defined via `_label`. The `v` prefix is added automatically.
-
-<VersionPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '2.0.0' }} />
-
 ## API
 
+<div lang="en">
 <Readme />
-
+</div>

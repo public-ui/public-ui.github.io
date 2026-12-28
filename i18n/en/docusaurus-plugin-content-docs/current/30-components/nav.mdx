@@ -5,77 +5,241 @@ description: Description, specification and examples for the Nav component.
 
 import Readme from '@site/readmes/nav/readme.md';
 import NavPreview from '@site/src/components/previews/components/Nav';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Nav
 
-Synonyms: navigation, menu, sidebar, dropdowns (menu)
+**Synonyms:** Navigation, menu, sidebar, side navigation, navigation bar
 
-A **Navigation Bar** is a group of related links or navigation elements that, when clicked, perform an action or display content. It navigates users directly to specific content on the current page or to external pages. It also serves as a control (similar to tabs) for users to show, hide and switch between content.
+**Description:** A **Nav** component is a group of related links or navigation elements that take users directly to specific content or external pages. It enables hierarchical navigation structures with multiple levels and supports compact display modes for layouts with limited space.
 
-**KoliBri** provides an extensively configurable, vertical **navigation bar** that displays several levels and can be varied in width.
-Higher-level menu items that contain submenu items are displayed with a **plus icon** on the right edge. If the higher-level menu item is opened with the plus icon, the plus icon automatically changes to a **minus icon**, with which the menu item can be closed again.
+The component renders a native `nav` element with nested lists and displays the items vertically, one below the other. An item with `_href` is a link; an item without `_href` is a button that expands and collapses its child items, if there are any.
 
-Active menu items are shown with a colored marker.
+**Use cases:**
+- Main navigation of a website or application
+- Page sidebar with a table of contents
+- Non-linear navigation with multiple levels
+- Admin dashboards or administration interfaces with categorized functionality
+- Filter management and category navigation in e-commerce applications
 
-The width of the **Nav** component can be changed using an optional button below the navigation. In the smallest width the menu titles are hidden and only
-the icons are still output.
+## Example
 
-## Construction
+A navigation with an active item and expandable submenus, without any optional properties set:
 
-<NavPreview context="feature" visibleProperties={['_hasCompactButton']} />
-
-## Usage
-
-### Define links in the navigation bar
-
-The navigation structure is passed to the **`_links`** attribute as an object or JSON string. The structure is built as a value/parameter pair:
-To create submenu items, extend the JSON structure with the additional attribute **`_children`** in the parent element.
-
-```js
-[
-	{
-		_href: 'startseite',
-		_icons: 'kolicon-house',
-		_label: 'Startseite',
-		_children: [
-			{ _href: 'startseite/1-untermenuepunkt', _icons: 'kolicon-house', _label: '1. Untermenüpunkt' },
-			{ _href: 'startseite/2-untermenuepunkt', _icons: 'kolicon-house', _label: '2. Untermenüpunkt' },
-		],
-	},
-	{ _href: 'unterseite', _icons: 'kolicon-house', _label: '2. Menüpunkt' },
-];
-```
-
-### Show compact navigation bar
-
-To display the navigation bar in the compact view, set the **`_hide-label`** attribute.
-
-### Best practices
-
-- Use **navigation bars** to represent **navigation** or navigation-like actions (e.g. internal or external links, logging out, controlling visibility on the page).
-- Use the label to provide a clear and concise description of the content related to that particular navigation element.
-- Do not use **navigation bars** for actions that are better presented as buttons (e.g. “Save”, “Delete”, “Add Item to Cart”).
-- Do not stack multiple **navigation bars** right next to each other.
-- Do not use **navigation bars** to compare content (e.g. different performances).
-- Consider the number of navigation items you add to the **Navigation Bar**. If you feel the number is becoming too large, consider alternative approaches to presenting the content or use a different navigation pattern/component.
-
-### Use cases
-
-- Use **Navigation Bars** as in-page navigation on a landing page.
-- Use **Navigation Bars** to organize related information on a landing page.
-- Use **navigation bars** to classify offers or benefits into different categories (e.g. forms).
-- Use **Navigation Bars** to divide FAQs into different categories.
+<NavPreview context="example" />
 
 ## Accessibility
 
-### Keyboard controls
+- Screen readers recognize the navigation as a navigation region (landmark) and announce it with the label set via `_label`. This makes it possible to distinguish between several navigations on one page.
+- All items are links or buttons and can therefore be reached and operated by keyboard. Child items of a closed submenu cannot be reached.
+- Items with a submenu tell screen readers whether their submenu is open or closed. Visually, the state is indicated by a plus or minus icon and is not conveyed by color alone. Both apply only as long as `_collapsible` is active (see [Non-collapsible navigation](#non-collapsible-navigation)).
+- The active item (`_active`) is highlighted visually. A link item is only announced as the current page via the `aria-current` service (see [Active item](#active-item)).
 
-| button | Function |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab` | Focuses on the first menu item in the navigation. Each menu item can then be accessed using the Tab key. If the Has-compact button has been activated, it can also be accessed with the Tab key. |
-| `Enter` | Expands/closes sub-items if a collapse button is focused, activates the button or opens the link otherwise.                                                                                  |
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| The label `_label` is mandatory. If it is missing or if another navigation on the page has the same label, KoliBri points this out in the console in development mode. | A page can contain several navigations (e.g. main navigation and subnavigation, breadcrumb, pagination). Every navigation must be labeled uniquely so that users of assistive technologies can distinguish between them. |
+| If there are more than seven items at the top level, KoliBri outputs a UI/UX hint in the console in development mode. | Within navigation structures, it is recommended to use no more than seven menu items ([Miller's law](https://de.wikipedia.org/wiki/Millersche_Zahl)). |
+
+### Links and references
+
+- [WAI-ARIA APG – Navigation Landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html)
+- [WAI-ARIA APG – Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/)
+- [WCAG 2.2 – Guideline 2.4 Navigable](https://www.w3.org/WAI/WCAG22/Understanding/navigable.html)
+- [MDN Web Docs – nav element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav)
+- [HTML Living Standard – The nav element](https://html.spec.whatwg.org/multipage/sections.html#the-nav-element)
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key             | Function                                                                                                             |
+| --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Moves to the next item or to the compact button. Child items are only reached if their submenu is open.              |
+| `Shift+Tab`     | Moves to the previous item.                                                                                          |
+| `Enter`         | Follows the focused link, or opens or closes the submenu of the focused item without `_href`.                        |
+| `Space`         | Opens or closes the submenu of the focused item without `_href`, or activates the compact button.                    |
+
+Arrow keys are not supported; users move between the items exclusively with `Tab`.
+
+## FAQ
+
+**Can I display the navigation horizontally?**  
+No. The component displays the items vertically. The former property `_orientation` no longer exists in KoliBri 4.
+
+**How many levels are supported?**  
+In theory, an unlimited number of levels is possible, but in practice there should be a maximum of 2–3 to ensure usability. Structure the hierarchy logically and avoid nesting too deeply. Use several flatter levels or alternative navigation patterns instead.
+
+**How do I choose labels and icons?**  
+Use meaningful, concise labels that clearly describe the target or content. Use icons only to supplement labels, never as a replacement. For the [compact display](#compact-mode-with-button), every item should be given a suitable icon via `_icons`: items without an icon all show the same default icon there.
+
+**How can I change the width of the navigation?**  
+Use `_hasCompactButton` to display a button below the navigation that toggles between normal and compact display (icons only). This saves space, especially for navigations with many items. With `_hideLabel`, the navigation starts directly in the compact display, e.g. for a compact side navigation. See [Compact mode with button](#compact-mode-with-button) and [Compact display](#compact-display).
+
+**When do I disable `_collapsible`?**  
+`_collapsible` does not control whether submenus can be expanded and collapsed, but only whether the state is displayed and communicated to screen readers (see [Non-collapsible navigation](#non-collapsible-navigation)). Leave `_collapsible` active as soon as items have submenus.
+
+## Features
+
+### Basic navigation
+
+Simple flat navigation without submenus. The items are passed via `_links`, the label of the navigation region via `_label`.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_label', '_links']}
+	initialProps={{
+		_label: 'Navigation',
+		_links: [
+			{ _href: '#start', _label: 'Home' },
+			{ _href: '#about', _label: 'About us' },
+		],
+	}}
+/>
+
+### Hierarchical navigation with submenus
+
+Navigation with multiple levels using `_children`. Clicking an item without `_href` opens or closes its submenu; if the item also has an `_on.onClick` callback, the callback is called first. Such items can be disabled with `_disabled`.
+
+If `_links` is set again, manually opened submenus are lost: only the submenus on the path to the [active item](#active-item) are then open.
+
+An item with `_href` and `_children` is a link: clicking it follows the link, and its submenu is only opened via `_active`.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_links']}
+	initialProps={{
+		_label: 'Navigation',
+		_links: [
+			{ _href: '#start', _icons: 'kolicon-house', _label: 'Home' },
+			{
+				_icons: 'kolicon-house',
+				_label: 'Parent page',
+				_children: [
+					{ _href: '#start/sub1', _icons: 'kolicon-house', _label: 'Subpage 1' },
+					{ _href: '#start/sub2', _icons: 'kolicon-house', _label: 'Subpage 2' },
+				],
+			},
+			{ _href: '#about', _icons: 'kolicon-info', _label: 'About us' },
+		],
+	}}
+/>
+
+### Active item
+
+`_active: true` highlights an item as active. On load, the submenu of the active item and all submenus on the path to it are open.
+
+`_active` only has a visual effect. For screen readers to announce a link item as the current page, set `_ariaCurrentValue` (e.g. `'page'`) on the item and inform KoliBri of the current page via the [aria-current service](./link.mdx#marking-the-current-page). If the location passed matches the `_href` of the item exactly, the item is marked as current.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_links']}
+	initialProps={{
+		_label: 'Navigation',
+		_links: [
+			{ _href: '#start', _label: 'Home' },
+			{
+				_label: 'Services',
+				_children: [
+					{ _href: '#services/consulting', _label: 'Consulting' },
+					{ _href: '#services/training', _label: 'Training', _active: true },
+				],
+			},
+			{ _href: '#about', _label: 'About us' },
+		],
+	}}
+/>
+
+### Compact mode with button
+
+With `_hasCompactButton`, a button appears below the navigation that toggles between full and compact display. The button is labeled "Minimize navigation" or "Maximize navigation" and tells screen readers whether the navigation is currently expanded. Toggling does not change the `_hideLabel` property.
+
+In the compact display, the items show only their icon; items without an icon receive a default icon. The label appears as a tooltip on mouse hover and keyboard focus and remains available to assistive technologies as the accessible name.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_hasCompactButton']}
+	initialProps={{
+		_label: 'Navigation',
+		_hasCompactButton: true,
+	}}
+/>
+
+### Compact display
+
+With `_hideLabel`, the navigation starts in the compact display: the labels of the items are visually hidden and are only shown as a tooltip on hover/focus.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_hideLabel']}
+	initialProps={{
+		_label: 'Navigation',
+		_hideLabel: true,
+	}}
+/>
+
+### Icons in expanded mode as well
+
+With `_hasIconsWhenExpanded`, the icons of the items (`_icons`) are also displayed next to the labels in the normal, non-compact display:
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_hasIconsWhenExpanded']}
+	initialProps={{
+		_label: 'Navigation',
+		_hasIconsWhenExpanded: true,
+	}}
+/>
+
+### Non-collapsible navigation
+
+If `_collapsible` is disabled, the plus or minus icon on items with a submenu is omitted. The submenus can still be opened and closed by clicking.
+
+<NavPreview
+	context="feature"
+	visibleProperties={['_collapsible']}
+	initialProps={{
+		_label: 'Navigation',
+		_collapsible: false,
+		_links: [
+			{ _href: '#start', _label: 'Home' },
+			{
+				_label: 'Services',
+				_children: [
+					{ _href: '#services/consulting', _label: 'Consulting', _active: true },
+					{ _href: '#services/training', _label: 'Training' },
+				],
+			},
+			{
+				_label: 'Contact',
+				_children: [
+					{ _href: '#contact/form', _label: 'Contact form' },
+					{ _href: '#contact/directions', _label: 'Directions' },
+				],
+			},
+		],
+	}}
+/>
+
+## Playground
+
+<NavPreview context="playground" />
 
 ## API
 
-<Readme />
+### Events
 
+<EventsIntro />
+
+| Event       | Trigger                                                                          | Value                                 |
+| ----------- | -------------------------------------------------------------------------------- | ------------------------------------- |
+| `click`     | An item or the compact button is clicked or activated                            | For link items the `_href`, otherwise - |
+| `mousedown` | Mouse button is pressed over an item without `_href` or over the compact button  | -                                     |
+| `focus`     | An item without `_href` or the compact button receives focus                     | -                                     |
+| `blur`      | An item without `_href` or the compact button loses focus                        | -                                     |
+
+<div lang="en">
+<Readme />
+</div>

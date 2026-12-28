@@ -1,3 +1,4 @@
+import { translate } from '@docusaurus/Translate';
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import type {Props} from '@theme/TOCItems/Tree';
@@ -15,7 +16,7 @@ function TOCItemTree({
   }
   return (
     <ul className={isChild ? undefined : className}>
-      {isChild ? undefined : <>Inhaltsverzeichnis</>}
+      {isChild ? undefined : translate({ id: 'custom.table-of-contents', message: 'Inhaltsverzeichnis' })}
       {toc.map((heading:TOCTreeNode) => (
         <li key={heading.id}>
           <Link

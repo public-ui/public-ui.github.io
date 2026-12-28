@@ -4,53 +4,231 @@ description: Description, specification and examples for the LinkButton componen
 ---
 
 import Readme from '@site/readmes/link-button/readme.md';
-import { Configurator } from '@site/src/components/Configurator';
-import { LiveEditorCompact } from '@site/src/components/LiveEditorCompact';
+import LinkButtonPreview from '@site/src/components/previews/components/LinkButton';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import ButtonOrLinkFaq from './_shared/faq/button-or-link.md';
+import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # LinkButton
 
-The LinkButton is semantically a link and has the design of a button. For this purpose, all relevant properties of the link component are adopted and expanded to include the design-determining properties of the button.
-For more information about the appearance, see the <kol-link _href="../components/button" _label="Button page"></kol-link>.
+**Synonyms:** Button-styled link, Styled link, Call-to-action link, Link button
 
-## Construction
+**Description:** The **LinkButton** component is semantically a link but has the visual appearance of a button. It is based on the native HTML element `a`, combines the semantics of the Link component with the design characteristics of the Button component and is suitable for links that should be emphasized by a button-like appearance.
 
-### Code
+**Use cases:**
+- Navigation to primary or highlighted areas of an application
+- Call-to-action links that should appear more prominent visually as buttons
+- Navigation in footers or sidebars with button-like styling
+- Contextual navigation with button styling (e.g. "Further information")
+- Back navigation or similar primary navigation targets
 
-```html
-<kol-link-button _href="#" _label="Primary" _variant="primary"></kol-link-button>
-<kol-link-button _href="#" _label="Secondary" _variant="secondary"></kol-link-button>
-<kol-link-button _href="#" _label="Normal" _variant="normal"></kol-link-button>
-<kol-link-button _href="#" _label="Secondary" _variant="danger"></kol-link-button>
-<kol-link-button _href="#" _label="Ghost" _variant="ghost"></kol-link-button>
-```
+## Example
+
+Display of the component without any optional fields set:
+
+<LinkButtonPreview context="example" initialProps={{ _label: 'LinkButton' }} />
+
+## Accessibility
+
+- The component retains the **semantic role of the link**: screen readers announce it as a link regardless of its button appearance and include it in the list of links.
+- The visible label (`_label`) is also the accessible name. Screen readers therefore announce the same text that sighted users read; decorative icons and the keyboard shortcut hint are not read out. If `_label` is not set, the link target (`_href`) is displayed and read out as the label.
+- Regardless of the length of its label, the LinkButton is at least 44 pixels high and thus meets the target size defined in WCAG 2.5.5 in terms of height.
+- The component provides a visible focus state. In the contrast mode of the operating system (e.g. "Contrast themes" on Windows), the focus ring and disabled state are displayed in the system colors and therefore remain distinguishable.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| --- | --- |
+| Use of the native HTML element `a` | The LinkButton is semantically a link that merely looks like a button. The native element can inherently be operated with the keyboard (`Enter` triggers the click); this eliminates the need for custom keyboard handling. |
+| The role of the link cannot be changed | KoliBri gives preference to the semantic role of the HTML element and does not allow any customization. The `_role` property is therefore deprecated and is no longer applied. |
+| Disabled LinkButtons cannot be reached by keyboard, mouse or script | The `a` element has no native disabled state. KoliBri adds it so that a disabled LinkButton, like other disabled controls, can no longer be reached. |
+| No visible icon for opening in a new tab | The icon was displayed outside the button and changed its size (<kol-link _href="https://github.com/public-ui/kolibri/issues/10506" _target="_blank" _label="KoliBri issue #10506"></kol-link>). The note for screen readers is retained (see [Target behavior](#target-behavior)). |
+
+### Links and references
+
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a" _target="_blank" _label="MDN Web Docs: HTML a element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element" _target="_blank" _label="HTML Living Standard: The a element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/link/" _target="_blank" _label="WAI-ARIA Authoring Practices Guide: Link Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-link-only.html" _target="_blank" _label="WCAG 2.1: Link Purpose (Link Only)"></kol-link>
+- <ExampleLink component="link-button" />
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key         | Function                                                        |
+| ----------- | --------------------------------------------------------------- |
+| `Tab`       | Moves focus to the LinkButton or to the next focusable element. |
+| `Shift+Tab` | Moves focus to the previous focusable element.                  |
+| `Enter`     | Opens the link or starts the download.                          |
+
+`Space` does not open the LinkButton – as with any native link, the browser scrolls the page instead. This distinguishes the LinkButton from the [Button](./button.mdx) despite the identical appearance.
+
+In addition to the native behavior, `Escape` closes the tooltip of a LinkButton with a hidden label (`_hideLabel`) while it is displayed.
+
+Disabled LinkButtons (`_disabled`) are not part of the tab order.
+
+## FAQ
+
+<ButtonOrLinkFaq />
+
+**How do I word the label?**  
+The link text should make the target or the context of the navigation clear (e.g. "Go to home page" instead of "Here").
+
+**How do I mark external links and links that open in a new tab?**  
+Use `_target="_blank"` only if the link should actually open in a new tab. In this case, KoliBri only adds a note for screen readers, not a visible icon (see [Target behavior](#target-behavior)) – therefore, communicate clearly in the label that the link opens in a new tab. Use icons or clear labels to distinguish external links from internal ones.
+
+**Can I use LinkButton with icons?**  
+Yes, see [Icons](#icons) and [Icon-only LinkButton](#icon-only-linkbutton).
+
+## Features
+
+### Label and link target
+
+The visible label is set via `_label`, the link target via `_href` (required field). Without `_label`, the component displays the link target as the label.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_label', '_href']}
+	initialProps={{ _label: 'Go to home page', _href: '#' }}
+/>
+
+### Variants
+
+The appearance is controlled via `_variant`. The themes determine which variants are available and which one is the default. You can see <SampleAppLink route="button/variants?theme=default" _label="the other themes and their respective variants" /> here. Below, we only show the Default theme.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_variant']}
+	initialProps={{ _label: 'LinkButton', _href: '#', _variant: 'primary' }}
+/>
+
+### Icons
+
+Icons can be added via `_icons`. If you pass the icon class as a string (e.g. `kolicon-house`), the icon is displayed to the left of the text:
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{ _label: 'Home', _href: '#', _icons: 'kolicon-house' }}
+/>
+
+Icons can also be specified as an object with the positions `top`, `right`, `bottom` and `left`, each with an icon class or as an object with `icon` and, optionally, `label` and `style`.
+
+An icon without a `label` is considered decorative and is not announced by screen readers. If an icon carries information that is not already evident from the label, pass it as an object with `label`.
+
+### Icon-only LinkButton
+
+With `_hideLabel`, only the icon is displayed and the label is shown as a tooltip:
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_hideLabel', '_icons', '_tooltipAlign']}
+	initialProps={{ _label: 'Home', _href: '#', _icons: 'kolicon-house', _hideLabel: true }}
+/>
+
+**Note:** The `_label` attribute must be set even if only an icon is displayed – it is used for screen readers and the tooltip.
+
+The tooltip appears after a short delay as soon as the LinkButton is hovered with the mouse or focused with the keyboard. It remains visible as long as the mouse pointer is over the LinkButton or the tooltip, and it can be closed with `Escape`. After a click, it is hidden until the user leaves the LinkButton and returns to it. Use `_tooltipAlign` to set the preferred position (`top`, `right` (default), `bottom`, `left`); if there is not enough space, the tooltip switches to another side.
+
+### Target behavior
+
+Use `_target` to control where the link is opened in the browser:
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_target']}
+	initialProps={{ _label: 'Documentation', _href: 'https://public-ui.github.io/docs', _target: '_blank' }}
+/>
+
+**Available targets:**
+
+- `_self` – The link is opened in the current tab (default)
+- `_blank` – The link is opened in a new tab
+
+The other values of the native `target` attribute are also possible (e.g. `_parent`, `_top` or a window name).
+
+For every value except `_self`, screen readers additionally announce the note "Opens in new tab.". The LinkButton does not display a visible note (see [Specific design decisions](#specific-design-decisions)).
+
+### Download links
+
+Use `_download` to signal to the browser that a file should be downloaded. The value is used as the suggested file name; an empty string starts the download without a suggested file name.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_download']}
+	initialProps={{ _label: 'Download PDF', _href: '/files/document.pdf', _download: 'document.pdf' }}
+/>
+
+### Disabled state
+
+The LinkButton is disabled with `_disabled`. It is then not part of the tab order, does not receive focus by mouse click or via the `focus()` and `click()` methods either, does not open the link and does not trigger any events. Screen readers announce it as unavailable. If `_hideLabel` is set as well, the tooltip with the label can therefore not be opened with the keyboard.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_disabled']}
+	initialProps={{ _label: 'Disabled', _href: '#', _disabled: true }}
+/>
+
+### Keyboard shortcuts
+
+Use `_accessKey` and `_shortKey` to point out a keyboard shortcut. Both are displayed as a hint after the label; the matching letter in the label is also underlined. Only one of the two properties can be set at a time.
+
+- `_accessKey`: Defines the key combination for triggering or focusing the LinkButton. It is passed on to the native `accesskey` attribute; which modifier keys have to be pressed depends on the browser and operating system.
+- `_shortKey`: Defines a visual shortcut hint and has it read out by screen readers. The key combination itself must be implemented by the application.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_accessKey', '_shortKey']}
+	initialProps={{ _label: 'Home', _href: '#', _shortKey: 'h' }}
+/>
+
+### Current page
+
+Use `_ariaCurrentValue` (e.g. `page`) to mark the LinkButton as a reference to the current page or the current step; screen readers then announce it accordingly. The marking is only set as long as `_href` corresponds to the current location. The application communicates this location to KoliBri via the `setCurrentLocation` function from `@public-ui/components` (e.g. on every route change); without this call, `_ariaCurrentValue` has no effect.
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_ariaCurrentValue']}
+	initialProps={{ _label: 'Current page', _href: '#', _ariaCurrentValue: 'page' }}
+/>
+
+### Further properties
+
+The LinkButton also supports the following attributes:
+
+| Property           | Description                                                                                                  |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `_ariaDescription` | Supplementary description that screen readers announce in addition to the label; it is not displayed visibly |
+| `_ariaControls`    | Defines which elements are controlled by this LinkButton (`aria-controls`)                                   |
+| `_inline`          | Display mode without a minimum size of 44px.                                                                 |
+
+<LinkButtonPreview
+	context="feature"
+	visibleProperties={['_ariaDescription', '_ariaControls', '_inline']}
+	initialProps={{ _label: 'Documentation', _href: '#', _ariaDescription: 'Navigates to the documentation' }}
+/>
+
+## Playground
+
+Explore the various configurations of the LinkButton component:
+
+<LinkButtonPreview context="playground" initialProps={{ _label: 'LinkButton' }} />
+
+## API
 
 ### Events
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event | trigger | Value |
-|---------|-----------------------|------------------|
-| `click` | Element is clicked | `_href` property |
+| Event   | Trigger                            | Value            |
+| ------- | ---------------------------------- | ---------------- |
+| `click` | LinkButton is clicked or activated | `_href` property |
 
-### Example
+The corresponding callback `onClick` is available via `_on`; it receives the event and the value of `_href`. A disabled LinkButton triggers neither the event nor the callback.
 
-<div class="flex gap-2">
-	<kol-link-button _href="#" _label="Primary" _variant="primary"></kol-link-button>
-	<kol-link-button _href="#" _label="Secondary" _variant="secondary"></kol-link-button>
-	<kol-link-button _href="#" _label="Normal" _variant="normal"></kol-link-button>
-	<kol-link-button _href="#" _label="Danger" _variant="danger"></kol-link-button>
-	<kol-link-button _href="#" _label="Ghost" _variant="ghost"></kol-link-button>
-</div>
-
+<div lang="en">
 <Readme />
-
-<ExampleLink component="link-button" />
-
-## Live editor
-
-<LiveEditorCompact component="link-button" />
-
-## Examples
-
-<Configurator component="link-button" sample="basic" />
+</div>

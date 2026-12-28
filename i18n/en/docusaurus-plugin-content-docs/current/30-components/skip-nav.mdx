@@ -5,51 +5,108 @@ description: Description, specification and examples for the SkipNav component.
 
 import Readme from '@site/readmes/skip-nav/readme.md';
 import SkipNavPreview from '@site/src/components/previews/components/SkipNav';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # SkipNav
 
-A hidden navigation can be created using the **SkipNav** component. It is used to enable visually impaired people to skip over side areas. It only becomes visible after clicking the **Tab key**.
+**Synonyms:** Skip link, skip navigation, skip to content, jump navigation, bypass block
 
-## Construction
+**Description:** The **SkipNav** component creates a hidden navigation that enables users of keyboards and assistive technologies to skip repeated page areas and navigate directly to the main content. It is rendered as a named navigation (`nav` element) with a list of native links (`a` elements). A link only becomes visible when it receives focus, e.g. when it is reached with the `Tab` key.
 
-<SkipNavPreview context="feature" visibleProperties={['_label', '_links']} />
+**Use cases:**
+- Longer websites with extensive navigation at the beginning
+- Multi-level navigation structures that require many keyboard steps
+- Pages with several sidebars or repeated content blocks
+- Blogs or news portals with many navigation and filter options
+- Accessible web applications for different user groups
 
-## Usage
+## Example
 
-The **SkipNav** is created by passing a JSON object that is responsible for rendering the hidden links.
+Hidden navigation with link labels and target anchors. Press the `Tab` key in the example to show the links one after the other.
+
+<SkipNavPreview context="example" />
+
+## Accessibility
+
+- By default, the links are not visible to sighted users. When a link receives focus, exactly this link is shown; when the focus leaves it, it is hidden again.
+- For screen readers, the links are present at all times: they are read out in browse mode even without focus and appear in the list of links or landmarks.
+- Screen readers announce the SkipNav as a navigation with the name set via `_label`, and the links as a list with the number of items. Each link can be accessed directly.
+- It gives users with motor impairments the option of navigating quickly to the main content without having to go through repeated navigation.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| `_label` is a required field and names the navigation | There can be several navigations on one page (e.g. main navigation, breadcrumb, pagination). To be distinguishable, they must be uniquely named. In development mode, KoliBri outputs a hint in the console if the label is missing or is already used by another navigation. |
+| Hint in the console (development mode) if there are more than seven links | Within navigation structures, a maximum of seven items is recommended (Miller's law). |
+
+### Links and references
+
+- <kol-link _href="https://webaim.org/techniques/skipnav/" _target="_blank" _label="WebAIM - Skip Navigation Links"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html" _target="_blank" _label="WCAG 2.2 - Bypass Blocks (2.4.1)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html" _target="_blank" _label="WAI-ARIA APG - Navigation Landmark"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav" _target="_blank" _label="MDN - The nav element"></kol-link>
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key         | Function                                                                                                                                          |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`       | Focuses the next link of the SkipNav and shows it. If the SkipNav is at the beginning of the page, its first link is the first focusable element.  |
+| `Shift+Tab` | Focuses the previous link or the previous focusable element.                                                                                      |
+| `Enter`     | Follows the focused link to the specified target anchor.                                                                                          |
+
+## FAQ
+
+**Where do I place the SkipNav?**  
+Place the SkipNav at the beginning of the page, before other interactive elements. Only then do keyboard users reach its first link with the first press of the `Tab` key.
+
+**How do I word the link labels?**  
+Define concise and understandable link labels that clearly describe where users will be taken (e.g. "To the main content", "To the navigation").
+
+**How do I define the jump targets?**  
+Use semantically meaningful target anchors as `_href` (e.g. `#main`, `#nav`, `#content`). The corresponding targets should have `id` attributes (e.g. `<main id="main">`).
+
+## Features
+
+### Navigation label
+
+The name of the navigation is set via `_label` (required field). It is not visible but is read out by screen readers when the navigation is reached, and distinguishes the SkipNav from other navigations on the page.
+
+<SkipNavPreview context="feature" visibleProperties={['_label']} />
+
+### Jump targets
+
+The `_links` (required field) are passed as an array of objects with `_label` and `_href`:
 
 ```js
 [
 	{ _label: 'Navigation', _href: '#nav' },
-	{ _label: 'Content', _href: '#main' },
+	{ _label: 'Main content', _href: '#main' },
 	{ _label: 'Contact', _href: '#contact' },
-	{ _label: 'Links', _href: '#links' },
 ];
 ```
 
-<!--### Best practices
+Each link displays its label and navigates to the corresponding target anchor on the page. The items are link objects and accept further properties of the <kol-link _label="Link component" _href="./link" />, e.g. `_target`, `_icons` or `_ariaDescription`.
 
-### Use cases-->
+<SkipNavPreview context="feature" visibleProperties={['_links']} />
 
-<!-- ## Barrierefreiheit -->
+## Playground
 
-### Keyboard controls
-
-| button | Function |
-| ------- | --------------------------------------------------------------------- |
-| `Tab` | Focuses the SkipNav and allows you to scroll through the menu items. |
-| `Enter` | Calls the link of the focused menu item.                        |
-
-## Links and references
-
-- <kol-link _href="https://webaim.org/techniques/skipnav/" _target="_blank"></kol-link>
+<SkipNavPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event   | Trigger                                          | Value                                     |
+| ------- | ------------------------------------------------ | ----------------------------------------- |
+| `click` | A link is clicked or activated with the keyboard | `_href` of the activated link as `string` |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="skip-nav" />
-
+</div>

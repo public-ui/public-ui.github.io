@@ -1,113 +1,105 @@
 ---
 title: PopoverButton
-description: Description and specification for the PopoverButton component.
+description: Description, specification and examples for the PopoverButton component.
 ---
 
-import { ExampleLink } from '@site/src/components/ExampleLink';
 import Readme from '@site/readmes/popover-button/readme.md';
 import PopoverButtonPreview from '@site/src/components/previews/components/PopoverButton';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
+
+export const menuProps = {
+	_label: 'Menu',
+	_icons: 'fa-solid fa-bars',
+	_slot: '<nav aria-label="Chapters of this page"><ul style="margin:0; padding:0; list-style:none;"><li><a href="#accessibility" style="display:block; padding:8px 16px;">Accessibility</a></li><li><a href="#keyboard-control" style="display:block; padding:8px 16px;">Keyboard control</a></li><li><a href="#faq" style="display:block; padding:8px 16px;">FAQ</a></li><li><a href="#playground" style="display:block; padding:8px 16px;">Playground</a></li></ul></nav>',
+};
 
 # PopoverButton
 
-**Synonyms:** Popover Menu, Overlay Menu, Context Button
+**Synonyms:** Popover menu, Overlay menu, Context button, Popover trigger, Dropdown button
 
-**Description:** The **PopoverButton** combines a button with an associated popover overlay that is shown and hidden on click. The popover uses the native HTML Popover API for lightweight, non-modal overlaying of arbitrary content. The button controls the visibility of the popover via click, while the position can be configured flexibly.
+**Description:** The **PopoverButton** is a button that, when clicked, opens a small window with additional content right next to the button – for example a menu, further options or a help text. Clicking again, pressing `Escape` or clicking elsewhere closes the window, and the rest of the page remains usable in the meantime. The button is based on the native HTML element `button`.
+
+**Use cases:**
+- Context menus with actions next to or above elements (edit, delete, further options)
+- Compact filter or sort options in a table or list
+- Additional information or help hints with interactive content
+- Frequent quick actions on or next to elements without an additional page
+- Quick settings for an element or a component
 
 ## Example
 
-Example of a PopoverButton with sample content inside the popover:
+Display of a PopoverButton as a small hamburger menu. Clicking the button opens the menu with links to the chapters of this page.
 
-<PopoverButtonPreview context="example" initialProps={{}} />
+<PopoverButtonPreview context="example" initialProps={{ ...menuProps, _hideLabel: true }} />
 
 ## Accessibility
 
-- **Focus management**: The popover is rendered as a native HTML Popover, which enables automatic focus handling. The button retains its focus state after closing.
-- **Label requirement**: The `_label` attribute is required and provides the semantic label for the button. This is used as aria-label for screen readers.
-- **Keyboard control**: The PopoverButton is fully operable via keyboard and supports standard button shortcuts.
-- **Semantic structure**: The popover is provided with correct ARIA structure for non-modal overlays.
+- Screen readers announce the button together with its state (expanded/collapsed). The state is also correct if the popover has been closed with `Escape` or by clicking outside.
+- The label (`_label`) is the accessible name of the button. If it is hidden with `_hideLabel`, it is retained as the name for screen readers and is displayed to sighted users as a tooltip.
+- When the popover is opened and closed via the button, the focus remains on the button. The popover content follows directly after the button in the tab order.
+- The button is at least 44 × 44 pixels in size unless `_inline` is set (see [Compact display](#compact-display)).
 
-### Links and References
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Use of the native HTML Popover API for a non-modal popover | Lightweight, non-modal overlay for any content. The browser handles closing with `Escape` and by clicking outside. |
+| `showPopover()` does not open the popover while the button is disabled | A disabled button cannot be operated, so the programmatic route should not bypass the disabled state either. Closing is always possible. |
+
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" _target="_blank" _label="ARIA Button Pattern"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/popover" _target="_blank" _label="MDN Web API - Popover"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Keyboard Control
+<NativeKeyboardIntro />
 
-| Key | Function |
-| --- | -------- |
-| `Tab` | Focuses the button or moves to the next interactive element. |
-| `Shift + Tab` | Moves to the previous interactive element. |
-| `Enter` | Activates the button and shows or hides the popover. |
-| `Space` | Alternative activation of the button (shows or hides the popover). |
+| Key               | Function                                                                                                             |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Tab`             | Focuses the button or moves to the next focusable element – if the popover is open, into its content first.          |
+| `Shift+Tab`       | Moves to the previous focusable element.                                                                             |
+| `Enter` / `Space` | Opens or closes the popover.                                                                                         |
+| `Escape`          | Closes the open popover.                                                                                             |
 
-### Best Practices / Recommendations
+If the focus leaves the popover via `Tab`, the popover remains open. Disabled buttons (`_disabled`) are not part of the tab order.
 
-- **Meaningful labels**: Use clear button labels that clearly indicate the purpose or consequence of the click (e.g. "Options", "Menu", "Filter").
-- **Contextual positioning**: Use `_popoverAlign` to position the popover sensibly. A downward-facing popover is standard; upward-facing popovers are useful when little space is available below.
-- **Limit content**: Popovers should not contain extensive content. For more complex dialogs, use the <kol-link _href="../components/dialog" _label="Dialog component"></kol-link>.
-- **Clear close state**: The button visually indicates whether the popover is open. Make sure users understand this.
-- **Click-outside behavior**: The native Popover API automatically closes the popover when clicking outside (default behavior).
-- **No nesting**: Avoid nested popovers or multiple simultaneously open popovers.
+## FAQ
 
-### Use Cases
+**How do I word the label?**  
+Use clear labels that make the purpose or consequence of the click evident (e.g. "Options", "Menu", "Filter").
 
-- **Context menus**: Action menus next to or above elements (Edit, Delete, More options).
-- **Filter or sort options**: Compact option areas in a table or list.
-- **Additional information**: Tooltips with interactive content, help hints.
-- **Quick actions**: Frequent actions on or next to elements without an additional page.
-- **Settings or configuration**: Quick settings for an element or component.
+**Where is the popover displayed?**  
+Use `_popoverAlign` to position the popover sensibly. A popover aligned downwards is the default; popovers aligned upwards are useful if there is little space available below. If there is not enough space on the desired side, the popover automatically switches to the opposite side (see [Popover content and positioning](#popover-content-and-positioning)). The popover is always on top of all other content (top layer) and stays with its button even when scrolling, so that the context always remains visually intact.
 
-## Playground
+**How much content belongs in a popover?**  
+Popovers should not contain extensive content. For more complex dialogs, use the [Dialog component](/docs/components/dialog).
 
-Test the various properties of the PopoverButton:
+**How is the popover closed?**  
+By operating the button again, with `Escape` or by clicking outside the popover (default behavior of the native Popover API). Programmatically, you close it with the `hidePopover()` method and open it with `showPopover()`.
 
-<PopoverButtonPreview context="playground" />
+**Do users recognize whether the popover is open?**  
+The button shows visually whether the popover is open. Make sure that users understand this. Screen readers announce the state of the button (expanded/collapsed).
 
-## Functionality
+**Can several popovers be open at the same time?**  
+No. If another popover outside the open popover is opened, the one that is already open closes. Also avoid nested popovers.
 
-### Basic Button Properties
+**Which `_type` should I use?**  
+Leave `_type` at the default value `button`. With `submit` or `reset`, the button acts on the surrounding form and does not open the popover.
 
-The PopoverButton supports the standard button attributes:
+## Features
 
-<PopoverButtonPreview
-	context="feature"
-	initialProps={{ _label: 'Button' }}
-	visibleProperties={['_label', '_hideLabel', '_disabled', '_type']}
-/>
+### Popover content and positioning
 
-**Available attributes:**
-- `_label`: Visible or semantic label of the button
-- `_hideLabel`: Hides the label visually but keeps it visible for screen readers
-- `_disabled`: Disables the button (interaction not possible)
-- `_type`: Button type (`button`, `submit`, `reset`)
-
-### Button Variants and Styling
-
-The PopoverButton supports various visual variants:
+The label of the button is set via `_label` (required field). The content of the popover is provided via the default slot and can contain any HTML. Use `_popoverAlign` to set the preferred position relative to the button; if there is not enough space, the popover switches to the opposite side. In this example, the popover opens as soon as it is scrolled into the visible area.
 
 <PopoverButtonPreview
 	context="feature"
-	initialProps={{ _label: 'Styled Button' }}
-	visibleProperties={['_variant', '_icons', '_inline', '_tooltipAlign']}
-/>
-
-**Available attributes:**
-- `_variant`: Visual style (`normal`, `primary`, `secondary`, `tertiary`, `danger`, `ghost`, `custom`)
-- `_icons`: Icon class names for icon fonts (e.g. Font Awesome)
-- `_inline`: Displays the component inline without a minimum size of 44px
-- `_tooltipAlign`: Preferred position of the tooltip (`top`, `right`, `bottom`, `left`)
-
-### Popover Positioning
-
-The position of the popover relative to the button can be controlled:
-
-<PopoverButtonPreview
-	context="feature"
-	initialProps={{ _label: 'Position', _popoverAlign: 'bottom' }}
-	visibleProperties={['_popoverAlign']}
+	openWhenVisible
+	initialProps={{ ...menuProps, _popoverAlign: 'right' }}
+	visibleProperties={['_label', '_slot', '_popoverAlign']}
 />
 
 **Available positions:**
@@ -116,41 +108,72 @@ The position of the popover relative to the button can be controlled:
 - `left`: To the left of the button
 - `right`: To the right of the button
 
-### Popover Content
+### Variants
 
-The popover content is provided via the default slot:
+The appearance of the button is controlled via `_variant`. The same variants are available as for the [Button](/docs/components/button#variants).
 
-<PopoverButtonPreview
-	context="feature"
-	initialProps={{
-		_label: 'Menu',
-		_slot: "<ul style='margin:0; padding:0; list-style:none;'><li style='padding:8px;'><strong>Option 1</strong></li><li style='padding:8px;'><strong>Option 2</strong></li><li style='padding:8px;'><strong>Option 3</strong></li></ul>",
-	}}
-	visibleProperties={['_slot']}
-/>
+<PopoverButtonPreview context="feature" initialProps={{ ...menuProps, _variant: 'primary' }} visibleProperties={['_variant']} />
 
-**Note**: The slot content is processed with HTML sanitization for security. The content should remain concise and focused.
+### Icons and hidden label
 
-### Shortcuts and Focus
-
-The PopoverButton supports accessibility features for extended keyboard interaction:
+Use `_icons` to add icons to the button (e.g. `fa-solid fa-bars`). With `_hideLabel`, only the icon is displayed; the label is retained as the accessible name and is displayed as a tooltip on mouse hover and keyboard focus. Use `_tooltipAlign` to set the preferred position of the tooltip. The tooltip is hidden while the popover is open.
 
 <PopoverButtonPreview
 	context="feature"
-	initialProps={{ _label: 'Alt+O' }}
-	visibleProperties={['_accessKey', '_tabIndex']}
+	initialProps={{ ...menuProps, _hideLabel: true }}
+	visibleProperties={['_icons', '_hideLabel', '_tooltipAlign']}
 />
 
-**Available attributes:**
-- `_accessKey`: Key combination for quick activation (e.g. `"o"` for Alt+O)
-- `_tabIndex`: Tab order in the form
-- `_shortKey`: Visual display of the shortcut in the button label
+An icon without a `label` is considered decorative and is not announced by screen readers.
+
+### Disabled state
+
+The button is disabled with `_disabled`. It is then not focusable, and the popover can be opened neither by operating the button nor via `showPopover()`.
+
+<PopoverButtonPreview context="feature" initialProps={{ ...menuProps, _disabled: true }} visibleProperties={['_disabled']} />
+
+### Keyboard shortcuts
+
+Use `_accessKey` and `_shortKey` to point out a keyboard shortcut. Only one of the two properties can be set at a time.
+
+- `_accessKey`: Defines the key combination for triggering or focusing the button
+- `_shortKey`: Defines a visual shortcut hint and has it read out by screen readers. The key combination itself must be implemented by the application.
+
+<PopoverButtonPreview
+	context="feature"
+	initialProps={{ ...menuProps, _accessKey: 'm' }}
+	visibleProperties={['_accessKey', '_shortKey']}
+/>
+
+### Compact display
+
+With `_inline`, the button is displayed without a minimum size of 44 × 44 pixels, e.g. for use within body text.
+
+<PopoverButtonPreview
+	context="feature"
+	initialProps={{ ...menuProps, _hideLabel: true, _inline: true }}
+	visibleProperties={['_inline']}
+/>
+
+## Playground
+
+<PopoverButtonPreview context="playground" initialProps={{ ...menuProps, _hideLabel: true }} />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event       | Trigger                                 | Value             |
+| ----------- | --------------------------------------- | ----------------- |
+| `click`     | Button is clicked or activated          | `_value` property |
+| `mousedown` | Mouse button is pressed over the button | -                 |
+| `focus`     | Button receives focus                   | -                 |
+| `blur`      | Button loses focus                      | -                 |
+
+The component does not offer any `_on` callbacks: clicking the button always opens or closes the popover.
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="popover-button" />
-
+</div>

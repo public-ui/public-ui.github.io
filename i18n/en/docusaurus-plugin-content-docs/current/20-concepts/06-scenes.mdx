@@ -1,0 +1,101 @@
+---
+title: Themes - Accessible layout variants
+description: KoliBri offers various visual arrangements (themes) for components without compromising accessibility.
+---
+
+import { KolLink } from '@public-ui/react';
+
+## Overview
+
+In KoliBri, we build our components so that they always work as a finished, accessible building block. Each component contains all important parts, such as the label, input field, help text, error message or an icon. From the outside, only this one building block is visible, and when working with a keyboard or screen reader there is also only a single input field that receives focus.
+
+## Technical foundations
+
+### DOM structure vs. visual presentation
+
+For accessibility, it does not matter in which order the individual parts within the component appear in the HTML. The screen reader always reads out the role of the element first, then the label, and after that additional hints or error messages. The technical order on the inside is therefore irrelevant as long as everything is correctly connected with `aria-labelledby` and `aria-describedby`.
+
+### ARIA associations
+
+Accessibility is ensured by the correct use of ARIA attributes:
+
+- **`aria-labelledby`**: Associates the input field with its label
+- **`aria-describedby`**: Connects additional descriptions and error messages
+- **`role`**: Defines the semantic meaning of the element
+
+## The themes concept
+
+To still be able to offer different layouts, we allow the parts to be arranged differently – we call this **"themes"**. For example, the error message can appear above or below the input field, or the label can be placed on the left instead of at the top.
+
+### Examples of scene variants
+
+- **Label position**: Above or to the left of the input field
+- **Error message**: Above or below the input field
+- **Help text**: Various positions relative to the input field
+- **Icon placement**: On the left or right in the input field
+
+### CSS-based implementation
+
+These changes are made only via CSS and not by moving elements in the DOM. As a result, accessibility always remains equally reliable. The DOM structure stays constant, while CSS Grid, Flexbox or other layout techniques take care of the visual arrangement.
+
+```css
+/* Example: label above the input field */
+.theme-label-top {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Example: label to the left of the input field */
+.theme-label-left {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+```
+
+## Advantages of the themes concept
+
+### Consistent accessibility
+
+- Screen reader navigation always stays the same
+- ARIA associations are not changed
+- Keyboard navigation works identically in all themes
+
+### Design flexibility
+
+- Different layout requirements can be met
+- Responsive design adjustments are possible
+- Corporate design specifications can be implemented
+
+### Maintainability
+
+- One code base for all layout variants
+- No duplication of the accessibility logic
+- Simple theme creation
+
+## Important notes
+
+### Within the component
+
+Within the component, the order does not matter as long as everything is connected correctly. The component ensures that:
+
+- All ARIA attributes are set correctly
+- The focus order is logical
+- Screen readers receive all relevant information
+
+### In the overall application
+
+In the overall application, however, the structure must not be broken by fixed positioning or absolute layouts. Observe the following points:
+
+- Do not use absolute positioning that destroys the logical order
+- Follow responsive design principles
+- Respect the natural reading direction
+
+### Contrast on different backgrounds
+
+The contrast values of the KoliBri components are defined for tested backgrounds (e.g. white and the default colors of the design). If components are used on other surfaces, such as in dark mode or on colored highlights, the contrast ratio is not automatically guaranteed and must be checked.
+Transparent variants such as the ghost button are particularly affected, because their contrast depends entirely on the surrounding background.
+
+## Conclusion
+
+Each component is a self-contained, accessible building block that can be used in different visual variants without causing problems for users of assistive technologies. The themes concept makes it possible to meet visual requirements while accessibility remains ensured at the technical level.
