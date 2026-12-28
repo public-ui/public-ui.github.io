@@ -33,7 +33,7 @@
 <p>Dazu trägt das Tool exakte Versionen in die Konfiguration eures Paketmanagers ein. So kommt später kein ungeprüftes Release über einen Versionsbereich ins Projekt.</p>
 <h2 class="anchor anchorTargetStickyNavbar_crnh" id="der-test-an-vier-anwendungen">Der Test an vier Anwendungen<a href="https://public-ui.github.io/blog/2026/12/24/migration-v5#der-test-an-vier-anwendungen" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>Als Testfall habe ich die React-Beispielanwendungen aus den Release-Zweigen von Version 1 bis 4 genommen und jede direkt auf Version 5 migriert, mit einem Release Candidate vom 24. Dezember 2026. Die Läufe hat Claude als Agent gefahren, ich habe die Ergebnisse geprüft und entschieden, was ins Tool gehört.</p>
-<table><thead><tr><th>Startversion</th><th>Dateien vom Tool angepasst</th><th>Stellen im Bericht</th><th>Dateien von Hand angepasst</th></tr></thead><tbody><tr><td>1.7.31</td><td>96</td><td>78</td><td>18</td></tr><tr><td>2.2.24</td><td>151</td><td>62</td><td>16</td></tr><tr><td>3.1.6</td><td>164</td><td>61</td><td>8</td></tr><tr><td>4.8.0</td><td>249</td><td>17</td><td>6</td></tr></tbody></table>
+<div><table><thead><tr><th>Startversion</th><th>Dateien vom Tool angepasst</th><th>Stellen im Bericht</th><th>Dateien von Hand angepasst</th></tr></thead><tbody><tr><td>1.7.31</td><td>96</td><td>78</td><td>18</td></tr><tr><td>2.2.24</td><td>151</td><td>62</td><td>16</td></tr><tr><td>3.1.6</td><td>164</td><td>61</td><td>8</td></tr><tr><td>4.8.0</td><td>249</td><td>17</td><td>6</td></tr></tbody></table></div>
 <p>Lockfiles sind nicht mitgezählt. Alle vier Läufe endeten ohne Fehler. Die Anwendung aus Version 1 hat danach sofort gebaut, die drei anderen erst nach der Handarbeit, weil <code>ToasterService</code> in Version 5 entfallen ist. Der Bericht hat jede dieser Stellen genannt.</p>
 <p>Von Hand blieb überall dieselbe Art Arbeit: Ersatz für <code>ToasterService</code> festlegen, Beispielseiten entfernter Komponenten löschen, ein Theme aus der Auswahl nehmen, das es nicht mehr gibt, und in der Anwendung aus Version 1 zwei Webpack-Regeln für die Icon-Fonts. Die meisten Zeilen dieser Handarbeit waren Löschungen, die ich bewusst entschieden habe. Danach haben alle vier Anwendungen gebaut.</p>
 <h2 class="anchor anchorTargetStickyNavbar_crnh" id="was-die-tests-am-tool-verbessert-haben">Was die Tests am Tool verbessert haben<a href="https://public-ui.github.io/blog/2026/12/24/migration-v5#was-die-tests-am-tool-verbessert-haben" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
@@ -112,7 +112,7 @@
 </ul>
 <p>Damit setzen wir auf Erwartungskonformität und stärken die Assistivität für alle Nutzer<!-- -->:innen<!-- -->.</p>
 <hr>
-<table><thead><tr><th>Komponente</th><th>Sieht aus wie …</th><th>Verhält sich wie</th></tr></thead><tbody><tr><td>ButtonLink</td><td>Link</td><td>Button</td></tr><tr><td>LinkButton</td><td>Button</td><td>Link</td></tr></tbody></table>]]></content:encoded>
+<div><table><thead><tr><th>Komponente</th><th>Sieht aus wie …</th><th>Verhält sich wie</th></tr></thead><tbody><tr><td>ButtonLink</td><td>Link</td><td>Button</td></tr><tr><td>LinkButton</td><td>Button</td><td>Link</td></tr></tbody></table></div>]]></content:encoded>
             <category>Accessibility</category>
             <category>KoliBri</category>
         </item>

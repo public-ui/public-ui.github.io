@@ -32,7 +32,7 @@
 <p>The tool also writes exact versions into the configuration of your package manager, so an untested release can't slip into the project through a version range later.</p>
 <h2 class="anchor anchorTargetStickyNavbar_crnh" id="the-test-on-four-applications">The test on four applications<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#the-test-on-four-applications" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
 <p>As test cases I took the React sample applications from the release branches of versions 1 to 4 and migrated each one straight to version 5, using a release candidate from 24 December 2026. Claude ran them as my agent. I checked the results and decided what belonged in the tool.</p>
-<table><thead><tr><th>Start version</th><th>Files changed by the tool</th><th>Places in the report</th><th>Files changed by hand</th></tr></thead><tbody><tr><td>1.7.31</td><td>96</td><td>78</td><td>18</td></tr><tr><td>2.2.24</td><td>151</td><td>62</td><td>16</td></tr><tr><td>3.1.6</td><td>164</td><td>61</td><td>8</td></tr><tr><td>4.8.0</td><td>249</td><td>17</td><td>6</td></tr></tbody></table>
+<div><table><thead><tr><th>Start version</th><th>Files changed by the tool</th><th>Places in the report</th><th>Files changed by hand</th></tr></thead><tbody><tr><td>1.7.31</td><td>96</td><td>78</td><td>18</td></tr><tr><td>2.2.24</td><td>151</td><td>62</td><td>16</td></tr><tr><td>3.1.6</td><td>164</td><td>61</td><td>8</td></tr><tr><td>4.8.0</td><td>249</td><td>17</td><td>6</td></tr></tbody></table></div>
 <p>Lockfiles aren't counted. All four runs finished without errors. The application from version 1 built right away, the other three only after the manual work, because <code>ToasterService</code> is gone in version 5. The report named every one of those places.</p>
 <p>The manual work was the same kind everywhere: choosing a replacement for <code>ToasterService</code>, deleting the sample pages of removed components, taking a theme out of the selection that no longer exists, and two Webpack rules for the icon fonts in the application from version 1. Most of the manual lines were deletions I decided on deliberately. After that, all four applications built.</p>
 <h2 class="anchor anchorTargetStickyNavbar_crnh" id="what-the-tests-improved-in-the-tool">What the tests improved in the tool<a href="https://public-ui.github.io/en/blog/2026/12/24/migration-v5#what-the-tests-improved-in-the-tool" class="hash-link" aria-label="Direkter Link zur Überschrift" title="Direkter Link zur Überschrift" translate="no">​</a></h2>
@@ -123,7 +123,7 @@
 </ul>
 <p>This choice emphasizes expected behavior and strengthens assistivity for all users.</p>
 <hr>
-<table><thead><tr><th>Component</th><th>Looks like …</th><th>Behaves like</th></tr></thead><tbody><tr><td>ButtonLink</td><td>Link</td><td>Button</td></tr><tr><td>LinkButton</td><td>Button</td><td>Link</td></tr></tbody></table>]]></content>
+<div><table><thead><tr><th>Component</th><th>Looks like …</th><th>Behaves like</th></tr></thead><tbody><tr><td>ButtonLink</td><td>Link</td><td>Button</td></tr><tr><td>LinkButton</td><td>Button</td><td>Link</td></tr></tbody></table></div>]]></content>
         <author>
             <name>Martin Oppitz</name>
             <uri>https://github.com/deleonio</uri>
