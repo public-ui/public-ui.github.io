@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import React, { Children, isValidElement } from 'react';
+import React from 'react';
 import { KolLink } from '@public-ui/react';
 import { useHistory } from '@docusaurus/router';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
@@ -7,21 +7,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import { hasProtocol } from '@docusaurus/isInternalUrl';
 import OriginalA from '@theme-original/MDXComponents/A';
 import type { Props } from '@theme/MDXComponents/A';
-
-/** Liest den Linktext aus, auch wenn er formatiert ist (`**fett**`, `` `Code` ``). `null`, wenn er nicht nur aus Text besteht. */
-const getText = (node: ReactNode): string | null => {
-	if (typeof node === 'string' || typeof node === 'number') return String(node);
-	if (node === null || node === undefined || typeof node === 'boolean') return '';
-	if (Array.isArray(node)) {
-		const parts = node.map(getText);
-		return parts.includes(null) ? null : parts.join('');
-	}
-	if (isValidElement<{ children?: ReactNode }>(node)) {
-		if (node.type === 'img') return null;
-		return node.props.children === undefined ? null : getText(Children.toArray(node.props.children));
-	}
-	return null;
-};
+import { getText } from '../../utils/getText';
 
 /**
  * Rendert Markdown-Links (`[Text](/docs/…)`) als `KolLink`.
