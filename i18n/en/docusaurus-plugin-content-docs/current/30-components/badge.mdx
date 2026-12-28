@@ -4,115 +4,133 @@ description: Description, specification and examples for the Badge component.
 ---
 
 import Readme from '@site/readmes/badge/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
 import BadgePreview from '@site/src/components/previews/components/Badge';
-import { SampleAppLink } from '@site/src/components/SampleAppLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Badge
 
-**Synonyms:** Status Indicator, Tag, Chip, Pill, Label
+**Synonyms:** Status indicator, Tag, Chip, Pill, Label
 
-**Description:** With **Badges** you can visually highlight certain information on your website.
-In addition to specifying the background color and automatically calculating the text color, KoliBri also offers the option of giving a badge an icon and/or a different font style.
+**Description:** The **Badge** component visually highlights a short piece of information, e.g. a status or a category. The text is rendered as body text without a role of its own – as in a native `span` element. The component supports specifying a background color with automatic calculation of the text color for sufficient contrast, the optional display of icons and an optional SmartButton for an associated action.
 
-<BadgePreview context="example" />
+**Use cases:**
+- Status labeling (e.g. "New", "Active", "Inactive")
+- Numbering in multi-step processes or checklists
+- Notification counters or activity indicators
+- Category assignment or tagging
+- Confirmation or success confirmation in forms
+- Visually highlighting important information next to other elements
 
-## Construction
+## Example
 
-### Events
+Display of a simple badge with label and background color:
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event | trigger | Value |
-|---------------|----------------------------------------------------------------------------------------------------------------|-------|
-| `click` | Smart button is clicked | - |
-| `onMouseDown` | A button on a pointing device is pressed while the pointer is inside the Smart Button | - |
-
-### Example
-
-<kol-badge _label="Beispieltext auf hellem Hintergrund mit dunkler Schriftfarbe" _color="#b7e4b4" _icons="kolicon-house"></kol-badge>
-<kol-badge _label="Beispieltext auf dunklem Hintergrund mit heller Schriftfarbe" _color="#0c8703" _icons="kolicon-house"></kol-badge>
-
-## Context for badges
-
-To improve usability and accessibility, badges should
-always be used in the context of a meaningful headline.
-
-Make sure each group of badges is accompanied by a heading that describes the shared context or theme. Avoid presenting badges without such descriptive headings.
-
-### Example
-
-```html
-<kol-heading _label="Beispielüberschrift" _level="2"></kol-heading>
-<div>
-	<kol-badge _label="Beispieltext auf hellem Hintergrund mit dunkler Schriftfarbe" _color="#b7e4b4" _icons="kolicon-house"></kol-badge>
-	<kol-badge _label="Beispieltext auf dunklem Hintergrund mit heller Schriftfarbe" _color="#0c8703" _icons="kolicon-house"></kol-badge>
-</div>
-```
-
-## Usage
-
-### Label in the badge
-
-The text to be displayed in the badge is passed via the **\_label** attribute. In addition to special characters, the text can also contain umlauts or spaces.
-The element `<kol-badge></kol-badge>` does not contain any text itself.
-
-### Badge background color
-
-By default, a badge without any further information about the background color is displayed with a light gray font color on a black background. Other background colors can be selected using the **\_color** attribute.
-
-The desired background color is specified in hexadecimal notation, e.g. **\_color="#000000"** for black.
-
-The text color is automatically calculated as a contrast color to the selected background color.
-
-### Icons
-
-An icon (**`_icons`**) can be specified either as a string or as an object.
-Pass the icon class as a string (e.g.: `_icons="kolicon-house`); the icon is displayed to the left of the text.
-The object is of type `KoliBriAllIcon`, so it can have one or more of the keys `top`, `right`, `bottom` and `left`. These are then either a string (see above) or an object of type `KoliBriCustomIcon`, which consists of `icon` (string, see above) and `style` (optional, style object).
-
-<SampleAppLink route="icon/all-kolicons" _label="Kolicons overview" />
-
-### Font style
-
-The font style is adopted by the host and can therefore be set externally via CSS.
-
-### Best practices
-
-- Use badges to display important information close to each item.
-- Use badges to draw attention to changed values ​​or status.
-- A badge informs the user that something has been newly created or updated, e.g. E.g. an “unread report” or an activity notification.
-- Always maintain the same position of the badge in the same use cases to ensure a consistent appearance.
-
-## Use cases
-
-### Use badge as bullet point
-
-<ul class="m-0 p-0">
-	<li class="flex gap-2">
-		<kol-badge _label="1" _color="#0747a6"></kol-badge>
-		<kol-heading _level="2" _label="Auswahl Anliegen"></kol-heading>
-	</li>
-	<li class="flex gap-2">
-		<kol-badge _label="2" _color="#0747a6"></kol-badge>
-		<kol-heading _level="2" _label="Auswahl Amtsstelle"></kol-heading>
-	</li>
-	<li class="flex gap-2">
-		<kol-badge _label="3" _color="#0747a6"></kol-badge>
-		<kol-heading _level="2" _label="Terminauswahl"></kol-heading>
-	</li>
-</ul>
+<BadgePreview context="example" initialProps={{ _label: 'New' }} />
 
 ## Accessibility
 
-To comply with accessibility rules, an optimal contrast between the background color and text color of the badge is essential. KoliBri therefore offers an automatic calculation of the text color from the selected background color. The text colors **black** and **white** are possible and are output depending on the background color.
+- **Label required**: Every badge must have a label via the `_label` attribute so that the information is also available to screen readers.
+- **Color carries no information**: Screen readers read only the text of the badge aloud. The background color and icons without a label of their own are not conveyed – the meaning of a badge must therefore always be clear from the label.
+- **Not interactive**: A badge without a SmartButton is not focusable and is skipped during keyboard navigation. Only a [SmartButton](#smartbutton), if set, can be reached with the keyboard.
 
-The additional output of an **icon** ensures that the user can also record the type of information.
+### Specific design decisions
 
-<kol-alert _type="info">Eine explizite Angabe der Textfarbe ist nicht möglich.</kol-alert>
+| Decision | Rationale |
+| -------- | --------- |
+| The text color is calculated from the background color and lightened or darkened until a contrast ratio of 7:1 (WCAG AAA) is reached. If this is not possible, the direction with the higher contrast is chosen – ultimately black or white, at least 4.5:1. An explicitly passed text color is also adjusted in this way. | The text of a badge should remain readable regardless of the chosen color. |
+| Each badge forms a unit of its own in the browse mode of screen readers. | So that the browse mode of NVDA treats each badge as one element. |
 
+### Links and references
+
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/span" _target="_blank" _label="MDN – The span element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.1 – Use of Color"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" _target="_blank" _label="WCAG 2.1 – Contrast (Minimum)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced.html" _target="_blank" _label="WCAG 2.1 – Contrast (Enhanced)"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 – Non-text Content"></kol-link>
+
+## Keyboard control
+
+A badge itself cannot be operated. The following keys only concern the [SmartButton](#smartbutton), which is a native `button` element.
+
+<NativeKeyboardIntro />
+
+| Key             | Function                                                             |
+| --------------- | -------------------------------------------------------------------- |
+| `Tab`           | Moves the focus to the SmartButton or to the next focusable element. |
+| `Shift+Tab`     | Moves the focus to the previous focusable element.                   |
+| `Enter`/`Space` | Triggers the action of the SmartButton.                              |
+
+## FAQ
+
+**When should I use a badge?**  
+Use badges to display important information in the immediate vicinity of the respective element, for example to draw attention to changed values or a changed status. Badges can also indicate that something has been newly added or updated, e.g. "New", "Updated" or similar. Keep the position of the badge consistent to ensure a uniform appearance.
+
+**Can a badge stand on its own?**  
+No. Badges should always be used in the context of a meaningful heading or of the element they refer to – not in isolation.
+
+**Which color values can I specify for `_color`?**  
+`_color` accepts only hexadecimal color values (e.g. `#0c8703`, also with three, four or eight digits) – either as a single background color or as an object with `backgroundColor` and `foregroundColor`. Other color specifications such as `rgb(…)` or color names are discarded with a warning in the console; the badge then keeps its previous color. The text color is adjusted automatically in every case (see [Colors](#colors)).
+
+## Features
+
+### Label
+
+The label is required and defines the text displayed in the badge. The text can contain special characters, umlauts and spaces. Simple inline formatting in Markdown syntax (e.g. `**bold**`) is applied. For texts in another language, the label can be passed as a list of segments with their own language (`lang`), so that screen readers pronounce each section in the correct language. With an empty label (`_label=""`), the content of the expert slot is displayed instead.
+
+<BadgePreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Sample text', _color: '#0c8703' }} />
+
+### Colors
+
+The background color is defined via the `_color` attribute (default value `#000`). The text color is automatically calculated so that it stands out sufficiently from the background. If a text color is additionally specified with an object (`{ backgroundColor, foregroundColor }`), it serves as the starting value and is also adjusted if the contrast is too low.
+
+<BadgePreview context="feature" visibleProperties={['_color']} initialProps={{ _label: 'Light badge', _color: '#b7e4b4' }} />
+
+### Icons
+
+Use `_icons` to add one or more icons to the badge. If only an icon class is passed as text, the icon appears to the left of the label. As an object, the positions `left`, `right`, `top` and `bottom` are possible. Displaying an icon ensures that visual information can also be perceived in addition to the text information.
+
+If an icon is specified only via its icon class, it is considered decorative and is hidden from assistive technologies. If an icon carries information that is not already clear from the label, pass it as an object with `icon` and `label` – the icon is then given an accessible label.
+
+<BadgePreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{ _label: 'With icon', _color: '#0c8703', _icons: 'kolicon-house' }}
+/>
+
+### SmartButton
+
+`_smartButton` places a button with any action in the badge, for example to remove a tag. The SmartButton is always displayed as an icon button without a visible label; its `_label` serves as the accessible name, appears as a tooltip and must therefore describe the action clearly. The SmartButton can be reached with the keyboard; its action is connected via the callbacks in `_on` of the button configuration.
+
+<BadgePreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{
+		_label: 'With button',
+		_color: '#0c8703',
+		_smartButton: { _label: 'Remove', _icons: 'kolicon-cross' },
+	}}
+/>
+
+## Playground
+
+<BadgePreview context="playground" />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+Events are only triggered if a SmartButton is set.
+
+| Event       | Trigger                                       | Value |
+| ----------- | --------------------------------------------- | ----- |
+| `click`     | SmartButton is clicked or activated           | -     |
+| `mousedown` | Mouse button is pressed over the SmartButton  | -     |
+| `focus`     | SmartButton receives focus                    | -     |
+| `blur`      | SmartButton loses focus                       | -     |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="badge" />
+</div>

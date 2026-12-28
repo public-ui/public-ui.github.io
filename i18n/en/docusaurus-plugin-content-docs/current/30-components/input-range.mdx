@@ -1,144 +1,252 @@
 ---
 title: InputRange
-description: Description, specification, and examples for the InputRange component.
+description: Description, specification and examples for the InputRange component.
 ---
 
 import Readme from '@site/readmes/input-range/readme.md';
 import InputRangePreview from '@site/src/components/previews/components/InputRange';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputRange
 
-**Synonyms:** Slider
+**Synonyms:** Slider, Range Input, Range Slider, Range Control
 
-**Description:** The **InputRange** component creates an interactive control for selecting a numeric value within a defined range. The value is adjusted by moving a slider or using arrow keys.
+**Description:** With **InputRange**, a numeric value within a defined range can be selected. The component combines the native HTML5 input type `range` (slider for mouse and touch) with a native number field (input type `number`) for direct input and operation with the arrow keys; both elements are kept in sync and benefit from standardized support by browsers and assistive technologies.
+
+**Use cases:**
+- Volume control in multimedia applications
+- Brightness or contrast adjustment, scaling or zoom control
+- Setting an upper limit in search filters, for example a maximum price or a maximum distance
+- Threshold settings in administration interfaces
+- Weighting or value setting in rating systems
 
 ## Example
 
-Rendering of an InputRange component with default settings:
+Default slider with a label and number field:
 
 <InputRangePreview context="example" initialProps={{ _label: 'Volume' }} />
 
 ## Accessibility
 
-- The label is required via the `_label` attribute and is correctly read by assistive technologies.
-- The current value is communicated to the component as `aria-valuenow`.
-- Minimum and maximum are communicated via `aria-valuemin` and `aria-valuemax`.
-- The slider is fully operable via keyboard.
-- Hint texts via `_hint` are recognized by screen readers.
-- Error messages via `_msg` are read aloud by assistive technologies.
+* <LabelNote />
+* <ErrorMessageNote />
+* <SuggestionsNote />
+* The native slider has been supplemented with a labeled number field that allows the value to be set precisely and without a dragging movement. This gives users who find precise pointer movements difficult an equivalent alternative to the slider.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/slider/" _target="_blank" _label="WAI-ARIA Slider Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG22/quickref/" _target="_blank" _label="WCAG 2.2 Guidelines"></kol-link>
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank" _label="Autofocus and Accessibility"></kol-link>
+| Decision | Rationale |
+| ------------ | ---------- |
+| Combination of slider and number field | The slider allows visual selection with mouse and touch, while the number field shows the exact value. Both elements are kept in sync; if an entered value is outside the range or between two steps, the slider shows the nearest possible position. |
+| Keyboard operation via the number field | The slider is not reachable by keyboard and is not announced by screen readers. Keyboard and screen reader users operate the component via the labeled number field; as a result, the value is announced only once. |
+| Width of the number field | The width of the number field is based on the number of digits of `_min` and `_max` (at least four digits), so that the value remains fully visible. |
 
-## Usage
+### Links and references
 
-### Keyboard Controls
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range" _target="_blank" _label="MDN Web Docs: Input Type Range"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)" _target="_blank" _label="HTML Living Standard: The input element - type range"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number" _target="_blank" _label="MDN Web Docs: Input Type Number"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html" _target="_blank" _label="WCAG 2.2 Understanding: Dragging Movements (2.5.7)"></kol-link>
 
-| Key           | Function                    |
-| ------------- | --------------------------- |
-| `Tab`         | Focuses the input field.    |
-| `Arrow right` | Increases the value.        |
-| `Arrow left`  | Decreases the value.        |
-| `Arrow up`    | Increases the value.        |
-| `Arrow down`  | Decreases the value.        |
-| `Home`        | Jumps to the minimum value. |
-| `End`         | Jumps to the maximum value. |
+## Keyboard control
 
-### Best Practices / Recommendations
+<NativeKeyboardIntro />
 
-- Use meaningful labels via `_label` to make the slider's purpose clear.
-- Set `_min` and `_max` to conceptually meaningful values. The default values are `_min="0"` and `_max="100"`.
-- Use `_step` to define larger or smaller step sizes (e.g., `_step="5"` for steps of 5).
-- Provide hints about the meaning of minimum and maximum values via `_hint`.
-- Combine the InputRange with a text display of the current value to improve usability.
-- Make sure `_name` is set so that the data is sent when the form is submitted.
+| Key                         | Function                                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Tab`                       | Moves focus to the number field or the next focusable element. The slider is skipped.                       |
+| `Shift+Tab`                 | Moves focus to the previous focusable element.                                                              |
+| `Arrow keys (up/down)`      | Increases or decreases the value within `_min` and `_max` according to the step size specified in `_step`.  |
+| `Enter`                     | Submits the surrounding form.                                                                               |
 
-### Use Cases
+<SubmitOnEnterNote />
 
-- Volume control in multimedia applications
-- Brightness or contrast adjustment
-- Age filtering, price range selection in search forms
-- Threshold setting in administration interfaces
-- Scaling or zoom control
-- Weighting or value setting in rating systems
+The **slider** is not part of the tab order. The keys known from the native slider (`Arrow keys (left/right)`, `Home`, `End`, `Page up/down`) are therefore not available when using only the keyboard; in the number field, the left/right arrow keys move the text cursor. If the slider is clicked with the mouse, it receives focus and can then also be moved with these keys.
 
-## Playground
+## FAQ
 
-Test the various properties of the InputRange component:
+**How do I choose the value range and step size?**  
+Choose `_min`, `_max` and `_step` so that they meet the functional requirements, for example `_step` = `5` for steps of five. The default values and effects of the properties are described under [Value range and step size](#value-range-and-step-size).
 
-<InputRangePreview context="playground" />
+**What value does the field have if `_value` is not set?**  
+Like a native slider, InputRange always has a value: without `_value`, the field starts in the middle of the value range (i.e. at `50` with `_min` = `0` and `_max` = `100`) and also reports this value via `getValue()` and as the form value. Set `_value` if a specific start value should apply.
 
-## Functionality
+**Are values outside the range or step size corrected?**  
+Values outside the range or step size can also be entered manually in the number field. The value reported via the `input` and `change` events and via `getValue()` is limited to `_min` or `_max`. However, a limit with the value `0` does not restrict the value: with the default value `_min` = `0`, negative input is reported unchanged. The step size is not enforced. The entered values must therefore be validated at application level.
 
-### Basic Configuration
+**In which type is the value returned?**  
+If `_value` was passed as a string (e.g. `'50'`), events and `getValue()` also return the value as a string, otherwise as a number.
 
-Standard InputRange with label, minimum, and maximum:
+**How do I make the purpose, unit and range clear?**  
+Use a meaningful label (`_label`) to make the purpose of the slider clear. State units (e.g. %, €) and the meaning of the minimum and maximum value in `_label` or `_hint`, since the number field only shows the plain numeric value.
 
-<InputRangePreview
-	context="feature"
-	visibleProperties={['_label', '_min', '_max', '_step']}
-	initialProps={{ _label: 'Select value', _min: 0, _max: 100, _step: 1 }}
-/>
+**When should I use InputRange instead of InputNumber?**  
+Use InputRange for values where an approximate, visual selection makes sense. For purely entering exact numbers, <kol-link _href="./input-number" _label="InputNumber"></kol-link> is better suited.
 
-### Value Range and Step Size
+**What do I need to consider when using it in forms?**  
+Set `_name` so that the value is transmitted when the form is submitted.
 
-The properties `_min`, `_max`, and `_step` determine the value range and step size:
+**Why can I not focus the slider with the Tab key?**  
+The slider is not part of the tab order and is operated with mouse or touch. Keyboard and screen reader users operate the component via the number field, see [Keyboard control](#keyboard-control).
 
-<InputRangePreview
-	context="feature"
-	visibleProperties={['_min', '_max', '_step', '_value']}
-	initialProps={{ _label: 'Price range (€)', _min: 0, _max: 1000, _step: 50, _value: 250 }}
-/>
+**Can I represent a range with two handles (from–to)?**  
+No. InputRange manages exactly one value. For a value range, use two separate fields, for example two InputRange or InputNumber components for the minimum and maximum value.
 
-### Hint Texts
+## Features
 
-Additional information can be provided via `_hint`:
+### Basic input field
+
+<BasicFeature />
 
 <InputRangePreview
 	context="feature"
-	visibleProperties={['_label', '_hint']}
-	initialProps={{ _label: 'Volume', _hint: 'Slider to control the volume (0-100%)' }}
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Volume',
+		_value: 50,
+	}}
 />
 
-### Disabled State
+### Form attributes
 
-A disabled input field can be achieved via the `_disabled` attribute:
+<FormAttributesFeature />
+
+- <DisabledProp />
+
+The property is passed to both native elements (slider and number field).
 
 <InputRangePreview
 	context="feature"
 	visibleProperties={['_disabled']}
-	initialProps={{ _label: 'Disabled field', _disabled: true, _value: 50 }}
+	initialProps={{
+		_label: 'Brightness',
+		_disabled: true,
+		_value: 50,
+	}}
 />
 
-### Error Messages
+### Hints and error messages
 
-The `_msg` attribute allows displaying validation hints:
+<HintAndMsgFeature />
 
 <InputRangePreview
 	context="feature"
-	visibleProperties={['_label', '_msg']}
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
 	initialProps={{
-		_label: 'Value range',
-		_msg: { _description: 'The value must be between 10 and 90', _level: 'error' },
+		_label: 'Volume (%)',
+		_hint: 'Choose a value between 10 and 90%.',
+		_msg: { _description: 'The value must be between 10 and 90.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-info' },
+		_touched: true,
+		_hideMsg: false,
 		_value: 5,
 	}}
 />
 
-### Events
+### Value range and step size
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Use `_min`, `_max` and `_step` to specify the value range and step size. The limits apply to the slider and to operation with the arrow keys in the number field. The [FAQ](#faq) describes how manually entered values outside the range are handled.
 
-| Event    | Trigger                      | Value                            |
-| -------- | ---------------------------- | -------------------------------- |
-| `click`  | Input field is clicked       | -                                |
-| `focus`  | Input field is focused       | -                                |
-| `blur`   | Input field loses focus      | -                                |
-| `input`  | Value is changed by entering | Current value of the input field |
-| `change` | Entry has been completed     | Current value of the input field |
+- `_min`: Minimum value (default `0`)
+- `_max`: Maximum value (default `100`)
+- `_step`: Step size for the slider and arrow keys (if not specified, the native step size `1` applies)
+
+<InputRangePreview
+	context="feature"
+	visibleProperties={['_min', '_max', '_step', '_value']}
+	initialProps={{
+		_label: 'Maximum price (€)',
+		_min: 0,
+		_max: 1000,
+		_step: 50,
+		_value: 250,
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputRangePreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Volume',
+		_hideLabel: true,
+		_value: 50,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<InputRangePreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Zoom',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+		_value: 50,
+	}}
+/>
+
+### Suggestions
+
+<SuggestionsFeature />
+
+In InputRange, the list of suggestions is linked to both the slider and the number field. Depending on the browser, the values are displayed as tick marks on the slider and as a selection list on the number field.
+
+<InputRangePreview
+	context="feature"
+	visibleProperties={['_suggestions']}
+	initialProps={{
+		_label: 'Opacity (%)',
+		_suggestions: [0, 25, 50, 75, 100],
+		_value: 50,
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputRange component:
+
+<InputRangePreview
+	context="playground"
+	initialProps={{
+		_value: 50,
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                                       | Value                                                                               |
+| --------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `click`   | Component is clicked                                          | -                                                                                   |
+| `focus`   | Number field or (by mouse click) slider receives focus        | -                                                                                   |
+| `blur`    | Number field or slider loses focus                            | -                                                                                   |
+| `keydown` | A key is pressed in the focused number field or slider        | -                                                                                   |
+| `input`   | Value is changed by input or by moving the slider             | Current value, limited to `_min`/`_max` (number or string, see [FAQ](#faq))         |
+| `change`  | Input has been completed                                      | Current value, limited to `_min`/`_max` (number or string, see [FAQ](#faq))         |
+
+<div lang="en">
 <Readme />
+</div>

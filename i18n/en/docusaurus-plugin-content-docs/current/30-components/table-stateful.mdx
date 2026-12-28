@@ -1,79 +1,88 @@
 ---
-title: TableStateful
+title: Table (Stateful)
 description: Description, specification and examples for the TableStateful component.
 ---
 
 import Readme from '@site/readmes/table-stateful/readme.md';
 import TableStatefulPreview from '@site/src/components/previews/components/TableStateful';
+import EventsIntro from './_shared/api/events-intro.md';
+import TableA11y from './_shared/a11y-properties/table.md';
+import TableKeyboard from './_shared/keyboard/table.md';
+import TableRenderFunctions from './_shared/features/table-render-functions.md';
+import TableSelection from './_shared/features/table-selection.md';
+import TableSettingsMenu from './_shared/features/table-settings-menu.md';
+import TableAriaLabelledby from './_shared/features/table-aria-labelledby.md';
 
-# TableStateful
+# Table (Stateful)
 
-**Synonyms:** Data Table, Data Representation, Details List
+**Synonyms:** Data table, data grid, data representation, details list
 
-**Description:** The **TableStateful** component is used for the structured and clear presentation of datasets. It automatically determines all data-related values (such as sorting or pagination) and updates the table view accordingly. This makes it ideal for presenting larger datasets where interactive features such as column sorting or pagination are required.
+**Description:** The **TableStateful** component presents data clearly in a table. It handles functions such as sorting columns and paging through the data (pagination) fully automatically and updates the view directly. This makes it particularly suitable for large amounts of data that are to be searched or sorted interactively.
+
+The component renders a native `table` element with a caption (`caption`) and header cells (`th`). Unlike [TableStateless](/docs/components/table-stateless), it sorts and paginates the data passed to it itself.
+
+**Use cases:**
+- Displaying product catalogs, user lists or transaction lists
+- Administration interfaces with sorting and filtering requirements
+- Data queries with pagination for clear navigation
+- Combined display of structured data (vertical and horizontal)
+- Reports with summary rows (footer)
 
 ## Example
 
-Display of a simple data table with automatic functionalities:
+Display of a simple data table with automatic features:
 
 <TableStatefulPreview context="example" initialProps={{}} />
 
 ## Accessibility
 
-The **TableStateful** component automatically implements a complete accessibility structure:
+<TableA11y />
 
-- **Automatic ARIA attributes**: The component automatically manages `role`, `scope` and `aria-*` attributes for optimal screen reader support.
-- **Column headings**: Headings automatically receive the role `colheader` or `rowheader`, depending on context.
-- **Scope management**: The scope is automatically set to `col`, `colgroup`, `row` or `rowgroup` to semantically describe the table structure correctly.
-- **Focusable region**: The table has a tabindex so that it is recognized as a focusable region (scrollable regions should be focusable).
-- **Label requirement**: The `_label` attribute defines the semantic or visible label of the table and is transmitted to screen readers.
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Scrollable tables can be focused with the keyboard | Scrollable areas must be reachable with the keyboard so that they can be scrolled without a mouse. Firefox automatically makes scrollable areas focusable; KoliBri implements this behavior across browsers. The focus is placed on the caption of the table so that there is only one additional tab stop. |
+| No sorting if horizontal and vertical headers are defined at the same time | When sorting, vertical header cells stay in place while the data rows move – the association between them is lost. KoliBri warns about this in the console in development mode. |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/WAI/tutorials/tables/" _target="_blank" _label="WAI Web Accessibility Tutorials - Tables"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html" _target="_blank" _label="WCAG 2.1 - Info and Relationships"></kol-link>
-- <kol-link _href="https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable" _target="_blank" _label="Scrollable Region Focusable"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort" _target="_blank" _label="MDN - ARIA Sort"></kol-link>
+- [WAI Web Accessibility Tutorials – Tables](https://www.w3.org/WAI/tutorials/tables/)
+- [WCAG 2.1 – Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+- [Scrollable Region Focusable](https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable)
+- [MDN – ARIA Sort](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort)
+- [MDN Web Docs – table element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table)
 
-## Usage
+## Keyboard control
 
-### Best practices / recommendations
+<TableKeyboard />
 
-- **Appropriate data volume**: Use TableStateful for larger datasets. For very large datasets (> 1000 rows), consider using <kol-link _href="table-stateless" _label="TableStateless"></kol-link> with backend pagination.
-- **Number of columns**: Limit the number of columns to the essentials – too many columns affect readability.
-- **Meaningful headers**: Use concise, understandable column headings.
-- **Sorting**: Only enable sorting for columns with meaningful content (e.g., not for action columns).
-- **Use multi-sort**: The `_allowMultiSort` option allows sorting by multiple columns simultaneously – useful for complex datasets.
-- **Adjust pagination**: Choose `_pageSize` and `_pageSizeOptions` based on the usage context.
-- **Render functions**: Use render functions for complex cell representations (e.g., links, icons, custom formatting).
-- **Responsiveness**: On small screens, consider alternative representations or reduce visible columns.
+The keyboard control of the pagination is described on the page of the [Pagination component](/docs/components/pagination#keyboard-control).
 
-### Use cases
+## FAQ
 
-- Display of product catalogs, user or transaction lists
-- Administration interfaces with sorting and filter requirements
-- Data queries with pagination for clear navigation
-- Combined display of structured data (vertical and horizontal)
-- Reports with summary rows (footer)
+**When do I use TableStateful and when TableStateless?**
+Use TableStateful for larger amounts of data that are completely available in the browser. For very large amounts of data (> 1000 rows), consider using [TableStateless](/docs/components/table-stateless) with backend pagination: there, you fill the table page by page and implement sorting and pagination of the data yourself.
 
-### FAQ
+**How do I design columns and headings?**
+Limit the number of columns to the essentials – too many columns impair readability. Use concise, understandable column headings. On small screens, consider alternative forms of presentation or reduce the number of visible columns.
 
-**How do I use backend pagination?**
-For very large datasets, use <kol-link _href="table-stateless" _label="TableStateless"></kol-link> with manual pagination. You can fill the table page by page and implement external sorting.
+**Which columns should be sortable?**
+Enable sorting only for columns where it is meaningful (e.g. not for action columns). The `_allowMultiSort` option enables sorting by several columns at the same time – useful for complex data sets. See [Sorting](#sorting).
+
+**How do I choose the page size?**
+Choose `_pageSize` and `_pageSizeOptions` in `_pagination` based on the context of use. If nothing is specified, the table shows 10 rows per page and offers the page sizes 10, 20, 50 and 100. See [Pagination](#pagination).
 
 **Can I render complex content in cells?**
-Yes, via render functions in the header definitions you can display any content – strings, DOM manipulations or even React components.
+Yes, you can display any content via render functions in the header definitions – strings, DOM manipulations or even React components. See [Data and cell rendering](#data-and-cell-rendering).
 
 **Does the component support row selection?**
-The `_selection` attribute enables row selection (single or multiple). Selection changes are transmitted via the `selectionChange` event.
+Yes, the `_selection` attribute enables the selection of rows (single or multiple). The selection is communicated via the `selectionChange` event. See [Row selection](#row-selection).
 
-## Playground
+**How do I read the selection or reset the sorting?**
+The `getSelection()` method returns the currently selected rows. The `resetSort()` method restores the sorting defined in `_headers` via `sortDirection`.
 
-Test all functionalities of the TableStateful component interactively:
-
-<TableStatefulPreview context="playground" />
-
-## Functionalities
+## Features
 
 ### Label and table description
 
@@ -83,87 +92,109 @@ The `_label` attribute defines the semantic label of the table and is used for a
 
 ### Column headings and layout
 
-Headers are defined via the `_headers` attribute. Horizontal and vertical headers with arbitrary nesting are supported:
+Headings are defined via the `_headers` attribute. Horizontal and vertical headers with any level of nesting are supported:
 
 <TableStatefulPreview context="feature" visibleProperties={['_headers']} initialProps={{}} />
 
 **Header structure:**
 - `horizontal`: Array of column headings
 - `vertical`: Array of row headings
-- Per header, properties such as `label`, `key`, `colsSpan`, `rowSpan`, `render` and `compareFn` can be defined
+- Properties such as `label`, `key`, `colSpan`, `rowSpan`, `width`, `textAlign`, `render` and `compareFn` can be defined for each header
+
+The header cells with a `key` (or a `render` function) determine the data columns. If horizontal and vertical headers are defined at the same time, the horizontal header cells apply for this purpose.
 
 ### Sorting
 
-The component supports automatic sorting per column via the `compareFn` function in the header definitions:
+The component supports automatic sorting per column via the `compareFn` function in the header definitions. With `sortDirection` (`'ASC'` or `'DESC'`), a column is already sorted on load:
 
-<TableStatefulPreview context="feature" visibleProperties={['_headers', '_allowMultiSort']} initialProps={{}} />
+<TableStatefulPreview
+	context="feature"
+	visibleProperties={['_allowMultiSort']}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name', compareFn: (a, b) => a.name.localeCompare(b.name), sortDirection: 'ASC' },
+					{ key: 'family', label: 'Family', compareFn: (a, b) => a.family.localeCompare(b.family) },
+					{ key: 'type', label: 'Type', compareFn: (a, b) => a.type.localeCompare(b.type) },
+					{ key: 'origin', label: 'Origin' },
+				],
+			],
+		},
+	}}
+/>
 
-**Explanation of compareFn:**
-Stencil does not return the objects to be compared with their original Type (here PlantRecord). Therefore, for a clean typing, the detour via unknown must be taken:
+**Explanation of the compareFn:**
+The `compareFn` receives the rows to be compared with the general type `KoliBriTableDataType` (`Record<string, unknown>`) and not with their original type (here `PlantRecord`). For clean typing, you therefore have to take the detour via `unknown`:
 ```jsx
 compareFn: (a, b) => (a as unknown as PlantRecord).name.localeCompare((b as unknown as PlantRecord).name)
 ```
 
-**Sorting behavior:**
-- Single sort (default): Only one column is sorted at a time. When sorting a new column, the sorting of the previous one is cancelled.
-- Multi-sort with `_allowMultiSort`: The user can sort multiple columns simultaneously. The sort direction toggles between ascending, descending and no sorting.
+The `compareFn` always compares in ascending order; for descending sorting, the table reverses the result itself. All rows from `_data` are sorted, not just those of the current page.
 
-**Note on multi-dimensional headers:** When both horizontal and vertical headers are used simultaneously, it is recommended to define the render function only in the horizontal headers.
+**Sorting behavior:**
+- Each click on the sort button of a column switches between ascending, descending and no sorting.
+- Single sorting (default): Only one column is sorted at a time. When a new column is sorted, the sorting of the previous one is removed.
+- Multi-sort with `_allowMultiSort`: Users can sort several columns at the same time. The order of the clicks determines the priority, which is displayed next to the column heading.
+
+Sortable column headings are buttons. Screen readers announce the column, the hint "sort" and the current sort direction, and with multi-sort also the priority of the column.
+
+**Note on multidimensional headers:** If horizontal and vertical headers are used at the same time, it is recommended to define the render function only in the horizontal headers. Sorting is not possible in this case (see [Specific design decisions](#specific-design-decisions)).
 
 ### Pagination
 
-The `_pagination` property activates automatic pagination and provides various configuration options:
+The `_pagination` property enables automatic pagination and offers various configuration options. With `true`, it is enabled with the default values; alternatively, an object with the options is passed:
 
-<TableStatefulPreview context="feature" visibleProperties={['_pagination']} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={['_paginationPosition']} initialProps={{ _paginationPosition: 'both' }} />
 
 **Configurable options:**
-- `_page`: Current page number (default: 1)
-- `_pageSize`: Rows per page
-- `_pageSizeOptions`: Available options for rows per page
-- `_max`: Maximum number of pages displayed in the control
-- Further options: see <kol-link _href="../pagination" _label="Pagination component"></kol-link>
+See [Pagination component](/docs/components/pagination)
 
-**Positioning:** With `_paginationPosition` the position of the pagination can be controlled (top, bottom, or both).
+**Positioning:** `_paginationPosition` controls the position of the pagination (top, bottom or both).
 
-### Special Columns: Action & State
+For screen readers, the pagination is named after the table, e.g. "Pagination for table Plant list (bottom)". With `_paginationPosition="both"`, the top and bottom pagination can thus be told apart.
 
-You can define specialcColumns to show actions (Button, Link) or states (Badge).
+### Special columns: Action & State
+
+Special columns can be defined to display actions (Button, Link) or states (Badge).
 
 <TableStatefulPreview
 	context="feature"
 	visibleProperties={[]}
-  initialProps={{
-    _headers: {
-      horizontal: [[
-        {
-          key: "name",
-          label: "Name",
-        },
-				{
-					type: 'state',
-					key: 'plantStates',
-					label: 'States',
-				},
-        {
-          type: "action",
-          key: "actions",
-          label: "Actions",
-					textAlign: 'right',
-          actions: (row) => {
-            return [
-              {
-                type: "button",
-                _label: "Edit",
-              },
-            ];
-          },
-        },
-      ]],
-    },
-  }}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{
+						key: 'name',
+						label: 'Name',
+					},
+					{
+						type: 'state',
+						key: 'plantStates',
+						label: 'States',
+					},
+					{
+						type: 'action',
+						key: 'actions',
+						label: 'Actions',
+						textAlign: 'right',
+						actions: (row) => {
+							return [
+								{
+									type: 'button',
+									_label: 'Edit',
+								},
+							];
+						},
+					},
+				],
+			],
+		},
+	}}
 />
 
-**Attention:** How the state is rendered is determined by your dataset. For the above sample this would be:
+**Note:** The kind of state is defined in the data object for each record. In the example shown, this corresponds to:
 ```jsx
 plantStates: [
 	{
@@ -176,96 +207,100 @@ plantStates: [
 
 ### Data and cell rendering
 
-The `_data` property contains the table rows. Cell content can be individually formatted via render functions:
+The `_data` property contains the table rows. Cell contents can be formatted individually via render functions. In the example, the render function of the "Name" column combines two fields of the record:
 
-<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{}} />
+<TableStatefulPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name (origin)', render: (_el, _cell, row) => `${row.name} (${row.origin})` },
+					{ key: 'family', label: 'Family' },
+					{ key: 'type', label: 'Type' },
+				],
+			],
+		},
+	}}
+/>
 
-**Render functions – implementation variants:**
-
-1. **String return value:**
-
-```jsx
-{
-  render: (_el, cell) => `Index: ${cell.label}`,
-}
-```
-
-2. **DOM manipulation with textContent:**
-
-```jsx
-{
-  render: (el, cell) => {
-    el.textContent = `Index: ${cell.label}`;
-  },
-}
-```
-
-3. **innerHTML (⚠️ Sanitization required!):**
-
-```jsx
-{
-  render: (el, cell) => {
-    el.innerHTML = `<strong>${cell.label}</strong>`;
-  },
-}
-```
-
-4. **React components (with createReactRenderElement):**
-
-```jsx
-import { createReactRenderElement } from '@public-ui/react-v19';
-{
-  render: (el) => {
-    getRoot(createReactRenderElement(el)).render(
-      <div>
-        <KolInputText _label="Input" />
-        <KolButton _label="Save" />
-      </div>,
-    );
-  },
-}
-```
+<TableRenderFunctions />
 
 ### Table footer
 
 The `_dataFoot` attribute enables summary rows or additional information at the end of the table:
 
-<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{}} />
+<TableStatefulPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_dataFoot: [{
+			family: 'all beautiful',
+		}]
+	}}
+/>
 
 ### Row selection
 
-The `_selection` attribute activates row selection (single or multiple). Selection changes are transmitted via the `selectionChange` event:
+The `_selection` attribute enables row selection (single or multiple). Changes to the selection are communicated via the `selectionChange` event:
 
 <TableStatefulPreview context="feature" visibleProperties={['_selection']} initialProps={{}} />
 
-**Configurable options:**
-- `multiple`: Single selection (default) or multiple selection
-- `label`: Function for generating labels for each row
-- `selectedKeys`: Currently selected row identifiers
-- `disabledKeys`: Currently disabled row identifiers
-- `keyPropertyName`: Property name for identifying rows (e.g., `id`)
+<TableSelection />
+
+The selection is retained when sorting and when paging between the pages.
 
 ### Settings menu
 
-With `_hasSettingsMenu`, a menu is activated through which users can adjust table settings (e.g., visible columns):
+`_hasSettingsMenu` enables a menu that users can use to adjust table settings (e.g. visible columns). The table applies the changes itself and retains the adjusted header cells (order, visibility, width) even when the table is rebuilt; there is no separate callback for settings changes.
 
-<TableStatefulPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{ _hasSettingsMenu: true }} />
+
+<TableSettingsMenu />
+
+If columns with different keys (`key`) are set via `_headers`, the table discards the adjustments.
 
 ### Fixed columns
 
-The `_fixedCols` attribute defines columns that remain visible during horizontal scrolling – specified as `[start, end]`:
+The `_fixedCols` attribute defines columns that remain visible during horizontal scrolling – specified as `[start, end]`, i.e. the number of fixed columns at the start and at the end:
 
-<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{}} />
+<TableStatefulPreview context="feature" visibleProperties={[]} initialProps={{ _fixedCols: [1, 1] }} />
 
-### Events
+If the fixed columns would fill the entire visible area, the table removes the fixing so that the remaining columns stay reachable.
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+### Loading state
 
-| Event | Trigger | Value |
-| ----- | ------- | ----- |
-| `selectionChange` | The selection of table rows has changed | Array of selected rows (or single row for single selection) |
-| `settingsChange` | Table settings were changed by the user | Object of type `TableSettings` |
+With `_loading`, the table shows a loading indicator. Screen readers announce that the data for the table is loading or has been loaded.
+
+<TableStatefulPreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: true }} />
+
+### Labeling via external elements (aria-labelledby)
+
+<TableAriaLabelledby />
+
+<TableStatefulPreview context="feature" visibleProperties={['_ariaLabelledby']} initialProps={{ _ariaLabelledby: 'table-stateful-heading' }} />
+
+## Playground
+
+Try out all features of the TableStateful component interactively:
+
+<TableStatefulPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event               | Trigger                                              | Value                                                                                                                  |
+| ------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `selectionChange`   | The selection of table rows has changed              | Array of the selected rows (also for single selection), across all pages in sorted order                               |
+| `sort`              | A sort button was clicked                            | Object with `key` (column key) and `currentSortDirection` (sort direction before the click: `'ASC'`, `'DESC'` or `'NOS'`) |
+| `changeHeaderCells` | Changes were applied in the settings menu            | Adjusted horizontal header cells as `KoliBriTableHeaderCell[][]`                                                       |
+
+Only `onSelectionChange` is available as a callback via `_on`. `sort` and `changeheadercells` are dispatched exclusively as DOM events on the element. The events of the pagination (`click`, `changePage`, `changePageSize`) are reported via the callbacks in `_pagination._on` and as DOM events on the element, see [Pagination](/docs/components/pagination).
+
+<div lang="en">
 <Readme />
+</div>

@@ -5,50 +5,112 @@ description: Description, specification and examples for the Icon component.
 
 import Readme from '@site/readmes/icon/readme.md';
 import IconPreview from '@site/src/components/previews/components/Icon';
-import { ExampleLink } from '@site/src/components/ExampleLink';
 import { SampleAppLink } from '@site/src/components/SampleAppLink';
 
 # Icon
 
-With the help of the **Icon** component, icons from integrated icon fonts can be displayed at any position. The output of the icon can be controlled using the **`_icons`** attribute and is made barrier-free using the **`_label`** attribute. By default the output is as an _`inline`_ element.
+**Synonyms:** Graphic, Symbol, Pictogram, Glyph, Icon font
 
-Currently the icons are supported by <SampleAppLink route="icon/all-kolicons" _label="Kolicons" /> and <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link>.
+**Description:** The **Icon** component displays icons from icon font libraries at any position. It is based on an `i` element whose CSS classes select the character from the icon font. A descriptive label makes the icon accessible to assistive technologies; purely decorative icons are hidden from them.
 
-<kol-alert _heading="Note" _type="info">It is important that the CSS file(s) of the icon font(s) are included in the host page (`index.html`).</kol-alert>
+**Use cases:**
+- Navigation and menus (e.g. house icon for "Home page")
+- Status and state indicators (e.g. check mark for success)
+- Buttons with symbols (e.g. magnifying glass for search, cogwheel for settings)
+- Visual highlighting and structuring in lists, tables and content
+- Interactive elements such as a favorites star or a notification bell
 
-## Construction
+## Example
 
-The **Icon** component is created via the HTML tag `kol-icon`.
+Display of an icon with a descriptive label:
 
-<IconPreview context="feature" visibleProperties={['_label', '_icons']} />
-
-### Icons
-
-The property `_icons` expects a string with the class names of the icons to be shown (e.g.: `_icons="kolicon-house`).
-
-<SampleAppLink route="icon/all-kolicons" _label="Kolicons overview" />
+<IconPreview context="example" initialProps={{ _label: 'House', _icons: 'kolicon-house' }} />
 
 ## Accessibility
 
-It is important for context-relevant graphics to be labeled.
+- An icon with a label (`_label`) is announced by screen readers as a graphic with this label.
+- An icon with an empty label (`_label=""`) is considered decorative and is skipped by screen readers (see [Decorative icon](#decorative-icon)).
+- If `_label` is missing, the icon is also skipped by screen readers and KoliBri outputs a developer warning in the console. Labels with fewer than two characters are invalid unless they consist only of digits. KoliBri ignores them with a warning; if the very first label is already invalid, the icon is skipped as if there were no `_label`. Labels with fewer than three readable characters lead to an accessibility note in the console.
+- The icon is not interactive: It is not focusable and does not trigger any actions.
 
+### Specific design decisions
+
+| Decision                                                                                                                                  | Rationale                                                                                                                                                                     |
+| ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The default theme provides the CSS rules of the icon fonts Font Awesome and Codicons once in its global stylesheet for all components. | The global stylesheet is used in every component as a shared stylesheet. This way, the rules reach every component but exist only once instead of once per component. |
+
+### Links and references
+
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1: Non-text Content (1.1.1)"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/" _target="_blank" _label="WAI-ARIA: Names and Descriptions"></kol-link>
+- <kol-link _href="https://www.w3.org/TR/wai-aria-1.2/#aria-label" _target="_blank" _label="ARIA: aria-label"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html" _target="_blank" _label="WCAG 2.1: Name, Role, Value"></kol-link>
 
-### Labels
+## FAQ
 
-A context-relevant icon must be labeled using the `_label` property.
+**How do I write a good label?**  
+Describe the function or meaning of the icon, not its graphical representation (e.g. "Home page" instead of "House symbol"). Use concise texts that convey the context of use. The label should be meaningful enough that the function remains understandable even if the icon is not loaded.
 
-## Links and references
+**When should I include an icon as decorative?**  
+Icons work best next to visible text or with a meaningful label. If the adjacent text already conveys the same information, include the icon as decorative (see [Decorative icon](#decorative-icon)) so that the information is not announced twice. If the icon carries a meaning of its own, it needs a label.
 
-- <SampleAppLink route="icon/all-kolicons" _label="Kolicons" />
-- <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link>
-- <kol-link _href="https://icofont.com" _target="_blank" _label="Icofont"></kol-link>
+**Which icons should I choose?**  
+Use icons whose meaning is intuitively understandable or follows an established convention (e.g. magnifying glass for search). The icon should also be understandable without further context information. Use the same icon fonts and sizes throughout the application to maintain a consistent look.
+
+**Which icon fonts should I use?**  
+Use only tried and tested icon font libraries such as Kolicons or Font Awesome. The section [Including icon fonts](#including-icon-fonts) describes which icon fonts are displayed without further effort and what has to be included for them.
+
+## Features
+
+### Icon and label
+
+The icon is defined via the `_icons` property with the class names of the icon font (e.g. `kolicon-house` or `fa-solid fa-user`). The label is set via `_label` and announced by screen readers.
+
+<IconPreview
+	context="feature"
+	visibleProperties={['_icons', '_label']}
+	initialProps={{ _label: 'House', _icons: 'kolicon-house' }}
+/>
+
+### Decorative icon
+
+An empty label (`_label=""`) marks the icon as decorative. It remains visible but is skipped by screen readers. This is useful if adjacent text already conveys the same information.
+
+<IconPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '', _icons: 'kolicon-house' }} />
+
+### Including icon fonts
+
+The component renders its icon in its own shadow DOM. The CSS rules that map the icon classes to a character must therefore come from KoliBri or from the theme – CSS rules from the document do not reach the icon. The following icon fonts are supported with the Default theme:
+
+- **Kolicons** (rules included in the component): <SampleAppLink route="icon/all-kolicons" _label="Overview of all available Kolicons" />
+- **Font Awesome** (rules included in the theme): <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome Icon Library"></kol-link>
+- **Codicons** (rules included in the theme): <kol-link _href="https://github.com/microsoft/vscode-codicons" _target="_blank" _label="Codicons Icon Library"></kol-link>
+
+Examples of icon class names:
+- Kolicons: `kolicon-house`, `kolicon-check`, `kolicon-cogwheel`
+- Font Awesome: `fa-solid fa-user`, `fa-regular fa-heart`, `fa-brands fa-github`
+- Codicons: `codicon codicon-home`
+
+The font files themselves must additionally be loaded in the document: Include the CSS files of the icon fonts you use in the `index.html` or in a global stylesheet. Without this, the icons are not displayed. The CSS files are located in the packages `@public-ui/components` (`assets/kolicons`) and `@public-ui/theme-default` (`assets/fontawesome-free`, `assets/codicons`).
+
+Example of including them in `index.html`:
+
+```html
+<!-- Kolicons -->
+<link rel="stylesheet" href="path/to/kolicons/style.css" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+```
+
+## Playground
+
+Try out the various icon properties:
+
+<IconPreview context="playground" />
 
 ## API
 
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="icon" />
-
+</div>

@@ -1,17 +1,13 @@
 ---
 title: Health state
-description: It is important that all modules of KoliBri remain up-to-date and healthy.
-tags:
-  - architekture
-  - arc42
-  - quality
+description: It is important that all KoliBri modules stay up to date and healthy.
 ---
 
 import { KolHeading, KolTable, KolIndentedText } from '@public-ui/react-v19';
-import { getPackageName } from '@site/src/shares/utils';
+import { dangerouslySetInnerHTML, getPackageName } from '@site/src/shares/utils';
 import { HealthStateTable } from '@site/src/components/docs/HealthState';
 
-The following table shows a wide range of information on the packages to provide an overview of their health status.
+The following table shows a wide range of information about the packages to give you an overview of their health state.
 
 <HealthStateTable lang="en" version="2" />
 

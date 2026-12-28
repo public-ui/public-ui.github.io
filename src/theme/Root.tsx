@@ -1,3 +1,4 @@
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import { register } from '@public-ui/components';
 import { defineCustomElements } from '@public-ui/components/loader';
 import { DEFAULT } from '@public-ui/theme-default';
@@ -29,9 +30,14 @@ const unmaskSearchResults = (root: Node): void => {
 };
 
 export const Root: FunctionComponent<PropsWithChildren> = (props) => {
+	const { i18n } = useDocusaurusContext();
+
 	useEffect(() => {
 		const loader = defineCustomElements as unknown as LoaderCallback;
-		register(DEFAULT, loader).catch(console.warn);
+		// Ohne Angabe verwendet KoliBri für seine eigenen Texte (z. B. „Einträge 1 bis 5 von 100“) immer Deutsch.
+		register(DEFAULT, loader, {
+			translation: { name: i18n.currentLocale === 'en' ? 'en' : 'de' },
+		}).catch(console.warn);
 
 		unmaskSearchResults(document.body);
 		const observer = new MutationObserver((mutations) => {

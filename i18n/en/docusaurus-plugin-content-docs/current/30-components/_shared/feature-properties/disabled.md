@@ -1,0 +1,1 @@
+`_disabled`: Disables the field. Disabled fields are not focusable and are therefore not suitable for presenting relevant information.

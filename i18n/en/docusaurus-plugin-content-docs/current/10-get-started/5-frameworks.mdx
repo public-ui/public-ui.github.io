@@ -8,10 +8,10 @@ import { KolAlert, KolLink, KolTableStateful } from '@public-ui/react-v19';
 
 ## Installation
 
-All packages/artifacts of KoliBri are provided versioned in the public <KolLink _label="NPM-Registry" _href="https://www.npmjs.com/search?q=%40public-ui" _target="_blank" />.
+All KoliBri packages/artifacts are published as versioned releases in the public <KolLink _label="NPM registry" _href="https://www.npmjs.com/search?q=%40public-ui" _target="_blank" />.
 
 <KolTableStateful
-	_caption="Packages overview"
+	_label="Overview of the packages"
 	_headers={{
 		horizontal: [
 			[
@@ -29,23 +29,23 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 	_data={[
 		{
 			name: 'create-kolibri',
-			desc: 'CLI to create new project based on KoliBri.',
+			desc: 'CLI for creating new projects based on KoliBri.',
 		},
 		{
 			name: '@public-ui/components',
-			desc: 'Includes the accessible Web Components without styling.',
+			desc: 'Contains the accessible Web Components without styling.',
 		},
 		{
 			name: '@public-ui/core',
-			desc: 'Contains central functionalities for a component library.',
+			desc: 'Contains core functionality for a component library.',
 		},
 		{
 			name: '@public-ui/schema',
-			desc: 'Contains the scheme for the KoliBri base components.',
+			desc: 'Contains the schema for the KoliBri base components.',
 		},
 		{
 			name: '@public-ui/themes',
-			desc: 'Includes numerous themes for the KoliBri base components.',
+			desc: 'Contains numerous themes for the KoliBri base components.',
 		},
 		{
 			name: '@public-ui/react-v19',
@@ -57,19 +57,11 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 		},
 		{
 			name: '@public-ui/react',
-			desc: 'Adapter for React 16.4 to 18 (compatible with csr/react-vite template).',
+			desc: 'Adapter for React 16.4 to 18 (compatible with the csr/react-vite template).',
 		},
 		{
 			name: '@public-ui/solid',
 			desc: 'Adapter for the Solid framework.',
-		},
-		{
-			name: '@public-ui/vue',
-			desc: 'Adapter for the Vue framework.',
-		},
-		{
-			name: '@public-ui/preact',
-			desc: 'Adapter for the Preact framework.',
 		},
 		{
 			name: '@public-ui/angular-v19',
@@ -84,8 +76,16 @@ All packages/artifacts of KoliBri are provided versioned in the public <KolLink 
 			desc: 'Adapter for the Angular v21 framework.',
 		},
 		{
+			name: '@public-ui/preact',
+			desc: 'Adapter for the Preact framework.',
+		},
+		{
+			name: '@public-ui/vue',
+			desc: 'Adapter for the Vue framework.',
+		},
+		{
 			name: '@public-ui/hydrate',
-			desc: 'Contains functions to generate HTML strings of the components (SSR).',
+			desc: 'Contains functions for generating HTML strings of the components (SSR).',
 		},
 		{
 			name: '@public-ui/angular (Deprecated)',
@@ -126,7 +126,7 @@ npm i @public-ui/solid @public-ui/theme-default
 npm i @public-ui/preact @public-ui/theme-default
 ```
 
-> 💡 **Note:** Use `--legacy-peer-deps` flag if you encounter peer dependency conflicts.
+> 💡 **Note:** Use the flag `--legacy-peer-deps` if you encounter peer dependency conflicts.
 
 ## Usage
 
@@ -136,7 +136,7 @@ Import components from the adapter package:
 import { KolButton } from '@public-ui/react-v19';
 ```
 
-Then register the theme before rendering:
+Register the theme before rendering:
 
 ```ts
 import { register } from '@public-ui/components';

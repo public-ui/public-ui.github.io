@@ -1,61 +1,59 @@
 ---
 title: FAQ
 description: Frequently asked questions about KoliBri
-tags:
-  - Architecture
-  - arc42
-  - Faq
-  - Concept
-  - License
-  - Legal
 ---
 
 import { KolLink } from '@public-ui/react-v19';
 import { InternalLink } from '@site/src/components/InternalLink';
 
-# Frequently Asked Questions (FAQ)
+# Frequently asked questions (FAQ)
 
 ## General
 
-- **What is so special about KoliBri?**<br/>
-  KoliBri offers granular, easily reusable HTML compositions that are semantically accessible and decoupled from the design. Using the basic styling, which is limited exclusively to the layout, the components can be easily adapted to your own corporate design.
-- **How do you save with KoliBri?**<br/>
-  Websites/applications are implemented with different HTML elements and variants of elements. Each of these HTML structures must be semantically accessible and marked. KoliBri focuses on exactly such HTML structures and their variants and summarizes them in clearly defined components. The development teams that later reuse KoliBri can now use these components and adjust parameters to display different variants without having to think about the correctness of the HTML structure within the component. You are relieved and can focus more on the implementation of the actual technicality.<br/>
-- **How can you not explain KoliBri technically?**<br/>
-  KoliBri is for accessibility like a Thermomix® is for cooking. It makes cooking easier because you can simply choose a suitable dish (component) without having to know how to cook it exactly. The Thermomix® (KoliBri) guides you through the cooking process (parameters for different variants) and ensures that the right dish (accessible user interface) comes out at the end.
-- **How dependent will I be if I use KoliBri?**<br/>
-  If you compare KoliBri with a LEGO® set, you can simply mix the building blocks it contains with other building blocks to depict the overall application. You enter into a partial dependency (logical) in order to receive advantages in ensuring accessibility in return.
+- **What is special about KoliBri?**<br/>
+  KoliBri offers granular, easily reusable HTML compositions that are semantically accessible in themselves and decoupled from the design. The basic styling is limited exclusively to the layout, which makes it easier to adapt the components to your own corporate design.
+- **How does KoliBri save effort?**<br/>
+  Websites and web applications are implemented with different HTML elements and variants of elements. Each of these HTML structures must be built and marked up in a semantically accessible way. KoliBri focuses on exactly these HTML structures and their variants and combines them into clearly defined components. Development teams that reuse KoliBri can use these components and adapt them via parameters to display different variants accessibly, without having to think about the correctness of the HTML structure within the component. This takes work off their hands and lets them focus more on implementing the actual domain logic.<br/>
+- **How can KoliBri be explained in non-technical terms?**<br/>
+  KoliBri is to accessibility what a Thermomix® is to cooking. It makes cooking easier because you can simply choose a suitable dish (component) without having to know exactly how to cook it. The Thermomix® (KoliBri) guides you through the cooking process (parameters for different variants) and ensures that the right dish (accessible user interface) comes out at the end.
+- **How dependent do I become if I use KoliBri?**<br/>
+  If you compare KoliBri to a LEGO® set, you can simply mix the bricks it contains with other bricks to build the overall application. You enter into a partial (logical) dependency and in return gain advantages in ensuring accessibility.
 - **How can I influence a component if necessary?**<br/>
-  KoliBri components are very restrictive to ensure accessibility and are reused through composition. Adjustments from the outside can only be made through wrapping or the Expert slot. The styling is possible via the theme concept through configuration.
+  KoliBri components are very restrictive to ensure accessibility and are reused through composition. Adjustments from the outside can only be made by wrapping the component or using the expert slot. Styling is possible through configuration via the theme concept.
 - **What do I do if a component or feature is missing?**<br/>
-  New technically neutral components or functions are to be implemented within KoliBri. Participation in this is expressly desired and will speed up implementation.
-- **What does the licensing say?**<br/>
-  The EUPL allows unrestricted use of the artifacts, which can be customized in a configurative way to suit one's needs.
-  On the other hand, it forces the disclosure of changes made when copying source code from KoliBri (Copy-Left).
-  See the [License](/docs/project/license) for more information.
+  New domain-neutral components or features should be implemented within KoliBri. Contributions are expressly welcome and speed up the implementation.
+- **What does the license say?**<br/>
+  The EUPL allows unrestricted use of the artifacts, which can be adapted to your own needs through configuration.
+  On the other hand, it enforces the disclosure of changes that result from copying source code from KoliBri (copyleft).
+  You can find out more in the [License](/docs/project/license).
 
 ## Theming and styling
 
-- **Who creates a theme if it doesn't already exist?**<br/>
-  The current situation is that the ITZBund has implemented and maintains numerous themes of its customer authorities and example themes. However, the theme concept provides that themes can be created and maintained independently. We are happy to answer any questions and can provide selective support. As soon as your own theme has been created, an independent accessibility test is necessary to ensure, for example, the contrast ratios of the color values. Themes that have been created and tested can now be used again in other projects.
+- **Who creates a theme if it does not exist yet?**<br/>
+  Currently, the ITZBund has implemented and maintains numerous themes of its client authorities as well as sample themes. However, the theme concept allows themes to be created and maintained independently. We are happy to answer questions and can provide support on specific points. Once you have created your own theme, a separate accessibility test is necessary, for example to ensure the contrast ratios of the color values as well. Themes that have been created and tested once can then be reused in other projects.
 - **How does theming work?**<br/>
-  Typically, web components are created with fixed styling. KoliBri separates the semantically accessible components from the styling and provides a register method for combining them. Since the web components must always be registered (defined) in the browser, there is the option here of loading the components with a defined theme.
-- **How to create your own theme?**<br/>
-  We are always working to further simplify the creation and maintenance of themes. For example, the basic styling (pure layout) of the components from version 1.5 is used for this. You can set it up simply by creating a theme definition, e.g. with your own theme project (NPM package) using the <KolLink _label="TS file" _href="https://github.com/public-ui/kolibri/blob/45726c50d7f28c9c595442b2241582816eca5670/packages/create-kolibri/templates/kolibri-library/packages/components/src/global/script.ts#L8" _target="_blank" />. Our <InternalLink _label="Theme Designer" to="/designer/" staticFile _target="_blank" /> is also helpful for creating and maintaining themes.
-- **Why does CSS need to be managed in JavaScript?**<br/>
-  KoliBri components are not styled solely using embedded CSS or the use of CSS frameworks (such as Bootstrap, Material-UI, Tailwind CSS, etc.), but
-  about the technical setting of CSS on the component. This has the advantage that the components are independent of the external CSS. Robustness is an architectural quality objective. It is reflected in the fact that only the component itself decides on its styling.
-- **Why do you need the scheme?**<br/>
-  KoliBri is based on a sophisticated [Architecture](/docs/concepts/architecture). For example, the small schema package (@public-ui/schema) is used to define the tag names and language keys of the KoliBri components independently of the concrete implementation. This enables completely detached work with auto-completion when creating the theme, but without needing the components and their dependencies. This has advantages in some integration scenarios, such as static pages or content management systems (CMS).
+  Web Components are usually created with fixed styling. KoliBri separates the semantically accessible components from the styling and provides a register method for combining the two. Since Web Components always have to be registered (define) in the browser, this is an opportunity to load the components with a defined theme.
+- **How can I create my own theme?**<br/>
+  We are constantly working on further simplifying the creation and maintenance of themes. The basic styling (pure layout) of the components, available from version 1.5, serves this purpose, for example. You can simply build on it by creating a theme definition, e.g. with your own theme project (NPM package) using the <KolLink _label="TS file" _href="https://github.com/public-ui/kolibri/blob/45726c50d7f28c9c595442b2241582816eca5670/packages/create-kolibri/templates/kolibri-library/packages/components/src/global/script.ts#L8" _target="_blank" />. Our <InternalLink _label="Theme Designer" to="/designer/" staticFile _target="_blank" /> is also helpful for creating and maintaining themes.
+- **Why does CSS have to be managed in JavaScript?**<br/>
+  KoliBri components are not styled merely by including CSS or using CSS frameworks (such as Bootstrap, Material-UI, Tailwind CSS, etc.), but
+  by technically setting CSS on the component. The advantage is that the components are independent of external CSS. Robustness is an architectural quality goal. It is reflected in the fact that only the component itself decides on its styling.
+- **What is the schema needed for?**<br/>
+  KoliBri is based on a sophisticated [architecture](/docs/concepts/architecture). For example, the small schema package (@public-ui/schema) defines the tag names and language keys of the KoliBri components independently of the concrete implementation. When creating a theme, this makes it possible to work completely independently with autocompletion, without needing the components and their dependencies. This has advantages in some integration scenarios, such as static pages or content management systems (CMS).
 
 ## Technical
 
 - **Why can KoliBri components really be accessible?**<br/>
-  The KoliBri components are designed in terms of software architecture in such a way that they can only be instrumented via properties and not via their own HTML that can be entered. This means that the components can only be controlled via the API (properties). This is a quality feature because the components cannot be manipulated from the outside. The components are very restrictive and can therefore always be accessible.<br/>
-  In order to be able to break out of this restriction, there is the [Expert-Slot](/docs/concepts/expert-slot), which makes it possible to embed your own HTML in the component. Accessibility via the expert slot is in the hands of the expert (developer) and should only be used in exceptional cases.
-- **Why are component properties sometimes named differently from HTML naming?**<br/>
-  In order to keep KoliBri easy to learn, the HTML naming is usually used. But even the HTML standard is not uniform in its naming across several elements (components). And that is why we have chosen uniform names for similar properties in KoliBri. See concept [Properties](/docs/concepts/properties) for more information.
+  In terms of software architecture, KoliBri components are designed so that they can only be controlled via properties and not via custom HTML passed into them. This means that the components can only be controlled via the API (properties). This is a mark of quality, because the components cannot be manipulated from the outside. The components are very restrictive and can therefore always be accessible in themselves.<br/>
+  To break out of this restrictiveness, there is the [expert slot](/docs/concepts/expert-slot), which makes it possible to embed your own HTML in the component. Accessibility when using the expert slot is the responsibility of the expert (developer), and the slot should only be used in exceptional cases.
+- **Why do the names of component properties sometimes differ from the HTML naming?**<br/>
+  To keep KoliBri easy to learn, the names are usually taken from HTML. However, even the naming in the HTML standard is not consistent across several elements (components). This is why we have chosen consistent names across KoliBri for similar properties. You can find out more in the concept [Properties](/docs/concepts/properties).
 
-## Any questions?
+## Accessibility
 
-If you still have questions, please send us an email to <KolLink _label="kolibri@itzbund.de" _href="mailto:kolibri@itzbund.de" _icons="fa-solid fa-envelope" />.
+- **Why do the label and the Aria-Label of interactive elements have to be the same?**<br/>
+  For buttons and links, the visible label (Label) and the assistive label (Aria-Label) must be identical so that they can be used by voice control and are therefore accessible.
+
+## Any questions left?
+
+If you still have questions, feel free to send us an email at <KolLink _href="mailto:kolibri@itzbund.de" _label="kolibri@itzbund.de" _icons="fa-solid fa-envelope" />.

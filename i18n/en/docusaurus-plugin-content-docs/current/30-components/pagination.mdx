@@ -5,51 +5,175 @@ description: Description, specification and examples for the Pagination componen
 
 import Readme from '@site/readmes/pagination/readme.md';
 import PaginationPreview from '@site/src/components/previews/components/Pagination';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Pagination
 
-With the help of the **Pagination** component, extensive, divided content, such as search results, can be scrolled through in order.
+**Synonyms:** Page numbering, paging, page navigation, page control, pager
 
-## Construction
+**Description:** The **Pagination** component enables users to navigate through records or content divided across several pages. It consists of a named navigation (`nav`) with buttons for individual pages as well as for the first, previous, next and last page, an indication of the currently displayed range of entries (e.g. "Entries 1 to 10 of 100") and, optionally, a page size selection.
+
+**Use cases:**
+- Navigating through large sets of search results
+- Dividing long lists and tables into manageable sections
+- Navigating between older and newer blog posts
+- Browsing through products or content in catalogs
+- Dividing multi-part forms into navigable steps
+
+## Example
+
+Display of a pagination for 100 entries with 5 entries per page:
+
+<PaginationPreview context="example" initialProps={{ _max: 100, _page: 1, _pageSize: 5 }} />
+
+## Accessibility
+
+- Screen readers can find the pagination as a separate navigation area, which is named via `_label`. `_label` is optional; if it is not specified, the area is called "Pagination" (English default).
+- The current page is visually highlighted and announced by screen readers as the current page. For screen readers, page numbers additionally receive a description with the page number (e.g. "Page 6").
+- The navigation buttons (first, previous, next, last page) show only an icon. Their label (e.g. "One page further") is conveyed to screen readers as the name and displayed as a tooltip.
+- On the first and last page, the buttons that have no function there are disabled and are skipped when navigating with `Tab`.
+- After a page change, screen readers announce the displayed range of entries ("Entries 11 to 20 of 100") without the focus being moved.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| KoliBri checks that the labels of all navigations on a page (e.g. Nav, Pagination) are unique and outputs a warning in the console if there are duplicates. | There can be several navigations on one page (e.g. main navigation, sub-navigation, breadcrumb, pagination). For accessibility reasons, they must be uniquely named. |
+
+### Links and references
+
+- [MDN Web Docs: The nav element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav)
+- [MDN Web Docs: aria-current](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current)
+- [WAI-ARIA APG: Navigation Landmark](https://www.w3.org/WAI/ARIA/apg/patterns/landmarks/examples/navigation.html)
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                    | Function                                                                                |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| `Tab`                  | Moves the focus to the next button of the pagination or to the page size selection.     |
+| `Shift+Tab`            | Moves the focus to the previous focusable element.                                      |
+| `Enter`/`Space`        | Triggers the focused page or navigation button.                                         |
+| `Arrow keys (up/down)` | Selects a different number of entries per page in the page size selection.              |
+
+Disabled navigation buttons on the first and last page cannot be focused. The button of the current page can be focused but does not trigger a page change.
+
+## FAQ
+
+**How do I connect the pagination to my data?**  
+Set `_max` to the total number of entries (not pages) and `_pageSize` to the number of entries per page. The pagination does not change the page itself: respond to the `changePage` event, set `_page` to the reported page and load or display the corresponding entries. If the page size is changed via `_pageSizeOptions`, the component reports the new size via `changePageSize` (see [Making the page size selectable](#making-the-page-size-selectable)).
+
+**Which page size makes sense?**  
+Adapt `_pageSize` to the type of content and the context – typically 10–50 items per page. For search results, 10–20 items are often appropriate; for tables, it can also be 50 or more. If users prefer different views, offer a page size selection via `_pageSizeOptions`.
+
+**Can I change the page size dynamically?**  
+Yes, use `_pageSizeOptions` to offer users a page size selection, and respond to the `changePageSize` event.
+
+**How many page numbers should be visible?**  
+Use `_boundaryCount` and `_siblingCount` to strike a sensible balance between clarity and navigation options (see [Configuring visible pages](#configuring-visible-pages)).
+
+**Do I need all navigation buttons?**  
+No. Use `_hasButtons` to limit the navigation buttons to the necessary functions – not every application needs buttons for the first and last page.
+
+**What should happen after a page change?**  
+The pagination does not change the scroll position. When users select a new page, the page should usually scroll to the top so that the new content is immediately visible.
+
+**How do users recognize where they are?**  
+The pagination highlights the current page and shows the currently displayed range of entries (e.g. "Entries 11 to 20 of 100"). If necessary, you can make orientation even easier with an additional text such as "Page X of Y".
+
+**What needs to be considered with several paginations on one page?**  
+Use `_label` to give each pagination its own meaningful label (e.g. "Search results pagination"). Navigations with identical labels lead to a warning in the console (see [Specific design decisions](#specific-design-decisions)).
+
+**Are the page numbers links or buttons?**  
+Buttons. The pagination does not know the addresses of the individual pages but reports the target page via `changePage`; the application then displays the matching entries. If each page should have its own URL (e.g. for sharing or linking), read the page from the URL on load, use it to set `_page`, and write the page reported via `changePage` back to the URL.
+
+**Do I need a separate pagination for tables?**  
+No. [TableStateful](../components/table-stateful) comes with its own pagination via `_pagination` and takes care of dividing the data into pages.
+
+## Features
+
+### Basic pagination
+
+`_max` specifies the total number of entries, `_pageSize` the number of entries per page (default: `1`) and `_page` the current page. This determines the number of pages. Above the navigation, the component displays the range of entries that are on the current page. Numbers are formatted according to the language of the browser (e.g. "1,000").
+
+A click on a page or navigation button does not change `_page` but reports the target page via `click` and `changePage`. The application then sets `_page` – in the example below, the preview takes care of this. If `_page` is outside the existing pages, the component displays the first or last page and reports it via `changePage`.
 
 <PaginationPreview
 	context="feature"
-	visibleProperties={['_max', '_page', '_siblingCount', '_boundaryCount', '_hasButtons']}
+	visibleProperties={['_max', '_page', '_pageSize']}
+	initialProps={{ _max: 100, _page: 5, _pageSize: 10 }}
 />
 
-### Events
+### Configuring visible pages
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+The number of visible page numbers is controlled by two properties:
 
-| Event | trigger | Value |
-|------------------|------------------------- |----------------------------------|
-| `click` | Page is clicked | Number of selected page |
-| `changePage` | Page is clicked | Number of selected page |
-| `changePageSize` | Page size is changed | New page size |
+- `_siblingCount` determines how many page numbers are displayed to the left and right of the current page (default: `1`).
+- `_boundaryCount` determines how many page numbers are displayed at the start and at the end of the pagination (default: `1`).
 
-## Usage
+Omitted pages are marked by a placeholder that screen readers do not announce.
 
-The **Pagination** component can be configured via your properties.
+<PaginationPreview
+	context="feature"
+	visibleProperties={['_siblingCount', '_boundaryCount']}
+	initialProps={{ _max: 100, _page: 5, _pageSize: 10, _siblingCount: 2, _boundaryCount: 1 }}
+/>
 
-- The **`_max`** attribute determines the total number of elements.
-- The **`_boundaryCount`** attribute determines the number of elements that are displayed on the right and left in the **Pagination** component, while the remaining elements are hidden.
-- The **`_page`** attribute sets the currently active element. This is highlighted in color.
-- The **`_siblingCount`** attribute can be used to determine how many elements should be displayed to the left and right of the current one.
-- The **`_label`** attribute provides an optional label that communicates the purpose of the pagination to screen reader users.
+### Navigation buttons
 
-<!-- ### Best practices -->
+The `_hasButtons` attribute controls which navigation buttons (first, previous, next, last page) are displayed:
 
-### Use cases
+- `true`: Show all navigation buttons (default)
+- `false`: Show no navigation buttons
+- Object `{ first: boolean; last: boolean; next: boolean; previous: boolean; }`: Show or hide individual buttons. Buttons that are not specified keep their previous state.
 
-The **Pagination** component can be used in a variety of ways. Especially where extensive content is to be displayed on a content page, it helps to improve the structure and clarity.
-Classic areas of application for pagination include blog-like content, lists and tables. Pagination can also be used for certain navigation tasks within a page.
+On the first page, the buttons for the first and previous page are disabled; on the last page, those for the next and last page.
+
+<PaginationPreview
+	context="feature"
+	visibleProperties={['_hasButtons']}
+	initialProps={{ _max: 100, _page: 5, _pageSize: 10, _hasButtons: { first: false, last: false, next: true, previous: true } }}
+/>
+
+### Making the page size selectable
+
+With `_pageSizeOptions`, you enable users to choose the number of entries per page. If the list contains at least one value, the component displays an "Entries per page" selection. If `_pageSize` is not included in the list, the first value is used.
+
+If users choose a different page size, the component uses it immediately without changing `_pageSize` and reports it via `changePageSize`. If the current page is then beyond the last page, the last page is displayed and reported via `changePage`.
+
+<PaginationPreview
+	context="feature"
+	visibleProperties={['_pageSize', '_pageSizeOptions']}
+	initialProps={{ _max: 200, _page: 1, _pageSize: 10, _pageSizeOptions: [10, 25, 50, 100] }}
+/>
+
+### Label and tooltip alignment
+
+`_label` names the navigation for screen readers (English default: "Pagination"). `_tooltipAlign` defines where the tooltips of the navigation buttons are preferably displayed: `top` (default), `right`, `bottom` or `left`.
+
+<PaginationPreview
+	context="feature"
+	visibleProperties={['_label', '_tooltipAlign']}
+	initialProps={{ _max: 50, _page: 3, _pageSize: 5, _label: 'Page navigation', _tooltipAlign: 'bottom' }}
+/>
+
+## Playground
+
+<PaginationPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event            | Trigger                                                                                   | Value                             |
+| ---------------- | ----------------------------------------------------------------------------------------- | --------------------------------- |
+| `click`          | Page or navigation button is clicked                                                      | Target page as `number`           |
+| `changePage`     | Page or navigation button is clicked, or `_page` is limited to the existing pages         | New or limited page as `number`   |
+| `changePageSize` | Page size is changed in the selection                                                     | New page size as `number`         |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="pagination" />
-
+</div>

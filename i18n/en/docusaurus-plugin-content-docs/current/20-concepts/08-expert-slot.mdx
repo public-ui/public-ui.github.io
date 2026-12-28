@@ -1,11 +1,6 @@
 ---
-slug: /concepts/expert-slot
-title: Expert-slot
-description: Mittels des Expert-Modus bieten wir mehr eigenverantwortliche Freiheiten an.
-tags:
-  - Architektur
-  - arc42
-  - Konzept
+title: Expert slot
+description: With the expert mode, we offer more freedom at your own responsibility.
 ---
 
 import { KolButton } from '@public-ui/react-v19';
@@ -14,64 +9,40 @@ import { KolButton } from '@public-ui/react-v19';
 
 <p>
 	<strong>
-		<kol-abbr _tooltip-align="right" _title="Accessibility component library">
+		<kol-abbr _tooltip-align="right" _label="Component library for accessibility">
 			KoliBri
 		</kol-abbr>
 	</strong>{' '}
-	provides self-contained and accessible components and allows the “filling” of the components, usually only via the properties of the components. All incoming
-	property values are validated and mapped to the internal state.
+	provides self-contained and accessible components and therefore usually only allows the components to be "filled" via
+	their properties. All property values coming in from the outside are validated and mapped to the internal state.
 </p>
 <p>
 	<kol-indented-text>
-		<strong>Through this, we retain control over the components and their semantic construction.</strong>
+		<strong>This way, we retain control over the components and their semantic construction.</strong>
 	</kol-indented-text>
 </p>
 <p>
 	However, to further improve the reusability of{' '}
 	<strong>
-		<kol-abbr _tooltip-align="right" _title="Accessibility component library">
+		<kol-abbr _tooltip-align="right" _label="Component library for accessibility">
 			KoliBri
 		</kol-abbr>
-	</strong>{' '}
-	, we will extend the flexibility with a so-called <strong>expert</strong> mode. The expert mode defines the point where the <strong>expert</strong> gets more
-	design space within the component and in return takes responsibility for accessibility.
+	</strong>
+	, we will extend its flexibility with a so-called <strong>expert</strong> mode. The <strong>expert</strong> mode
+	defines the point at which the <strong>expert</strong> is given more design freedom within the component and, in
+	return, the <strong>expert</strong> takes on responsibility for accessibility.
 </p>
 
-## "Expert"-slot
+## "Expert" slot
 
 <p>
-	The “Expert” slot can be used to “overwrite” the internal construction of some components. If necessary, it is necessary to set the regular required property
-	values of the component to <code>empty</code>.
+	The "expert" slot can be used to "overwrite" the internal construction of some components. It may be necessary to set
+	the property values that are normally required on the component to <code>empty</code>.
 </p>
 
-### Component list
+### Example
 
-|     Component | Available from |              Slot name               | Without slot name |
-| ------------: | :------------: | :----------------------------------: | :---------------: |
-|         Badge |       -        |         <code>expert</code>          |                   |
-|        Button |     1.1.10     |         <code>expert</code>          |                   |
-|    ButtonLink |     1.1.15     |         <code>expert</code>          |                   |
-|  ButtonToggle |       -        |         <code>expert</code>          |                   |
-| InputCheckbox |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|     InputDate |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|    InputEmail |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|   InputNumber |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-| InputPassword |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|    InputRange |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|    InputRadio |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|     InputText |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|        Select |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|      Textarea |       -        | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|          Link |     1.1.16     | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|    LinkButton |     1.1.16     | <code>expert</code> \| <code></code> |   <sup>\*</sup>   |
-|          Span |     1.1.10     |         <code>expert</code>          |                   |
-|       Tooltip |       -        |         <code>expert</code>          |                   |
-
-> <sup>*</sup> The blank slot name is only supported due to backwards compatibility up to major release 2.
-
-### Beispiel
-
-<p>A button is regularly used as follows:</p>
+<p>A button is normally used as follows:</p>
 
 <KolButton _label="I am a button"></KolButton>
 <br />
@@ -81,7 +52,7 @@ import { KolButton } from '@public-ui/react-v19';
 <KolButton _label="I am a button"></KolButton>
 ```
 
-<p>With the Expert slot, the button can now be used in this way:</p>
+<p>With the expert slot, the button can now also be used like this:</p>
 
 <KolButton _label="">
 	<span slot="expert">I am more than just a button</span>
@@ -98,7 +69,8 @@ import { KolButton } from '@public-ui/react-v19';
 <p>
 	<kol-alert _type="info">
 		<strong>
-			The property <code>slot="expert"</code> enables a traceable handover point and clearly defines the context change.
+			The property <code>slot="expert"</code> provides a traceable handover point and clearly defines the change of
+			context.
 		</strong>
 	</kol-alert>
 </p>
