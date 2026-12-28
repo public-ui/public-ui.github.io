@@ -87,13 +87,29 @@ const findLabel = (table: HTMLTableElement): string => {
 };
 
 /**
+ * Kopie der Tabelle, in der KoliBri-Komponenten durch ihr `_label` ersetzt sind. Ihr Text steht im Shadow DOM und ist beim
+ * Laden der Seite meist noch nicht gerendert, Spalten mit Links würden sonst zu schmal gemessen.
+ */
+const cloneWithLabels = (table: HTMLTableElement): HTMLTableElement => {
+	const clone = table.cloneNode(true) as HTMLTableElement;
+	const copies = Array.from(clone.querySelectorAll('*'));
+	Array.from(table.querySelectorAll<Element & { _label?: unknown }>('*')).forEach((element, index) => {
+		if (typeof element._label === 'string') copies[index].replaceWith(element._label);
+	});
+	return clone;
+};
+
+/**
  * `KolTableStateless` macht ohne `width` alle Spalten gleich breit. Übernommen wird deshalb das Verhältnis, das der Browser
  * für die native Tabelle ermittelt hat – so weit verkleinert, wie die längsten Wörter noch passen. Darüber hinaus wachsen
  * die Spalten mit der Tabelle, darunter wird die Tabelle scrollbar.
  */
-const measureWidths = (table: HTMLTableElement): number[] => {
+const measureWidths = (original: HTMLTableElement): number[] => {
+	const table = cloneWithLabels(original);
+	original.after(table);
 	const rows = Array.from(table.rows);
 	const measured = Array.from(rows[0].cells).map((cell) => cell.offsetWidth);
+	table.remove();
 	if (measured.includes(0)) return [];
 	const scales = measured.map((width, index) => {
 		const words = rows.flatMap((row) => row.cells[index]?.textContent?.split(/\s+/) ?? []);
