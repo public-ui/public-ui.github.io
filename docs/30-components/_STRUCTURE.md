@@ -4,6 +4,8 @@ Verbindliches Kapitelschema für alle Seiten unter `docs/30-components/`. Blaupa
 
 Die Reihenfolge ist verpflichtend. Ein Kapitel entfällt nur, wenn die Komponente nachweislich keinen Inhalt dafür hat (z.&nbsp;B. "Tastatursteuerung" bei nicht-interaktiven Komponenten wie Card, Heading, Badge).
 
+Kind-Komponenten, die nur innerhalb einer Elternkomponente funktionieren (z.&nbsp;B. Tree-Item unter Tree), sind primär technische Dokumentation: Die Beschreibung nennt die Elternkomponente, Anwendungsfälle entfallen, und "Barrierefreiheit", "Tastatursteuerung" und "FAQ" verweisen auf die entsprechenden Kapitel der Elternseite. Dort steht der Inhalt einmal; auf der Kind-Seite bleibt nur, was ausschließlich den einzelnen Eintrag betrifft (z.&nbsp;B. Methoden). "Beispiel", "Funktionalitäten", "Playground" und "API" bleiben vollständig.
+
 1. `# <Komponentenname>`
    - **Synonyme:** 3–5 Suchbegriffe, die Nutzende verwenden würden (Deutsch und Englisch).
    - **Beschreibung:** Zweck der Komponente in 1–2 Sätzen, inkl. des zugrunde liegenden nativen HTML-Elements/Patterns.

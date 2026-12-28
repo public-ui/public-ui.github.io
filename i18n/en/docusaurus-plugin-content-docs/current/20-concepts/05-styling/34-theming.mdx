@@ -1,4 +1,4 @@
-import {KolAlert, KolDetails, KolLink,} from '@public-ui/react-v19';
+import {KolAlert, KolDetails, KolLink,} from '@public-ui/react';
 import { InternalLink } from '@site/src/components/InternalLink';
 import {KoliBri} from '@site/src/components/KoliBri';
 import {Mermaid} from '@site/src/components/Mermaid';
@@ -7,113 +7,164 @@ import {IndentedText} from '@site/src/components/IndentedText';
 # Theming
 
 <KolAlert _type="info" _variant="card">
-	You can switch the theme from our site (KoliBri) using the switch in the toolbar above.
+	<p>A theme is a specific implementation of a central design template within KoliBri. It controls the visual appearance of all interface elements. This allows different design specifications to be implemented on a uniform technical basis.</p>
 </KolAlert>
 
 <p>
-	The unique feature of <KoliBri /> is the <strong>reference implementation</strong> of components that are <strong>semantically W3C- and WCAG-compliant</strong> from the ground up and thus <strong>completely accessible</strong> regarding assistive support. All components are implemented as <KolLink _label="Web Components" _href="https://developer.mozilla.org/en-US/docs/Web/Web_Components" _target="_blank" />
-	and are therefore reusable in all web-based projects. In the following figure, these components are represented by the gray-dashed shapes in the center.
-</p>
-<p>
-	<IndentedText>
-		<strong>1. KoliBri components could be reused as a basis for all design systems or component libraries.</strong>
-	</IndentedText>
+	What makes <KoliBri/> unique is the <strong>reference implementation</strong> of components that are, from the ground up,
+	<strong>semantically W3C- and WCAG-compliant</strong> and thus <strong>fully accessible</strong> with regard to assistive
+	support. All components are implemented as <KolLink
+	_label="web components"
+	_href="https://developer.mozilla.org/en-US/docs/Web/Web_Components"
+	_target="_blank"
+/> and can therefore be reused in all web-based projects. In the following figure, these components are represented
+	by the gray dashed shapes in the center.
 </p>
 
-![Illustration of how components become custom components using various style guides.](/assets/abgrenzung.jpg)
+<IndentedText>
+	<strong>
+		1. KoliBri components could be reused as a basis for all design systems or component libraries.
+	</strong>
+</IndentedText>
+
+![Illustration of how the components become customer-specific components by means of different style guides.](/assets/abgrenzung.jpg)
 
 <p>
-	In the first release (v1.0) <KoliBri /> had directly implemented the individualization of the standard design using
-	so-called <strong><KolLink _label="CSS-Properties" _href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" _target="_blank" /></strong>
-	(<KolLink _label="Design-Tokens" _href="https://uxdesign.cc/design-tokens-for-dummies-8acebf010d71" _target="_blank" />, <KolLink _label="Tailwind CSS" _href="https://tailwindcss.com" _target="_blank" />). With the implementation of further themes, however, we have found that we would have to introduce more and more CSS-Properties to be able to implement the flexibility for the desired design/UX (Corporate Design/Style guide). In
-	case of doubt, a separate property would have to be provided for each customizability. The example of the <KolLink _label="MUI-Button CSS" _href="https://mui.com/material-ui/api/button/#css" _target="_blank" /> shows well how the CSS properties (design tokens) become more and more.
+	In the first release (v1.0), <KoliBri/> still implemented the customization of the default design directly using so-called{' '}
+	<strong>
+		<KolLink
+			_label="CSS properties"
+			_href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties"
+			_target="_blank"
+		/>
+	</strong>{' '}
+	(
+	<KolLink
+		_label="design tokens"
+		_href="https://uxdesign.cc/design-tokens-for-dummies-8acebf010d71"
+		_target="_blank"
+	/>
+	, <KolLink
+	_label="Tailwind CSS"
+	_href="https://tailwindcss.com"
+	_target="_blank"
+/>). When implementing
+	further themes, however, we found that we would have to introduce more and more CSS properties to provide the
+	flexibility needed for the desired design/UX (corporate design/style guide). In case of doubt, a separate property
+	would have to be provided for every customization option. The example of the{' '}
+	<KolLink
+		_label="MUI Button CSS"
+		_href="https://mui.com/material-ui/api/button/#css"
+		_target="_blank"
+	/> clearly
+	shows how the number of CSS properties (design tokens) keeps growing.
 </p>
 <p>
 	<IndentedText>
 		<strong>
-			2. We have completely decoupled the whole CSS from the components (like <KolLink _label="Styled-Components" _href="https://styled-components.com" _target="_blank" />).
+			2. We have completely decoupled all of the CSS from the components (like <KolLink
+			_label="styled-components"
+			_href="https://styled-components.com"
+			_target="_blank"
+		/>).
 		</strong>
 	</IndentedText>
 </p>
 <p>
-	Using the designer, a “client” can design the components individually and completely independently with all the CSS
-	freedom. Within a “client” theme, custom CSS properties can be introduced. The use of CSS properties (design tokens)
-	is thus preserved at the theme level, but with a much smaller and maintainable scope.
+	The components can be designed individually and completely independently of each other with all the
+	freedom of CSS. Custom CSS properties can be introduced within a theme.
+	The use of CSS properties (design tokens) is thus retained at theme level, but with a much smaller
+	and more maintainable scope.
 </p>
 <p>
 	<IndentedText>
 		<strong>
-			3. KoliBri allows the reuse of tested, accessible and robust components (constructions) with almost individual
-			design and thus represents a freely customizable HTML standard in the context of accessibility.
+			3. KoliBri makes it possible to reuse tested, accessible and robust components (and component constructions)
+			with an almost individual design and thus represents an HTML standard that can be freely designed within the
+			bounds of accessibility.
 		</strong>
 	</IndentedText>
 </p>
 <p>
-	The following diagram shows an exemplary design process with KoliBri, which can be applied completely independent of
-	the KoliBri team.
+	The following diagram shows an example of a design process with KoliBri that can be applied completely independently
+	of the KoliBri team.
 </p>
 
 <Mermaid
-	code={`
-stateDiagram-v2
-	direction LR
-	s1: <strong>Specifikation</strong>
-	s1: UI/UX-Team
-	s2: <strong>Design-Tokens</strong>
-	s2: JSON
-	s3: <strong>Style-Files</strong>
-	s3: CSS
-	s4: <strong>Designer</strong>
-	s4: KoliBri
-	s5: <strong>Theme</strong>
-	s5: KoliBri
-	note right of s1
-		<strong>Tools:</strong> Adobe XD, Figma, Sketch u.a.
-		<strong>Technique:</strong> CSS-Properties, Design-Tokens
-	end note
-	note right of s2
-		Export-<strong>Plugin</strong>
-	end note
-	note right of s3
-		Set of CSS-Properties
-	end note
-	note right of s5
-		Sharable <strong>NPM-Paket</strong>
-	end note
-	[*] --> s1
-	s1 --> s2 : Plugin
-	s2 --> s3 : Script
-	s3 --> s5
-	s1 --> s4
-	s4 --> s5
-	s5 --> [*]`}
+	code={`stateDiagram-v2
+    direction LR
+
+    %% States with title + subtitle
+    s1: Specification
+    s1: UI/UX team
+
+    s2: Design tokens
+    s2: JSON
+
+    s3: Style files
+    s3: CSS
+
+    s4: Theme
+    s4: KoliBri
+
+    %% Notes on the states
+    note right of s1
+        Tools: Adobe XD, Figma, Sketch, etc.
+        Technology: CSS properties, design tokens
+    end note
+
+    note right of s2
+        Export plugin
+    end note
+
+    note right of s3
+        Set of CSS properties
+    end note
+
+    note right of s4
+        Shareable npm package
+    end note
+
+    %% Transitions
+    [*] --> s1
+    s1 --> s2 : Plugin
+    s2 --> s3 : Script
+    s3 --> s4
+    s4 --> [*]`}
 ></Mermaid>
 
 <p>
-	For example, the UI/UX team specifies the components of their design system with Figma. When the specification is
-	transferred to implementation, the design is “transferred” to the basic components in the form of pure CSS using the
-	<InternalLink _label="KoliBri-Designer" to="/docs/concepts/styling/designer" />. If customizability is desired in your
-	design system, CSS properties or design tokens can be defined in the Designer for this purpose. So that the own theme
-	can be shared across projects, the theme is packaged in an NPM package and can be made available via any registry.
+	The UI/UX team specifies the components of its design system, for example with Figma. When the specification is
+	turned into an implementation, the design is "transferred" to the basic components in the form of pure CSS. If
+	customizability is desired in your own design system, CSS properties or design tokens can be defined for this
+	purpose. So that your own theme can be shared across projects, it is bundled into an npm package and can be made
+	available via any registry.
 </p>
 <p>
-	<KolDetails _label="Design-Tokens">
-		Optionally, design schemes can be exported from Figma, for example, using design tokens. These can then be
-		transferred into separate CSS files that contain the respective values for the CSS properties. Later, one of these
-		CSS files is used to apply the concrete design in combination with the Web Components and the theme on the website.
+	<KolDetails _label="Design tokens">
+		Optionally, design schemes can be exported, for example from Figma, using design tokens. These can then be
+		converted into separate CSS files that contain the respective values for the CSS properties. Later, one of these
+		CSS files is used to apply the specific design on the website in combination with the web components and the
+		theme.
 	</KolDetails>
 </p>
 <p>
-	<KolDetails _label="Dark-Mode">
-		Optionally, a “dark mode” theme can also be implemented. For this, the required CSS can be stored in the globals of
-		the KoliBri theme.
+	<KolDetails _label="Dark mode">
+		Optionally, a "dark mode" theme can also be implemented. To do this, the required CSS can be stored in the globals
+		of the KoliBri theme.
 	</KolDetails>
 </p>
 
-<KolAlert _heading="KoliBri-Factory" _type="info" _variant="card">
+<KolAlert _label="KoliBri-Factory" _type="info" _variant="card">
 	<p>
-		Own specific components, which are not provided by KoliBri and unfortunately do not fit to the KoliBri component
-		variety, can be built in own component libraries and maintained independently. For this purpose, we offer the
-		so-called <strong>KoliBri-Factory</strong> (Stack) (see <KolLink _label="Modularization" _href="https://github.com/public-ui/kolibri/blob/main/docs/ARCHITECTURE.md#erweitert" _target="_blank" />).
+		Your own specific components that are not provided by KoliBri and unfortunately do not fit the KoliBri components
+		can be built in your own component libraries and maintained independently. For this purpose, we offer the so-called{' '}
+		<strong>KoliBri-Factory</strong> (stack) (see{' '}
+		<InternalLink
+			_label="Modularization"
+			to="/docs/concepts/architecture#advanced"
+			_target="_blank"
+		/>
+		).
 	</p>
 </KolAlert>

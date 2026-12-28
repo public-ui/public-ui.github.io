@@ -1,4 +1,4 @@
-import { KolTextarea, KolButton, KolDetails } from '@public-ui/react-v19';
+import { KolTextarea, KolButton, KolDetails } from '@public-ui/react';
 import React from 'react';
 
 const SAMPLE_CSS = `.loader {

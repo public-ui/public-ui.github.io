@@ -5,101 +5,182 @@ description: Beschreibung, Spezifikation und Beispiele für die Tree-Komponente.
 
 import Readme from '@site/readmes/tree/readme.md';
 import TreePreview from '@site/src/components/previews/components/Tree';
+import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
 
 # Tree
 
-**Synonyme:** Hierarchische Liste, Navigationsbaum, Dateibaum
+**Synonyme:** Baumansicht, Navigationsbaum, Hierarchische Liste, Dateibaum, Tree View
 
 **Beschreibung:** Die **Tree**-Komponente stellt eine hierarchische Liste dar, in der jedes Element untergeordnete Einträge enthalten kann. Elemente mit Kindelementen lassen sich ein- oder ausklappen, um die untergeordnete Ebene anzuzeigen oder auszublenden.
 
+Die Komponente orientiert sich am **WAI-ARIA Treeview Pattern** in der Variante als Navigationsbaum: `KolTree` bildet einen beschrifteten Navigationsbereich, jeder Eintrag ist eine `KolTreeItem`-Komponente mit einem Link. Untergeordnete Einträge werden als verschachtelte `KolTreeItem`-Elemente übergeben.
+
+**Anwendungsfälle:**
+- Navigationsstrukturen von Websites, Anwendungen sowie Einstellungs- oder Admin-Bereichen, auch abhängig von Benutzerrolle oder Kontext
+- Darstellung von Ordner- und Dateistrukturen in Dateibrowsern
+- Darstellung von Hierarchien in Unternehmen, Projektorganisationen, Teams oder Abteilungen
+- Kategorien und Unterkategorien in Produktkatalogen, CMS oder Dokumentationssystemen
+- Mehrstufige Inhaltsverzeichnisse, z.&nbsp;B. von API-Dokumentationen oder Konfigurationsstrukturen
+
 ## Beispiel
 
-Standard-Tree mit mehreren Ebenen und expandierbaren Elementen:
+Standard-Tree mit mehreren Ebenen und aufklappbaren Elementen:
 
 <TreePreview context="example" />
 
 ## Barrierefreiheit
 
-Die **Tree**-Komponente wurde mit Fokus auf Barrierefreiheit und Tastaturnavigation entwickelt:
+- Der Baum ist für Screenreader ein eigener Navigationsbereich (Landmark), der nach `_label` benannt ist, und lässt sich über die Landmark-Navigation direkt anspringen. Jede Tree-Komponente benötigt deshalb ein `_label`, um den Zweck für alle Nutzenden deutlich zu machen. Das Label wird nicht sichtbar angezeigt.
+- Screenreader kündigen den Baum und seine Einträge als Baumstruktur an und geben bei Einträgen mit Kindelementen den Zustand (erweitert/reduziert) aus. Der Zustand wird damit nicht ausschließlich über das Pfeil-Symbol vermittelt. Die Unterelemente eingeklappter Einträge sind weder sichtbar noch per Tastatur oder für Screenreader erreichbar.
+- Der Baum ist vollständig per Tastatur bedienbar: Mit `Tab` gelangt der Fokus in den Baum, innerhalb des Baums wird mit den Pfeiltasten, `Pos1`/`Ende` und der Eingabe von Anfangsbuchstaben navigiert (siehe [Tastatursteuerung](#tastatursteuerung)).
+- Das Pfeil-Symbol zum Auf- und Zuklappen ist als Klickfläche mindestens so groß wie die von KoliBri vorgegebene Mindestgröße für Bedienelemente.
+- Stimmt `_href` eines Eintrags mit der über `setCurrentLocation()` gemeldeten Seite überein, kündigen Screenreader den Eintrag als aktuelle Seite an. `_active` wird Screenreadern nicht angekündigt (siehe [Aktueller Eintrag](#aktueller-eintrag)).
+- Teile der Beschriftung eines Eintrags können über `_label` mit einer eigenen Sprache ausgezeichnet werden, damit Screenreader sie korrekt aussprechen.
 
-- **Hierarchische Navigation**: Die Baumstruktur wird vollständig über die Tastatur bedienbar gemacht und ist für Screenreader-Nutzer verständlich strukturiert.
-- **ARIA-Rollen und -Attribute**: Die Komponente nutzt die standardisierte Tree-Rolle der WAI-ARIA-Spezifikation, um die semantische Struktur korrekt zu vermitteln.
-- **Tastatursteuerung**: Umfassende Tastaturunterstützung mit Arrow-Keys, Enter, Home/End für effiziente Navigation.
-- **Fokusmanagement**: Klare Fokusindikatoren und vorhersehbare Fokusnavigation.
-- **Label-Anforderung**: Jede Tree-Komponente benötigt ein Label via `_label`, um den Zweck für alle Nutzer deutlich zu machen.
+### Konkrete Designentscheidungen
+
+| Entscheidung | Begründung |
+| ------------ | ---------- |
+| Der Tree ist ein Navigationsbaum: Jeder Eintrag ist ein Link mit Pflichtangabe `_href`, `Enter` ruft das Linkziel auf | Die Komponente wurde nach dem WAI-ARIA-Beispiel „Navigation Treeview“ umgesetzt, in dem jeder Eintrag zu einer Seite führt. |
+| Das Aufklapp-Symbol eines Eintrags ist kein eigener Tab-Stopp | Ziel der Tastaturbedienung ist der Link des Eintrags; das Auf- und Zuklappen übernehmen die Pfeiltasten. |
 
 ### Links und Referenzen
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/" _target="_blank" _label="WAI-ARIA APG - Treeview Pattern"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tree_role" _target="_blank" _label="MDN - ARIA: tree role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard-accessible.html" _target="_blank" _label="WCAG 2.1 - Keyboard Accessible"></kol-link>
+- [W3C WAI-ARIA Authoring Practices Guide (APG) – Treeview Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/)
+- [W3C APG: Navigation Treeview Example](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-navigation/)
+- [MDN: ARIA tree role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tree_role)
+- [WCAG 2.1: Link Purpose](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context)
 
-## Verwendung
+## Tastatursteuerung
 
-### Tastatursteuerung
+<CustomKeyboardIntro />
 
-| Taste          | Funktion                                                                                                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`          | Fokussiert die Tree-Komponente, sodass sie per Tastatur bedient werden kann.                                                                                                                                                  |
-| `↑ / ↓`        | Navigiert zwischen sichtbaren Elementen auf derselben Ebene.                                                                                                                                                                  |
-| `→`            | Öffnet das Untermenü des aktuell fokussierten Elements (sofern vorhanden).                                                                                                                                                    |
-| `←`            | Schließt das Untermenü (sofern geöffnet) oder verschiebt den Fokus auf das übergeordnete Element.                                                                                                                             |
-| `Enter`        | Aktiviert das aktuell fokussierte Element. Wenn ein `_href`-Attribut vorhanden ist, erfolgt eine Navigation zum Ziel.                                                                                                         |
-| `Pos1`         | Fokussiert das erste Element der Tree-Komponente.                                                                                                                                                                             |
-| `Ende`         | Fokussiert das letzte Element der Tree-Komponente.                                                                                                                                                                            |
-| `*`            | Öffnet alle geschlossenen Geschwisterelemente auf der aktuell fokussierten Ebene.                                                                                                                                             |
-| Alphanumerisch | Durch Eingabe eines Buchstabens wird das nächste Element fokussiert, dessen `_label` mit diesem Zeichen beginnt. Bei wiederholtem Drücken desselben Buchstabens wird zum jeweils nächsten passenden Element weitergesprungen. |
+Ausnahme ist `Enter`: Es ruft – wie bei jedem nativen Link – das Linkziel des fokussierten Eintrags auf. „Sichtbar“ meint in der Tabelle Einträge, deren übergeordnete Einträge alle aufgeklappt sind.
 
-### Best Practices / Empfehlungen
+| Taste                         | Funktion                                                                                                                                                         |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                         | Setzt den Fokus auf den ersten sichtbaren Eintrag des Baums bzw. von dort auf das nächste fokussierbare Element.                                                 |
+| `Shift+Tab`                   | Setzt den Fokus auf das vorherige fokussierbare Element.                                                                                                         |
+| `Pfeil-Tasten (oben/unten)`   | Setzt den Fokus auf den vorherigen bzw. nächsten sichtbaren Eintrag – unabhängig von dessen Ebene.                                                               |
+| `Pfeil-Taste (rechts)`        | Klappt einen geschlossenen Eintrag auf. Ist er bereits aufgeklappt, wird der Fokus auf sein erstes Unterelement gesetzt.                                         |
+| `Pfeil-Taste (links)`         | Klappt einen aufgeklappten Eintrag zu. Ist er geschlossen oder hat er keine Unterelemente, wird der Fokus auf den übergeordneten Eintrag gesetzt. |
+| `Enter`                       | Ruft das Linkziel (`_href`) des fokussierten Eintrags auf. Der Eintrag wird dabei nicht auf- oder zugeklappt.                                                     |
+| `Pos1`                        | Setzt den Fokus auf den ersten Eintrag des Baums.                                                                                                                |
+| `Ende`                        | Setzt den Fokus auf den letzten sichtbaren Eintrag des Baums.                                                                                                    |
+| `*`                           | Klappt alle Einträge innerhalb der übergeordneten Ebene des fokussierten Eintrags auf.                                                                           |
+| Buchstaben (A–Z) und Ziffern | Setzt den Fokus auf den nächsten sichtbaren Eintrag, dessen `_label` mit diesem Zeichen beginnt. Wiederholtes Drücken springt zum jeweils nächsten Treffer; nach dem letzten Treffer geht es wieder von vorne los. |
 
-- Verwenden Sie die Tree-Komponente für komplexe, hierarchisch aufgebaute Datenmengen, bei denen Elemente mehrere Verschachtelungsebenen haben können.
-- Nutzen Sie `_label` auf der Tree-Komponente, um das Gesamtziel oder den Zweck des Baums zu beschreiben (z.&nbsp;B. "Seitenkarte", "Dateisystem", "Organisationsstruktur").
-- Setzen Sie die Attribute `_label`, `_href` und optional `_active` auf jedem `KolTreeItem` (Kind-Komponente), um einzelne Baumeinträge zu konfigurieren.
-- Nutzen Sie `_open={true}` auf Elementen, die für Nutzende sofort sichtbar sein sollen, etwa auf der obersten Ebene oder bei primären Navigationspunkten.
-- Begrenzen Sie die initiale Tiefe der sichtbaren Ebenen, um die Übersicht zu bewahren – erlauben Sie das Ausklappen nach Bedarf.
-- Verwenden Sie `_active` nur zur Markierung des aktuellen Standortes oder der Selektion, nicht zur visuellen Dekoration.
-- Vermeiden Sie sehr lange `_label`-Texte, um die Lesbarkeit und das Responsive-Verhalten zu gewährleisten.
+Abweichend vom WAI-ARIA Treeview Pattern klappt `*` nicht nur die Geschwister des fokussierten Eintrags auf, sondern auch alle darin verschachtelten Einträge. Umlaute und Sonderzeichen werden bei der Suche nach Anfangsbuchstaben nicht berücksichtigt, ebenso Eingaben mit gedrückter Zusatztaste (`Strg`, `Alt`, `Shift`, `Cmd`). Die Suche wertet nur Beschriftungen aus, die als Text im Attribut `_label` stehen; Beschriftungen mit Sprachauszeichnung oder nur als Property gesetzte Beschriftungen werden nicht gefunden.
 
-### Anwendungsfälle
+## FAQ
 
-- **Dateiverzeichnis-Navigation**: Darstellung von Ordner- und Dateistrukturen mit erweiterbaren Ordnern.
-- **Navigationsmenüs**: Hierarchisch strukturierte Seitenkarten oder Produktkataloge.
-- **Organisationsstrukturen**: Darstellung von Hierarchien in Unternehmen oder Projektorganisationen.
-- **Content-Verwaltung**: Baumstruktur von Kategorien und Unterkategorien in CMS oder Dokumentationssystemen.
-- **Dynamische Menüs**: Navigationsmenüs, die sich je nach Benutzerrolle oder Kontext anpassen.
-- **Baumansichten für APIs**: Darstellung von API-Dokumentationen oder Konfigurationsstrukturen.
+**Wann sollte ich die Tree-Komponente verwenden?**  
+Für komplexe, hierarchisch aufgebaute Datenmengen, bei denen Elemente mehrere Verschachtelungsebenen haben können und deren Einträge jeweils zu einem Ziel führen. Beschreiben Sie mit `_label` das Gesamtziel oder den Zweck des Baums (z.&nbsp;B. „Seitenkarte“, „Dateisystem“, „Organisationsstruktur“).
 
-### FAQ
+**Kann ich ein Tree-Item ohne Tree verwenden?**  
+Nein. Tree und Tree-Item sind nur zusammen sinnvoll: Die Tastatursteuerung und die Baumstruktur für Screenreader entstehen erst durch die umgebende Tree-Komponente. Verwenden Sie diese immer als Wrapper.
 
-**Kann ich die Tree-Komponente dynamisch laden (Lazy Loading)?**  
-Die KoliBri Tree-Komponente selbst hat kein eingebautes Lazy-Loading. Sie können dieses Verhalten jedoch über JavaScript implementieren, indem Sie Items bei Bedarf hinzufügen oder entfernen, wenn ein Nutzer ein Element expandiert.
+**Wie konfiguriere ich die einzelnen Einträge?**  
+Setzen Sie auf jedem `KolTreeItem` die Attribute `_label` und `_href` sowie optional `_open` und `_active`. `_href` ist ein Pflichtfeld, denn jeder Eintrag ist ein Link: Verbinden Sie jedes Tree-Item mit einem sinnvollen Navigationsziel – auch Einträge, die Unterelemente enthalten. Details zu den Attributen beschreibt die [Tree-Item-Komponente](/docs/components/tree-item).
+
+**Wie formuliere ich die Beschriftung der Einträge?**  
+Verwenden Sie klare, präzise `_label`-Texte, die den Inhalt oder das Ziel des Links deutlich machen. Vermeiden Sie sehr lange `_label`-Texte, um die Lesbarkeit und das Responsive-Verhalten zu gewährleisten. `_label` nimmt nur Text auf (optional mit Sprachauszeichnung einzelner Teile) – Icons neben der Beschriftung sind nicht vorgesehen und müssten auf Anwendungsebene umgesetzt werden.
+
+**Welche Einträge sollten initial aufgeklappt sein?**  
+Nutzen Sie `_open` auf Einträgen, deren Unterelemente für Nutzende sofort relevant sind, etwa auf der obersten Ebene, bei primären Navigationspunkten oder beim Ast mit der aktuellen Seite. Verzichten Sie darauf, alle Äste aufzuklappen, wenn das nicht nötig ist: Begrenzen Sie die initiale Tiefe der sichtbaren Ebenen, um die Übersicht zu bewahren – erlauben Sie das Ausklappen nach Bedarf.
+
+**Wofür verwende ich `_active`?**  
+Verwenden Sie `_active` nur zur Markierung des aktuellen Standortes oder der Selektion, nicht zur visuellen Dekoration. Wie der aktuelle Eintrag auch für Screenreader gekennzeichnet wird, beschreibt [Aktueller Eintrag](#aktueller-eintrag).
 
 **Wie viele Ebenen kann die Tree-Komponente verschachteln?**  
-Technisch sind beliebig viele Ebenen möglich. Es wird jedoch empfohlen, die initiale Tiefe begrenzt zu halten, um Nutzende nicht zu überlasten. Die Übersicht sollte bewahrt bleiben.
+Technisch sind beliebig viele Ebenen möglich. Begrenzen Sie die Verschachtelungstiefe aber auf 3–4 Ebenen, um die Übersicht zu bewahren – tiefere Hierarchien erschweren die Navigation. Es wird zudem empfohlen, die initiale Tiefe begrenzt zu halten, um Nutzende nicht zu überlasten.
+
+**Kann ich die Tree-Komponente dynamisch laden (Lazy Loading)?**  
+Die KoliBri Tree-Komponente selbst hat kein eingebautes Lazy-Loading. Einträge, die die Anwendung nachträglich hinzufügt oder entfernt, berücksichtigt der Baum automatisch, auch bei der Tastatursteuerung. Das Auf- und Zuklappen eines Eintrags löst allerdings kein Event aus – Unterelemente müssen daher vorhanden sein, bevor Nutzende den Eintrag aufklappen.
 
 **Kann ich die Tree-Komponente mit einem Filter verwenden?**  
-Ja, Sie können Items dynamisch filtern und nur die gefilterten Items anzeigen – dies erfolgt jedoch auf Anwendungsebene durch Manipulation der übergebenen Daten.
+Ja, Sie können Items dynamisch filtern und nur die gefilterten Items anzeigen – dies erfolgt jedoch auf Anwendungsebene, indem nur die passenden `KolTreeItem`-Elemente ausgegeben werden.
 
-## Playground
-
-Testen Sie die verschiedenen Eigenschaften der Tree-Komponente:
-
-<TreePreview context="playground" />
+**Wie reagiere ich auf die Auswahl eines Eintrags?**  
+Beim Aufruf eines Eintrags (Klick oder `Enter`) löst das `KolTreeItem` ein `click`-Event mit seinem `_href` als Wert (`event.detail`) aus. Dasselbe Event entsteht auch beim Klick auf das Pfeil-Symbol zum Auf- und Zuklappen, obwohl dabei das Linkziel nicht aufgerufen wird. Das Event steigt im DOM auf und kann daher auch zentral an `KolTree` abgefangen werden. Ein `click`-Listener erhält dort zusätzlich das native `click`-Event des Links: Nur das KoliBri-Event ist ein `CustomEvent` und trägt das `_href` in `event.detail`. `KolTree` selbst löst keine eigenen Events aus.
 
 ## Funktionalitäten
 
 ### Grundlegende Tree-Struktur
 
-Jeder Baumknoten wird durch eine `KolTreeItem`-Komponente dargestellt. Der Container wird durch `KolTree` mit dem erforderlichen `_label`-Attribut definiert.
+Jeder Baumknoten wird durch eine `KolTreeItem`-Komponente dargestellt. Der Container wird durch `KolTree` mit dem erforderlichen `_label`-Attribut definiert, das den Navigationsbereich für Screenreader benennt.
 
 <TreePreview context="feature" visibleProperties={['_label']} />
 
 ### Verschachtelte Hierarchien
 
 Die Tree-Komponente unterstützt beliebig viele Verschachtelungsebenen durch verschachtelte `KolTreeItem`-Elemente.
-Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist und mit dem Attribut `_active`, ob ein Element markiert ist (z.&nbsp;B. die aktuelle Seite in einer Navigation).
+Am `KolTreeItem` wird mit dem Attribut `_open` gesteuert, ob ein Element beim initialen Laden geöffnet ist.
 
-<TreePreview context="feature" visibleProperties={['_items']} />
+Ein Klick auf das Aufklapp-Symbol klappt den Eintrag auf oder zu, ohne das Linkziel aufzurufen; der Fokus wird dabei auf den Eintrag gesetzt. Das `click`-Event des Eintrags wird dabei trotzdem ausgelöst (siehe [FAQ](#faq)). Ein Klick auf die Beschriftung ruft das Linkziel auf.
+
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{
+				_label: 'Gartenpflanzen',
+				_href: '#/gartenpflanzen',
+				_open: true,
+				_children: [
+					{
+						_label: 'Kräuter',
+						_href: '#/gartenpflanzen/kraeuter',
+						_open: true,
+						_children: [
+							{ _label: 'Basilikum', _href: '#/gartenpflanzen/kraeuter/basilikum' },
+							{ _label: 'Thymian', _href: '#/gartenpflanzen/kraeuter/thymian' },
+						],
+					},
+					{
+						_label: 'Sträucher',
+						_href: '#/gartenpflanzen/straeucher',
+						_children: [{ _label: 'Rose', _href: '#/gartenpflanzen/straeucher/rose' }],
+					},
+				],
+			},
+			{ _label: 'Zimmerpflanzen', _href: '#/zimmerpflanzen' },
+		],
+	}}
+/>
+
+### Aktueller Eintrag
+
+Mit dem Attribut `_active` am `KolTreeItem` wird ein Element markiert, z.&nbsp;B. die aktuelle Seite in einer Navigation. Das Theme hebt den Eintrag hervor.
+
+`_active` wird Screenreadern nicht als aktuelle Seite angekündigt. Damit Screenreader einen Eintrag als aktuelle Seite ankündigen, muss die Anwendung den `setCurrentLocation()`-Service von KoliBri mit dem `_href` des Eintrags aufrufen – wie bei der [Link-Komponente](/docs/components/link#aktuelle-seite-kennzeichnen).
+
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{ _label: 'Kräuter', _href: '#/kraeuter' },
+			{
+				_label: 'Sträucher',
+				_href: '#/straeucher',
+				_open: true,
+				_children: [
+					{ _label: 'Rose', _href: '#/straeucher/rose' },
+					{ _label: 'Lavendel', _href: '#/straeucher/lavendel', _active: true },
+				],
+			},
+			{ _label: 'Bäume', _href: '#/baeume' },
+		],
+	}}
+/>
+
+## Playground
+
+Testen Sie die verschiedenen Eigenschaften der Tree-Komponente:
+
+<TreePreview context="playground" />
 
 ## API
 

@@ -1,8 +1,8 @@
-import { KolLink } from '@public-ui/react-v19';
+import { KolLink } from '@public-ui/react';
 
 # React Hook Form
 
-The package `@public-ui/react-hook-form-adapter` connects the form library <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> with the React components from `@public-ui/react-v19`. For each form component there is a controller component that uses the React Hook Form <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> internally. Value, error message, touched and disabled state are passed to the KoliBri component automatically.
+The package `@public-ui/react-hook-form-adapter` connects the form library <KolLink _label="React Hook Form" _href="https://react-hook-form.com/" _target="_blank" /> with the React components from `@public-ui/react`. For each form component there is a controller component that uses the React Hook Form <KolLink _label="Controller" _href="https://react-hook-form.com/docs/usecontroller/controller" _target="_blank" /> internally. Value, error message, touched and disabled state are passed to the KoliBri component automatically.
 
 ## Installation
 
@@ -10,12 +10,12 @@ The package `@public-ui/react-hook-form-adapter` connects the form library <KolL
 npm i @public-ui/react-hook-form-adapter react-hook-form
 ```
 
-The adapter requires the following peer dependencies:
+The adapter requires the following packages as peer dependencies:
 
 | Package                 | Version                     |
 | ----------------------- | --------------------------- |
 | `@public-ui/components` | same version as the adapter |
-| `@public-ui/react-v19`  | same version as the adapter |
+| `@public-ui/react`      | same version as the adapter |
 | `react`                 | 19.x                        |
 | `react-hook-form`       | 7.x                         |
 
@@ -59,7 +59,7 @@ The following example shows a form with two fields. To submit, `handleSubmit` is
 
 ```tsx
 import { KolInputCheckboxController, KolInputTextController } from '@public-ui/react-hook-form-adapter';
-import { KolButton, KolForm } from '@public-ui/react-v19';
+import { KolButton, KolForm } from '@public-ui/react';
 import type { BaseSyntheticEvent } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 
@@ -106,7 +106,7 @@ export const MyForm = () => {
 };
 ```
 
-A complete example using all controllers can be found in the <KolLink _label="React sample in the KoliBri repository" _href="https://github.com/public-ui/kolibri/tree/4.4.0/packages/samples/react/src/scenarios/react-hook-form" _target="_blank" />.
+You can find a complete example with all controllers in the <KolLink _label="React sample in the KoliBri repository" _href="https://github.com/public-ui/kolibri/tree/4.4.0/packages/samples/react/src/scenarios/react-hook-form" _target="_blank" />.
 
 ## What the adapter takes care of
 
@@ -114,7 +114,7 @@ The controller sets the following properties of the KoliBri component itself. If
 
 | Property                | Value                                                                                  |
 | ----------------------- | -------------------------------------------------------------------------------------- |
-| `_value` or `_checked`  | Current value of the field (see [Available controllers](#available-controllers))       |
+| `_value` or `_checked`  | Current value of the field (see table [Available controllers](#available-controllers)) |
 | `_name`                 | Value of `name`                                                                        |
 | `_msg`                  | On a validation error `{ _type: 'error', _description: <error message> }`, otherwise `undefined` |
 | `_touched`              | `true` as soon as React Hook Form marks the field as touched (`fieldState.isTouched`)  |
@@ -125,7 +125,7 @@ The adapter also connects the component's events with React Hook Form:
 - `onInput` and `onChange` write the value into the form. The form value is therefore up to date while the user is typing.
 - `onBlur` marks the field as touched.
 - Your own handlers in `_on` are kept and called afterwards.
-- The element reference is passed to React Hook Form. With `shouldFocusError`, React Hook Form focuses the first invalid field on submit. Your own `ref` is served as well.
+- The element reference is passed to React Hook Form. With `shouldFocusError`, React Hook Form focuses the first invalid field on submit. If you pass your own `ref`, it is set as well.
 
 ## Notes
 
@@ -154,7 +154,7 @@ const onError = () => {
 
 ### Always provide error messages as text
 
-The adapter shows the `message` of the React Hook Form error. For rules without their own message (e.g. `required: true` or `min: 0`) it is empty, and the component shows `[object Object]` instead. Therefore provide a message for every rule:
+The adapter shows the `message` of the React Hook Form error. For rules without their own message (e.g. `required: true` or `min: 0`) it is empty, and the component shows `[object Object]` instead. You should therefore provide a message for every rule:
 
 ```tsx
 rules={{
@@ -183,7 +183,7 @@ const { control, watch } = useForm({ defaultValues: { first: '', second: '' } })
 ### Checkbox
 
 - The controller binds the field value to `_checked`. A checked checkbox returns its `_value` (default: `true`), an unchecked checkbox returns `null`, not `false`. Take this into account in the form type (`boolean | null`).
-- `_checked` only accepts boolean values. Therefore do not change `_value` on `KolInputCheckboxController`, otherwise the field value cannot be written back to the component.
+- `_checked` only accepts boolean values. For this reason, do not change `_value` on `KolInputCheckboxController`, otherwise the field value cannot be written back to the component.
 
 ### File selection
 

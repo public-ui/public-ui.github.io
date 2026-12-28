@@ -5,95 +5,161 @@ description: Description, specification and examples for the Card component.
 
 import Readme from '@site/readmes/card/readme.md';
 import CardPreview from '@site/src/components/previews/components/Card';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Card
 
-**Synonyms:** Container, Box, Panel
+**Synonyms:** Tile, container, box, panel
 
-**Description:** The **Card** component is ideal for visually highlighting individual sections of a webpage and structuring content. It consists of a title area and a content area, separated from each other by a visual dividing line.
+**Description:** The **Card** component is ideal for visually highlighting individual areas of a web page and structuring content. It consists of a title area and a content area that accepts any HTML via the slot.
 
-## Example
+The card is rendered as a native `article` element that is named after its title. Optionally, the title becomes a link that makes the entire card clickable, and a close button can be added.
 
-Display of a simple card with title and content area. Code can be shown.
-
-<CardPreview context="example" initialProps={{ _label: 'Card Title', _slot: 'Content area with arbitrary HTML' }} />
-
-## Accessibility
-
-- The title is semantically marked up as a heading and its hierarchy level (1–6, or 0 for text without a heading element) can be set via the `_level` attribute.
-- The content area is fully accessible and can contain any HTML.
-- The optional close button (via `_has-closer`) is annotated with appropriate ARIA attributes.
-- The card is fully operable via keyboard.
-
-### Links and References
-
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html" _target="_blank" _label="WCAG 2.1 - Language of Page"></kol-link>
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/" _target="_blank" _label="WAI-ARIA Authoring Practices"></kol-link>
-
-## Usage
-
-### Best Practices / Recommendations
-
-- Use the **Card** component to visually group and structure related content.
-- Use concise, meaningful labels via the `_label` attribute.
-- Apply heading levels (`_level`) consistently to maintain a meaningful document structure.
-- On mobile devices, consider that too many cards can stack up – use the close function (`_has-closer`) to save space.
-- Do not place critical action elements exclusively inside closed cards if they are part of core functionality.
-- Avoid excessive nesting of cards within cards.
-
-### Use Cases
-
+**Use cases:**
 - Displaying product information or service descriptions
 - Grouping related form sections
 - Structuring dashboard overview elements
-- Highlighting information blocks or tips
-- Creating tile layouts for content overviews
-- Collapsible sections for lean layouts on mobile devices
+- Highlighting blocks of information or tips
+- Creating tile layouts for content overviews, including tiles that are clickable across their entire area
+- Notices or information tiles that users can close
+
+## Example
+
+A simple card with a title and content area. Code can be shown.
+
+<CardPreview context="example" initialProps={{ _level: 2 }} />
+
+## Accessibility
+
+- Screen readers announce the card as a self-contained content area (article) that is named after the title. It is therefore clear that the title and content belong together even without the visual presentation.
+- With `_level` `1` to `6`, the title is rendered as a heading of the corresponding level and appears in the heading navigation of screen readers. With `0` (default value), it is rendered as bold text without a heading.
+- Parts of the title can be marked up with a different language so that screen readers pronounce them correctly (see [Basic content and label](#basic-content-and-label)).
+- The close button shows only an icon. Its name "Close" is announced to screen readers and displayed as a tooltip on mouse hover or focus.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Use of the native `article` element, named after the title | With a plain grouping, screen reader users could not tell that the content belongs to the card. The `article` element is the semantically appropriate markup for self-contained content, is announced by screen readers as a separate area, and supports naming via the title more reliably than a group. |
+| With `_href`, only the title becomes a link, but the clickable area extends across the entire card | Several design systems require cards that are clickable across their entire area. If the entire card were embedded in a link, the link text would be too long. The title therefore remains the link, and only the clickable area is extended via CSS. |
+| The close button remains operable on a linked card | The clickable area of the link covers the entire card. The close button lies on top of it so that both closing and the link can be used. |
+
+### Links and references
+
+- [MDN Web Docs: The Article Contents element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article)
+- [HTML Living Standard: The article element](https://html.spec.whatwg.org/multipage/sections.html#the-article-element)
+- [WCAG 2.1 - Language of Page](https://www.w3.org/WAI/WCAG21/Understanding/language-of-page.html)
+- [WCAG 2.1 - Language of Parts](https://www.w3.org/WAI/WCAG21/Understanding/language-of-parts.html)
+- [WAI-ARIA Authoring Practices](https://www.w3.org/TR/wai-aria-practices/)
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key             | Function                                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Tab`           | Moves to the next focusable element: the link in the title (with `_href`), an element in the content or the close button. |
+| `Shift+Tab`     | Moves to the previous focusable element.                                                                              |
+| `Enter`         | Follows the link in the title or activates the close button.                                                          |
+| `Space`         | Activates the close button.                                                                                           |
+| `Escape`        | Hides the tooltip of the close button.                                                                                |
+
+Without `_href` and `_hasCloser`, the card itself contains no focusable element; only the elements in the content area can then be reached.
+
+## FAQ
+
+**When should I use a card?**  
+Use the card to visually group and structure related content. Use concise, meaningful labels via `_label`. On a linked card, the title is also the link text.
+
+**Which heading level should I choose?**  
+Use the heading level (`_level`) consistently to maintain a meaningful document structure. Choose a level that fits the heading structure of the page; without `_level`, the title does not appear in the heading navigation (see [Heading structure](#heading-structure)).
+
+**How do I display multiple cards?**  
+Combine multiple cards in a list (`ul` or `ol`) with one card per list item. Screen readers then announce the list with the number of cards. Avoid excessive nesting of cards within cards. On mobile devices, keep in mind that many cards can stack up below one another. The close button (`_hasCloser`) can help save space. However, the card does not hide itself; the application must remove it on the `close` event (see [Close button](#close-button)).
+
+**What do I need to consider with closable cards?**  
+Do not place critical action elements exclusively inside cards that can be closed if they concern core functionality.
+
+**Can I expand and collapse a card?**  
+No, the card has no collapsed state. The [Accordion](/docs/components/accordion) is suitable for content that users should be able to show and hide themselves.
+
+## Features
+
+### Basic content and label
+
+The visible heading is set via `_label` (required field). The content area is filled with any HTML via the slot.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_label', '_slot']}
+/>
+
+Instead of a text, `_label` can also be given a list of segments, each with its own language. Each segment is rendered with its `lang` attribute so that screen readers read it aloud in the correct language:
+
+```html
+<kol-card id="card"></kol-card>
+<script>
+	document.getElementById('card')._label = [{ text: 'News from the ' }, { text: 'Informationstechnikzentrum Bund', lang: 'de' }];
+</script>
+```
+
+### Heading structure
+
+The heading level is controlled via `_level`. With the values `1` to `6`, the title is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{ _level: 2 }}
+/>
+
+### Linked card
+
+With `_href`, the title becomes a link, and the entire area of the card is clickable. The name of the link is the title of the card. `_target` specifies where the link is opened (e.g. `_blank` for a new window or a new tab). The events `focus` and `blur` are triggered when the link receives and loses focus. The methods `focus()` and `click()` act on this link.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_href', '_target']}
+	initialProps={{ _href: '#linked-card', _level: 3 }}
+/>
+
+### Close button
+
+`_hasCloser` adds a close button. It shows only an icon; its name "Close" appears as a tooltip. When it is activated, the card triggers the `close` event but does not hide itself: the application decides what happens on closing and, for example, removes the card from the DOM.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_hasCloser']}
+	initialProps={{ _hasCloser: true }}
+/>
+
+### Image in the header
+
+`_image` inserts an image above the title. It consists of the required fields `uri` and `alt`.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_image']}
+	initialProps={{ _label: 'Card with image', _slot: 'Content area', _image: {uri: '/assets/sample-image.png', alt: 'Sample image'} }}
+/>
 
 ## Playground
 
 <CardPreview context="playground" />
 
-## Functionalities
-
-### Basic Content and Label
-
-The visible heading is set via `_label`. The content area is populated via the slot.
-
-<CardPreview
-	context="feature"
-	visibleProperties={['_label', '_slot']}
-	initialProps={{ _label: 'Card Title', _slot: 'Content area' }}
-/>
-
-### Heading Structure
-
-The heading level is controlled via `_level`. Levels 0–6 are possible, where 0 renders the title as bold text without a heading element.
-
-<CardPreview
-	context="feature"
-	visibleProperties={['_level']}
-	initialProps={{ _label: 'Card Title', _slot: 'Content area', _level: 2 }}
-/>
-
-### Close Function
-
-The `_has-closer` attribute allows the user to close the card to save space.
-
-<CardPreview
-	context="feature"
-	visibleProperties={['_hasCloser']}
-	initialProps={{ _label: 'Closable Card', _slot: 'Content area', _hasCloser: true }}
-/>
+## API
 
 ### Events
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event   | Trigger                    | Value |
-| ------- | -------------------------- | ----- |
-| `close` | Component is being closed  | -     |
+| Event   | Trigger                                             | Value |
+| ------- | --------------------------------------------------- | ----- |
+| `close` | Close button is activated                           | -     |
+| `focus` | Link in the title receives focus (only with `_href`) | -     |
+| `blur`  | Link in the title loses focus (only with `_href`)   | -     |
 
-## API
-
+<div lang="en">
 <Readme />
+</div>

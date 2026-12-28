@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolSkipNav } from '@public-ui/react-v19';
+import { KolInputText, KolSkipNav } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import SkipNavLinksProperty from '../properties/SkipNavLinksProperty';
 import type { PreviewDefaults } from '../utils';

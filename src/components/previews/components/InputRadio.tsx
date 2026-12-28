@@ -9,7 +9,7 @@ import {
 	orientationOptions,
 } from '../properties';
 import type { JSX, SelectOption } from '@public-ui/components';
-import { KolInputRadio, KolInputText } from '@public-ui/react-v19';
+import { KolInputRadio, KolInputText } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
@@ -19,9 +19,9 @@ const InputRadioPreview = (props: PreviewDefaults<JSX.KolInputRadio>) => {
 		() => ({
 			_label: translate({ id: 'preview.component.input-radio.label' }),
 			_options: [
-				{ label: 'Herr', value: 'Herr' },
-				{ label: 'Frau', value: 'Frau' },
-				{ label: 'Firma', value: 'Firma' },
+				{ label: translate({ id: 'preview.component.input-radio.options.mr', message: 'Herr' }), value: 'Herr' },
+				{ label: translate({ id: 'preview.component.input-radio.options.ms', message: 'Frau' }), value: 'Frau' },
+				{ label: translate({ id: 'preview.component.input-radio.options.company', message: 'Firma' }), value: 'Firma' },
 			] satisfies SelectOption<string>[],
 		}),
 		[]

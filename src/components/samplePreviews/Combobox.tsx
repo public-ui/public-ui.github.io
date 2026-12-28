@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolCombobox } from '@public-ui/react-v19';
+import { KolCombobox } from '@public-ui/react';
 
 const COUNTRY_SUGGESTIONS = ['Dänemark', 'Deutschland', 'Dominica'];
 

@@ -5,69 +5,91 @@ description: Description, specification and examples for the Form component.
 
 import Readme from '@site/readmes/form/readme.md';
 import FormPreview from '@site/src/components/previews/components/Form';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Form
 
-**Synonyms:** Form element wrapper, Input field container, Form framework
+**Synonyms:** Form element wrapper, Input field container, Form framework, Form container
 
-**Description:** The **Form** component is a dedicated container that semantically wraps all input fields. It ensures that mandatory field hint texts are correctly positioned, forwards browser events (`submit` and `reset`), and enables structured error handling with focus management for accessibility.
+**Description:** The **Form** component is a dedicated container based on the native `form` element that wraps all input fields. It ensures that hint texts for required fields are positioned correctly, forwards the `submit` and `reset` events and enables structured error handling with focus management.
+
+**Use cases:**
+- Contact forms for collecting name, email and message with validation
+- Registration and login with secure entry of credentials
+- Editing multiple fields of a record with save and cancel
+- Search forms for the structured input of search parameters
+- Capturing and saving settings and preferences
 
 ## Example
 
-Standard form with input fields and buttons:
+Default form with input fields, buttons and the default hint about required fields:
 
 <FormPreview context="example" initialProps={{ _requiredText: true }} />
 
 ## Accessibility
 
-The **Form** component supports accessible form structures according to modern standards:
+* KoliBri input fields and buttons inside the Form behave as in a native form: `Enter` in an input field (see [Keyboard control](#keyboard-control)) as well as buttons of type `submit` and `reset` trigger submitting or resetting the form.
+* The hint about required fields (`_requiredText`) is displayed as visible text at the beginning of the form, before the fields. Screen readers thus reach it in the reading flow before they encounter the first required field.
+* The error list (`_errorList`) is provided as a navigation region "Error list" with the heading "Please correct the following errors". Each entry is a link that moves focus to the associated field.
+* The error list is not read out automatically when it appears. To make keyboard and screen reader users aware of it, the application should move focus to the first entry with `focusErrorList()` after submitting.
+* The form is not given an accessible name and is therefore not announced as a form landmark by screen readers.
 
-- **Semantic structure**: The use of the native `<form>` element ensures that screen readers recognise the form as such.
-- **Mandatory field hint**: With `_requiredText`, a globally visible hint about mandatory fields is displayed that can be interpreted by assistive technologies.
-- **Error handling**: The `_errorList` property enables structured error output, which can be navigated to using the `focusErrorList()` method – ideal for accessibility.
-- **Event forwarding**: The component correctly forwards native `submit` and `reset` events, which is necessary for frameworks and validation libraries.
-- **Focus management**: The `focusErrorList()` method allows keyboard and screen reader users to navigate directly to errors.
+### Specific design decisions
 
-### Links and References
+| Decision | Rationale |
+| ------------ | ---------- |
+| The error list is placed above the form, before the fields. | This way, assistive technologies reach the error overview before the fields it refers to. |
 
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/TUTORIALS/forms/" _target="_blank" _label="WAI-ARIA Authoring Practices - Forms"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form" _target="_blank" _label="MDN Web Docs - form Element"></kol-link>
+### Links and references
 
-## Usage
+- [WCAG 2.1 - Labels or Instructions](https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html)
+- [W3C WAI Tutorials - Forms](https://www.w3.org/WAI/tutorials/forms/)
+- [MDN Web Docs - form Element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form)
+- [HTML Living Standard - The form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element)
 
-### Best Practices / Recommendations
+## Keyboard control
 
-- **Include all input fields**: Wrap every related set of input fields with a Form component.
-- **Mark mandatory fields**: Use `_requiredText` to make clear which fields are required.
-- **Handle errors structurally**: Set `_errorList` with objects containing a message and a selector, and use `focusErrorList()` to navigate users to erroneous fields.
-- **Submit and Reset Events**: For simplicity, use the standard button types `submit` and `reset` and handle form events via the `_on` callbacks.
-- **Do not nest**: Forms should not be nested. If multiple form areas are necessary, use `<fieldset>` and `<legend>` for structuring within a single Form.
-- **With responsive layout**: The Form itself has no size – it adapts to its container. Use CSS Grid or Flexbox for the inner layout.
+The Form component itself is not focusable. The keyboard operation of the fields and buttons it contains is described in their documentation; the Form adds submitting and resetting as well as the links of the error list.
 
-### Use Cases
+| Key                       | Function                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | Moves focus to the next focusable element. If there is an error list, its links are reached first.                         |
+| `Shift+Tab`               | Moves focus to the previous focusable element.                                                                             |
+| `Enter`                   | In InputText, InputEmail, InputPassword, InputNumber, InputDate, InputRange, InputCheckbox and InputRadio: submits the form. On a link in the error list: moves focus to the associated field. |
+| `Enter`/`Space`           | On a button of type `submit` or `reset`: submits or resets the form.                                                       |
 
-- **Contact forms**: Collecting name, email, and message with validation
-- **Registration and login**: Secure collection of access data
-- **Data records**: Editing multiple fields for a record with save/cancel actions
-- **Search forms**: Structured input of search parameters
-- **Settings and configuration**: Capturing and saving preferences
+## FAQ
 
-## Playground
+**What content belongs in a Form?**  
+Wrap each related set of input fields in a Form component. Use KoliBri input fields and KoliBri buttons inside it: native form elements such as `<input>` or `<button type="submit">` in the content of the Form are not associated with the form and trigger neither submitting nor resetting.
 
-Test the Form with various configurations:
+**Is the form data sent to the server automatically?**  
+No. The Form prevents native submission and calls `_on.onSubmit` instead. The application reads the values of the fields and processes or sends them itself. For this, use buttons of type `submit` and handle submission via `_on.onSubmit`.
 
-<FormPreview context="playground" />
+**Does a button of type `reset` reset the fields?**  
+No. The Form prevents the native reset and calls `_on.onReset` instead. There, the application resets the values of the fields itself, e.g. by setting the `_value` of the fields to the initial value.
 
-## Functionalities
+**How do I validate input?**  
+The Form does not perform any validation, not even native browser validation: required fields (`_required`) do not prevent submission. Validate the values in the application, e.g. in `_on.onSubmit`. In case of errors, set the `_errorList` with objects consisting of an error message (`message`) and a selector of the affected field (`selector`), add the error messages to the fields (`_msg`) and call `focusErrorList()` to guide users to the fields with errors (see [Error list](#error-list)).
 
-### Mandatory Field Hint
+**What is event forwarding intended for?**  
+The Form forwards the `submit` and `reset` events, which is necessary for frameworks and validation libraries. You can either use the callbacks `_on.onSubmit` and `_on.onReset` or listen for the DOM events of the same name (see [Events](#events)).
 
-The text for mandatory field hints is controlled via `_requiredText`:
+**Can I nest forms?**  
+No, forms should not be nested. If multiple form sections are necessary, use `<fieldset>` and `<legend>` to structure them within one Form.
+
+**How do I arrange the fields inside the Form?**  
+The Form itself has no size – it adapts to its container. Use CSS Grid or Flexbox for the inner layout.
+
+## Features
+
+### Required field hint
+
+By default, a hint about required fields is displayed at the beginning of the form ("Form fields marked with an asterisk (*) are mandatory."). Use the hint to make it transparent which fields are required. The hint is controlled via `_requiredText`:
 
 <FormPreview context="feature" visibleProperties={['_requiredText']} initialProps={{ _requiredText: true }} />
 
-With `_requiredText="false"` the hint is hidden. With a custom string the default text can be overridden:
+A custom text overrides the default text:
 
 <FormPreview
 	context="feature"
@@ -75,19 +97,68 @@ With `_requiredText="false"` the hint is hidden. With a custom string the defaul
 	initialProps={{ _requiredText: 'Fields marked with * are required' }}
 />
 
-### Event Handling
+The hint is hidden with the Boolean value `false` (`_requiredText={false}`) or an empty text (`_required-text=""`). A text is always displayed literally – the HTML attribute `_required-text="false"` therefore displays the text "false".
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+### Error list
 
-The Form component forwards the following events:
+With `_errorList`, a list of error messages is displayed above the form. Each entry consists of the error message (`message`) and a CSS selector for the affected field (`selector`); clicking the entry moves focus to this field. Instead of a selector, you can also pass a function that is called on click. With `options`, scroll and focus options for the field can be passed.
 
-| Event    | Trigger                  | Value                     |
-| -------- | ------------------------ | ------------------------- |
-| `submit` | Submit button is clicked | The native `submit` event |
-| `reset`  | Reset button is clicked  | The native `reset` event  |
+<FormPreview
+	context="feature"
+	visibleProperties={['_errorList']}
+	initialProps={{
+		_requiredText: true,
+		_errorList: [
+			{ message: 'Please enter your first name.', selector: '#first-name' },
+			{ message: 'Please enter your last name.', selector: '#last-name' },
+			{ message: 'Please enter a valid email address.', selector: '#email' },
+		],
+	}}
+/>
 
-Callbacks are registered via the `_on` property and allow, for example, processing form data before submission or resetting the form state.
+The `focusErrorList()` method scrolls to the error list and moves focus to its first entry. Call it after you have set the `_errorList`, e.g. after submitting:
+
+```tsx
+<KolForm
+	ref={formRef}
+	_errorList={errorList}
+	_on={{
+		onSubmit: () => {
+			const errors = validate();
+			setErrorList(errors);
+			if (errors.length > 0) {
+				void formRef.current?.focusErrorList();
+			}
+		},
+	}}
+>
+	…
+</KolForm>
+```
+
+### Submitting and resetting
+
+Buttons of type `submit` and `reset` as well as `Enter` in an input field (see [Keyboard control](#keyboard-control)) trigger submitting or resetting the Form. The Form then calls the callbacks `_on.onSubmit` or `_on.onReset` and dispatches the events of the same name, `submit` or `reset`, on the element. Native submitting and resetting do not take place – the application is responsible for sending and resetting the values (see [FAQ](#faq)).
+
+<FormPreview context="feature" visibleProperties={['_requiredText']} initialProps={{ _requiredText: true }} />
+
+## Playground
+
+Try out the Form with various configurations:
+
+<FormPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                                                                                       | Value |
+| -------- | --------------------------------------------------------------------------------------------- | ----- |
+| `submit` | Form is submitted, e.g. via a button of type `submit` or `Enter` in an input field            | -     |
+| `reset`  | Form is reset via a button of type `reset`                                                    | -     |
+
+<div lang="en">
 <Readme />
+</div>

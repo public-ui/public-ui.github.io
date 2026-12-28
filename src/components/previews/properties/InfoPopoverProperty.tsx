@@ -1,4 +1,4 @@
-import { KolInputText, KolSelect } from '@public-ui/react-v19';
+import { KolInputText, KolSelect } from '@public-ui/react';
 import React from 'react';
 import { PREDEFINED_ICONS } from './IconsProperty';
 

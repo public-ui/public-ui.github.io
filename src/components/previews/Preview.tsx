@@ -1,6 +1,6 @@
 import type { ReactNode, ReactElement } from 'react';
 import React, { useLayoutEffect, useRef, useState, cloneElement } from 'react';
-import { KolButton, KolDetails } from '@public-ui/react-v19';
+import { KolButton, KolDetails } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
@@ -56,7 +56,7 @@ export const PREVIEW_CONTEXT_CONFIG: Record<PreviewContext, PreviewContextConfig
  * (`_shortKey` ergaenzt einen Hinweis hinter der Beschriftung) und gehoeren damit in den
  * Playground.
  */
-const TECHNICAL_PROPERTY_NAMES = new Set(['_name', '_customClass', '_customCss']);
+const TECHNICAL_PROPERTY_NAMES = new Set(['_name', '_customCss']);
 
 const isSensibleProperty = (key: string): boolean => !key.startsWith('_aria') && !TECHNICAL_PROPERTY_NAMES.has(key);
 
@@ -79,6 +79,7 @@ type PreviewProps<TProps> = {
 	slotKey?: keyof TProps;
 	sourceFormatter?: (props: TProps) => string | undefined;
 	hiddenPropsInCode?: string[] | undefined;
+	maxHeight?: string | undefined;
 };
 
 const Preview = <TProps,>({
@@ -92,6 +93,7 @@ const Preview = <TProps,>({
 	slotKey,
 	sourceFormatter,
 	hiddenPropsInCode,
+	maxHeight,
 }: PreviewProps<TProps>) => {
 	const contextConfig = PREVIEW_CONTEXT_CONFIG[context];
 	if (!contextConfig) {
@@ -308,7 +310,9 @@ const Preview = <TProps,>({
 
 	const renderPropertyComponents = (filteredEntries: ReturnType<typeof getPropertyEntries>) => {
 		return (
-			<div className={`grid content-start ${isNarrow ? '' : 'p-4 border-2 border-solid border-gray-200 rounded-md'}`}>
+			<div
+				className={`grid content-start ${isNarrow ? '' : 'px-4 py-2 border-2 border-solid border-gray-200 rounded-md'}`}
+			>
 				<KolDetails
 					_label={translate({ id: 'preview.props.heading' })}
 					_open={propertiesOpen}
@@ -357,15 +361,16 @@ const Preview = <TProps,>({
 					layout === PreviewLayout.FULL_SIZE ? 'h-98' : ''
 				}`}
 			>
-				<span
+				<div
 					className={`${
 						layout === PreviewLayout.FULL_SIZE
 							? 'w-full h-full'
-							: `px-4 py-2 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
+							: `px-4 py-0 ${layout === PreviewLayout.CENTERED ? 'm-auto' : 'grow'}`
 					}`}
+					style={{ maxHeight: maxHeight, overflow: 'auto' }}
 				>
 					{children(enhancePropsWithEventHandlers(currentProps))}
-				</span>
+				</div>
 			</div>
 			{hasProp && renderPropertyComponents(propertyEntries)}
 			<KolDetails

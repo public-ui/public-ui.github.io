@@ -9,7 +9,7 @@ import {
 	SuggestionsProperty,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputDate, KolInputNumber, KolInputText, KolSelect } from '@public-ui/react-v19';
+import { KolInputDate, KolInputNumber, KolInputText, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';

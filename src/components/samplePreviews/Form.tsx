@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolForm, KolInputText } from '@public-ui/react-v19';
+import { KolForm, KolInputText } from '@public-ui/react';
 
 const Form = () => (
 	<KolForm _requiredText={false}>

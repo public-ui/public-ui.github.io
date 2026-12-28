@@ -8,9 +8,15 @@ import VersionPreview from '@site/src/components/previews/components/Version';
 
 # Version
 
-**Synonyme:** Versionsnummer, Releasebezeichnung
+**Synonyme:** Versionsnummer, Versionsangabe, Releasebezeichnung, Version Number, Release Tag
 
-**Beschreibung:** Die **Version**-Komponente zeigt eine Versionsnummer oder Releasebezeichnung als kompaktes Inline-Element an. Sie ist optimal für die Darstellung von Versionsangaben an Seiten, Komponenten oder Funktionen geeignet und wird standardmäßig mit dem Präfix `v` ausgegeben.
+**Beschreibung:** Die **Version**-Komponente zeigt eine Versionsnummer oder Releasebezeichnung als Badge mit vorangestelltem Versions-Icon an. Sie basiert auf keinem eigenen nativen HTML-Element, sondern gibt den Versionstext zusammen mit einem beschrifteten Icon aus und ist nicht interaktiv.
+
+**Anwendungsfälle:**
+- Anzeige der aktuellen Softwareversion im Header oder Footer
+- Markierung von Dokumentversionen oder Änderungsständen
+- Vergleich mehrerer Versionen nebeneinander
+- Indikator für Releasekanäle (z.&nbsp;B. `1.0.0-beta`, `2.1.0-staging`)
 
 ## Beispiel
 
@@ -20,47 +26,50 @@ Darstellung der Komponente mit einer einfachen Versionsnummer:
 
 ## Barrierefreiheit
 
-Die **Version**-Komponente ist ein semantisches Inline-Element und wird von assistiven Technologien als solches erkannt:
+- Screenreader lesen vor dem Versionstext die Bedeutung des Icons vor („Versionsnummer“ bzw. „Version number“, abhängig von der eingestellten Sprache). Die Angabe ist damit auch ohne visuellen Kontext als Versionsnummer erkennbar.
+- Im Lesemodus von NVDA wird die Version als ein zusammenhängendes Element vorgelesen.
+- Text- und Hintergrundfarbe sind fest vorgegeben; die Textfarbe wird kontrastsicher aus der Hintergrundfarbe abgeleitet (im Standard etwa 7:1).
+- Die Komponente ist nicht interaktiv und nicht per Tastatur fokussierbar.
 
-- **Label-Beschriftung**: Das über `_label` definierte Text wird von Screenreadern vorgelesen und vermittelt den Versionsstand.
-- **Inline-Positionierung**: Die Komponente ist ein Inline-Element und passt sich der Fließrichtung des Textes an.
-- **Klare Kennzeichnung**: Das automatisch vorangestellte `v` macht die Versionskennzeichnung eindeutig erkennbar.
+### Konkrete Designentscheidungen
+
+| Entscheidung                                                    | Begründung                                                                                                                                                  |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vorangestelltes Versions-Icon mit übersetzter Beschriftung      | Screenreader kündigen die Bedeutung des Icons zusammen mit dem Versionstext an, sodass die Angabe nicht allein über die visuelle Gestaltung erkennbar ist. |
 
 ### Links und Referenzen
 
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html" _target="_blank" _label="WCAG 2.1 – Non-text Content"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
 
-## Verwendung
+## FAQ
 
-### Best Practices / Empfehlungen
+**Welches Format sollte die Versionsnummer haben?**  
+Verwenden Sie standardisierte Versionsnummern, z.&nbsp;B. nach semantischer Versionierung wie `1.2.3`. Das Label `_label` ist erforderlich und muss mindestens zwei Zeichen lang sein; reine Ziffernfolgen wie `1` sind ebenfalls zulässig. Bei weniger als drei lesbaren Zeichen (außer reinen Ziffern) und bei mehr als 80 Zeichen gibt KoliBri einen Hinweis in der Konsole aus.
 
-- **Aussagekräftige Versionsnummern**: Verwenden Sie standardisierte Versionsnummern (z.&nbsp;B. semantische Versionierung wie `1.2.3`).
-- **Kontextuelle Platzierung**: Setzen Sie die Version an Stellen, wo Nutzende schnell den aktuellen Stand erfassen müssen (z.&nbsp;B. im Header, in der Statusleiste).
-- **Redundanz vermeiden**: Zeigen Sie die Version nicht mehrfach hintereinander an.
-- **Lesbarkeit**: Die Komponente ist als Inline-Element konzipiert und passt sich dem bestehenden Zeilenfluss an.
+**Muss ich ein „v“ vor die Versionsnummer setzen?**  
+Nein. Die Komponente ergänzt kein Präfix, die Kennzeichnung als Version übernimmt das beschriftete Icon. Ein zusätzliches „v“ im Label wird von Screenreadern nach „Versionsnummer“ mit vorgelesen.
 
-### Anwendungsfälle
+**Wo sollte ich die Version platzieren?**  
+Setzen Sie die Version an Stellen, an denen Nutzende schnell den aktuellen Stand erfassen müssen (z.&nbsp;B. im Header oder in der Statusleiste). Zeigen Sie die Version nicht mehrfach hintereinander an.
 
-- Anzeige der aktuellen Softwareversion im Header oder Footer
-- Markierung von Dokumentversionen oder Änderungsständen
-- Vergleich mehrerer Versionen nebeneinander
-- Indikator für Releasekanäle (z.&nbsp;B. `1.0.0-beta`, `2.1.0-staging`)
+**Kann ich die Version im Fließtext verwenden?**  
+Nur eingeschränkt. Die Komponente ist kein Inline-Element: Das Badge nimmt die verfügbare Breite ein und steht auf einer eigenen Zeile. Für die Anordnung neben anderen Inhalten ist das Layout der einbindenden Anwendung zuständig.
+
+## Funktionalitäten
+
+### Versionsnummer
+
+Die sichtbare Versionsnummer wird über `_label` definiert und hinter dem Versions-Icon angezeigt.
+
+<VersionPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '2.0.0' }} />
 
 ## Playground
 
 <VersionPreview context="playground" />
-
-## Funktionalitäten
-
-### Basis-Versionsnummer
-
-Die sichtbare Versionsnummer wird über `_label` definiert. Das Präfix `v` wird automatisch hinzugefügt.
-
-<VersionPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: '2.0.0' }} />
 
 ## API
 
 <div lang="en">
 <Readme />
 </div>
-

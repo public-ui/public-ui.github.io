@@ -1,176 +1,171 @@
 ---
-title: Tree Item
+title: Tree-Item
 description: Description, specification and examples for the Tree-Item component.
 ---
 
 import Readme from '@site/readmes/tree-item/readme.md';
+import TreePreview from '@site/src/components/previews/components/Tree';
+import EventsIntro from './_shared/api/events-intro.md';
 
-# Tree Item
+# Tree-Item
 
-**Synonyms:** Tree node, tree element, node
+**Synonyms:** Tree node, tree element, tree entry, node
 
-**Description:** The **Tree-Item** component represents a single entry within a hierarchical list. Tree items are used as child elements of the <kol-link _href="../components/tree" _label="Tree component"></kol-link> and can optionally contain nested tree items. Each item can work as a link, can be marked as active, and can expand or collapse child entries.
+**Description:** The **Tree-Item** component represents a single item of a [Tree component](/docs/components/tree). It does not work on its own: a tree item is always used within `KolTree` or another tree item. The tree structure for screen readers and the keyboard control are only provided by the surrounding tree. Each item is a link (native `a` element) to the target from `_href`, can be marked as active, and can show or hide its child items.
+
+This page describes the properties, events and methods of the individual item. Use cases, accessibility, keyboard control and usage recommendations can be found on the [Tree component](/docs/components/tree) page.
 
 ## Example
 
-Example of a tree structure with tree items. Items that contain children can be collapsed.
+A tree structure with tree items. Items with child items can be expanded and collapsed.
 
-```html
-<kol-tree _label="Site navigation">
-	<kol-tree-item _label="Item 1" _href="/">
-		<kol-tree-item _label="Child item 1.1" _href="/sub1"></kol-tree-item>
-		<kol-tree-item _label="Child item 1.2" _href="/sub2"></kol-tree-item>
-	</kol-tree-item>
-	<kol-tree-item _label="Item 2" _href="/" _active></kol-tree-item>
-	<kol-tree-item _label="Item 3" _href="/">
-		<kol-tree-item _label="Child item 3.1" _href="/sub3"></kol-tree-item>
-	</kol-tree-item>
-</kol-tree>
-```
+<TreePreview context="example" />
 
 ## Accessibility
 
-The **Tree-Item** component is built with accessibility in mind:
+See [Tree – Accessibility](/docs/components/tree#accessibility). The section [Active item and current page](#active-item-and-current-page) describes what screen readers announce for the active item and for the current page.
 
-- **ARIA roles**: Tree items use the semantic `treeitem` role for screen reader support.
-- **Link semantics**: Each tree item has an `_href` and behaves semantically like a link.
-- **Expand/collapse feedback**: The expanded state is communicated with ARIA attributes.
-- **Keyboard support**: Navigation is fully keyboard-driven and integrated with the parent <kol-link _href="../components/tree" _label="Tree component"></kol-link>.
-- **Active state**: Items marked with `_active` communicate the current page or position.
+## Keyboard control
 
-### Links and references
+Keyboard control is handled by the surrounding Tree component, see [Tree – Keyboard control](/docs/components/tree#keyboard-control).
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tree_role" _target="_blank" _label="MDN - ARIA tree role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/" _target="_blank" _label="WAI-ARIA APG - Treeview pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/link-purpose.html" _target="_blank" _label="WCAG 2.1 - Link purpose"></kol-link>
+## FAQ
 
-## Usage
+General questions about usage (nesting depth, initially expanded branches, labels) are answered in [Tree – FAQ](/docs/components/tree#faq).
 
-### Keyboard interaction
-
-Tree items are controlled through the parent <kol-link _href="../components/tree" _label="Tree component"></kol-link>. Keyboard interaction follows the WAI-ARIA treeview pattern:
-
-| Key      | Function |
-| -------- | -------- |
-| `Tab`    | Focuses the tree so tree items can be operated with the keyboard. |
-| `↑ / ↓`  | Moves between visible tree items on the same level. |
-| `→`      | Opens the submenu of the focused tree item if children are available. |
-| `←`      | Closes the submenu if it is open or moves focus to the parent tree item. |
-| `Enter`  | Activates the focused tree item and follows the `_href` target. |
-| `Home`   | Focuses the first tree item on the level. |
-| `End`    | Focuses the last tree item on the level. |
-| `*`      | Opens all closed sibling tree items on the current level. |
-
-### Best practices
-
-- **Design the hierarchy carefully**: Limit the nesting depth to keep the structure easy to scan.
-- **Use meaningful labels**: `_label` values should clearly communicate content or destination.
-- **Provide link targets**: Use `_href` to connect each tree item to a destination.
-- **Mark the current item**: Use `_active` for the item that represents the current page or location.
-- **Control initial state deliberately**: Use `_open` for branches that should be visible on load, but avoid opening everything.
-- **Use Tree and Tree-Item together**: The component only makes sense inside the <kol-link _href="../components/tree" _label="Tree component"></kol-link> wrapper.
-- **Handle extra visuals at application level**: If you need icons next to labels, render them in surrounding application logic; `_label` itself is text only.
-
-### Use cases
-
-- Navigation hierarchies in websites and applications
-- File and folder trees in file browsers
-- Organization charts and team structures
-- Nested category trees in catalogs or CMS systems
-- Multi-level tables of contents in documentation
-- Settings or admin navigation with nested options
-
-## Playground
-
-Interactive example of a tree structure with different tree items:
-
-```html
-<kol-tree _label="Navigation tree">
-	<kol-tree-item _label="Home" _href="/" _active></kol-tree-item>
-	<kol-tree-item _label="Products" _href="/products">
-		<kol-tree-item _label="Category A" _href="/products/a"></kol-tree-item>
-		<kol-tree-item _label="Category B" _href="/products/b">
-			<kol-tree-item _label="Subcategory B1" _href="/products/b/b1"></kol-tree-item>
-			<kol-tree-item _label="Subcategory B2" _href="/products/b/b2"></kol-tree-item>
-		</kol-tree-item>
-	</kol-tree-item>
-	<kol-tree-item _label="Documentation" _href="/docs"></kol-tree-item>
-	<kol-tree-item _label="Support" _href="/support">
-		<kol-tree-item _label="FAQ" _href="/support/faq"></kol-tree-item>
-		<kol-tree-item _label="Contact" _href="/support/contact"></kol-tree-item>
-	</kol-tree-item>
-</kol-tree>
-```
+**How do I expand or collapse items programmatically?**  
+Set `_open` or use the methods `expand()` and `collapse()`; `isOpen()` returns the current state. Items without child items cannot be expanded. Use `focus()` to move the focus to the item's link.
 
 ## Features
 
-### Basic tree item
+### Label and link target
 
-A single tree item with label and link:
+Each item needs a label (`_label`) and a link target (`_href`). Clicking the label or pressing `Enter` follows the link.
 
-```html
-<kol-tree _label="Example tree">
-	<kol-tree-item _label="Item" _href="/"></kol-tree-item>
-</kol-tree>
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{ _label: 'Home', _href: '#/' },
+			{ _label: 'About us', _href: '#/about-us' },
+			{ _label: 'Contact', _href: '#/contact' },
+		],
+	}}
+/>
+
+### Nesting and expanding
+
+Tree items can contain further tree items to form hierarchies. Items with child items receive an arrow icon that can be clicked to expand and collapse them without following the link. With the keyboard, items are expanded and collapsed using `→` and `←` (see [Keyboard control](#keyboard-control)). With `_open`, an item is displayed expanded on load.
+
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{
+				_label: 'Products',
+				_href: '#/products',
+				_open: true,
+				_children: [
+					{ _label: 'Category A', _href: '#/products/a' },
+					{
+						_label: 'Category B',
+						_href: '#/products/b',
+						_children: [
+							{ _label: 'Subcategory B1', _href: '#/products/b/b1' },
+							{ _label: 'Subcategory B2', _href: '#/products/b/b2' },
+						],
+					},
+				],
+			},
+			{ _label: 'Documentation', _href: '#/documentation' },
+		],
+	}}
+/>
+
+### Active item and current page
+
+`_active` marks the item that represents the current page to give users orientation. The active item is highlighted, and its parent items are expanded so that it is visible.
+
+`_active` is not announced to screen readers. For screen readers to announce the item as the current page, inform KoliBri of the current page via `setCurrentLocation()`, as with the [Link component](/docs/components/link). If the value passed matches `_href` exactly, the item is marked as the current page.
+
+```typescript
+import { setCurrentLocation } from '@public-ui/components';
+
+/* Call on every page change: */
+setCurrentLocation('#/products/b');
 ```
 
-### Active state
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{ _label: 'Home', _href: '#/' },
+			{
+				_label: 'Products',
+				_href: '#/products',
+				_open: true,
+				_children: [
+					{ _label: 'Category A', _href: '#/products/a' },
+					{ _label: 'Category B', _href: '#/products/b', _active: true },
+				],
+			},
+			{ _label: 'Support', _href: '#/support' },
+		],
+	}}
+/>
 
-Mark the current tree item with `_active`:
+## Playground
 
-```html
-<kol-tree _label="Active navigation">
-	<kol-tree-item _label="Home" _href="/" _active></kol-tree-item>
-	<kol-tree-item _label="About us" _href="/about"></kol-tree-item>
-</kol-tree>
-```
-
-### Nested tree items
-
-Tree items can contain other tree items to form hierarchies:
-
-```html
-<kol-tree _label="Hierarchy">
-	<kol-tree-item _label="Parent" _href="/">
-		<kol-tree-item _label="Child 1" _href="/child1"></kol-tree-item>
-		<kol-tree-item _label="Child 2" _href="/child2"></kol-tree-item>
-	</kol-tree-item>
-</kol-tree>
-```
-
-### Initially expanded
-
-Use `_open` to show child items immediately when the tree loads:
-
-```html
-<kol-tree _label="Expanded branch">
-	<kol-tree-item _label="Open item" _href="/" _open>
-		<kol-tree-item _label="Visible child item" _href="/sub"></kol-tree-item>
-	</kol-tree-item>
-</kol-tree>
-```
-
-### Methods
-
-The following methods are available for programmatic control:
-
-| Method | Description | Return value |
-| ------ | ----------- | ------------ |
-| `expand()` | Expands the tree item. | `Promise<void \| undefined>` |
-| `collapse()` | Collapses the tree item. | `Promise<void \| undefined>` |
-| `focus()` | Focuses the link element of the tree item. | `Promise<any>` |
-| `isOpen()` | Returns whether the tree item is expanded. | `Promise<boolean>` |
-
-### Events
-
-Tree items behave like links and can be activated by users. For handling callbacks and DOM events, see <kol-link _label="Events" _href="../concepts/events" />.
-
-The primary event is `click`, which is triggered when the tree item is activated:
-
-| Event | Trigger | Value |
-| ----- | ------- | ----- |
-| `click` | Tree item is activated. | Depends on browser and context |
+<TreePreview
+	context="playground"
+	initialProps={{
+		_label: 'Navigation tree',
+		_items: [
+			{ _label: 'Home', _href: '#/', _active: true },
+			{
+				_label: 'Products',
+				_href: '#/products',
+				_open: true,
+				_children: [
+					{ _label: 'Category A', _href: '#/products/a' },
+					{
+						_label: 'Category B',
+						_href: '#/products/b',
+						_children: [
+							{ _label: 'Subcategory B1', _href: '#/products/b/b1' },
+							{ _label: 'Subcategory B2', _href: '#/products/b/b2' },
+						],
+					},
+				],
+			},
+			{ _label: 'Documentation', _href: '#/documentation' },
+			{
+				_label: 'Support',
+				_href: '#/support',
+				_children: [
+					{ _label: 'FAQ', _href: '#/support/faq' },
+					{ _label: 'Contact', _href: '#/support/contact' },
+				],
+			},
+		],
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event   | Trigger                      | Value                              |
+| ------- | ---------------------------- | ---------------------------------- |
+| `click` | Link of the item is activated | Link target (`_href`) as a `string` |
+
+Expanding and collapsing does not trigger a separate event.
+
+<div lang="en">
 <Readme />
+</div>

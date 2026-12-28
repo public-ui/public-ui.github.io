@@ -5,77 +5,278 @@ description: Description, specification and examples for the InputNumber compone
 
 import Readme from '@site/readmes/input-number/readme.md';
 import InputNumberPreview from '@site/src/components/previews/components/InputNumber';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import ReadOnlyProp from './_shared/feature-properties/read-only.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputNumber
 
-The input type **Number** creates an input field for numbers.
+**Synonyms:** Number Input, Number Field, Numeric Input, Numeric Field
 
-## Construction
+**Description:** **InputNumber** lets users enter and edit numeric values. The value can be entered directly or adjusted using increment/decrement buttons and arrow keys.
 
-<InputNumberPreview context="feature" visibleProperties={['_label', '_disabled', '_readOnly', '_required']} />
+**Use cases:**
+- Age in registration or contact forms
+- Entry of quantities, item counts or prices
+- Recording of measured values such as weight, length or temperature
+- Configuration of numeric settings, for example for limits or thresholds
+- Entry of percentages or discounts
 
-### Events
+## Example
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Default input field for numeric values without any optional fields set:
 
-| Event | trigger | Value |
-|----------|----------------------------------|---------------------------------|
-| `click` | Input field is clicked | - |
-| `focus` | Input field is focused | - |
-| `blur` | Input field loses focus | - |
-| `input` | Value is changed by entering | Current value of the input field |
-| `change` | Entry has been completed | Current value of the input field |
+<InputNumberPreview
+	context="example"
+	initialProps={{
+		_value: 0,
+	}} />
 
-## Usage
+## Accessibility
 
-### Best practices
+* The native semantics of the input field enable screen readers, voice input and operating system keyboards (e.g. a numeric layout on mobile devices) to automatically recognize the field as a number input.
+* The component is fully operable by keyboard. The arrow keys increase and decrease values, Enter submits the surrounding form, and access keys or shortcut keys allow users to jump directly to the field.
+* <LabelNote />
+* <ErrorMessageNote />
+* <SuggestionsNote />
+* The input field has been supplemented with two buttons for increasing and decreasing the value, whose size meets accessibility requirements.
 
-- Make sure to set `id` and `name` correctly so that the data is sent when you submit the form.
+### Specific design decisions
 
-### Keyboard controls
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML5 input type `number` | The component deliberately uses the native HTML5 input type instead of a custom element and thus benefits from its standardized support by browsers and assistive technologies. |
+| Increment/decrement buttons | In addition to direct input, the component provides increment/decrement buttons by default for mouse and touch operation. |
+| Keyboard operation | The increment/decrement buttons are not focusable by keyboard and are completely removed from the accessibility tree using `aria-hidden`. Keyboard users and screen reader users can instead adjust the value with the arrow keys in the input field, in the increments defined in `_step`. |
 
-| button | Function |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab` | Focuses the input field.                                                                                                                          |
-| `Arrow keys (up/down)` | Increases or decreases the value within the **`_min`** and **`_max`** attributes according to the step size specified in the **`_step`** attribute. |
+### Links and references
 
-### SmartButton
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number" _target="_blank" _label="MDN Web Docs: Input Type Number"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)" _target="_blank" _label="HTML Living Standard: The input element - type number"></kol-link>
 
-A button with an arbitrary action can be placed within the field (`_hide-label` only):
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                    | Function                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Tab`                  | Sets the focus to the input field or the next focusable element.                                     |
+| `Shift+Tab`            | Sets the focus to the previous focusable element.                                                    |
+| `Arrow keys (up/down)` | Increases or decreases the value within the `_min` or `_max` attributes by the step size specified in the `_step` attribute. |
+| `Enter`                | Submits the surrounding form.                                                                        |
+
+<SubmitOnEnterNote />
+
+The **increment/decrement buttons** are not focusable – the same functionality is available via the arrow keys.
+
+If `_min` and/or `_max` are set, the value can only be changed within this value range using the arrow keys.
+
+## FAQ
+
+**How do I restrict value ranges?**
+Use `_min` to define the minimum and `_max` to define the maximum allowed value. These attributes work reliably when the arrow keys and buttons are used. Note, however, that values outside the range can be entered when typing manually. Manually entered values must be validated at application level.
+
+**How can I define the step size?**
+Use `_step` to specify by how much the value is adjusted with each step – both for the arrow keys and for the increment/decrement buttons. The attribute also affects which manually entered values are technically valid, but it does not lead to automatic validation or correction.
+
+**What should I not use InputNumber for?**
+Use InputNumber only for values that are processed mathematically. For phone numbers, postal codes, credit card numbers or identification numbers, you should use text input fields instead.
+
+**How do I make sure that value ranges are clear to users?**
+Use the label (`_label`) and supplementary hints (`_hint`) to make permitted value ranges or units clear. Choose `_min`, `_max` and `_step` so that they meet the functional requirements of your use case.
+
+**Why do input fields differ between browsers?**
+This is normal behavior of native HTML5 input fields. Appearance and behavior can differ depending on the browser and operating system.
+
+**Are the increment/decrement buttons focusable?**
+No. The increment/decrement buttons are not part of the tab order. Keyboard users can instead adjust the value with the arrow keys in the input field.
+
+**Can the increment/decrement buttons be hidden?**
+Yes. The increment/decrement buttons can be hidden via the theme-side feature flag `inputNumberButtons` (value `'hide'`).
+
+<ReadOnlyInsteadOfDisabledFaq />
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
 
 <InputNumberPreview
 	context="feature"
-	initialProps={{ _label: 'With SmartButton', _hideLabel: true, _placeholder: 'Placeholder', _smartButton: { _label: 'Action' } }}
+	visibleProperties={['_label']}
+	initialProps={{
+		_value: 0,
+	}}
+/>
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <ReadOnlyProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element.
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_disabled', '_readOnly', '_required']}
+	initialProps={{
+		_label: 'Number of items',
+		_value: 0,
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Price',
+		_hint: 'Please enter a value in EUR',
+		_msg: { _description: 'Please enter a valid price.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+		_value: 0,
+	}}
+/>
+
+### Numeric constraints
+
+Use `_min`, `_max` and `_step` to limit the permitted value range and the step size of the input in order to avoid implausible or invalid values from the outset. However, this restriction only works reliably when the controls (increment/decrement buttons and arrow keys) are used: when typing manually, a value outside the defined range can still be entered without any automatic correction or error message. Validating manually entered values is therefore the responsibility of the consuming application.
+
+Available attributes are:
+
+- `_min`: Minimum allowed value
+- `_max`: Maximum allowed value
+- `_step`: Step size for arrow keys and spinner
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_min', '_max', '_step']}
+	initialProps={{
+		_label: 'Quantity',
+		_min: 5,
+		_max: 100,
+		_step: 5,
+		_value: 5,
+	}}
+/>
+
+
+### Placeholder
+
+<PlaceholderFeature />
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_placeholder']}
+	initialProps={{
+		_label: 'Age',
+		_placeholder: 'e.g. 25',
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Age',
+		_hideLabel: false,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<InputNumberPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Price',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+		_value: 0,
+	}}
+/>
+
+
+### SmartButton
+
+<SmartButtonFeature />
+
+<InputNumberPreview
+	context="feature"
+	initialProps={{ _label: 'With SmartButton', _placeholder: 'Placeholder', _smartButton: { _label: 'Action' } }}
 	visibleProperties={['_smartButton']}
 />
 
 ### Suggestions
 
-Use `_suggestions` to provide a list of suggested values for autocomplete:
+<SuggestionsFeature />
 
 <InputNumberPreview
 	context="feature"
-	visibleProperties={['_label', '_suggestions']}
+	visibleProperties={['_suggestions']}
 	initialProps={{
-    _label: 'Quantity',
-    _suggestions: [1, 5, 10, 25, 50, 100],
-  }}
+		_label: 'Number of items',
+		_suggestions: [1, 5, 10, 25, 50, 100],
+	}}
 />
 
-## Links and references
+## Playground
 
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank"></kol-link>
+Try out the various properties of the InputNumber field:
+
+<InputNumberPreview
+	context="playground"
+	initialProps={{
+		_value: 0,
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                             | Value                            |
+| --------- | ----------------------------------- | -------------------------------- |
+| `click`   | Input field is clicked              | -                                |
+| `focus`   | Input field receives focus          | -                                |
+| `blur`    | Input field loses focus             | -                                |
+| `keydown` | A key is pressed in the input field | -                                |
+| `input`   | Value is changed by input           | Current value of the input field |
+| `change`  | Input has been completed            | Current value of the input field |
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-number" />
+</div>

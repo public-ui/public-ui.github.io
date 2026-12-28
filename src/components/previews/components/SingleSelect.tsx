@@ -3,7 +3,7 @@ import Preview, { PreviewLayout } from '../Preview';
 import { BooleanProperty, IconsProperty, InfoPopoverProperty, MsgProperty, SelectOptionsProperty } from '../properties';
 import { getPreviewDefaults, SelectOptionsDefault } from '../utils';
 import type { JSX } from '@public-ui/components';
-import { KolInputRange, KolInputText, KolSingleSelect } from '@public-ui/react-v19';
+import { KolInputRange, KolInputText, KolSingleSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 
@@ -37,7 +37,7 @@ const SingleSelectPreview = (props: PreviewDefaults<JSX.KolSingleSelect>) => {
 				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_touched: <BooleanProperty label="Touched" />,
-				_rows: <KolInputRange _label="Rows" _max="3"></KolInputRange>,
+				_rows: <KolInputRange _label="Rows" _max={3}></KolInputRange>,
 			}}
 			componentName="KolSingleSelect"
 			layout={PreviewLayout.CENTERED}

@@ -1,0 +1,1 @@
+Suggestions (`_suggestions`) are provided through the browser's native suggestion list. Support for it varies across browsers and assistive technologies. Therefore, do not rely solely on this native autocomplete for essential input assistance.

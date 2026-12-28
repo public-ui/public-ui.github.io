@@ -1,6 +1,6 @@
 ---
 title: Spin
-description: Description, specification and examples for the spin component.
+description: Description, specification and examples for the Spin component.
 ---
 
 import Readme from '@site/readmes/spin/readme.md';
@@ -8,88 +8,85 @@ import SpinPreview from '@site/src/components/previews/components/Spin';
 
 # Spin
 
-**Synonyms:** Loader, Spinner, Loading Indicator, Waiting Animation
+**Synonyms:** Spinner, Loader, Loading Indicator, Waiting Animation
 
-**Description:** The **Spin** component is a visual loading indicator that informs users that a process is loading or running in the background. It supports multiple animation variants and can be given a semantic label to ensure accessibility.
+**Description:** The **Spin** component is a visual loading indicator that informs users that a process is loading or running in the background. It supports several animation variants and can be given a semantic label to ensure accessibility.
+
+The component is not based on a native HTML element: the animation is purely visual, and the component communicates the start and end of the process to screen readers as a status message.
+
+**Use cases:**
+- Retrieving new or updated search results or data from external APIs
+- Logging in to protected areas and authentication
+- Downloading and uploading content, loading videos or large media files
+- Saving form content
+- Processing longer computations
 
 ## Example
 
-Default loading indicator with the standard variant:
+Default loading indicator with the default variant:
 
 <SpinPreview context="example" initialProps={{ _show: true }} />
 
 ## Accessibility
 
-- The component requires a semantic label via `_label` that describes the loading state (e.g. "Content is loading"). This is read by screen readers and informs users about the status.
-- Animations can be problematic for users with vestibular or neurological impairments. Take into account the system setting `prefers-reduced-motion` and reduce the animation speed accordingly.
-- The component should only be displayed when a process is actually running. Use `_show` to safely hide and show it.
-- Make sure that users do not wait indefinitely for something to load. Set timeouts and display appropriate error messages if the process fails.
+- The component itself is not interactive and not focusable by keyboard. The `dot` and `cycle` animations are not announced by screen readers – they learn about the loading state through the status messages. With `_variant="none"`, this does not apply to the content of the `expert` slot: it is announced and operated in the way the application designs it.
+- The text of the messages comes from `_label` (e.g. "Content is loading"). Without `_label`, KoliBri uses the default texts "Action is running..." and "Action done" in the English version. If `_label` is set, this text is used in both states.
+- The completion message is only generated as long as the component remains in the DOM. Therefore, hide the loading indicator via `_show` instead of removing the component.
+- The built-in animations automatically respect the system setting "Reduce motion" (`prefers-reduced-motion`): if it is enabled, `dot` and `cycle` run more slowly. The consuming application does not need to configure anything for this.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html" _target="_blank" _label="WCAG 2.1 - Animation from Interactions"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" _target="_blank" _label="MDN Web Docs - prefers-reduced-motion"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/progress/" _target="_blank" _label="WAI-ARIA APG - Progress Pattern"></kol-link>
+| Decision | Rationale |
+| ------------ | ---------- |
+| When shown via `_show`, the component sends screen readers a message that a process is running, and when hidden, a completion message; the focus remains unchanged | KoliBri treats the start and completion of the loading process as status messages within the meaning of WCAG 4.1.3 (Status Messages): they are communicated to assistive technologies without receiving focus. |
+| The built-in animations `dot` and `cycle` run more slowly when the system setting "Reduce motion" (`prefers-reduced-motion`) is enabled | The animations thus take WCAG 2.3.3 (Animation from Interactions) into account; the animation is attenuated in line with the MDN recommendation ("toning down"). The slowdown also takes effect if a theme sets its own animation styles. |
 
-## Usage
+### Links and references
 
-### Best Practices / Recommendations
+- [WCAG 2.1 - Status Messages](https://www.w3.org/WAI/WCAG21/Understanding/status-messages.html)
+- [WCAG 2.1 - Animation from Interactions](https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html)
+- [MDN Web Docs - prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 
-- Use the Spin component to inform users about ongoing processes and avoid confusion.
-- Place loading indicators in consistent locations in the user interface to improve user experience.
-- Avoid multiple simultaneous loading indicators, as this can overload the user interface.
-- Combine the loading indicator with informative text to tell users what is currently loading (e.g. "Search results are loading…").
-- Respect the system setting `prefers-reduced-motion` by slowing down or disabling animations if the user prefers this.
-- Set sensible timeouts and inform users when a process takes unexpectedly long.
+## FAQ
 
-### Use Cases
+**When should I use the Spin component?**  
+Use the Spin component to inform users about ongoing processes and avoid confusion. Only display it while a process is actually running. Place loading indicators in consistent locations in the user interface and avoid several simultaneous loading indicators, as this can overload the user interface. If the progress of a process can be measured, the [Progress](./progress.mdx) component is suitable.
 
-- Retrieving new or updated search results
-- Logging in to protected areas and authentication
-- Downloading and uploading content
-- Loading videos or large media files
-- Saving form data
-- Retrieving data from external APIs
-- Processing longer computations
+**Should the loading indicator always be combined with text?**  
+Yes, combine the visual indicator with explanatory text to tell users what is currently being loaded (e.g. "Search results are loading…"). Since `_label` is only announced by screen readers, the application must add a visible text.
 
-### FAQ
+**What do I do if a process takes a long time or fails?**  
+Make sure that users do not wait indefinitely for something to load. Set sensible timeouts, inform users if a process takes unexpectedly long, and display appropriate error messages if the process fails.
 
-**Can I use a custom animation?**
-Yes, with the variant `_variant="none"` you can include your own animation via CSS and display it through the `expert` slot. This enables full control over the animation design.
+**Can I use a custom animation?**  
+Yes, with the variant `_variant="none"` you can include your own animation via the `expert` slot. This gives you full control over the animation design (see [Custom animations](#custom-animations)).
 
-**How do I respect the "reduce motion" setting (prefers-reduced-motion)?**
-Use CSS media queries to increase the animation duration or disable animations when `prefers-reduced-motion` is active.
-
-**Should the loading indicator always be combined with text?**
-Yes, combine the visual indicator with explanatory text or a label to provide clarity.
-
-## Playground
-
-<SpinPreview context="playground" />
+**How do I respect the "Reduce motion" setting (`prefers-reduced-motion`)?**  
+Animations can be problematic for users with vestibular or neurological impairments. For the variants `dot` and `cycle`, you do not need to do anything: they automatically run more slowly when the setting is active. For a custom animation with `_variant="none"`, use CSS media queries to increase the animation duration or disable animations when `prefers-reduced-motion` is active.
 
 ## Features
 
-### Visibility Control
+### Visibility control
 
-The `_show` attribute determines whether the loading indicator is displayed.
+The `_show` attribute determines whether the loading indicator is displayed. By default, it is hidden. Toggling `_show` triggers the status messages for the start and completion of the process (see [Specific design decisions](#specific-design-decisions)).
 
 <SpinPreview context="feature" visibleProperties={['_show']} />
 
-### Animation Variants
+### Animation variants
 
-The available variants can be selected via `_variant`: `dot`, `cycle` or `none` (for custom animations).
+The available variants can be selected via `_variant`: `dot` (default), `cycle` or `none` (for custom animations). With `dot` and `cycle`, the variant only changes the appearance, not the messages to screen readers. With `none`, the component displays only the content of the `expert` slot; without custom content, the area remains empty (see [Custom animations](#custom-animations)).
 
-<SpinPreview context="feature" visibleProperties={['_variant']} />
+<SpinPreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'cycle' }} />
 
-### Label and Semantics
+### Label and semantics
 
-The `_label` attribute defines a semantic label that is read by screen readers.
+The `_label` attribute defines a semantic label that is read out by screen readers. It is not visibly displayed.
 
-<SpinPreview context="feature" visibleProperties={['_label']} />
+<SpinPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Search results are loading' }} />
 
-### Custom Animations
+### Custom animations
 
-With `_variant="none"` you can include your own animation via CSS and display it through the `expert` slot:
+With `_variant="none"`, you can include your own animation via CSS and display it via the `expert` slot:
 
 ```html
 <style>
@@ -142,7 +139,6 @@ With `_variant="none"` you can include your own animation via CSS and display it
 		}
 	}
 
-	/* https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion#toning_down_the_animation_scaling */
 	@media (prefers-reduced-motion) {
 		.loader {
 			animation-duration: 6s;
@@ -154,10 +150,16 @@ With `_variant="none"` you can include your own animation via CSS and display it
 </style>
 
 <kol-spin _show _variant="none">
-	<span className="loader" slot="expert"></span>
+	<span class="loader" slot="expert"></span>
 </kol-spin>
 ```
 
+## Playground
+
+<SpinPreview context="playground" />
+
 ## API
 
+<div lang="en">
 <Readme />
+</div>

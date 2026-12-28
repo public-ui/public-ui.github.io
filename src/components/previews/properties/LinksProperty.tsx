@@ -7,18 +7,29 @@ import {
 	KolDrawer,
 	KolSingleSelect,
 	KolCard,
-} from '@public-ui/react-v19';
+} from '@public-ui/react';
 import React, { useEffect, useState } from 'react';
 import { PREDEFINED_ICONS } from './IconsProperty';
 import { translate } from '@docusaurus/Translate';
 import { labelToString } from '../utils';
 
 const LINKS_POOL = [
-	{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-house', _hideLabel: true },
-	{ _label: 'Unterseite 1', _href: '#/page-1' },
-	{ _label: 'Unterseite 1.1', _href: '#/page-1-1' },
-	{ _label: 'Unterseite 1.1.1', _href: '#/page-1-1-1' },
-	{ _label: 'Aktuelle Seite', _href: '#/current' },
+	{
+		_label: translate({ id: 'preview.component.breadcrumb.links.home', message: 'Startseite' }),
+		_href: '#/',
+		_icons: 'kolicon-house',
+		_hideLabel: true,
+	},
+	{ _label: translate({ id: 'preview.component.breadcrumb.links.docs', message: 'Dokumentation' }), _href: '#/docs' },
+	{
+		_label: translate({ id: 'preview.component.breadcrumb.links.components', message: 'Komponenten' }),
+		_href: '#/docs/components',
+	},
+	{ _label: 'Breadcrumb', _href: '#/docs/components/breadcrumb' },
+	{
+		_label: translate({ id: 'preview.component.breadcrumb.links.examples', message: 'Beispiele' }),
+		_href: '#/docs/components/breadcrumb/examples',
+	},
 ];
 
 const LinksProperty = (props: {
@@ -28,7 +39,7 @@ const LinksProperty = (props: {
 	};
 }) => {
 	const [isEditing, setIsEditing] = useState(false);
-	const [linkCount, setLinkCount] = useState(3);
+	const [linkCount, setLinkCount] = useState(LINKS_POOL.length);
 	const [links, setLinks] = useState<BreadcrumbLinkProps[]>(LINKS_POOL);
 	const currentLinks = links.slice(0, linkCount) ?? [];
 

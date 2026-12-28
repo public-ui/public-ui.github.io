@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolAbbr } from '@public-ui/react-v19';
+import { KolAbbr } from '@public-ui/react';
 
 const Abbr = () => (
 	<p>

@@ -1,4 +1,4 @@
-import { KolButton, KolCard, KolDrawer, KolInputCheckbox, KolInputText } from '@public-ui/react-v19';
+import { KolButton, KolCard, KolDrawer, KolInputCheckbox, KolInputText } from '@public-ui/react';
 import React, { useEffect, useState } from 'react';
 import type { AccordionPreviewProps } from '../components/Accordion';
 import { AccordionMultipleDefault, labelToString } from '../utils';

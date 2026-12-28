@@ -1,13 +1,20 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
-import { BooleanProperty, SingleChoiceProperty, alignOptions, tabBehaviorOptions } from '../properties';
+import {
+	BooleanProperty,
+	ClampedNumberProperty,
+	SingleChoiceProperty,
+	alignOptions,
+	tabBehaviorOptions,
+} from '../properties';
 import TabsProperty from '../properties/TabsProperty';
 import type { JSX } from '@public-ui/components';
-import { KolImage, KolInputNumber, KolInputText, KolTabs } from '@public-ui/react-v19';
+import { KolImage, KolInputText, KolTabs } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults, TabDefault } from '../utils';
+import { variantTabsOptions } from '../properties/SingleChoiceProperty';
 
 /** Pflanzen aus der Tabellen-Preview (`TableStateful.tsx`): ein Tab je Pflanze mit Bild und kurzer Beschreibung. */
 const getPlants = () => [
@@ -35,7 +42,7 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 	const { withBaseUrl } = useBaseUrlUtils();
 	// Nur das Beispiel zeigt feste Inhalte. In den übrigen Abschnitten lassen sich Anzahl und Beschriftung der
 	// Tabs ändern, dort bleibt der Inhalt allgemein.
-	const plants = React.useMemo(() => (props.context === 'example' ? getPlants() : undefined), [props.context]);
+	const plants = React.useMemo(() => getPlants(), [props.context]);
 
 	const defaultProps: JSX.KolTabs = React.useMemo(
 		() => ({
@@ -48,18 +55,28 @@ const TabsPreview: React.FC<PreviewDefaults<JSX.KolTabs>> = (props) => {
 		[plants]
 	);
 
+	const initialTabs = props.initialProps?._tabs ?? defaultProps._tabs;
+	const [tabCount, setTabCount] = React.useState<number>(Array.isArray(initialTabs) ? initialTabs.length : 0);
+
+	const handleTabsChange = (_event: Event, value: unknown) => {
+		if (Array.isArray(value)) {
+			setTabCount(value.length);
+		}
+	};
+
 	return (
 		<Preview<JSX.KolTabs>
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_tabs: <TabsProperty label="Tabs" />,
+				_tabs: <TabsProperty label="Tabs" _on={{ onInput: handleTabsChange }} />,
 				_align: <SingleChoiceProperty label="Alignment" defaultValue="top" options={alignOptions} />,
 				_behavior: (
 					<SingleChoiceProperty label="Behavior" defaultValue="select-automatic" options={tabBehaviorOptions} />
 				),
 				_hasCreateButton: <BooleanProperty label="Create Button" />,
-				_selected: <KolInputNumber _label="Selected Tab" _min={0} />,
+				_selected: <ClampedNumberProperty label="Selected Tab" min={0} max={Math.max(tabCount - 1, 0)} />,
+				_variant: <SingleChoiceProperty label="Variant" options={variantTabsOptions} defaultValue="none" />,
 			}}
 			componentName="KolTabs"
 			layout={PreviewLayout.DEFAULT}

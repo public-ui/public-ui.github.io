@@ -1,67 +1,67 @@
 ---
 title: History
-tags:
-  - historical
 ---
 
-**We would like to give you the opportunity to read about the development of KoliBri and have collected all the groundbreaking events for you on this page.**
+**We would like to give you the opportunity to read about how KoliBri came into being and have therefore compiled all the pivotal events for you on this page.**
 
 ## Decision `Q2/2020`
 
-In public administration, we are legally obligated to make all digital offerings accessible to everyone. Furthermore, we want to implement our digital products as efficiently and flexibly as possible, and this requires sound and consolidated standards.
+In public administration, we are legally obligated to make all digital services accessible to everyone. Furthermore, we want to implement our digital products as efficiently and flexibly as possible, and this requires sound and consolidated standards.
 
-In deciding to create our own component library from scratch, we were largely guided by the goals of the ITZBund and the federal government's IT strategy. In addition, the maturity of the Web component standard, combined with the final replacement of Internet Explorer, played a major role at the time.
+In deciding to create our own component library developed from scratch, we were largely guided by the goals of the ITZBund and the federal government's IT strategy. The maturity of the web component standard, combined with the final replacement of Internet Explorer, also played a major role at the time.
 
-Existing UI libraries were very design-driven and framework-specific. Semantic accessibility was not a focus when components were designed. In addition, most of the libraries in question, as popular as they are, are outside of our scope to quickly implement requirements within the scope of our legislation.
+Existing UI libraries had been developed in a very design-driven and framework-specific way. Semantic accessibility was not a focus when components were constructed. In addition, most of the libraries in question, popular as they are, are beyond our control when it comes to quickly implementing requirements arising from our legislation.
 
-For us, it was important in making the decision to be as independent and sovereign as possible. With the breakthrough of the Web Component Standard, we can implement a single-source strategy and build all components from the ground up with the guidelines of the W3C, WCAG and BITV, and continuously improve them.
+It was important for our decision to be as independent and sovereign as possible. With the breakthrough of the web component standard, we can implement a single-source strategy, build all components from the ground up according to the guidelines of the W3C, the WCAG and the BITV, and continuously improve them.
 
-The free design of the components comes only at the end and participates from the self-contained accessible base components. By having the UI/UX designers deal with the restrictive components, you always have the accessibility and technical side in mind.
+Free design comes only at the very end and benefits from the self-contained accessible basic components. Because everyone who designs UI/UX has to deal with the restrictive components, they always keep accessibility and the technical side in mind.
 
-With KoliBri as a standard, we also create a place where everyone can interact, regardless of developer, designer or tester. **The knowledge, experience and feedback of all contributes to the improvement of the standard.**
+With KoliBri as a standard, we are also creating a place where everyone can challenge each other's ideas, whether they come from development, design or testing. **Everyone's knowledge, experience and feedback contribute to improving the standard.**
 
 ## Prototype `Q3/2020`
 
-In mid-2020, we created a prototype using a TSX-based framework to realize the vision. Thanks to the prototype and a detailed project description, the desired goals, we were able to initiate an internal project to create standardized, flexible and accessible components.
+In mid-2020, we created a prototype using a TSX-based framework to realize the vision. With the help of the prototype, a detailed project description and the intended goals, we were able to initiate an internal project to create standardized, flexible and accessible components.
 
 ## Project `2021`
 
-At the beginning of 2021, we started with an internal project and initially implemented the most important components and coordinated the test procedure. After conducting an initial full BITV test, we found the first reference projects in the ITZBund during the course of the year that used KoliBri and gave us feedback. With the help of the feedback, we were able to specifically expand the scope of the components and the functionalities. At the end of 2021, we were able to successfully complete our project with more than 40 components instead of the originally planned approx. 20 and have moved into the maturity phase.
+At the beginning of 2021, we started an internal project, first implementing the most important components and agreeing on the test procedure. After carrying out a first full BITV test, we found the first reference projects in the ITZBund over the course of the year that used KoliBri and gave us feedback. This feedback helped us to expand the range of components and features in a targeted way. At the end of 2021, we successfully completed our project with more than 40 components instead of the approx. 20 originally planned and moved into the maturity phase.
 
 ## Maturity phase `2022`
 
-We now knew that the technology was powerful and concentrated on supplying the projects in the best possible way. Surprisingly, the number of components has hardly changed. Rather, we massively expanded the functionality of the existing components and improved their flexibility. Also, the idea of the possibilities of reusing semantically accessible base components led us to a modular and decoupled architecture. Finally, we also moved away from token-based theming because it does not offer completely free stylability. Using the component styling approach, we have developed the theme designer and will further simplify and improve the creation and maintenance of themes.
+We now knew that the technology was powerful and concentrated on supporting the projects in the best possible way.
+Surprisingly, the number of components hardly changed. Instead, we massively expanded the functionality
+of the existing components and improved their flexibility. The idea of what would be possible by reusing semantically accessible basic components also led us to a modular and decoupled architecture. Finally, we also moved away from token-based theming because it does not offer complete design freedom. Using the component styling approach, we developed the Theme Designer and will further simplify and improve the creation and maintenance of themes.
 
 ## Open source approval `Q3/2022`
 
-**KoliBri** was **approved** for **open source** development by the **ITZBund** to be accessible to all and to be continuously improved and extended from the feedback of the community.
+**KoliBri** was **approved** by the **ITZBund** for **open source** development so that it is accessible to everyone and can be continuously improved and extended based on feedback from the community.
 
-**KoliBri** offers optimal reusability for this because it is …
+**KoliBri** offers optimal reusability for this purpose because it is …
 
 - **small** - <span class="text-gray-500">small-scale components</span>,
 - **fast** - <span class="text-gray-500">automated DevOps pipelines</span>,
-- **nimble** - <span class="text-gray-500">framework-agnostic</span> and
+- **agile** - <span class="text-gray-500">framework-agnostic</span> and
 - **colorful** - <span class="text-gray-500">decoupled theming</span>.
 
-## Open source-collaboration `2023`
+## Open source collaboration `2023`
 
-We want to build a broad community around the topic "small flexible accessible web components", KoliBri for short. KoliBri as an accessible webcomponent library is free to use and should be developed collaboratively.
+We want to build a broad community around the topic of "small-scale, flexible, accessible web components", or KoliBri for short. As an accessible web component library, KoliBri is free to use and is to be developed further collaboratively.
 
-Why this is worthwhile can be derived from the guidelines of KoliBri. The focus is on small frequently occurring components and their HTML construction. These HTML constructions must be solved namely as a rule by all development teams, which must provide accessible web-based user interfaces. If one looks attentively with the "accessibility glasses" in the Web, one notices that for example the Button with the Tooltip, all nearly the same implemented.
-And this is exactly what KoliBri addresses with the small-part components. We turn the openly specified HTML (not readily accessible) into semantic accessible HTML components by means of web components, which can be reused flexibly and customizable for your own design systems and web projects.
+The reasons why this is worthwhile can be derived from KoliBri's guiding principles. The focus is on small, frequently used components and their HTML construction. As a rule, these HTML constructions have to be solved by every development team that needs to create accessible web-based user interfaces. If you look at the web attentively through "accessibility glasses", you will notice that, for example, the button with a tooltip is implemented almost identically everywhere.
+And this is exactly what KoliBri addresses with its small-scale components. Using web components, we turn the openly specified HTML (which is not accessible without further effort) into semantic, accessible HTML components that can be reused flexibly and with customizable designs for your own design systems and web projects.
 
-## Prospect `2023`
+## Outlook `2023`
 
-Today we can serve almost all web-based realization projects with the KoliBri components. We want to further strengthen this field and expand the community.
+Today, we can serve almost all web-based implementation projects with the KoliBri components. We want to strengthen this field further and expand the community.
 
-### Challenge
+### Challenges
 
-For the future, we are taking on even more exciting challenges to further expand the reuse benefits of KoliBri.
+For the future, we are taking on further exciting challenges to extend the reuse benefits of KoliBri even more.
 
-#### 1st challenge
+#### Challenge 1
 
-We want the KoliBri components to be pre-rendered server-side, so that they can be used in any CMS system SEO optimized.
+We want the KoliBri components to be pre-renderable on the server side so that they can be used in any CMS in an SEO-optimized way.
 
-#### 2nd challenge
+#### Challenge 2
 
-We want to develop the Theme Designer into a real tool that lets the user reuse existing patterns immediately during styling and helps prevent accessibility mistakes in their own design.
+We want to develop the Theme Designer into a proper tool that lets users reuse existing patterns directly while styling and helps them avoid accessibility mistakes in their own designs.

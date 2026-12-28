@@ -1,125 +1,301 @@
 ---
-title: TableStateless
+title: Table (Stateless)
 description: Description, specification and examples for the TableStateless component.
 ---
 
 import Readme from '@site/readmes/table-stateless/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import TableStatelessPreview from '@site/src/components/previews/components/TableStateless';
+import EventsIntro from './_shared/api/events-intro.md';
+import TableA11y from './_shared/a11y-properties/table.md';
+import TableKeyboard from './_shared/keyboard/table.md';
+import TableRenderFunctions from './_shared/features/table-render-functions.md';
+import TableSelection from './_shared/features/table-selection.md';
+import TableSettingsMenu from './_shared/features/table-settings-menu.md';
+import TableAriaLabelledby from './_shared/features/table-aria-labelledby.md';
 
-# Table (stateless)
+# Table (Stateless)
 
-Synonyms: Data Table, Details List, Data Grid
+**Synonyms:** Data table, data grid, stateless table, simple table
 
-The **TableStateless** component is responsible for purely displaying the KoliBri table.
+**Description:** The **TableStateless** component provides a purely stateless display of tabular data. In contrast to [TableStateful](/docs/components/table-stateful), this component does not manage sorting or pagination automatically. It is particularly suitable for large amounts of data when sorting and pagination must be controlled by the application (e.g. via a backend).
 
-## Construction
+The component renders a native `table` element with a caption (`caption`) and header cells (`th`). It displays exactly the rows from `_data` in the order in which they are passed, and reports clicks on sort buttons and changes to the row selection via events.
 
-For a table component that can automatically sort and paginate with the data provided, see <kol-link _href="table-stateful" _label="KolTableStateful" />.
-
-TableStateless is particularly useful for larger amounts of data if it is not practical to deliver the entire amount of data to the browser for filtering and sorting.
-
-## Direction of data playback
-
-The KolTableStateless component provides a flexible table implementation that supports bi-directional data playback. The direction of data playback is determined by the header configuration:
-
-- Horizontal Headers (Default): The data is rendered from top to bottom when keys are present in the horizontal headers. Each column represents a key, and the rows represent individual data entries.
-- Vertical headers: The data is presented from left to right when the keys are present in the vertical headers and not present in the horizontal headers. Each row represents a key, and columns represent individual data entries.
-
-The display direction is automatically determined by examining the header cells:
-
-- If horizontal headers contain keys, horizontal representation is used.
-- If only vertical headers contain keys, renders vertically.
-- If no headers contain keys, horizontal rendering is used by default.
-
-## Selection
-
-The “selection mode” of the component can be activated and controlled via the `_selection` property. If `_selection` is defined, each line receives a checkbox that can be used to select or deselect the line.
-
-- **label**: Function that is called for each line and returns a label for the checkbox.
-- **selectedKeys**: Array of strings containing the key properties of the selected lines.
-- **disabledKeys**: Array of strings containing the key properties of the disabled lines. For lines that occur in `disabledKeys`, the checkbox or radio button is deactivated.
-- **keyPropertyName**: Property referenced by `selectedKeys` and `disabledKeys`. Default value: `id`.
-
-```ts
-const data = [
-	{ id: '1001', name: 'Marianne Musterfrau' },
-	{ id: '1002', name: 'Max Mustermann' },
-];
-const selection: KoliBriTableSelection = {
-	label: (row: KoliBriTableDataType) => `Selection for ${row.name}`,
-  selectedKeys: ['1002'],
-  disabledKeys: ['1001'],
-  keyPropertyName: 'id',
-};
-```
-
-## Settings
-
-Tables automatically have a settings menu that allows users to:
-
-* Show and hide columns
-* Adjust column widths
-* Change column order
-
-By default, all horizontal table columns are taken into account.
-
-The settings menu can be activated by setting `_hasSettingsMenu={true}`. If users change the settings, they are automatically transferred to the table view and a <nobr>`settingsChange`</nobr> DOM event is triggered (see Events).
-
-### Events
-
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event | trigger | Value |
-|-------------------|--------------------------------------------------------|----------------------------------------------------------------------|
-| `sort` | The sorting has changed | Object of type `SortEventPayload` with `key` and `currentSortDirection` |
-| `selectionChange` | The selection of table rows has changed | Array of selected IDs or selected ID for single selection |
-| `settingsChange` | The table settings were changed by the user. | Object of type `TableSettings` |
-| `changeHeaderCells` | The header cells were updated via `_on.onChangeHeaderCells`. | Updated header data as `TableHeaderCells`. |
+**Use cases:**
+- Tables whose data is paginated or filtered by a server
+- Dynamic tables that are updated regularly
+- Scenarios in which special search, filter or sorting logic must be implemented
+- Large amounts of data for which pagination in the browser would be inefficient
+- Data that is queried from an external API in real time
 
 ## Example
 
+Basic table with horizontal column headings:
+
+<TableStatelessPreview context="example" initialProps={{}} />
+
+## Accessibility
+
+<TableA11y />
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Scrollable tables can be focused with the keyboard | Scrollable areas must be reachable with the keyboard so that they can be scrolled without a mouse. Firefox automatically makes scrollable areas focusable; KoliBri implements this behavior across browsers. The focus is placed on the caption of the table so that there is only one additional tab stop. |
+
+### Links and references
+
+- [W3C WAI: Web Accessibility Tutorials – Tables](https://www.w3.org/WAI/tutorials/tables/)
+- [WCAG 2.1: Info and Relationships](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+- [MDN: HTML table element](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table)
+- [Scrollable Region Focusable](https://dequeuniversity.com/rules/axe/3.5/scrollable-region-focusable)
+- [MDN – ARIA Sort](https://developer.mozilla.org/en-US/docs/Web/API/Element/ariaSort)
+
+## Keyboard control
+
+<TableKeyboard />
+
+## FAQ
+
+**When do I use TableStateless and when TableStateful?**  
+Use TableStateless if you want to manage sorting, pagination or filtering yourself (e.g. via a backend API). The component is particularly suitable for very large amounts of data that are paginated or lazy-loaded, and gives you full control over data management and user interactions. Use [TableStateful](/docs/components/table-stateful) if the component should handle sorting and pagination automatically.
+
+**How do I page through large amounts of data?**  
+TableStateless has no built-in pagination. Combine the table with the [Pagination component](/docs/components/pagination) and pass only the rows of the current page in `_data`.
+
+**How do I implement sorting?**  
+The table does not sort by itself. It reports the click on a sort button; your application sorts the data and updates `sortDirection` in `_headers`. See [Sorting](#sorting).
+
+**What happened to `_headerCells`?**  
+`_headerCells` has been removed since KoliBri 5. Use `_headers` with the same structure. `_headers` is required because the header cells define the data columns.
+
+## Features
+
+### Label and table description
+
+The `_label` attribute defines the semantic label of the table and is used for accessibility:
+
+<TableStatelessPreview context="feature" visibleProperties={['_label']} initialProps={{}} />
+
+### Horizontal table header
+
+Default table with horizontal column headings. The header cells are defined via `_headers`; their `key` determines which field of the records appears in the column:
+
+<TableStatelessPreview context="feature" visibleProperties={[]} initialProps={{}} />
+
+Properties such as `label`, `key`, `colSpan`, `rowSpan`, `width`, `textAlign` and `render` can be defined for each header cell. Several rows in `horizontal` result in multi-row header areas, e.g. with headings that group several columns via `colSpan`.
+
+### Vertical table header
+
+Table with vertical row headings (transposed layout). Each vertical header cell forms a row, each record a column:
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			vertical: [
+				[
+					{ key: 'name', label: 'Name' },
+					{ key: 'family', label: 'Family' },
+					{ key: 'type', label: 'Type' },
+					{ key: 'origin', label: 'Origin' },
+				],
+			],
+		},
+	}}
+/>
+
+### Sorting
+
+Columns are made sortable by setting `sortDirection`: header cells with `sortDirection` receive a sort button. `'ASC'` and `'DESC'` indicate ascending and descending sorting respectively, `'NOS'` a sortable but unsorted column.
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name', sortDirection: 'ASC' },
+					{ key: 'family', label: 'Family', sortDirection: 'NOS' },
+					{ key: 'type', label: 'Type', sortDirection: 'NOS' },
+					{ key: 'origin', label: 'Origin' },
+				],
+			],
+		},
+	}}
+/>
+
+The table does not sort the data itself. A click on the sort button triggers the `sort` event with the column key and the previous sort direction. Your application then sorts the data, passes it in `_data` and updates `sortDirection` of the header cells. The example switches between ascending, descending and no sorting with each click and always sorts by one column only:
+
 ```jsx
 <KolTableStateless
-  _label="Table for demonstration purposes"
-  _headerCells={{
-    horizontal: [
-      [
-        { key: 'value', label: 'Value', sortDirection: 'ASC' },
-      ],
-    ],
-  }}
-  _data={DATA}
-  _selection={{
-    label: (row: KoliBriTableDataType) => `Selection for ${row.name}`,
-    selectedKeys: ['1002'],
-    keyPropertyName: 'id',
-  }}
-  _on={{
-    /**
-     * @param {MouseEvent} _
-     * @param {SortEventPayload} payload
-     * @param {string} payload.key
-     * @param {KoliBriSortDirection} payload.currentSortDirection
-     */
-    onSort: (_: MouseEvent, payload: SortEventPayload) => {
-      /* Perform sort, update `DATA` and headers `sortDirection` */
-    },
-
-    /**
-     * @param {Event} _
-     * @param {string[]} selection - Array of selected keys
-     */
-    onSelectionChange: (_: Event, selection: string[]) => {
-      /* Update selection.selectedKeys state */
-    }
-  }}
+	_label="Plant list"
+	_headers={headers}
+	_data={sortedRows}
+	_on={{
+		onSort: (_event, { key, currentSortDirection }) => {
+			const nextSortDirection = currentSortDirection === 'ASC' ? 'DESC' : currentSortDirection === 'DESC' ? 'NOS' : 'ASC';
+			// Sort or reload the data and update sortDirection of the header cells
+		},
+	}}
 />
 ```
 
+For sorting by several columns, `sortOrder` displays the priority of a column next to the column heading.
+
+Sortable column headings are buttons. Screen readers announce the column, the hint "sort" and the current sort direction, and with `sortOrder` also the priority of the column.
+
+### Special columns: Action & State
+
+Special columns can be defined to display actions (Button, Link) or states (Badge).
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{
+						key: 'name',
+						label: 'Name',
+					},
+					{
+						type: 'state',
+						key: 'plantStates',
+						label: 'States',
+					},
+					{
+						type: 'action',
+						key: 'actions',
+						label: 'Actions',
+						textAlign: 'right',
+						actions: () => [
+							{
+								type: 'button',
+								_label: 'Edit',
+							},
+						],
+					},
+				],
+			],
+		},
+	}}
+/>
+
+**Note:** The kind of state is defined in the data object for each record. In the example shown, this corresponds to:
+```jsx
+plantStates: [
+	{
+		type: 'badge',
+		_label: 'OK',
+		_color: '#66aa88',
+	},
+],
+```
+
+### Data and cell rendering
+
+The `_data` property contains the table rows. Cell contents can be formatted individually via render functions. In the example, the render function of the "Name" column combines two fields of the record:
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_headers: {
+			horizontal: [
+				[
+					{ key: 'name', label: 'Name (origin)', render: (_el, _cell, row) => `${row.name} (${row.origin})` },
+					{ key: 'family', label: 'Family' },
+					{ key: 'type', label: 'Type' },
+				],
+			],
+		},
+	}}
+/>
+
+<TableRenderFunctions />
+
+### Table footer
+
+The `_dataFoot` attribute enables summary rows or additional information at the end of the table:
+
+<TableStatelessPreview
+	context="feature"
+	visibleProperties={[]}
+	initialProps={{
+		_dataFoot: [
+			{
+				name: 'Total',
+				family: '6 plants',
+			},
+		],
+	}}
+/>
+
+### Row selection
+
+The `_selection` attribute enables row selection (single or multiple):
+
+<TableStatelessPreview context="feature" visibleProperties={['_selection']} initialProps={{}} />
+
+<TableSelection />
+
+The table displays the selection from `selectedKeys`. When someone selects or deselects a row, the `selectionChange` event reports the new list of selected keys. Apply this list to `selectedKeys` so that the display and the selection match.
+
+### Settings menu
+
+`_hasSettingsMenu` enables a menu that users can use to adjust table settings (e.g. visible columns):
+
+<TableStatelessPreview context="feature" visibleProperties={['_hasSettingsMenu']} initialProps={{ _hasSettingsMenu: true }} />
+
+<TableSettingsMenu />
+
+The table applies the changes immediately and reports the adjusted header cells via `onChangeHeaderCells`. If your application sets `_headers` again, e.g. when sorting, the new header cells replace the adjustments. Therefore, apply the reported header cells to your header cell definition.
+
+### Fixed columns
+
+The `_fixedCols` attribute defines columns that remain visible during horizontal scrolling – specified as `[start, end]`, i.e. the number of fixed columns at the start and at the end:
+
+<TableStatelessPreview context="feature" visibleProperties={[]} initialProps={{ _fixedCols: [1, 1] }} />
+
+If the fixed columns would fill the entire visible area, the table unfixes them so that the remaining columns stay reachable.
+
+### Loading state
+
+With `_loading`, the table shows a loading indicator, e.g. while your application is loading the next page or a new sort order. Screen readers announce that the data for the table is loading or has been loaded.
+
+<TableStatelessPreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: true }} />
+
+### Labeling via external elements (aria-labelledby)
+
+<TableAriaLabelledby />
+
+<TableStatelessPreview context="feature" visibleProperties={['_ariaLabelledby']} initialProps={{ _ariaLabelledby: 'table-stateless-heading' }} />
+
+## Playground
+
+Try out all features of the TableStateless component interactively:
+
+<TableStatelessPreview context="playground" />
+
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event               | Trigger                                   | Value                                                                                                                     |
+| ------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `sort`              | A sort button was clicked                 | Object with `key` (column key) and `currentSortDirection` (sort direction before the click: `'ASC'`, `'DESC'` or `'NOS'`) |
+| `selectionChange`   | A row was selected or deselected          | Array of the selected row keys (also for single selection)                                                                |
+| `changeHeaderCells` | Changes were applied in the settings menu | Callback `onChangeHeaderCells`: updated header cells as `TableHeaderCells`; DOM event `changeheadercells`: adjusted horizontal header cells as `KoliBriTableHeaderCell[][]` |
+
+All three events are available as callbacks in `_on` (`onSort`, `onSelectionChange`, `onChangeHeaderCells`) and as DOM events on the element (`sort`, `selectionchange`, `changeheadercells`).
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="table-stateless" />
+</div>

@@ -1,0 +1,4 @@
+- Screen readers recognize the component as a data table. The label from `_label` is visible above the table and is announced as the name of the table; `_label` is therefore a required attribute.
+- Column and row headers are associated with their data cells. When users navigate through the cells, screen readers also read out the matching header, including headers that span several columns (`colSpan`).
+- If the table is wider than the available space, it can be focused with `Tab` and then scrolled with the arrow keys. The focus ring then surrounds the entire table.
+- If `_data` contains no entries, the table shows the message "No entries available.". If the message appears later, e.g. because the data has been cleared, it is announced by screen readers.

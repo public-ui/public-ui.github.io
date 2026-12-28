@@ -1,0 +1,1 @@
+Use `_placeholder` to display a placeholder text as long as no value has been entered or selected – such as a format or input example. The placeholder is not a substitute for the label (`_label`), because it disappears after input and is not reliably announced by assistive technologies.

@@ -1,0 +1,62 @@
+---
+title: Multilingual labels
+description: Labels can be split into individual segments to indicate changes of language.
+---
+
+import { KolAccordion, KolLink } from '@public-ui/react';
+import { ExampleLink } from '@site/src/components/ExampleLink';
+
+## Motivation
+
+<p>
+	Almost all <strong>KoliBri</strong> components have a _label. So that they also mark up multilingual content correctly, the label can be specified in individual segments with language markup.
+</p>
+
+## Why is this important?
+
+<p>
+	Screen readers read out texts using the pronunciation rules of the page
+	language. A German word sounds wrong on an English page unless it is
+	marked up with its language. The same markup is also used by braille
+	displays to select the appropriate translation table, as well as by
+	translation tools, spell checkers and hyphenation.
+</p>
+
+Marking up the language of individual text parts is therefore a requirement of <KolLink _label="WCAG 3.1.2 &quot;Language of Parts&quot;" _href="https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html" _target="_blank" /> (level AA, also part of BITV 2.0).
+
+## Example
+
+<p>
+	A label can be specified as a string or as an array of LabelSegments.
+</p>
+
+<KolAccordion _label="Label for the accordion component"></KolAccordion>
+<br />
+<br />
+
+```tsx
+<KolAccordion _label="Label for the accordion component"></KolAccordion>
+```
+
+<p>If a label contains several languages, use LabelSegments:</p>
+
+<KolAccordion _label={[{ text: 'Label for the ', lang: 'en' },{ text: 'Komponente Akkordeon', lang: 'de' }]} />
+<br />
+<br />
+
+```tsx
+<KolAccordion _label={[
+		{ text: 'Label for the ', lang: 'en' },
+		{ text: 'Komponente Akkordeon', lang: 'de' }
+		]} />
+```
+
+<p>Internally, this splits the label into individual spans with a lang attribute:</p>
+
+```html
+<span class="kol-span__label">
+	<span lang="en">Label for the </span><span lang="de">Komponente Akkordeon</span>
+</span>
+```
+
+<ExampleLink component="scenarios/label-lang" />

@@ -15,6 +15,7 @@ interface PreviewDefaults<TProps> {
 	 * `[]` blendet die Eigenschaften aus.
 	 */
 	visibleProperties?: (keyof TProps)[];
+	maxHeight?: string | undefined;
 }
 
 export default PreviewDefaults;

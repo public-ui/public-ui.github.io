@@ -9,7 +9,7 @@ import {
 	SuggestionsProperty,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputNumber, KolInputText } from '@public-ui/react-v19';
+import { KolInputNumber, KolInputText } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
