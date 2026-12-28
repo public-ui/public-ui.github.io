@@ -19,26 +19,19 @@
  */
 module.exports = [
 	{
-		page: '/docs/components/popover-button',
-		contains: "style='",
-		reason:
-			'Offen: Der Slot-Inhalt ist HTML mit style-Attributen als Zeichenkette. In React muss style ein Objekt ' +
-			'sein, das Snippet lässt sich so nicht übernehmen.',
-	},
-	{
 		page: '/docs/components/table-stateful',
 		component: 'KolTableStateful',
-		contains: '"type": "action"',
+		contains: '"render": (_el, _cell, row)',
 		reason:
-			'Offen: Die Preview serialisiert _headers mit JSON.stringify, dabei fällt die Funktion "actions" der ' +
-			'Aktionsspalte weg.',
+			'KoliBri typisiert die Zeile in render als freies Generic (KoliBriTableRender = <T>(…, tupel: T, …)). ' +
+			'Auf ihre Felder lässt sich in TypeScript nur mit Cast zugreifen, und in MDX (JavaScript) ist kein Cast möglich.',
 	},
 	{
 		page: '/docs/components/table-stateless',
 		component: 'KolTableStateless',
-		contains: '"type": "action"',
+		contains: '"render": (_el, _cell, row)',
 		reason:
-			'Offen: Die Typen von KolTableStateless kennen "type" (Spezialspalten action/state) in den Kopfzellen ' +
-			'nicht. Zu klären ist, ob die Doku oder die Typen falsch sind.',
+			'KoliBri typisiert die Zeile in render als freies Generic (KoliBriTableRender = <T>(…, tupel: T, …)). ' +
+			'Auf ihre Felder lässt sich in TypeScript nur mit Cast zugreifen, und in MDX (JavaScript) ist kein Cast möglich.',
 	},
 ];

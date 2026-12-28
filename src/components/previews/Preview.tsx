@@ -5,6 +5,7 @@ import { translate } from '@docusaurus/Translate';
 import hljs from 'highlight.js/lib/core';
 import xml from 'highlight.js/lib/languages/xml';
 import 'highlight.js/styles/github.css';
+import { htmlToJsx, stringifyValue } from './utils/sourceCode';
 
 hljs.registerLanguage('xml', xml);
 
@@ -215,7 +216,7 @@ const Preview = <TProps,>({
 			if (value === null || value === undefined || (Array.isArray(value) && value.length === 0)) {
 				return '';
 			}
-			return `{${JSON.stringify(value, null, 3)}}`;
+			return `{${stringifyValue(value)}}`;
 		};
 
 		const propsString = Object.entries(currentProps as Record<string, unknown>)
@@ -235,7 +236,7 @@ const Preview = <TProps,>({
 		if (slotKey !== undefined) {
 			let slotContent = '';
 			if (typeof slotValue === 'string') {
-				slotContent = slotValue;
+				slotContent = htmlToJsx(slotValue);
 			} else if (typeof slotValue === 'number' || typeof slotValue === 'boolean') {
 				slotContent = String(slotValue);
 			} else if (slotValue !== undefined && slotValue !== null) {
