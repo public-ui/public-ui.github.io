@@ -6,128 +6,163 @@ description: Description, specification and examples for the Alert component.
 import Readme from '@site/readmes/alert/readme.md';
 import AlertPreview from '@site/src/components/previews/components/Alert';
 import { ExampleLink } from '@site/src/components/ExampleLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Alert
 
-**Synonyms:** Message, Notice, Notification
+**Synonyms:** Message, Notice, Notification, Status message, Banner
 
-**Description:** The **Alert** component provides feedback to users. It consists of a container, a heading, content text and an icon that signals the type of message.
+**Description:** The **Alert** component gives feedback to users. It consists of a container, a heading, body text and an icon that signals the type of the message. There is no native HTML element for this; if needed, the alert is rendered as a live region following the **WAI-ARIA Alert Pattern**, so that screen readers read it aloud automatically.
+
+**Use cases:**
+- Pointing out errors in form input
+- Confirming a successful action (e.g. "Your request has been saved successfully")
+- General information about a topic or a feature
+- Warnings for critical actions
 
 ## Example
 
-Standard alert with type, variant and content:
+Default alert with type, variant and content:
 
-<AlertPreview context="example" initialProps={{ _label: 'Notice', _type: 'info', _variant: 'msg' }} />
+<AlertPreview context="example" initialProps={{ _label: 'New version available', _type: 'info' }} />
 
 ## Accessibility
 
-- The icon (depending on the selected type) ensures that information does not have to be perceived by color alone.
-- When using screen readers, the icon is always read aloud. The title should therefore **not** begin with the alert type, as this leads to the alert type being read twice.
+- The icon (depending on the selected type) ensures that information does not have to be perceived through color alone.
+- When a screen reader is used, the type is always read aloud as well ("Error", "Note", "Warning", "Success", or "Message" for the type `default`). The title should therefore **not** start with the alert type, as this causes it to be read twice.
   - **Correct:** Label = "Fill in the field." → Output: "Error – Fill in the field."
   - **Incorrect:** Label = "Error: Fill in the field." → Output: "Error – Error: Fill in the field."
-- The `_alert` attribute enables screen reader notifications (`role="alert"` / `aria-live="assertive"`). It only works on initial render or when content changes.
+- With `_alert`, screen readers read the alert aloud as soon as it appears, without the focus being moved. The announcement interrupts the current screen reader output.
+- The optional close button can be reached with the keyboard. Screen readers announce it as "Close notification" and give the heading of the alert as its description.
 
-### Links and References
+### Specific design decisions
 
-- <ExampleLink component="alert" />
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#alert" _target="_blank" _label="WAI-ARIA Authoring Practices – Alert Pattern"></kol-link>
+| Decision                                                                       | Rationale                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Each type has its own icon and a type name that screen readers read aloud      | The type must not be conveyed by color alone (WCAG 1.4.1 "Use of Color").                                                                                                                              |
+| The type name is part of the text content and not merely a label of the icon   | An alert is referenced, for example, as the error message of a form field and thus serves as the description of that field. In this case, Firefox with NVDA does not read a label of the icon (`aria-label`) aloud. |
+| The automatic announcement via `_alert` ends after 10 seconds                  | So that a recurring message can be announced again.                                                                                                                                                        |
 
-## Usage
+### Links and references
 
-### Best Practices / Recommendations
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/alert/" _target="_blank" _label="WAI-ARIA Authoring Practices – Alert Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html" _target="_blank" _label="WCAG 2.2 – 4.1.3 Status Messages"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.2 – 1.4.1 Use of Color"></kol-link>
 
-- Always use the **type** (`_type`) matching the content: `success`, `error`, `info` or `warning`.
-- Use **Alert** in appropriate locations on the page to present information in the correct context.
-- Avoid placing too many **Alert** components on one page, as the information will lose its perceived importance.
-- The **title** (label) should not begin with the alert type to avoid double reading by screen readers.
-- Use `_alert` only for dynamically inserted or changed notifications – statically present alerts are not automatically read by screen readers on initial load.
+## Keyboard control
 
-### Use Cases
+The alert itself is not focusable. Only the optional close button (`_hasCloser`), a native `button` element, can be operated.
 
-- Indicating errors in form input
-- Confirming a successful action (e.g. "Your request has been successfully saved")
-- General informational notice about a topic or feature
-- Warning messages for critical actions
+<NativeKeyboardIntro />
 
-## Playground
+| Key             | Function                                                          |
+| --------------- | ----------------------------------------------------------------- |
+| `Tab`           | Moves to the close button or to the next focusable element.       |
+| `Shift+Tab`     | Moves to the previous focusable element.                          |
+| `Enter`/`Space` | Activates the focused close button (event `close`).               |
 
-<AlertPreview context="playground" />
+Interactive elements in the content (e.g. links) keep their own keyboard control.
 
-## Functionalities
+## FAQ
 
-### Type of Alert
+**Which type should I use?**  
+Always use the **type** (`_type`) that matches the content: `success`, `error`, `info` or `warning`. The meaning of the types is described under [Alert type](#alert-type).
 
-The type of the alert is set via the `_type` attribute and determines the semantic meaning and the icon used.
+**Where should I place alerts, and how many?**  
+Use **Alert** in suitable places on the page to present information in the right context. Do not place too many **Alert** components on one page, as the information otherwise loses importance.
 
-<AlertPreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Notice', _type: 'info' }} />
+**When should I set `_alert`?**  
+Use `_alert` only for notifications that are inserted or changed dynamically – static alerts are not read aloud automatically by screen readers on initial load. Since the announcement interrupts the current screen reader output, use `_alert` sparingly and only for time-critical information.
 
-| Type      | Meaning                                       |
-| --------- | --------------------------------------------- |
-| `default` | Neutral, without specific semantic meaning    |
-| `success` | Successful action                             |
-| `error`   | Error or critical issue                       |
-| `info`    | General notice                                |
-| `warning` | Warning, caution required                     |
+**Is the alert hidden when the close button is clicked?**  
+No. The close button only triggers the `close` event. The application then removes the alert itself, e.g. by no longer rendering it.
 
-### Variant of the Alert
+## Features
 
-The `_variant` attribute controls the display variant.
+### Alert type
+
+The type of the alert is set via the `_type` attribute and determines the semantic meaning, the icon used and the type name read aloud by screen readers. The default value is `default`.
+
+<AlertPreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Fill in the field.', _type: 'error' }} />
+
+| Type      | Meaning                                    | Type name read aloud |
+| --------- | ------------------------------------------ | -------------------- |
+| `default` | Neutral, without specific semantic meaning | "Message"            |
+| `success` | Successful action                          | "Success"            |
+| `error`   | Error or critical problem                  | "Error"              |
+| `info`    | General note                               | "Note"               |
+| `warning` | Warning, caution advised                   | "Warning"            |
+
+### Alert variant
+
+The `_variant` attribute controls the display variant (default value `msg`). Both variants convey the same information; they differ only in their appearance. In the Default theme, this looks as follows:
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_variant']}
-	initialProps={{ _label: 'Notice', _type: 'info', _variant: 'msg' }}
+	initialProps={{ _label: 'New version available', _type: 'info', _variant: 'msg' }}
 />
 
-| Variant  | Description                                                                      |
-| -------- | -------------------------------------------------------------------------------- |
-| `msg`    | The left column with icon extends over the entire height of the alert.          |
-| `card`   | The left column with icon is only placed next to the heading.                   |
+| Variant | Description                                                              |
+| ------- | ------------------------------------------------------------------------ |
+| `msg`   | The left column with the icon spans the entire height of the alert.      |
+| `card`  | The left column with the icon is located only next to the heading.       |
 
-### Heading and Heading Level
+### Heading and heading level
 
-The heading is set via `_label`, the semantic level via `_level` (1–6, or 0 for bold text without a semantic heading element).
+The heading is set via `_label`, the semantic level via `_level`. With the values `1` to `6`, the heading is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead. Without `_label`, the alert shows only the icon and the content.
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_label', '_level']}
-	initialProps={{ _label: 'Heading', _type: 'info', _level: 3 }}
+	initialProps={{ _label: 'Maintenance work at the weekend', _type: 'info', _level: 3 }}
 />
 
-### Content of the Alert
+### Alert content
 
 The content of the alert is passed as slot content and can contain any HTML code or KoliBri components.
 
-<AlertPreview context="feature" visibleProperties={['_slot']} initialProps={{ _label: 'Notice', _type: 'info' }} />
+<AlertPreview
+	context="feature"
+	visibleProperties={['_slot']}
+	initialProps={{ _label: 'New version available', _type: 'info' }}
+/>
 
-### Close Function
+### Close function
 
-The `_has-closer` attribute shows a close button.
+The `_hasCloser` attribute displays a close button. Its label "Close notification" is visually hidden and appears as a tooltip on focus or mouse hover; screen readers additionally give the heading of the alert as a description. A click triggers the `close` event or the `_on.onClose` callback – the alert remains visible until the application removes it.
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_hasCloser']}
-	initialProps={{ _label: 'Closable Alert', _type: 'info', _hasCloser: true }}
+	initialProps={{ _label: 'Closable alert', _type: 'info', _hasCloser: true }}
 />
 
-### Screen Reader Notifications (`_alert`)
+### Screen reader notifications (`_alert`)
 
-The `_alert` attribute activates `role="alert"` or `aria-live="assertive"`, so that screen readers automatically read the notification. It only works on initial render or when content changes.
+The `_alert` attribute renders the alert as a live region (`role="alert"`), so that screen readers read the notification aloud automatically, interrupting the current output. This takes effect when the alert is inserted into the page later or `_alert` is set later, and for content changes within the first 10 seconds; after that, the live region is removed automatically. To have the message announced again, set `_alert` again (first to `false`, then to `true`). On touch devices, the device also vibrates once, provided that the page has been interacted with before and the browser supports vibration.
 
 <AlertPreview
 	context="feature"
 	visibleProperties={['_alert']}
-	initialProps={{ _label: 'Status Message', _type: 'info', _alert: true }}
+	initialProps={{ _label: 'Your request has been saved.', _type: 'success', _alert: true }}
 />
 
-### Events
+## Playground
 
-For handling events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event   | Trigger                     | Value |
-| ------- | --------------------------- | ----- |
-| `close` | Component is being closed   | -     |
+<AlertPreview context="playground" initialProps={{ _label: 'New version available' }} />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event   | Trigger                              | Value |
+| ------- | ------------------------------------ | ----- |
+| `close` | Close button is clicked or activated | -     |
+
+<div lang="en">
 <Readme />
+</div>

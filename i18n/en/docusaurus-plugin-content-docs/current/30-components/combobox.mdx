@@ -5,174 +5,248 @@ description: Description, specification and examples for the Combobox component.
 
 import Readme from '@site/readmes/combobox/readme.md';
 import ComboboxPreview from '@site/src/components/previews/components/Combobox';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import ClearButtonFeature from './_shared/features/clear-button.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
+import ListboxFocusModel from './_shared/keyboard/listbox-focus-model.md';
 
 # Combobox
 
-**Synonyms:** Autocomplete, Select, Dropdown
+**Synonyms:** Selection list with autocomplete, Dropdown with free text input, Input field with suggestions, Autocomplete
 
-**Description:** The **Combobox** is an input component that combines a text field with a list of suggestions displayed below it. Users can type a selection or choose from the suggestions – ideal for scenarios where both free input and predefined options make sense.
+**Description:** The **Combobox** combines a native text input field (`input type="text"`) with its own suggestion list following the WAI-ARIA pattern **"Editable Combobox with List Autocomplete"**. Users can enter a value freely or accept one of the suggestions offered – the value is not limited to the suggestions.
+
+**Use cases:**
+- Searching for people, customers or suppliers
+- Product selection in extensive product ranges or data sets
+- Searching for places or postal codes
+- Selecting organizations or public authorities
+- Input where custom values are permitted in addition to known values (e.g. job titles or positions)
 
 ## Example
 
-Standard Combobox with suggestion list:
+Default combobox with a suggestion list:
 
-<ComboboxPreview
-	context="example"
-	initialProps={{ _label: 'Free input with suggestions', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
-/>
+<ComboboxPreview context="example" initialProps={{ _label: 'Programming languages' }} />
 
 ## Accessibility
 
-The **Combobox** component was developed with a focus on accessibility:
+* <LabelNote />
+* <ErrorMessageNote />
+* Screen readers announce the input field as a combobox and indicate whether the suggestion list is open or closed. The suggestion list carries the label of the field.
+* The component can be operated entirely by keyboard: the suggestion list can be opened and searched, and a suggestion can be accepted, without a mouse (see [Keyboard control](#keyboard-control)).
+* The open/close arrow has an accessible name (English default: "Show suggestions"), so it can also be operated by voice control or with a screen reader on touch devices.
 
-- **Label required:** Every Combobox must have a visible label via the `_label` attribute so that screen reader users understand the purpose.
-- **Keyboard control:** Full support for keyboard navigation with clear focus indicators.
-- **Suggestion list:** The suggestion list is implemented as an accessible listbox and is accessible to assistive technologies.
-- **Error messages:** Validation errors can be provided with meaningful messages via the `_msg` attribute.
-- **Hint text:** With `_hint`, additional notes can be provided that are read aloud by screen readers.
+### Specific design decisions
 
-### Links and References
+| Decision | Rationale |
+| -------- | --------- |
+| The Combobox is modeled on the WAI-ARIA APG pattern **"Editable Combobox with List Autocomplete"** but deliberately deviates from it in its focus model. | The implementation follows the fundamental interaction and ARIA concepts of the pattern but uses an adapted focus behavior to simplify navigation within the suggestion list. |
+| When navigating within the suggestion list, keyboard focus is moved to the respective suggestion. | Unlike in the WAI-ARIA APG pattern, focus does not remain in the input field during list navigation. Instead, it moves to the currently active suggestion. No further search text can therefore be entered during navigation. This behavior is a deliberate design decision of the KoliBri Combobox. |
+| The suggestion list is implemented as a custom list and not as a native `datalist`. | Native `datalist` elements differ from browser to browser in terms of appearance, keyboard operation and support by assistive technologies. The custom implementation provides consistent behavior and styling across all supported platforms. |
+| The open/close arrow is not part of the tab order. | It serves solely as additional support for mouse and touch users. The same function is available via the arrow keys in the input field, which avoids unnecessary tab stops. |
+| The search term is highlighted in the suggestions (`mark`). | Sighted users can see at a glance why a suggestion matches the input – even if the search term is in the middle of the suggestion. |
+
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" _target="_blank" _label="WAI-ARIA APG: Combobox Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/" _target="_blank" _label="WAI-ARIA APG: Editable Combobox with List Autocomplete"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/combobox_role" _target="_blank" _label="MDN Web Docs – ARIA: combobox role"></kol-link>
 
-## Usage
+## Keyboard control
 
-The suggestion list is provided via the required attribute **`_suggestions`**. This can be either a JSON array or a string.
+<CustomKeyboardIntro />
 
-Example of a JSON array:
+| Key                         | Function                                                                    |
+| --------------------------- | --------------------------------------------------------------------------- |
+| `Tab`                       | Moves focus to the input field or to the next focusable element. An open list is closed without making a selection. |
+| `Shift+Tab`                 | Moves focus to the previous focusable element. An open list is closed without making a selection. |
+| `Arrow key down`            | Opens the list and moves focus to the next entry. After the last entry, focus returns to the first. |
+| `Arrow key up`              | If the list is closed: opens the list and moves focus to the last entry. If the list is open: moves focus to the previous entry. Before the first entry, focus returns to the last. |
+| `Home`/`End`                | If the list is open, moves focus to the first/last entry. |
+| `Page keys (up/down)`       | If the list is open, move focus up/down by ten entries. If this goes past the end or the beginning of the list, focus jumps to the first or last entry, respectively. |
+| `Enter`                     | If a suggestion is focused, it is accepted, the suggestion list is closed and focus moves to the input field. If the list is closed, it is opened (provided there are matching suggestions). If the list is open but no suggestion is focused, it is closed. If focus is on the clear button, the input is cleared. |
+| `Space`                     | If a suggestion is focused, it is accepted, the suggestion list is closed and focus moves to the input field. If focus is on the clear button, the input is cleared. In the input field, a space is entered. |
+| `Esc`                       | Closes the list without making a selection and moves focus to the input field. The text entered is retained. |
+| `Character input` (focus in the input field) | Filters the list according to the input. |
+| `Letter or digit` (focus on an entry) | Moves focus to the first entry whose label starts with the character entered. The character is not added to the input field. Only the letters A–Z and digits are taken into account (no umlauts). |
 
-```json
-["Mr.", "Mrs.", "Company"]
-```
+`Enter` does not submit a surrounding form; it only operates the suggestion list.
 
-### Keyboard Controls
+<ListboxFocusModel />
 
-| Key                        | Function                                                                                                                                                                                                 |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`                      | Focuses the input field.                                                                                                                                                                                 |
-| `Enter`                    | If the suggestion list is open and an option is focused, selects the focused option and closes the list. Without a focused option, opens the list.                                                       |
-| `ArrowDown`                | Opens the suggestion list and moves the focus one option down.                                                                                                                                           |
-| `ArrowUp`                  | Opens the suggestion list and moves the focus one option up.                                                                                                                                             |
-| `Escape (Esc)`             | Closes the suggestion list without making a selection.                                                                                                                                                   |
-| `Home`                     | Moves the focus to the first option in the list.                                                                                                                                                        |
-| `End`                      | Moves the focus to the last option in the list.                                                                                                                                                         |
-| `PageUp`                   | Jumps ten options up in the list.                                                                                                                                                                       |
-| `PageDown`                 | Jumps ten options down in the list.                                                                                                                                                                     |
-| `Printable Characters`     | Focuses the first option that begins with the pressed character (if available).                                                                                                                          |
+## FAQ
 
-### Best Practices / Recommendations
+**When should I use Combobox, SingleSelect or Select?**  
+Use the Combobox when users may enter a value freely but should be supported by suggestions – for example with extensive suggestion lists containing many thematically similar entries, or when users do not know the full name of the entry they are looking for. The Combobox is the only one of the three components that allows free input. If exactly one predefined value must be chosen, a [SingleSelect](../components/single-select) (with filtering) is suitable for extensive lists and a [Select](../components/select) for manageable lists.
 
-- **Clear suggestions:** Only provide relevant and correctly formatted suggestions.
-- **Meaningful label:** Use concise labels that clearly indicate what type of input is expected.
-- **Sensible defaults:** For known frequent inputs, list these as the first suggestions.
-- **Hint texts:** Use `_hint` to explain format requirements or special features.
-- **Validation:** Use `_msg` to make validation errors transparent.
-- **Free input vs. selection:** The Combobox allows both — ensure that this freedom is intentional. If only selection is desired, use a Select element instead.
+| Criterion                | Combobox                         | SingleSelect                     | Select          |
+| ------------------------ | -------------------------------- | -------------------------------- | --------------- |
+| Free input               | yes                              | no                               | no              |
+| Filtering by text input  | yes                              | yes                              | no              |
+| Technical basis          | native `input` with ARIA listbox | native `input` with ARIA listbox | native `select` |
 
-### Use Cases
+**How should I structure the suggestions?**  
+Pass the suggestions via `_suggestions` as a list of strings. Provide only relevant, clearly named and distinguishable suggestions, and place frequently used suggestions at the beginning of the list where possible.
 
-- **Country selection:** Suggestions for all countries, but free input possible.
-- **Professions / Positions:** A Combobox with common job titles, but input of special roles also possible.
-- **Salutation:** Limited list (Mr., Mrs., etc.), but input of alternatives also possible.
-- **Product search:** Common products as suggestions, but free search possible.
-- **Tags / Labels:** Predefined tags with the ability to add new ones.
+**Does the Combobox check whether the value entered matches a suggestion?**  
+No. The value (`_value`) always corresponds to the text in the input field and is not limited to the suggestions. Therefore, validate the value at application level and report invalid input via `_msg` with an understandable and specific error message. Explain format requirements or special features of the input with `_hint`, and set `_required` if input is mandatory. If only predefined values are permitted, use [SingleSelect](../components/single-select) or [Select](../components/select).
 
-## Playground
+**Why can I not enter any further search text during navigation?**  
+While navigating within the suggestion list, keyboard focus is on the active suggestion and not in the input field. In this state, character input is used to navigate within the suggestion list and is not added to the input field. Press `Esc` to return to the input field.
 
-Test the various properties of the Combobox component:
+**Why does the suggestion list close automatically when there is a unique match?**  
+If the input exactly matches the only matching suggestion, there is nothing left to choose from. The suggestion list is therefore closed to signal that a unique value has already been entered.
 
-<ComboboxPreview
-	context="playground"
-	initialProps={{ _label: 'Selection', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
-/>
+## Features
 
-## Functionality
+### Basic combobox
 
-### Label and Caption
+<BasicFeature />
 
-The visible label is set via `_label`.
+The Combobox additionally requires suggestions (`_suggestions`) that users can choose from during input – without suggestions, it offers no added value over a basic text input field.
 
-<ComboboxPreview
-	context="feature"
-	visibleProperties={['_label']}
-	initialProps={{ _label: 'Salutation', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
-/>
+The suggestions are filtered during input:
 
-### Placeholder and Hint Text
-
-The placeholder is displayed when the field is empty. The hint text provides additional guidance:
+- Filtering uses a case-insensitive **substring search**; leading and trailing spaces are ignored. The search term therefore does not have to be at the beginning of a suggestion, e.g. `üssel` finds the suggestion "Düsseldorf" and `berg` finds the suggestion "Nuremberg".
+- The search term is highlighted in the matching suggestions.
+- If suggestions match the input, the suggestion list opens automatically. If no suggestion matches, it is closed.
+- If the input exactly matches the only matching suggestion (including case), the suggestion list closes automatically.
+- If the input field is empty, the suggestion list contains all suggestions.
 
 <ComboboxPreview
 	context="feature"
-	visibleProperties={['_placeholder', '_hint']}
-	initialProps={{ _label: 'Salutation', _placeholder: 'Please select or type...', _hint: 'Choose from the list or enter an alternative.', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
+	visibleProperties={['_label', '_suggestions']}
+	initialProps={{
+		_label: 'City',
+		_suggestions: ['Berlin', 'Cologne', 'Düsseldorf', 'Hamburg', 'Munich', 'Nuremberg', 'Stuttgart'],
+	}}
 />
 
-### Form Attributes
+### Form attributes
 
-Standard attributes for forms such as `_disabled`, `_required` and `_touched`:
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <RequiredProp />
+
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element. If the Combobox is disabled, the clear button and the open/close arrow are also hidden.
 
 <ComboboxPreview
 	context="feature"
-	visibleProperties={['_disabled', '_required', '_touched']}
-	initialProps={{ _label: 'Salutation', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
+	visibleProperties={['_disabled', '_required']}
+	initialProps={{
+		_label: 'Programming language',
+		_value: 'TypeScript',
+		_disabled: true,
+	}}
 />
 
-### Error Messages
+### Hints and error messages
 
-Validation errors are displayed via `_msg`:
+<HintAndMsgFeature />
 
 <ComboboxPreview
 	context="feature"
-	visibleProperties={['_msg']}
-	initialProps={{ _label: 'Salutation', _msg: 'The salutation is required.', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Programming language',
+		_hint: 'Choose from the list or enter an alternative.',
+		_msg: { _description: 'The programming language is required.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Placeholder
+
+<PlaceholderFeature />
+
+<ComboboxPreview
+	context="feature"
+	visibleProperties={['_placeholder']}
+	initialProps={{
+		_label: 'Programming language',
+		_placeholder: 'Please select or enter …',
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<ComboboxPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Programming language',
+		_hideLabel: true,
+	}}
 />
 
 ### Icons
 
-Icons can be added on the left or right via `_icons`:
+<IconsFeature />
 
 <ComboboxPreview
 	context="feature"
 	visibleProperties={['_icons']}
-	initialProps={{ _label: 'Salutation', _icons: 'fa-solid fa-user', _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
+	initialProps={{
+		_label: 'Programming language',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
 />
 
-### Clear Button
+### Clear button
 
-The clear button can be controlled via `_hasClearButton` (enabled by default):
+<ClearButtonFeature />
+
+After clearing, the suggestion list is closed and focus moves to the input field. The `input` and `change` events are triggered with an empty value in the process.
 
 <ComboboxPreview
 	context="feature"
 	visibleProperties={['_hasClearButton']}
-	initialProps={{ _label: 'Salutation', _suggestions: ['Mr.', 'Mrs.', 'Company'], _hasClearButton: true }}
+	initialProps={{
+		_label: 'Programming language',
+		_hasClearButton: true,
+		_value: 'TypeScript',
+	}}
 />
 
-### Hidden Caption
+## Playground
 
-The caption can be visually hidden via `_hideLabel` (remains visible for screen readers):
+Try out the various properties of the Combobox component:
 
-<ComboboxPreview
-	context="feature"
-	visibleProperties={['_hideLabel']}
-	initialProps={{ _label: 'Salutation', _hideLabel: true, _suggestions: ['Mr.', 'Mrs.', 'Company'] }}
-/>
-
-### Events
-
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event     | Trigger                          | Value                            |
-| --------- | -------------------------------- | -------------------------------- |
-| `click`   | Input field is clicked           | -                                |
-| `focus`   | Input field is focused           | -                                |
-| `blur`    | Input field loses focus          | -                                |
-| `input`   | Value is changed by entering     | Current value of the input field |
-| `change`  | Entry has been completed         | Current value of the input field |
-| `keydown` | Key is pressed                   | -                                |
+<ComboboxPreview context="playground" />
 
 ## API
 
-<Readme />
+### Events
 
+<EventsIntro />
+
+| Event     | Trigger                                                                                                   | Value                              |
+| --------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `click`   | Input field is clicked                                                                                    | -                                  |
+| `focus`   | Component receives focus                                                                                  | -                                  |
+| `blur`    | Component loses focus                                                                                     | -                                  |
+| `keydown` | A key is pressed in the input field                                                                       | -                                  |
+| `input`   | Value is changed by input, by selecting a suggestion or via the clear button                              | Current value of the input field   |
+| `change`  | Input has been completed, a suggestion has been accepted or the value has been cleared via the clear button | Current value of the input field |
+
+<div lang="en">
+<Readme />
+</div>

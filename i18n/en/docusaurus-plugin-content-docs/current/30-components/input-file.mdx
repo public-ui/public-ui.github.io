@@ -4,65 +4,241 @@ description: Description, specification and examples for the InputFile component
 ---
 
 import Readme from '@site/readmes/input-file/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
 import InputFilePreview from '@site/src/components/previews/components/InputFile';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # InputFile
 
-Synonyms: Upload, File Uploader, File Picker, File Selector
+**Synonyms:** File Input, File Upload, File Picker, File Selection, File Chooser
 
-The input type **File** creates an input field for uploads, for example. One or more files can be selected.
+**Description:** With **InputFile**, files can be selected and made available for further processing. The component is based on the native HTML5 input type `file` and supports selecting one or more files, restricting the permitted file types and dropping files via drag and drop.
 
-## Construction
+**Use cases:**
+- Uploading profile pictures or avatars
+- Providing attachments in forms, for example application documents or supporting evidence
+- Uploading documents for identification or verification
+- Uploading multiple files, for example images or document collections
+- Providing files for import or processing operations
 
-<InputFilePreview context="feature" visibleProperties={['_label', '_accept', '_multiple', '_disabled']} />
+## Example
 
-### Events
+Default file input field without any optional fields set:
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event      | Trigger                                                                    | Value                      |
-|------------|----------------------------------------------------------------------------|----------------------------|
-| `focus`    | Input field is focused                                                     | -                          |
-| `click`    | Input field is clicked                                                     | -                          |
-| `keydown`  | A key is pressed while the input field is focused                          | -                          |
-| `input`    | One or more files are selected (corresponds to native `input` event)       | Selected files as FileList |
-| `change`   | One or more files are selected (corresponds to native `change` event)      | Selected files as FileList |
-| `blur`     | Input field loses focus                                                    | -                          |
-
-## Usage
-
-Use the **`_accept`** attribute to specify which file types are allowed for selection. If the attribute is not passed or is passed empty, all file types are permitted.
-Possible values ​​and further information can be found in the <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept" _target="_blank" _label="MDN article on the accept attribute"></kol-link>.
-
-### Best practices
-
-- Make sure to set `id` and `name` correctly so that the data is sent when you submit the form.
-- Allow only the file types needed for program execution to be uploaded. Failure to restrict the file types that can be uploaded can be a significant security risk.
-- Limit the size of files you want to allow for upload.
+<InputFilePreview context="example" />
 
 ## Accessibility
 
-### Keyboard controls
+* <LabelNote />
+* <ErrorMessageNote />
 
-| button | Function |
-| ----- | --------------------------------------------------------------- |
-| `Tab` | Focuses the input field and calls the file selection dialog. |
+### Specific design decisions
 
-## Links and references
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML5 input type `file` | The component deliberately uses the native HTML5 input type `file` and thus benefits from its standardized support by browsers, operating system file dialogs and assistive technologies. |
+| Uniform display instead of a browser-specific file field | Instead of the browser-specific display, the component shows a "Browse" button and the names of the selected files (see [File selection and drag and drop](#basic-input-field)). |
+| Drag and drop as an additional interaction | Selection via drag and drop supplements selection via the file selection dialog but does not replace it. This way, the component remains fully operable via the keyboard and the operating system's file dialog. |
 
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank"></kol-link>
+### Links and references
+
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/file" _target="_blank" _label="MDN Web Docs: Input Type File"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#file-upload-state-(type=file)" _target="_blank" _label="HTML Living Standard: The input element - type file"></kol-link>
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                   | Function                                                          |
+| --------------------- | ----------------------------------------------------------------- |
+| `Tab`                 | Moves focus to the input field or the next focusable element.     |
+| `Shift+Tab`           | Moves focus to the previous focusable element.                    |
+| `Enter` / `Space`     | Opens the native file selection dialog.                           |
+
+Operation within the file selection dialog is determined by the operating system.
+
+## FAQ
+
+**Can I restrict the selection to certain file types?**  
+Yes. Use `_accept` to specify which file types are offered in the file selection dialog (see [File type restriction](#file-type-restriction)). Use this restriction to improve user guidance, but do not rely on it exclusively: the client-side restriction can be bypassed. Therefore, also check file types and file sizes on the server side.
+
+**How can I select multiple files?**  
+Enable `_multiple` so that multiple files can be selected in one operation (see [Multiple selection](#multiple-selection)). Only use `_multiple` if the use case requires the selection of multiple files.
+
+**Can I limit the maximum file size?**  
+No. The maximum file size cannot be limited via the component and must be checked by the application or on the server side.
+
+**How do I make permitted files and errors clear to users?**  
+Write meaningful labels (`_label`) that clearly describe the purpose of the file upload. Use `_hint` to clearly communicate permitted file formats or maximum file sizes. Output validation errors via `_msg` and describe clearly how users can fix the error (see [Hints and error messages](#hints-and-error-messages)).
+
+**Does the component support drag and drop?**  
+Yes. In addition to the native file selection dialog, files can be dropped onto the field via drag and drop (see [Basic input field](#basic-input-field)).
+
+**How do I reset the selection?**  
+Call the component's `reset()` method. It removes the selected files and restores the hint text in the field.
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Upload document',
+	}}
+/>
+
+The component displays a **"Browse"** button. Clicking anywhere in the field opens the operating system's file selection dialog; with the keyboard, `Enter` or `Space` opens the dialog as soon as the field has focus.
+
+The names of the selected files are displayed as text in the field. As long as no file is selected, the hint "Choose a file or drop it here..." appears there.
+
+In addition, files can be dropped onto the field via **drag and drop**. This convenience feature supplements the keyboard-operable selection via the file selection dialog but does not replace it. If the field is disabled (`_disabled`), dropped files are ignored.
+
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <RequiredProp />
+
+The properties are passed 1:1 to the native HTML attributes of the same name on the `input` element. `_disabled` additionally disables the "Browse" button.
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_disabled', '_required']}
+	initialProps={{
+		_label: 'Upload document',
+	}}
+/>
+
+### File type restriction
+
+Use `_accept` to specify which file types are offered in the file selection dialog. The value is passed to the native `accept` attribute and can contain file extensions and MIME types.
+
+Examples of `_accept` values:
+
+- `image/*`: All image formats
+- `.pdf`: PDF files only
+- `.doc,.docx`: Microsoft Word documents
+- `.csv,.xlsx`: Tabular data
+- `*` or empty: All file types (default)
+
+The restriction of permitted file types via `_accept` is supported by browsers and assistive technologies.
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_accept']}
+	initialProps={{
+		_label: 'Upload image',
+		_accept: 'image/*',
+	}}
+/>
+
+### Multiple selection
+
+Use `_multiple` to allow multiple files to be selected in one operation. The names of all selected files are displayed in the field, separated by commas.
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_multiple']}
+	initialProps={{
+		_label: 'Upload attachments',
+		_multiple: true,
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Upload document',
+		_hint: 'Accepted formats: PDF, DOC, DOCX. Maximum size: 10 MB.',
+		_msg: { _description: 'Please upload a PDF file of no more than 10 MB.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Hiding the label
+
+<HideLabelFeature />
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Upload document',
+		_hideLabel: false,
+	}}
+/>
+
+### Icons
+
+<IconsFeature />
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Upload document',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+### SmartButton
+
+<SmartButtonFeature />
+
+<InputFilePreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{
+		_label: 'With SmartButton',
+		_smartButton: { _label: 'Action' },
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputFile component:
+
+<InputFilePreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                                              | Value                          |
+| --------- | -------------------------------------------------------------------- | ------------------------------ |
+| `click`   | Input field is clicked                                               | -                              |
+| `focus`   | Input field receives focus                                           | -                              |
+| `blur`    | Input field loses focus                                              | -                              |
+| `keydown` | A key is pressed in the input field                                  | -                              |
+| `input`   | Files are selected via the dialog or dropped via drag and drop       | Selected files as a `FileList` |
+| `change`  | Files are selected via the dialog or dropped via drag and drop       | Selected files as a `FileList` |
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-file" />
-
+</div>

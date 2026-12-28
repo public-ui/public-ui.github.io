@@ -54,7 +54,7 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 					{
 						quality: 'Usability',
 						prio: 'AAA',
-						desc: 'BITV- und Usability-Test',
+						desc: 'BITV and usability testing',
 					},
 					{
 						quality: 'Maintainability',

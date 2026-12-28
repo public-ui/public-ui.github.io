@@ -5,126 +5,231 @@ description: Description, specification and examples for the Tabs component.
 
 import Readme from '@site/readmes/tabs/readme.md';
 import TabsPreview from '@site/src/components/previews/components/Tabs';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { SampleAppLink } from '@site/src/components/SampleAppLink';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Tabs
 
-Synonyms: Navigation, Nav
+**Synonyms:** Tab bar, tab navigation, tab panel, tabbed interface
 
-The **Tabs** component is used to organize and navigate between related content on the same page. Tabs make it easier for users to organize large amounts of content. Tabs are arranged in tab bars called tab groups, where the tab label gives users an indication of what content will be displayed when the tab is selected.
+**Description:** The **Tabs** component organizes related content on the same page in separate tabs. It enables users to switch between different content sections without leaving the page. This is particularly useful for data-heavy pages or for structuring logically related information.
 
-## Construction
+The component is based on the **WAI-ARIA Tabs Pattern**: Each tab is a native `button` element in a shared tab bar; the contents are passed as child elements and each is assigned to a tab. Exactly one content area is visible at any time.
 
-<TabsPreview context="feature" visibleProperties={['_label', '_tabs', '_align', '_hasCreateButton']} />
+**Use cases:**
+- Dividing user profiles into different sections (e.g. personal information, appointments, active services)
+- Categorizing services or benefits into different groups
+- Structuring FAQ pages into thematic categories
+- Multi-tab dashboards with different data views
+- Organizing forms in multi-step processes (if no wizard is required)
 
-After loading the component, the first tab on the left will automatically be visually highlighted as **_active_**. Each tab takes on the status **_active_** after being clicked. The status **_active_** can also be set manually to the index of the registry card using the **`_selected`** attribute.
-The individual contents of the tab are noted in a separate `HTMLDivElement` as `<div>Contents of the tab</div>` within `<kol-tabs></kol-tabs>`.
+## Example
 
-The data in the **`_tabs`** attribute is assigned to the div elements automatically.
+Three tabs with one plant each – the content consists of an image and a short description:
 
-### Events
-
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event | trigger | Value |
-|----------|--------------------------------|----------------------------|
-| `select` | Tab has been selected | Index of the selected tab |
-| `create` | Create button was clicked | - |
-
-## Usage
-
-### Definition of tabs
-
-The data for the tabs can be passed to the **`_tabs`** attribute as objects or a JSON string.
-
-```json
-[{ "_label": "Tab 1", "_icons": "kolicon-house" }, { "_label": "Tab 2", "_on": { "onClose": true } }, { "_label": "Tab 3" }]
-```
-
-### Disable tab
-
-To disable a tab, use the **`_disabled`** attribute.
-
-### Create button
-
-The attribute **`_has-create-button`** can be used to activate an additional button in the tab navigation. This button appears at the end of the tab bar and allows users to dynamically add new tabs.
-
-#### Code
-
-```html
-<kol-tabs _tabs='[{"_label":"Tab 1"},{"_label":"Tab 2"}]' _has-create-button>
-	<div>Inhalt von Tab 1</div>
-	<div>Inhalt von Tab 2</div>
-</kol-tabs>
-```
-
-<SampleAppLink route="tabs/create-button" _label="Beispiel in der Sample App" />
-
-### Behavior
-
-The `_behavior` attribute controls how users switch between tabs:
-
-- `"select-automatic"` (default): Arrow keys switch the active tab directly (W3C standard).
-- `"select-manual"`: Arrow keys move focus only; `Enter` / `Space` activates the focused tab.
-
-### Best practices
-
-- Use tabs to organize and group related content so users don't have to leave the page.
-- Tabs should be positioned in a single, scrollable (if necessary) line above the content they relate to.
-- Use the tab label to clearly and concisely describe the contents of that tab and to distinguish between the different sections.
-- Don't use tabs to create a sequence or history of content that you want the user to read in a specific order.
-- Do not use tabs to compare content (e.g. different specifications).
-- Consider the number of tabs you include in the tab group. If you feel like the number is getting too large, consider breaking up the content further or using a different navigation pattern/component.
-
-### Use cases
-
-- Using tabs you can, for example, divide services or benefits into different categories.
-- Use tabs to organize user profiles into different sections (e.g. personal information, appointments, active services).
-- Use tabs to divide FAQs into different categories.
+<TabsPreview context="example" />
 
 ## Accessibility
 
-### Keyboard controls
+- The tab bar can be reached with `Tab` as a single stop: the focus lands on the selected tab. Users can switch between the tabs with the arrow keys, which improves the usability of the navigation.
+- Screen readers announce the tab bar with the label from `_label`. Each tab needs a label (via `_label` in the tab definition) to make its purpose clear. The `_label` of the component itself is not displayed visibly.
+- Screen readers output the label of the focused and selected tab together with the state "selected". With `_behavior="select-automatic"`, this can lead to a double output (focus + select), but the tested screen readers speak it only once.
+- For screen readers, the visible content area carries the name of its tab. The contents of the tabs that are not selected can be reached neither by screen readers nor with `Tab`.
+- The selected tab is also recognizable by a border when forced colors are active (e.g. Windows contrast mode).
 
-When you jump to them using the **Tab key**, selected tabs are surrounded by a clear focus frame. The individual tabs can be scrolled through using the **left** and **right** arrow keys.
+### Specific design decisions
 
-After opening a tab, you can use the **Tab key** to switch from the header to the content area of ​​the tab.
+| Decision | Rationale |
+| -------- | --------- |
+| The create button is located next to the tab bar and is reached with `Tab`, not with the arrow keys | According to WAI-ARIA, a tab bar may contain only tabs, and the arrow keys only switch between the tabs. |
+| The content area itself cannot be focused, even if it does not contain any focusable elements | A focusable content area had been added for a short time as part of a bug fix. After some research (WAI-ARIA APG, GOV.UK Design System, React Aria), it was removed again to restore the familiar behavior ([Issue #9874](https://github.com/public-ui/kolibri/issues/9874)). |
 
-Regardless of whether the tab switches are located at the top, right, bottom or left, the keyboard controls remain the same. The background is that the layout plays no role when using a screen reader. A different arrow key control due to the layout arrangement would therefore not correspond to the usual W3C operating concept.
+### Links and references
 
-The implementation of the keyboard control was based on the W3C examples.
+- [W3C WAI-ARIA Authoring Practices Guide (APG) – Tabs Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- [W3C APG: Tabs (Manual activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-manual/)
+- [W3C APG: Tabs (Automatic activation)](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/examples/tabs-automatic/)
+- [MDN: tab role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tab_role)
+- [WCAG 2.1: Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html)
 
-The focus here is always on the impaired user. In order to navigate as efficiently as possible across the entire page/application, only 1 switch from the Tab series can be focused. Once the user is on the tab navigation itself, the arrow keys are used to switch between the tabs themselves.
+## Keyboard control
 
-| button | Function |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `Tab` | Focuses on the first active tab. Existing close icons can be accessed with the Tab key. |
-| `Arrow keys (left \| right)` | Switches between tabs. |
-| `Enter` / `Space` (with `select-manual`) | Activates the focused tab. |
+KoliBri implements the arrow keys itself; `Tab`, `Shift+Tab` and `Enter`/`Space` are handled by the browser via the native buttons of the tabs.
+
+| Key                       | Function                                                                                                                                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                     | Moves the focus to the selected tab (only this tab can be reached with `Tab`) or, from there, to the next focusable element, e.g. the create button or an element in the content area.   |
+| `Shift+Tab`               | Moves the focus to the previous focusable element.                                                                                                                                        |
+| `Arrow keys (left/right)` | Switches to the previous or next tab. With `select-automatic`, the tab is selected in the process; with `select-manual`, it is only focused.                                              |
+| `Enter`/`Space`           | Selects the focused tab (relevant with `select-manual`).                                                                                                                                  |
+
+From the last tab, the arrow keys jump to the first and vice versa. Disabled tabs are skipped and cannot be focused.
+
+The arrow keys (left/right) also apply when the tabs are arranged at the side (`_align` `left` or `right`); the `Arrow keys (up/down)` provided for vertical tab bars in the WAI-ARIA Tabs Pattern are not supported, nor are the optional keys `Home` and `End`.
 
 ## FAQ
 
+**When should I use tabs and when not?**  
+Use tabs to organize and group related content logically so that users do not have to leave the page. Do **not** use tabs:
+- to represent a sequential or chronological order (use a stepper or wizard for this)
+- for content comparisons (e.g. different specifications side by side)
+
+Consider the number of tabs: if there are too many tabs (5+), you should subdivide the content further or use an alternative navigation pattern.
+
+**How do I design the tab bar?**  
+Use clear, concise tab labels to describe the content clearly and to distinguish between the sections. Position tabs in a single line above the content they relate to. The tab bar does not scroll: if there is not enough space, it wraps to several lines or arranges the tabs one below the other, depending on the theme.
+
+**How do I assign the contents to the tabs?**  
+By order: the first child element of `KolTabs` is the content of the first tab, the second that of the second tab, and so on. Therefore, pass exactly one child element per entry in `_tabs`.
+
 **How is the active tab determined?**  
-By default, the first tab (index 0) is active on initial load. You can set the active tab manually using the `_selected` attribute or control it via the `select` event.
+On initial load, the first tab (index 0) is active by default – if it is disabled, the first non-disabled tab is. You can set the active tab with the `_selected` attribute (see [Selecting the active tab](#selecting-the-active-tab)). If users select another tab, the component updates `_selected` and triggers the `select` event, which you can use to respond to the change. If the application sets `_selected`, no event is triggered.
 
 **Can a tab be disabled?**  
-Yes, by setting the `_disabled` attribute to `true` in the tab definition.
+Yes, by setting the `_disabled` attribute to `true` in the tab definition (see [Tab definition](#tab-definition)).
 
-**What behaviors (`_behavior`) are available?**  
-`"select-automatic"` (default): Arrow keys switch focus and selection simultaneously.  
-`"select-manual"`: Arrow keys move focus only; selection is made with `Enter` / `Space`.
+**Which behavior (`_behavior`) should I choose?**  
+`select-automatic` is the default variant; both variants are described in the WAI-ARIA Tabs Pattern. `select-manual` gives users more precise control but requires additional interaction. For details, see [Behavior: Automatic vs. manual selection](#behavior-automatic-vs-manual-selection).
 
-## Links and references
+## Features
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-manual.html" _target="_blank" _label="W3C APG: Tabs (Manual activation)"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/example-index/tabs/tabs-automatic.html" _target="_blank" _label="W3C APG: Tabs (Automatic activation)"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tab_role" _target="_blank" _label="MDN: tab role"></kol-link>
-- <kol-link _href="https://dequeuniversity.com/library/aria/tabpanel" _target="_blank"></kol-link>
-- <kol-link _href="https://design-system.service.gov.uk/components/tabs/" _target="_blank"></kol-link>
+### Basic tabs
 
+The simplest use with several tabs. `_label` labels the tab bar for assistive technologies, `_tabs` defines the tabs with their labels.
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_label', '_tabs']}
+	initialProps={{
+		_label: 'Navigation',
+		_tabs: [{ _label: 'Overview' }, { _label: 'Details' }, { _label: 'Settings' }],
+	}}
+/>
+
+### Tab definition
+
+Each entry in `_tabs` needs a `_label`. Individual tabs can optionally be customized:
+
+- `_disabled`: disables the tab. It cannot be selected or focused and is skipped when using the arrow keys.
+- `_icons`: adds icons to the tab.
+- `_hideLabel`: visually hides the label. It is retained as the accessible name and appears as a tooltip on mouse hover and keyboard focus; the position of the tooltip is controlled by `_tooltipAlign`.
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_tabs']}
+	initialProps={{
+		_label: 'Tab definition',
+		_tabs: [
+			{ _label: 'Home', _icons: 'kolicon-house' },
+			{ _label: 'Archive', _disabled: true },
+			{ _label: 'Settings', _icons: 'kolicon-cogwheel', _hideLabel: true },
+		],
+	}}
+/>
+
+### Alignment
+
+The tabs can be aligned in different positions:
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_align']}
+	initialProps={{
+		_label: 'Aligned tabs',
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_align: 'left',
+	}}
+/>
+
+**Available values for `_align`:**
+- `"top"` (default): Tabs at the top
+- `"bottom"`: Tabs at the bottom
+- `"left"`: Tabs on the left
+- `"right"`: Tabs on the right
+
+### Behavior: Automatic vs. manual selection
+
+The `_behavior` parameter controls how users switch between tabs with the keyboard. The `_behavior` mode offers two options to support users with different preferences.
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_behavior']}
+	initialProps={{
+		_label: 'Behavior',
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_behavior: 'select-manual',
+	}}
+/>
+
+**Behavior options:**
+- `"select-automatic"` (default): The arrow keys switch directly to the next tab and show its content.
+- `"select-manual"`: The arrow keys only move the focus; `Enter` / Space select the tab.
+
+### Create button
+
+An additional "New …" button next to the tab bar for dynamically adding new tabs:
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_hasCreateButton']}
+	initialProps={{
+		_label: 'With create button',
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }],
+		_hasCreateButton: true,
+	}}
+/>
+
+The button triggers the `create` event when clicked. The component does not create a tab itself – the application does this by extending `_tabs` and adding the corresponding content.
+
+### Selecting the active tab
+
+Control the active tab programmatically with `_selected`:
+
+<TabsPreview
+	context="feature"
+	visibleProperties={['_selected']}
+	initialProps={{
+		_label: 'Active tab',
+		_tabs: [{ _label: 'Tab 1' }, { _label: 'Tab 2' }, { _label: 'Tab 3' }],
+		_selected: 1,
+	}}
+/>
+
+The value is the index of the tab (0-based). If it refers to a disabled tab, the next non-disabled tab is selected; in the case of the last tab, the previous one.
+
+### Variants
+
+Tabs can also be displayed in different variants, including "sticky" (i.e. staying visible while scrolling):
+
+<TabsPreview
+	context="feature"
+	maxHeight="200px"
+	visibleProperties={['_variant']}
+	initialProps={{
+		_tabs: [
+			{ _label: 'Tab 1' },
+			{ _label: 'Tab 2' }
+		],
+		_variant: 'sticky'
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the Tabs component:
+
+<TabsPreview context="playground" />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                                                                                 | Value                                |
+| -------- | --------------------------------------------------------------------------------------- | ------------------------------------ |
+| `select` | A tab is selected by click, `Enter`/`Space` or arrow key (with `select-automatic`)      | Index of the selected tab (`number`) |
+| `create` | Create button is clicked                                                                | –                                    |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="tabs" />
+</div>

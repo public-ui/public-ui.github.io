@@ -1,36 +1,41 @@
 ---
 title: Properties
-description: The properties of the component are described on this page.
-tags:
-  - Characteristics
-  - Properties
-  - Attributes
-  - Concept
+description: This page describes the properties of the components.
 ---
 
 import { PropertiesOverview } from '@site/src/components/PropertiesOverview';
 import { PropertiesDeprecated } from '@site/src/components/PropertiesDeprecated';
 import { ComponentsDeprecated } from '@site/src/components/ComponentsDeprecated';
 
-The aim is to use uniform properties across all components to make it easier to learn. The following requirements are defined for this:
+The aim is to use properties that are as uniform as possible across all components to make them easier to learn. The following requirements have been defined for this:
 
-- Only one property name for similar properties
-- If possible, uniform descriptions for the same property names
-- If possible, uniform types with the same property names
+- Only one property name for properties of the same kind
+- Where possible, uniform descriptions for identical property names
+- Where possible, uniform types for identical property names
 - Minimize the number of different properties, descriptions and types
 
 ## Current status
 
 <PropertiesOverview />
 
-## Deprecated Properties
+## Deprecated properties
 
-The traits listed in the table below replace numerous deprecated traits (13 von 99, ~13%).
+The properties listed in the following table replace numerous deprecated properties (13 of 98, ~13%).
 
 <PropertiesDeprecated lang="en" />
 
-## Obsolete components
+## Deprecated components
 
-The components listed in the following table will be superseded or removed.
+The initial implementation of KoliBri in version 1 also produced a few components that turned out to be less than ideal over time. Either the components are not well placed, or the way they work and are used is not good. In the future, in version 2, these components will either move to other npm packages or no longer be developed further, and should therefore no longer be used directly from KoliBri / Public-UI.
 
 <ComponentsDeprecated lang="en" />
+
+### Components that continue to exist
+
+- `ButtonGroup` is replaced by the implementation of the `Toolbar` component
+- `LinkGroup` is replaced by the implementation of the `List` component
+- `Logo` moves to a repository and npm package on OpenCoDE that are specific to the German federal government
+
+### Components that are removed
+
+All other components are removed in version 2 without replacement. They can no longer be found in the documentation and will no longer be available via KoliBri / Public-UI.

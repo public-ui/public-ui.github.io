@@ -4,158 +4,293 @@ description: Description, specification and examples for the InputEmail componen
 ---
 
 import Readme from '@site/readmes/input-email/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { PropertyMsgUsage } from '@site/src/components/PropertyMsgUsage';
 import InputEmailPreview from '@site/src/components/previews/components/InputEmail';
+import CharacterCounterNote from './_shared/a11y-properties/character-counter.md';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import ReadOnlyProp from './_shared/feature-properties/read-only.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import CharacterCounterFeature from './_shared/features/character-counter.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import PlaceholderFeature from './_shared/features/placeholder.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputEmail
 
-The input type **Email** creates an input field for emails.
+**Synonyms:** Email Input, Email Field, Email Address Field, Email Text Field
 
-## Construction
+**Description:** **InputEmail** lets users enter and edit one or more email addresses. The component is based on the native HTML5 input type `email`; mobile browsers usually offer an adapted on-screen keyboard for this input type.
 
-<InputEmailPreview context="feature" visibleProperties={['_label', '_multiple', '_disabled']} />
+**Use cases:**
+- Entry of an email address in contact, registration or login forms
+- Recording of a business or private email address in user profiles
+- Entry of a recipient address for notifications or for sending information
+- Recording of several email addresses, for example for invitations or mailing lists
+- Entry of an email address to subscribe to newsletters or other communications
 
-### Events
+## Example
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Default input field for email addresses without any optional fields set:
 
-| Event | trigger | Value |
-|----------|----------------------------------|---------------------------------|
-| `click` | Input field is clicked | - |
-| `focus` | Input field is focused | - |
-| `blur` | Input field loses focus | - |
-| `input` | Value is changed by entering | Current value of the input field |
-| `change` | Entry has been completed | Current value of the input field |
+<InputEmailPreview context="example" />
 
-## Usage
+## Accessibility
 
-Use the **InputEmail** component on forms that require the entry of one or more email addresses.
+* <LabelNote />
+* <ErrorMessageNote />
+* <SuggestionsNote />
+* <CharacterCounterNote />
 
-By default, the component is designed to capture a single email address. Set the **`_multiple`** attribute to capture multiple email addresses. Separate each email address with a comma (,).
+### Specific design decisions
 
-### Best practices
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native HTML5 input type `email` | The component deliberately uses the native HTML5 input type and thus benefits from its standardized support by browsers and assistive technologies. |
+| No automatic adoption of the native format validation: the error state is controlled exclusively via `_msg` in combination with `_touched`. | In dynamic web applications, the application usually controls validation, for example via `onInput` or `onChange`. Native validation via `pattern` is intended for static HTML in forms without `novalidate` (<kol-link _href="https://github.com/public-ui/kolibri/issues/9249" _target="_blank" _label="public-ui/kolibri#9249"></kol-link>). |
+| `_multiple` and `_pattern` as native attributes | Checking several comma-separated addresses and additional format requirements is left to the browser; as with the native format validation, the result is not evaluated. The component does not split the value itself and does not add a hint of its own that several addresses are expected. |
 
-- Make sure to set `id` and `name` correctly so that the data is sent when you submit the form.
-- Use `_hint` to explain to users when multiple addresses are expected (with `_multiple`).
-- Use `_placeholder` as a supplementary hint only, not for critical information.
+### Links and references
 
-### Form attributes
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/email" _target="_blank" _label="MDN Web Docs: Input Type Email"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#email-state-(type=email)" _target="_blank" _label="HTML Living Standard: The input element - type email"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/datalist" _target="_blank" _label="MDN Web Docs: Datalist"></kol-link>
+
+## Keyboard control
+
+<NativeKeyboardIntro />
+
+| Key                       | Function                                                                                 |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| `Tab`                     | Sets the focus to the input field or the next focusable element.                         |
+| `Shift+Tab`               | Sets the focus to the previous focusable element.                                        |
+| `Arrow keys (left/right)` | Moves the cursor within the input value.                                                 |
+| `Arrow keys (up/down)`    | If suggestions (`_suggestions`) are set: Opens the suggestion list and moves through it. |
+| `Home` / `End`            | Sets the cursor to the beginning or end of the input value.                              |
+| `Enter`                   | Submits the surrounding form.                                                            |
+
+<SubmitOnEnterNote />
+
+## FAQ
+
+**How can I display validation errors accessibly?**  
+The native format validation of the HTML5 input type `email` takes place independently of `_msg` and `_touched` and does not replace an accessible error message. Evaluate the input in your application and provide validation errors via `_msg` together with `_touched`. The message is then automatically associated with the field and the field is marked as invalid. Word error messages in a specific and solution-oriented way so that users can see how the email address they entered needs to be corrected.
+
+**How are multiple email addresses processed with `_multiple`?**  
+The value of the input field still contains the complete, comma-separated string. The component does not automatically split it into individual email addresses. The browser removes spaces before and after the individual addresses, so `info@example.com, contact@example.com` becomes `info@example.com,contact@example.com`.
+
+**Are internationalized (Unicode) email addresses supported?**  
+The component uses the native browser validation of the HTML5 input type `email`. Whether internationalized email addresses are supported therefore depends on the respective browser.
+
+**Can I extend the native email validation?**  
+Not via the component. Although `_pattern` is set as the native `pattern` attribute, the result of the check – like that of the native format validation – is neither displayed at the field nor evaluated on submission (see [Additional format requirements](#additional-format-requirements)). Check any additional requirements that are functionally necessary in your application, for example if only email addresses of a specific domain are permitted, and report violations via `_msg`. Also describe such requirements via `_hint`.
+
+<ReadOnlyInsteadOfDisabledFaq />
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
 
 <InputEmailPreview
 	context="feature"
-	visibleProperties={['_label', '_disabled', '_readOnly', '_required', '_hideLabel', '_hideMsg', '_shortKey', '_tooltipAlign']}
-	initialProps={{ _label: 'Email address' }}
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Email address',
+	}}
 />
 
-**Available attributes:**
-- `_disabled`: Disables the input field (use with justification!)
-- `_readOnly`: Prevents editing of the field
-- `_required`: Marks mandatory fields
-- `_hideLabel`: Hides the label visually (remains visible to assistive technologies)
-- `_hideMsg`: Hides the error message visually but keeps it in the DOM for `aria-describedby`
-- `_shortKey`: Adds a visual shortcut hint after the label and instructs screen readers to read it aloud
-- `_tooltipAlign`: Defines where the tooltip is preferably shown (`'top'` | `'right'` | `'bottom'` | `'left'`)
+### Form attributes
 
-### Auto-complete and suggestions
+<FormAttributesFeature />
 
-Use `_autoComplete` to control whether the browser may display completion suggestions. The default is `'off'`. For fields where browser autofill is desired, set `_autoComplete="email"`.
+- <DisabledProp />
+- <ReadOnlyProp />
+- <RequiredProp />
 
-Use `_suggestions` to provide a list of suggested values that are displayed to the user as a selectable datalist during input:
+The properties are mapped 1:1 to the native HTML attributes of the same name on the `input` element.
+
+**Note:** `_name` is used as the HTML attribute `name` and is important for submitting the form.
+
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_disabled', '_readOnly', '_required']}
+	initialProps={{
+		_label: 'Email address',
+		_value: 'name@example.com',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Email address',
+		_hint: 'We only use your email address for notifications.',
+		_msg: { _description: 'Please enter a valid email address, e.g. name@example.com.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Multiple email addresses
+
+With `_multiple`, the field accepts several comma-separated email addresses. The property is passed on as the native `multiple` attribute. The value of the field remains a single, comma-separated string. The entry of several comma-separated email addresses is communicated to assistive technologies accordingly. Use the label or `_hint` to inform users of the expected notation.
+
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_multiple']}
+	initialProps={{
+		_label: 'Email addresses',
+		_multiple: true,
+		_hint: 'Separate multiple addresses with commas',
+		_value: 'info@example.com, contact@example.com',
+	}}
+/>
+
+### Additional format requirements
+
+Use `_pattern` to specify a regular expression that is passed to the input field as the native `pattern` attribute – for example, to describe only addresses of a specific domain. The component does not evaluate the result of the check: it is neither displayed at the field nor does it prevent the surrounding form from being submitted – `kol-form` works with `novalidate`, and a surrounding native `form` element does not include the input field in the shadow DOM in its validation. Therefore, check the requirement in your application and provide error messages via `_msg`.
+
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_pattern']}
+	initialProps={{
+		_label: 'Work email address',
+		_pattern: '.+@example\\.com',
+		_hint: 'Only addresses of the domain example.com',
+	}}
+/>
+
+### Character limit and character counter
+
+<CharacterCounterFeature />
+
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_hasCounter', '_maxLength', '_maxLengthBehavior']}
+	initialProps={{
+		_label: 'Email address',
+		_hasCounter: true,
+		_maxLength: 100,
+		_value: 'name@example.com',
+	}}
+/>
+
+### Autocomplete
+
+Use `_autoComplete` to control whether the browser may suggest saved email addresses. The default value is `'off'`. For fields where browser autocomplete is desired, set the autocomplete token `'email'`.
 
 <InputEmailPreview
 	context="feature"
 	visibleProperties={['_autoComplete']}
-	initialProps={{ _label: 'Email address', _autoComplete: 'email' }}
-/>
-
-## Accessibility
-
-There is no validation of the recorded email addresses within the component.
-To indicate failed validation, use the `_msg` and `_touched` attributes. Additionally, `_pattern` can be used to specify a regular expression pattern for input validation.
-
-Use `_msg` with `_touched` to show validation errors:
-
-<InputEmailPreview
-	context="feature"
-	visibleProperties={['_msg', '_touched', '_pattern']}
 	initialProps={{
 		_label: 'Email address',
-		_msg: { _description: 'Please enter a valid email address.' },
-		_touched: true,
+		_autoComplete: 'email',
 	}}
 />
 
-### Keyboard controls
+### Placeholder
 
-| button | Function |
-| ----- | --------------------------- |
-| `Tab` | Focuses the input field. |
+<PlaceholderFeature />
 
-## Character limit and character counter
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_placeholder']}
+	initialProps={{
+		_label: 'Email address',
+		_placeholder: 'e.g. name@example.com',
+	}}
+/>
 
-With the three attributes `_max-length`, `_max-length-behavior` and `_has-counter`, the input length can be flexibly limited and at the same time provide visual feedback.
+### Hiding the label
 
-### Attributes
+<HideLabelFeature />
 
-| Attribute | Type | Default | Description |
-| ---------------------- | ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `_has-counter` | `boolean` | `false` | Global switch for the character counter. Only if this attribute is **set (= true)** will a counter be output.                                                                                                                                                           |
-| `_max-length` | `number` | — | Maximum number of characters allowed. Effective only if `_has-counter` is active.                                                                                                                                                                                                              |
-| `_max-length-behavior` | `"hard" \| "soft"` | `"hard"` | Specifies how the limit is handled **if** `_max-length` is set:<br />- **hard**: Additionally sets the native `maxlength` attribute and prevents further input.<br />- **soft**: Allows further input; the counter shows remaining or exceeded characters. |
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_label', '_hideLabel']}
+	initialProps={{
+		_label: 'Email address',
+		_hideLabel: false,
+	}}
+/>
 
-### Output variants
+### Icons
 
-| case | `_has-counter` | `_max-length` | `_max-length-behavior` | Visible text |
-| ---: | --------------------- | ------------- | ---------------------- | -------------------------------------------------------- |
-| 1 | *(empty)* or `false` | — | — | — (no counter) |
-| 2 | `true` | *(empty)* | — | `n character` |
-| 3 | `true` | 5 | *(empty)* or `hard` | `n/5 characters` |
-| 4 | `true` | 5 | `soft` | `3 characters still available`<br />*(or `3 characters too many`)* |
+<IconsFeature />
 
-> If `_max-length-behavior="soft"` is used, **the native `maxlength` attribute is *not* set** - so the input field is not hard-limited.
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Email address',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
 
-### Accessibility
+### SmartButton
 
-* The counter updates with a **500ms** delay so that screen reader events are concentrated and do not interrupt typing.
-* For screen readers, a hidden text that is only visible to assistive technologies is also displayed, such as:
-*“You can enter up to 10 characters.”*
+<SmartButtonFeature />
 
-### Examples
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{ _label: 'With SmartButton', _placeholder: 'Placeholder', _smartButton: { _label: 'Action' } }}
+/>
 
-```html
-<!-- Nur Zähler -->
-<kol-input-email _label="E-Mail-Adresse" _has-counter></kol-input-email>
+### Suggestions
 
-<!-- Harte Begrenzung auf 5 Zeichen -->
-<kol-input-email _label="E-Mail-Adresse" _has-counter _max-length="5"></kol-input-email>
+<SuggestionsFeature />
 
-<!-- Weiche Begrenzung auf 5 Zeichen -->
-<kol-input-email
-  _label="E-Mail-Adresse"
-  _has-counter
-  _max-length="5"
-  _max-length-behavior="soft">
-</kol-input-email>
-```
+<InputEmailPreview
+	context="feature"
+	visibleProperties={['_suggestions']}
+	initialProps={{
+		_label: 'Email address',
+		_suggestions: ['info@example.com', 'contact@example.com', 'service@example.com'],
+	}}
+/>
 
-### Summary
+## Playground
 
-* Without `_has-counter` there is **never** a counter.
-* With `_has-counter` **and without** `_max-length` only the currently entered number of characters is displayed.
-* With `_has-counter` **and** `_max-length`, `_max-length-behavior` determines whether the limit is implemented hard (`hard`) or softly (`soft`).
+Try out the various properties of the InputEmail field:
 
-## Links and references
+<InputEmailPreview context="playground" />
 
-- <kol-link _href="https://medium.com/@gavyn/til-autofocus-inputs-are-an-accessibility-problem-32ced60c3109" _target="_blank"></kol-link>
-- <kol-link _href="https://www.jotform.com/blog/html5-datalists-what-you-need-to-know-78024/" _target="_blank"></kol-link>
+## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                             | Value                            |
+| --------- | ----------------------------------- | -------------------------------- |
+| `click`   | Input field is clicked              | -                                |
+| `focus`   | Input field receives focus          | -                                |
+| `blur`    | Input field loses focus             | -                                |
+| `keydown` | A key is pressed in the input field | -                                |
+| `input`   | Value is changed by input           | Current value of the input field |
+| `change`  | Input has been completed            | Current value of the input field |
+
+<div lang="en">
 <Readme />
-
-## Usage _msg
-
-<PropertyMsgUsage />
-
-## Examples
-
-<ExampleLink component="input-email" />
+</div>

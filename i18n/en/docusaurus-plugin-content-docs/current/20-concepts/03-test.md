@@ -1,17 +1,20 @@
 ---
-slug: /concepts/testprocedure
 title: Test procedure
 description: This page describes the test concept.
-tags:
-  - Accessibility
-  - BITV
-  - concept
 ---
 
 # Test procedure
 
-Only through extensive and continuous execution of tests can the functionality and accessibility as elementary quality goals of KoliBri be permanently ensured.
+Only extensive and continuous testing can permanently ensure functionality and accessibility, which are fundamental quality goals of KoliBri.
 
-To ensure the correct functioning of the components, established test methods such as unit testing, snapshot testing and visual screenshot testing are used.
+Established test methods such as unit tests, snapshot tests and visual screenshot tests are used to ensure that the components work correctly.
 
-To ensure the accessibility of the KoliBri component library, a test procedure based on the BITV test was established, which was adapted to the specifics of the development of Web Components. For this purpose, the individual test steps of the BITV test were checked regarding their applicability to each component to be tested, and thus a test catalog adapted to the component library was defined. The ITZBund's internal accessibility test team is responsible for the implementation.
+To ensure the accessibility of the KoliBri component library, a test procedure based on the BITV test was established and adapted to the specifics of web component development. To this end, the individual test steps of the BITV test were reviewed for their applicability to each component to be tested, resulting in a test catalog tailored to the component library. The ITZBund's internal accessibility test team is responsible for carrying out the tests.
+
+## Testing new components and features
+
+New components or features may be marked as untested because the full accessibility test is still pending. For new components and features, the full test may only be possible after a release has been completed.
+
+## Test results and transparency
+
+We are currently working on including all test results in the component documentation to provide the best possible transparency. This makes it possible to see and understand the scope of testing and, where applicable, to point out where the test can be improved.

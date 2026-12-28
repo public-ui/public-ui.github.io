@@ -5,95 +5,104 @@ description: Description, specification and examples for the Quote component.
 
 import Readme from '@site/readmes/quote/readme.md';
 import QuotePreview from '@site/src/components/previews/components/Quote';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Quote
 
-**Synonyms:** Block quote, Quotation, Text citation
+**Synonyms:** Quotation, Blockquote, Citation, Pull quote
 
-**Description:** The **Quote** component presents quotations with a source reference. It supports two display variants: an inline variant for short quotations within body text and a block variant for highlighted, indented quotations. The component semantically connects the quotation with the source via a link.
+**Description:** The **Quote** component presents quotations with a source reference. It supports two display variants: an inline variant (native `q` element) for short quotations in body text and a block variant (native `blockquote` element) for highlighted, indented quotations. The component semantically connects the quotation with its source via a link.
+
+**Use cases:**
+- Customer reviews or user feedback on websites or in marketing material
+- Quotations from books, articles or speeches in editorial content
+- Quotations from academic papers, studies or sources in academic or informative journalistic texts
+- Approvals, recommendations or endorsements by authorities or experts
+- Visual highlights in brochures, web pages or presentations to reinforce messages
 
 ## Example
 
-Display of the standard block variant with quote and source reference:
+Display of a quotation with source reference without any optional fields set (variant `inline`):
 
-<QuotePreview context="example" initialProps={{ _variant: 'block' }} />
+<QuotePreview context="example" />
 
 ## Accessibility
 
-- The component uses semantic HTML (`<blockquote>` or `<q>`) depending on the variant, to correctly inform screen readers and assistive technologies about the structure.
-- The optional `_label` is rendered as a heading or label for the quotation and improves orientation.
-- The source link (`_href`) is fully accessible and can be focused via keyboard.
-- The quotation (`_quote`) is read directly as text content.
+- The quotation is marked up as a quotation and not just highlighted visually. A quotation of the variant `block` is announced by screen readers as a section of its own; the quotation text is read aloud directly.
+- The source is linked to the quotation: The URL from `_href` is stored with the quotation and, if `_label` is set, is additionally available in the source reference as a visible link that can be reached with the keyboard.
+- `_label` is the link text of the source reference and not a heading. Without `_label`, there is neither a visible source reference nor a link to the source.
 
-### Links and References
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Use of the native quotation elements `q` (variant `inline`) and `blockquote` (variant `block`) | Semantic quotation elements make the type of content recognizable to assistive technologies; the quotation structure must be programmatically determinable (WCAG 1.3.1 Info and Relationships). |
+
+### Links and references
 
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/blockquote" _target="_blank" _label="MDN Web Docs - blockquote Element"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/q" _target="_blank" _label="MDN Web Docs - q Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/grouping-content.html#the-blockquote-element" _target="_blank" _label="HTML Living Standard: The blockquote element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-q-element" _target="_blank" _label="HTML Living Standard: The q element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html" _target="_blank" _label="WCAG 2.1 - Info and Relationships"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-link-only.html" _target="_blank" _label="WCAG 2.1 - Link Purpose (Link Only)"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Best Practices / Recommendations
+The quotation itself cannot be operated. Only the link to the source, which is displayed if `_label` is set, can be reached with the keyboard.
 
-- **Inline for body text**: Use the `inline` variant for short quotations within running text or sentences.
-- **Block for emphasis**: Use the `block` variant for longer, standalone quotations that should receive visual attention.
-- **Require source attribution**: Always provide a source (`_href`) so readers can trace the origin of the quotation.
-- **Meaningful labels**: Use `_label` for author, work, or context information to contextualise the quotation.
-- **Accurate quotations**: Reproduce quotations exactly and avoid paraphrasing without indication.
-- **Choose the correct variant**: Decide between inline and block based on the length and significance of the quotation – maintain consistency within the document.
+<NativeKeyboardIntro />
 
-### Use Cases
+| Key         | Function                                                                    |
+| ----------- | --------------------------------------------------------------------------- |
+| `Tab`       | Moves the focus to the link to the source or to the next focusable element. |
+| `Shift+Tab` | Moves the focus to the previous focusable element.                          |
+| `Enter`     | Opens the source in a new tab.                                              |
 
-- **Testimonials**: Customer reviews or user feedback on websites or in marketing material.
-- **Literary references**: Quotations from books, articles, or speeches in editorial content.
-- **Research**: Quotations from academic papers, studies, or sources in academic or informative-journalistic texts.
-- **Endorsements**: Approvals, recommendations, or confirmations from authorities or experts.
-- **Design elements**: Visual highlights in brochures, web pages, or presentations to reinforce messages.
+## FAQ
 
-### FAQ
+**When should I use the variant `block` and when `inline`?**  
+Use the variant `inline` for short quotations in running text or in sentences. The variant `block` is useful for longer, standalone quotations that should stand out from the body text and receive visual attention. Use it if the quotation comprises at least one to two sentences. Decide based on the length and significance of the quotation and maintain consistency within the document.
 
-**When should I use the block variant?**  
-The block variant is suitable for longer, standalone quotations that should stand out from body text. Use it when the quotation spans at least one or two sentences.
+**Do I have to specify a source?**  
+Yes. Always specify a source (`_href`) so that readers can trace the origin of the quotation. To make the source visible and reachable as a link as well, additionally set `_label` (see [Quotation and source reference](#quotation-and-source-reference)).
 
-**What citation format should I use for `_label`?**  
-The separator is flexible – common formats include "Author, Work", "Source (Date)", or simply just the author's name. Consistency within the document is key.
+**Which citation format should I use for `_label`?**  
+Use `_label` for details of the author, work or context to put the quotation into context. The separator is flexible – common formats are "Author, Work", "Source (Date)" or simply "Author name". Consistency within the document is important. Since `_label` is also the link text to the source, it should name the source clearly even without the surrounding text.
 
 **Can I format the quotation with HTML or Markdown?**  
 The `_quote` attribute expects plain text. Formatting should be done via CSS or additional structural elements outside the component.
 
-## Playground
+**May I shorten quotations or reproduce them in paraphrased form?**  
+Reproduce quotations exactly and avoid paraphrasing without indicating it.
 
-Test the various properties of the Quote component:
+## Features
 
-<QuotePreview context="playground" />
+### Quotation and source reference
 
-## Functionality
+The quotation text is set via `_quote`, the URL of the source via `_href` (required). With `_label`, a source reference is displayed after the quotation, which is also the link to the source. The link always opens the source in a new tab. This is indicated by an icon whose text "Opens in new tab." is also read aloud by screen readers.
+
+<QuotePreview context="feature" visibleProperties={['_quote', '_label', '_href']} />
 
 ### Variants
 
 The Quote component offers two display variants:
 
-<QuotePreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'inline' }} />
-
-**Available variants:**
-- `inline`: Short quotation within body text (default)
+- `inline`: Short quotation in body text (default)
 - `block`: Highlighted, indented quotation
 
-### Label and Source Reference
+In both variants, the quotation marks are added automatically and therefore do not belong in `_quote`.
 
-The optional label can serve as an author or work reference, while `_href` enables source verification:
+<QuotePreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'block' }} />
 
-<QuotePreview
-	context="feature"
-	visibleProperties={['_label', '_href']}
-	initialProps={{ _variant: 'block', _label: 'Albert Einstein' }}
-/>
+## Playground
+
+Try out the various properties of the Quote component:
+
+<QuotePreview context="playground" />
 
 ## API
 
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="quote" />
+</div>

@@ -5,113 +5,185 @@ description: Description, specification and examples for the Tree component.
 
 import Readme from '@site/readmes/tree/readme.md';
 import TreePreview from '@site/src/components/previews/components/Tree';
+import CustomKeyboardIntro from './_shared/keyboard/custom-intro.md';
 
 # Tree
 
-**Synonyms:** Hierarchical list, navigation tree, file tree
+**Synonyms:** Tree view, navigation tree, hierarchical list, file tree
 
-**Description:** The **Tree** component displays a hierarchical list in which each item can contain child entries. Items with children can be collapsed or expanded to show or hide deeper levels.
+**Description:** The **Tree** component displays a hierarchical list in which each item can contain child items. Items with children can be expanded or collapsed to show or hide the level below.
+
+The component is based on the **WAI-ARIA Treeview Pattern** in its navigation tree variant: `KolTree` forms a labeled navigation region, and each item is a `KolTreeItem` component with a link. Child items are passed as nested `KolTreeItem` elements.
+
+**Use cases:**
+- Navigation structures of websites, applications, and settings or admin areas, also depending on user role or context
+- Displaying folder and file structures in file browsers
+- Displaying hierarchies in companies, project organizations, teams or departments
+- Categories and subcategories in product catalogs, CMS or documentation systems
+- Multi-level tables of contents, e.g. of API documentation or configuration structures
 
 ## Example
 
-Standard tree with multiple levels and expandable items:
+Default tree with multiple levels and expandable items:
 
 <TreePreview context="example" />
 
 ## Accessibility
 
-The **Tree** component is designed with accessibility and keyboard navigation in mind:
+- For screen readers, the tree is a separate navigation region (landmark) that is named after `_label` and can be reached directly via landmark navigation. Every Tree component therefore needs a `_label` to make its purpose clear to all users. The label is not displayed visibly.
+- Screen readers announce the tree and its items as a tree structure and, for items with children, also announce the state (expanded/collapsed). The state is therefore not conveyed by the arrow icon alone. The child items of collapsed items are neither visible nor reachable by keyboard or for screen readers.
+- The tree can be operated entirely by keyboard: `Tab` moves the focus into the tree; within the tree, users navigate with the arrow keys, `Home`/`End` and by typing initial letters (see [Keyboard control](#keyboard-control)).
+- The clickable area of the arrow icon for expanding and collapsing is at least as large as the minimum size that KoliBri specifies for controls.
+- If the `_href` of an item matches the page reported via `setCurrentLocation()`, screen readers announce the item as the current page. `_active` is not announced to screen readers (see [Current item](#current-item)).
+- Parts of an item's label can be marked up with their own language via `_label` so that screen readers pronounce them correctly.
 
-- **Hierarchical navigation**: The tree structure can be operated completely with the keyboard and is exposed clearly for screen reader users.
-- **ARIA roles and attributes**: The component uses the standardized WAI-ARIA tree pattern to convey its semantic structure.
-- **Keyboard support**: Comprehensive keyboard interaction with arrow keys, `Enter`, `Home`, and `End` enables efficient navigation.
-- **Focus management**: Clear focus indication and predictable focus movement support orientation.
-- **Label requirement**: Every tree requires a `_label` so its purpose is communicated to all users.
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| The tree is a navigation tree: every item is a link with a mandatory `_href`, and `Enter` opens the link target | The component was implemented according to the WAI-ARIA example "Navigation Treeview", in which every item leads to a page. |
+| The expand icon of an item is not a separate tab stop | The target of keyboard operation is the item's link; the arrow keys handle expanding and collapsing. |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/treeview/" _target="_blank" _label="WAI-ARIA APG - Treeview pattern"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tree_role" _target="_blank" _label="MDN - ARIA tree role"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard-accessible.html" _target="_blank" _label="WCAG 2.1 - Keyboard accessible"></kol-link>
+- [W3C WAI-ARIA Authoring Practices Guide (APG) – Treeview Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/)
+- [W3C APG: Navigation Treeview Example](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/examples/treeview-navigation/)
+- [MDN: ARIA tree role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/tree_role)
+- [WCAG 2.1: Link Purpose](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context)
 
-## Usage
+## Keyboard control
 
-### Keyboard interaction
+<CustomKeyboardIntro />
 
-| Key            | Function                                                                                                                                                                                                                      |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`          | Focuses the tree so it can be operated with the keyboard.                                                                                                                                                                      |
-| `↑ / ↓`        | Moves between visible items on the same level.                                                                                                                                                                                 |
-| `→`            | Opens the submenu of the currently focused item, if it has children.                                                                                                                                                           |
-| `←`            | Closes the submenu, if it is open, or moves focus to the parent item.                                                                                                                                                          |
-| `Enter`        | Activates the currently focused item. If `_href` is present, navigation occurs.                                                                                                                                                |
-| `Home`         | Focuses the first item in the tree.                                                                                                                                                                                             |
-| `End`          | Focuses the last item in the tree.                                                                                                                                                                                              |
-| `*`            | Opens all closed sibling items on the current level.                                                                                                                                                                            |
-| Alphanumeric   | Typing a character focuses the next item whose `_label` starts with that character. Repeating the same character continues to the next matching item.                                                                        |
+The exception is `Enter`: as with any native link, it opens the link target of the focused item. In the table, "visible" refers to items whose parent items are all expanded.
 
-### Best practices
+| Key                        | Function                                                                                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                      | Moves the focus to the first visible item of the tree or, from there, to the next focusable element.                                                          |
+| `Shift+Tab`                | Moves the focus to the previous focusable element.                                                                                                            |
+| `Arrow keys (up/down)`     | Moves the focus to the previous or next visible item, regardless of its level.                                                                                |
+| `Arrow key (right)`        | Expands a collapsed item. If it is already expanded, the focus moves to its first child item.                                                                 |
+| `Arrow key (left)`         | Collapses an expanded item. If it is collapsed or has no child items, the focus moves to the parent item.                                                     |
+| `Enter`                    | Opens the link target (`_href`) of the focused item. This does not expand or collapse the item.                                                               |
+| `Home`                     | Moves the focus to the first item of the tree.                                                                                                                |
+| `End`                      | Moves the focus to the last visible item of the tree.                                                                                                         |
+| `*`                        | Expands all items within the parent level of the focused item.                                                                                                |
+| Letters (A–Z) and digits   | Moves the focus to the next visible item whose `_label` starts with this character. Pressing it repeatedly jumps to the next match each time; after the last match, it starts again from the beginning. |
 
-- Use the Tree component for complex hierarchical data sets with multiple nesting levels.
-- Use `_label` on the tree to describe the overall purpose of the structure, for example site map, file system, or organization chart.
-- Configure each `KolTreeItem` with `_label`, `_href`, and optionally `_active`.
-- Use `_open={true}` on items that should be visible immediately, such as top-level branches or primary navigation points.
-- Limit the initially visible depth so the structure remains easy to scan.
-- Use `_active` only to mark the current location or selection, not as a purely decorative state.
-- Keep `_label` values concise so the tree remains readable and responsive.
+Unlike in the WAI-ARIA Treeview Pattern, `*` expands not only the siblings of the focused item but also all items nested within them. Umlauts and special characters are ignored when searching for initial letters, as is input while a modifier key (`Ctrl`, `Alt`, `Shift`, `Cmd`) is pressed. The search only evaluates labels that are present as text in the `_label` attribute; labels with language markup or labels that are only set as a property are not found.
 
-### Use cases
+## FAQ
 
-- File and folder navigation
-- Hierarchical site maps or navigation menus
-- Organization or project structures
-- Category trees in CMS or catalog systems
-- Adaptive menus based on context or user role
-- API or configuration structure browsers
+**When should I use the Tree component?**  
+For complex, hierarchically structured data sets in which elements can have several nesting levels and whose items each lead to a target. Use `_label` to describe the overall goal or purpose of the tree (e.g. "Site map", "File system", "Organizational structure").
 
-### FAQ
+**Can I use a tree item without a tree?**  
+No. Tree and Tree-Item only make sense together: the keyboard control and the tree structure for screen readers are only provided by the surrounding Tree component. Always use it as a wrapper.
 
-**Can I lazy-load tree items?**  
-The KoliBri tree does not provide built-in lazy loading. You can implement it at application level by inserting or removing items when a branch is expanded.
+**How do I configure the individual items?**  
+Set the attributes `_label` and `_href` on each `KolTreeItem` and, optionally, `_open` and `_active`. `_href` is a required field because every item is a link: connect each tree item to a meaningful navigation target, including items that contain child items. The attributes are described in detail on the [Tree-Item component](/docs/components/tree-item) page.
 
-**How many nesting levels are supported?**  
-Technically, any number of levels is possible. In practice, the initially visible depth should stay limited to avoid overloading users.
+**How do I word the labels of the items?**  
+Use clear, precise `_label` texts that make the content or target of the link obvious. Avoid very long `_label` texts to ensure readability and responsive behavior. `_label` only accepts text (optionally with language markup for individual parts). Icons next to the label are not supported and would have to be implemented at application level.
 
-**Can I combine the tree with filtering?**  
-Yes. Filtering is handled at application level by adjusting the data or rendered items passed into the tree.
+**Which items should be expanded initially?**  
+Use `_open` on items whose child items are immediately relevant to users, for example at the top level, for primary navigation items or for the branch containing the current page. Do not expand all branches if this is not necessary: limit the initial depth of the visible levels to keep the tree easy to survey, and let users expand items as needed.
 
-## Playground
+**What do I use `_active` for?**  
+Use `_active` only to mark the current location or selection, not for visual decoration. [Current item](#current-item) describes how to mark the current item for screen readers as well.
 
-Test the different properties of the tree component:
+**How many levels can the Tree component nest?**  
+Technically, any number of levels is possible. However, limit the nesting depth to 3–4 levels to keep the tree easy to survey, as deeper hierarchies make navigation more difficult. It is also recommended to keep the initial depth limited so that users are not overwhelmed.
 
-<TreePreview context="playground" />
+**Can I load the Tree component dynamically (lazy loading)?**  
+The KoliBri Tree component itself has no built-in lazy loading. The tree automatically takes into account items that the application adds or removes later, including for keyboard control. However, expanding and collapsing an item does not trigger an event, so child items must be present before users expand the item.
+
+**Can I use the Tree component with a filter?**  
+Yes, you can filter items dynamically and display only the filtered items. However, this is done at application level by rendering only the matching `KolTreeItem` elements.
+
+**How do I respond to the selection of an item?**  
+When an item is activated (click or `Enter`), the `KolTreeItem` triggers a `click` event with its `_href` as the value (`event.detail`). The same event also occurs when the arrow icon for expanding and collapsing is clicked, although the link target is not opened in that case. The event bubbles up the DOM and can therefore also be handled centrally on `KolTree`. A `click` listener there additionally receives the native `click` event of the link: only the KoliBri event is a `CustomEvent` and carries the `_href` in `event.detail`. `KolTree` itself does not trigger any events of its own.
 
 ## Features
 
 ### Basic tree structure
 
-Each node is represented by a `KolTreeItem` component. The container is defined by `KolTree` with the required `_label` attribute.
+Each tree node is represented by a `KolTreeItem` component. The container is defined by `KolTree` with the required `_label` attribute, which names the navigation region for screen readers.
 
 <TreePreview context="feature" visibleProperties={['_label']} />
 
-### Expanded and collapsed states
-
-The `_open` attribute on `KolTreeItem` controls whether an item is expanded on initial load.
-
-<TreePreview context="feature" visibleProperties={['_open']} />
-
-### Active state
-
-The `_active` attribute marks a tree item as currently active, for example the current page in a navigation.
-
-<TreePreview context="feature" visibleProperties={['_active']} />
-
 ### Nested hierarchies
 
-The tree supports arbitrary nesting depths through nested `KolTreeItem` elements.
+The Tree component supports any number of nesting levels through nested `KolTreeItem` elements.
+The `_open` attribute on `KolTreeItem` controls whether an item is open on initial load.
 
-<TreePreview context="feature" />
+Clicking the expand icon expands or collapses the item without opening the link target; the focus is moved to the item. The item's `click` event is still triggered in this case (see [FAQ](#faq)). Clicking the label opens the link target.
+
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{
+				_label: 'Garden plants',
+				_href: '#/garden-plants',
+				_open: true,
+				_children: [
+					{
+						_label: 'Herbs',
+						_href: '#/garden-plants/herbs',
+						_open: true,
+						_children: [
+							{ _label: 'Basil', _href: '#/garden-plants/herbs/basil' },
+							{ _label: 'Thyme', _href: '#/garden-plants/herbs/thyme' },
+						],
+					},
+					{
+						_label: 'Shrubs',
+						_href: '#/garden-plants/shrubs',
+						_children: [{ _label: 'Rose', _href: '#/garden-plants/shrubs/rose' }],
+					},
+				],
+			},
+			{ _label: 'Houseplants', _href: '#/houseplants' },
+		],
+	}}
+/>
+
+### Current item
+
+The `_active` attribute on `KolTreeItem` marks an item, e.g. the current page in a navigation. The theme highlights the item.
+
+`_active` is not announced to screen readers as the current page. For screen readers to announce an item as the current page, the application must call KoliBri's `setCurrentLocation()` service with the `_href` of the item, as with the [Link component](/docs/components/link#marking-the-current-page).
+
+<TreePreview
+	context="feature"
+	visibleProperties={['_items']}
+	initialProps={{
+		_items: [
+			{ _label: 'Herbs', _href: '#/herbs' },
+			{
+				_label: 'Shrubs',
+				_href: '#/shrubs',
+				_open: true,
+				_children: [
+					{ _label: 'Rose', _href: '#/shrubs/rose' },
+					{ _label: 'Lavender', _href: '#/shrubs/lavender', _active: true },
+				],
+			},
+			{ _label: 'Trees', _href: '#/trees' },
+		],
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the Tree component:
+
+<TreePreview context="playground" />
 
 ## API
 
+<div lang="en">
 <Readme />
+</div>
