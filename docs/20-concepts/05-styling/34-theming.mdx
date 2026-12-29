@@ -156,6 +156,51 @@ import {IndentedText} from '@site/src/components/IndentedText';
 	</KolDetails>
 </p>
 
+## Custom Theming zur Laufzeit mit dem KoliBriDevHelper
+
+Neben eigenen Themes als NPM-Paket lassen sich bereits registrierte Themes auch zur Laufzeit ergänzen. Dafür stellt
+<KoliBri/> den <KolLink
+	_label="KoliBriDevHelper"
+	_href="https://github.com/public-ui/kolibri/blob/develop/packages/components/src/schema/utils/prop.validators.ts"
+	_target="_blank"
+/> bereit. Die wichtigste Methode ist `patchTheme`: Sie überschreibt oder ergänzt das CSS einzelner Komponenten-Tags
+innerhalb eines Themes — ohne dass ein eigenes Theme-Paket nötig ist.
+
+```tsx
+import { KoliBriDevHelper } from '@public-ui/components';
+
+/**
+ * Wichtig: erst nach dem bootstrap() aufrufen, damit Komponenten und Theme bereits registriert sind.
+ */
+KoliBriDevHelper.patchTheme(
+	'default',
+	{
+		'KOL-BUTTON': `
+			button {
+				border: 1px solid red;
+			}`,
+	},
+	{
+		append: true,
+	},
+);
+```
+
+- **`name`** – der Name des registrierten Themes (z. B. `default`).
+- **`map`** – Objekt mit den betroffenen Tags als Schlüssel in Großschreibung (z. B. `KOL-BUTTON`) und dem CSS als Wert.
+- **`options.append`** – bei `true` wird das CSS an das Theme angehängt, andernfalls ersetzt es das bestehende CSS des
+  Tags.
+
+Ein vollständiges Beispiel mit mehreren Tags (`KOL-BUTTON` und `KOL-SPIN`) enthält die Sample-Anwendung von KoliBri (
+<KolLink
+	_label="react.main.tsx"
+	_href="https://github.com/public-ui/kolibri/blob/develop/packages/samples/react/src/react.main.tsx"
+	_target="_blank"
+/>).
+
+Zusätzlich steht `patchThemeTag` zur Verfügung, um gezielt das CSS eines einzelnen Tags zu setzen oder zu ergänzen, sowie
+`getCssStyle`, um das aktuell angewendete CSS auszulesen.
+
 <KolAlert _label="KoliBri-Factory" _type="info" _variant="card">
 	<p>
 		Eigene spezifische Komponenten, die nicht von KoliBri bereitgestellt werden und leider nicht zu den
