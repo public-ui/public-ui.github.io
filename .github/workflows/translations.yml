@@ -1,0 +1,29 @@
+name: Translations
+
+# Prüft, dass ein PR zu jeder geänderten deutschen Seite (docs/, blog/) auch die englische
+# Fassung ändert. Das Label "no-translation-needed" überspringt die Prüfung, z. B. für Tippfehler.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 'workflow-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}'
+  cancel-in-progress: true
+
+jobs:
+  translations:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-translation-needed') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Merge-Commit des PR samt Eltern: HEAD^1 ist der Stand des Zielbranches.
+          fetch-depth: 2
+
+      - name: Check translations
+        run: node scripts/check.translations.js --changed-since HEAD^1

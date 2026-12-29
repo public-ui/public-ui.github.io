@@ -7,7 +7,7 @@ description: Überarbeitet eine KoliBri-Komponentendokumentation (docs/30-compon
 
 Goal: one component page under `docs/30-components/` follows the fixed chapter structure, contains only verified statements, and reads like every other component page. The work ends with a checked page and a short report. Don't commit, push or open PRs unless the user asks. KoliBri bugs you find are reported and – only after the user has confirmed which ones – filed as issues in `public-ui/kolibri` (see step 6).
 
-The English translation under `i18n/en/` is out of scope – don't edit it and don't report on it.
+The German page is the lead version. Once it is final, bring the English translation under `i18n/en/docusaurus-plugin-content-docs/current/` in line with it (end of step 3) – CI fails for pull requests that change only the German side.
 
 The content rules (no implementation details under "Barrierefreiheit", backed rationales, features in "Funktionalitäten", …) are in the repo's `CLAUDE.md`, which is loaded automatically. The chapter schema – which chapters exist, their order and what each must contain – is defined only in `docs/30-components/_STRUCTURE.md`; it is the single source of truth, so read it before editing and don't rely on a remembered chapter order. This skill adds the workflow. [references/kapitel-hinweise.md](references/kapitel-hinweise.md) adds what the schema doesn't cover: migrating pages from the old structure, MDX formats and per-chapter pitfalls.
 
@@ -55,6 +55,10 @@ Follow `docs/30-components/_STRUCTURE.md` chapter by chapter, with [references/k
 - **No bug notes in the page**: don't mention or link KoliBri bugs anywhere on the page – bugs go into the report and, after confirmation, into a KoliBri issue (step 6). Existing bug notes ("Hinweis: … siehe Issue #…") on the page you are editing are removed and listed in the report. Issue links that back a design decision (e.g. a "Begründung" cell) are not bug notes and stay.
 - German prose with correct umlauts, camelCase property names, tabs in JSX, single quotes. No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`. Multi-part abbreviations get a non-breaking space written as entity (`z.&nbsp;B.`, `d.&nbsp;h.`) – not in inline code, code blocks or JSX props.
 
+### English translation
+
+Once the German page is final, apply the same changes to `i18n/en/docusaurus-plugin-content-docs/current/30-components/<komponente>.mdx`, and likewise for every changed snippet in `_shared/`. Translate as close to the original as possible and keep the structure identical: same chapters in the same order, same code blocks, images, previews and snippet imports.
+
 ## 4. Check
 
 Run from the repo root:
@@ -63,6 +67,7 @@ Run from the repo root:
 node .claude/skills/komponenten-doku-anpassen/scripts/mdx-check.cjs . docs/30-components/<komponente>.mdx
 node .claude/skills/komponenten-doku-anpassen/scripts/check-imports.cjs docs/30-components/<komponente>.mdx
 node scripts/check.preview.context.js
+node scripts/check.translations.js
 ```
 
 If you changed a preview or snippet, also run `pnpm run lint` (tsc + ESLint + context check) and re-check every page importing the changed snippet.
