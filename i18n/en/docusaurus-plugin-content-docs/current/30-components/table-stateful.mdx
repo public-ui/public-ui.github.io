@@ -114,9 +114,9 @@ The component supports automatic sorting per column via the `compareFn` function
 		_headers: {
 			horizontal: [
 				[
-					{ key: 'name', label: 'Name', compareFn: (a, b) => a.name.localeCompare(b.name), sortDirection: 'ASC' },
-					{ key: 'family', label: 'Family', compareFn: (a, b) => a.family.localeCompare(b.family) },
-					{ key: 'type', label: 'Type', compareFn: (a, b) => a.type.localeCompare(b.type) },
+					{ key: 'name', label: 'Name', compareFn: (a, b) => String(a.name).localeCompare(String(b.name)), sortDirection: 'ASC' },
+					{ key: 'family', label: 'Family', compareFn: (a, b) => String(a.family).localeCompare(String(b.family)) },
+					{ key: 'type', label: 'Type', compareFn: (a, b) => String(a.type).localeCompare(String(b.type)) },
 					{ key: 'origin', label: 'Origin' },
 				],
 			],
@@ -125,7 +125,7 @@ The component supports automatic sorting per column via the `compareFn` function
 />
 
 **Explanation of the compareFn:**
-The `compareFn` receives the rows to be compared with the general type `KoliBriTableDataType` (`Record<string, unknown>`) and not with their original type (here `PlantRecord`). For clean typing, you therefore have to take the detour via `unknown`:
+The `compareFn` receives the rows to be compared with the general type `KoliBriTableDataType` (`Record<string, unknown>`) and not with their original type (here `PlantRecord`). The example therefore converts the values with `String()`. To work with the original type, take the detour via `unknown`:
 ```jsx
 compareFn: (a, b) => (a as unknown as PlantRecord).name.localeCompare((b as unknown as PlantRecord).name)
 ```

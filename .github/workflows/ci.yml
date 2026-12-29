@@ -26,3 +26,8 @@ jobs:
 
       - name: Run ${{ matrix.task }}
         run: pnpm run ${{ matrix.task }}
+
+      # Reads the source code snippets of the previews from the prerendered pages, so it needs the build.
+      - name: Check preview snippets
+        if: matrix.task == 'build'
+        run: pnpm run check:preview-snippets
