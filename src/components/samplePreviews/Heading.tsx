@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolHeading } from '@public-ui/react-v19';
+import { KolHeading } from '@public-ui/react';
 
 const Heading = () => (
 	<>

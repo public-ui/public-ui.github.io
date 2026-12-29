@@ -1,0 +1,57 @@
+---
+authors:
+  - deleonio
+date: '2026-12-24'
+image: /assets/blog/2026-12-24-migration-v5.jpg
+title: 'Von Version 1 direkt auf 5: das Upgrade mit dem KoliBri-CLI'
+---
+
+# Von Version 1 direkt auf 5: das Upgrade mit dem KoliBri-CLI
+
+Mit Version 5 muss niemand mehr Major für Major nachziehen. Das Migrationstool `@public-ui/kolibri-cli` bringt eine Anwendung von Version 1, 2, 3 oder 4 in einem Lauf auf Version 5. Ich habe das in den letzten Tagen an vier Anwendungen ausprobiert und schreibe hier auf, wie es geht, was dabei herauskam und worauf ihr euch verlassen könnt.
+
+{/* truncate */}
+
+![Titelbild: From v1 straight to v5. Ein Lauf des KoliBri-CLI führt von Version 1 direkt auf Version 5, ohne gelöschte Inhalte.](/assets/blog/2026-12-24-migration-v5.jpg)
+
+## So läuft das Upgrade
+
+1. Startet von einem sauberen Git-Stand. Das Tool läuft nur ohne offene Änderungen und committet selbst nichts. `git reset --hard` ist euer Rückweg.
+2. Installiert genau die CLI-Version, auf die ihr wollt, ohne Versionsbereich: `npm i -g @public-ui/kolibri-cli@5.0.0`.
+3. Schaut euch mit `kolibri migrate . --dry-run` an, was passieren würde. Der Probelauf arbeitet auf einer Kopie und zeigt den vollständigen Diff und den Bericht.
+4. Migriert mit `kolibri migrate .`.
+5. Arbeitet den Bericht `kolibri-migration.md` durch. Er nennt jede offene Stelle mit Datei, Zeile, Grund und Link zur Doku.
+6. Baut, testet und committet.
+
+Vor dem Start nennt das Tool, was ihr prüfen solltet: den passenden React-Adapter (`@public-ui/react-legacy` für React 18, `@public-ui/react` für React 19) und, falls ihr Webpack nutzt, den `file-loader`, der die Icon-Fonts stört. Alle Optionen stehen in der [Migrationsanleitung](/docs/migration).
+
+## Was das Tool nie tut
+
+Das Tool kennt eure Anwendung nicht. Deshalb löscht es keine Inhalte: keine Texte, keine Listeneinträge, keine Routen, keine Verwendungen von Komponenten, keine Styles. Wo Version 5 kein Gegenstück hat, markiert es die Stelle, kommentiert sie aus oder schreibt sie in den Bericht. Entfernen darf es nur Verweise auf KoliBri selbst, die es in Version 5 nicht mehr gibt.
+
+Für ein Feature, das KoliBri gestrichen hat, entscheidet euer Team über die Alternative. Die [Breaking Changes von Version 5](https://github.com/public-ui/kolibri/blob/develop/docs/BREAKING_CHANGES.v5.md) beschreiben die Möglichkeiten.
+
+Dazu trägt das Tool exakte Versionen in die Konfiguration eures Paketmanagers ein. So kommt später kein ungeprüftes Release über einen Versionsbereich ins Projekt.
+
+## Der Test an vier Anwendungen
+
+Als Testfall habe ich die React-Beispielanwendungen aus den Release-Zweigen von Version 1 bis 4 genommen und jede direkt auf Version 5 migriert, mit einem Release Candidate vom 24. Dezember 2026. Die Läufe hat Claude als Agent gefahren, ich habe die Ergebnisse geprüft und entschieden, was ins Tool gehört.
+
+| Startversion | Dateien vom Tool angepasst | Stellen im Bericht | Dateien von Hand angepasst |
+| ------------ | -------------------------- | ------------------ | -------------------------- |
+| 1.7.31       | 96                         | 78                 | 18                         |
+| 2.2.24       | 151                        | 62                 | 16                         |
+| 3.1.6        | 164                        | 61                 | 8                          |
+| 4.8.0        | 249                        | 17                 | 6                          |
+
+Lockfiles sind nicht mitgezählt. Alle vier Läufe endeten ohne Fehler. Die Anwendung aus Version 1 hat danach sofort gebaut, die drei anderen erst nach der Handarbeit, weil `ToasterService` in Version 5 entfallen ist. Der Bericht hat jede dieser Stellen genannt.
+
+Von Hand blieb überall dieselbe Art Arbeit: Ersatz für `ToasterService` festlegen, Beispielseiten entfernter Komponenten löschen, ein Theme aus der Auswahl nehmen, das es nicht mehr gibt, und in der Anwendung aus Version 1 zwei Webpack-Regeln für die Icon-Fonts. Die meisten Zeilen dieser Handarbeit waren Löschungen, die ich bewusst entschieden habe. Danach haben alle vier Anwendungen gebaut.
+
+## Was die Tests am Tool verbessert haben
+
+Ich habe vier Testrunden über zwei Tage gefahren, jede mit einem neueren Release Candidate. Dabei sind acht Punkte aufgefallen, am Tool und an seiner Doku. Alle sind behoben. Zum Beispiel meldet das Tool in Version 5 auch einen Komponenten-Tag, der nur als Text im Code steht.
+
+Vier Beispielanwendungen sind nicht eure Anwendung. Der Bericht prüft keine Callbacks, keine Styles und keine Eigenschaften, die ein Skript setzt. Typprüfung und Tests bleiben also Teil des Upgrades.
+
+Fangt mit dem Probelauf an. Er ändert nichts und zeigt euch, wie viel Arbeit vor euch liegt. Wenn das Tool bei euch etwas übersieht, schreibt bitte ein [Issue](https://github.com/public-ui/kolibri/issues/new/choose) mit der Ausgabe von `kolibri info`.

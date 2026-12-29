@@ -4,91 +4,156 @@ description: Description, specification and examples for the ButtonLink componen
 ---
 
 import Readme from '@site/readmes/button-link/readme.md';
-import { ExampleLink } from '@site/src/components/ExampleLink';
 import ButtonLinkPreview from '@site/src/components/previews/components/ButtonLink';
+import { ExampleLink } from '@site/src/components/ExampleLink';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import ButtonOrLinkFaq from './_shared/faq/button-or-link.md';
 
 # ButtonLink
 
-**Synonyms:** Button-Link, Pseudo-Link
+**Synonyms:** Button link, Pseudo link, Text button, Link-styled button
 
-**Description:** The **ButtonLink** component is semantically a button but has both the visual appearance and functional behavior of a link. It combines all relevant properties of the button with the design characteristics of a link, enabling more flexible styling of interactive elements.
+**Description:** The **ButtonLink** component is semantically a button but has the visual appearance of a link. It is based on the native HTML element `button`, combines all relevant properties of the button with the design characteristics of a link and thus enables more flexible styling of interactive elements.
+
+**Use cases:**
+- Contextual actions that should look similar to links but semantically require buttons
+- Navigation in tables or lists that requires button semantics for accessibility
+- Triggering business logic that should look as visually unobtrusive as a link
 
 ## Example
 
-A button that looks and behaves like a link:
+A button that looks like a link – displayed without any optional fields set:
 
 <ButtonLinkPreview context="example" initialProps={{ _label: 'Button looks like a link' }} />
 
 ## Accessibility
 
-- The component is semantically a button, which is important for accessibility – screen readers present the element correctly as a button.
-- The visual link design is implemented via CSS and does not affect the semantic role.
-- The component supports all standard button accessibility properties such as `_disabled`, `_ariaExpanded`, `_ariaSelected`, `_ariaControls` and `_ariaDescription`.
-- Keyboard navigation and focus management follow standard button patterns.
+- The component retains the **semantic role of the button**: screen readers announce it as a button regardless of its link appearance; it does not appear in a screen reader's list of links.
+- The visible label (`_label`) is also the accessible name. Screen readers therefore announce the same text that sighted users read; decorative icons and the visible keyboard shortcut hint are not part of the name. How keyboard shortcuts are announced is described under [Keyboard shortcuts](#keyboard-shortcuts).
+- By default, the ButtonLink has no minimum size, just like a link in body text. With `_inline={false}`, it is at least 44 × 44 pixels in size and thus meets the target size defined in WCAG 2.5.5 (see [Inline or standalone display](#inline-or-standalone-display)).
+- The underline of the label is emphasized on focus and hover; the Default theme additionally shows a border around the label on focus. In the contrast mode of the operating system (e.g. "Contrast themes" on Windows), the ButtonLink is displayed with a border like a button and not like a link. The disabled state can be recognized there by its own system color.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" _target="_blank" _label="WAI-ARIA APG - Button Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html" _target="_blank" _label="WCAG 2.1 - Name, Role, Value"></kol-link>
+| Decision | Rationale |
+| --- | --- |
+| Use of the native HTML element `button` | The ButtonLink is semantically a button that merely looks like a link. Screen readers therefore present the element correctly as a button; the link design does not affect the semantic role. |
+| The role of the button cannot be changed | KoliBri gives preference to the semantic role of the HTML element and does not allow any customization. The `_role` property is therefore deprecated and is no longer applied. |
+| No variants as with the button and no `_customClass` | Unlike a button, a link is not offered in several variants (`primary`, `secondary` etc.). For the ButtonLink, `_variant` therefore only accepts custom names (see [Further properties](#further-properties)). |
 
-## Usage
+### Links and references
 
-### Difference between Button and Link
+- [WAI-ARIA Authoring Practices Guide: Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/)
+- [MDN Web Docs: HTML button element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button)
+- [HTML Living Standard: The button element](https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element)
+- [WCAG 2.1: Name, Role, Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html)
+- <ExampleLink component="button-link" />
 
-The ButtonLink component is suitable for cases where the semantic structure of a button is required but the visual appearance of a link is desired:
+## Keyboard control
 
-- **Button**: Semantically and visually a button – use this for primary actions.
-- **Link**: Semantically and visually a link – use this for navigation.
-- **ButtonLink**: Semantically a button, visually a link – use this when you need a link-like appearance with button semantics.
+<NativeKeyboardIntro />
 
-### Best Practices / Recommendations
+| Key               | Function                                                                                                                         |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`             | Moves focus to the ButtonLink or to the next focusable element.                                                                  |
+| `Shift+Tab`       | Moves focus to the previous focusable element.                                                                                   |
+| `Enter` / `Space` | Activates the ButtonLink. With `_type="submit"` or `"reset"`, it acts on the surrounding form (see [Button type](#button-type)). |
 
-- Use ButtonLink only when it makes sense to combine a link-like appearance with button semantics.
-- Use the `_disabled` property with justification – disabled ButtonLinks should explain why they are not available.
-- Icons should be used sparingly and meaningfully via the `_icons` property.
-- Use the `_on` property with a click callback to control the component – not `_href`.
+Unlike with a native link, `Space` also activates the ButtonLink – this distinguishes it from the [Link](./link.mdx) despite the identical appearance.
 
-### Use Cases
+In addition to the native behavior, `Escape` closes the tooltip of a ButtonLink with a hidden label (`_hideLabel`) while it is displayed.
 
-- Contextual actions that should look link-like but require button semantics
-- Navigation in tables or lists that require button semantics for accessibility
-- Business logic triggers that should appear visually unobtrusive like links
+Disabled ButtonLinks (`_disabled`) are not part of the tab order.
 
-## Playground
+## FAQ
 
-<ButtonLinkPreview context="playground" />
+<ButtonOrLinkFaq />
 
-## Functionality
+**Can I set `_href` or `_target`?**  
+No. Unlike a link, the ButtonLink has no link target. Control the component via the `_on` property with a click callback (see [Events](#events)). If you actually want to navigate to another page or open a new tab, use a [Link](./link.mdx).
 
-### Basic ButtonLink
+**When should I disable a ButtonLink?**  
+Use the `_disabled` property with a justification – disabled ButtonLinks should explain why they are not available (see [Disabled state](#disabled-state)).
 
-A simple ButtonLink with basic properties:
+**How do I use icons?**  
+Icons should be used sparingly and meaningfully via the `_icons` property (see [Icons](#icons)).
 
-<ButtonLinkPreview context="feature" initialProps={{ _label: 'Works like a button' }} visibleProperties={['_label']} />
+**Are `_name` and `_value` submitted with the form?**  
+No. The ButtonLink does not contribute anything to the form data. Instead, `_value` is passed to the `click` event and the `onClick` callback when the ButtonLink is clicked (see [Events](#events)).
 
-### With Icons
+## Features
 
-ButtonLink with icons before and/or after the label:
+### Label
+
+The visible label is set via `_label`:
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'With icon', _icons: 'fa-solid fa-heart' }}
+	initialProps={{ _label: 'Works like a button' }}
+	visibleProperties={['_label']}
+/>
+
+### Icons
+
+Icons can be added via `_icons`. Pass an object with the positions `top`, `right`, `bottom` and `left`, each with an icon class or as an object with `icon` and, optionally, `label` and `style`:
+
+<ButtonLinkPreview
+	context="feature"
+	initialProps={{ _label: 'Home', _icons: { left: 'kolicon-house' } }}
 	visibleProperties={['_label', '_icons']}
 />
 
-### With Hidden Label
+For a single icon to the left of the text, the icon class as a string is sufficient, e.g. `_icons="kolicon-house"`.
 
-The label is hidden and only displayed as a tooltip:
+An icon without a `label` is considered decorative and is not announced by screen readers. If an icon carries information that is not already evident from the label, pass it as an object with `label`.
+
+### Icon-only ButtonLink
+
+With `_hideLabel`, only the icon is displayed and the label is shown as a tooltip:
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'Tooltip', _hideLabel: true }}
-	visibleProperties={['_hideLabel']}
+	initialProps={{ _label: 'Home', _icons: { left: 'kolicon-house' }, _hideLabel: true, _inline: false }}
+	visibleProperties={['_hideLabel', '_icons', '_tooltipAlign']}
 />
 
-### Disabled
+**Note:** The `_label` attribute must be set even if only an icon is displayed – it is used for screen readers and the tooltip.
 
-A disabled ButtonLink does not respond to interactions:
+Without a visible label, the ButtonLink is only as large as the icon by default. Therefore, set `_inline={false}` as in the example so that the clickable area is at least 44 × 44 pixels in size (see [Inline or standalone display](#inline-or-standalone-display)).
+
+The tooltip appears after a short delay as soon as the ButtonLink is hovered with the mouse or focused with the keyboard. It remains visible as long as the mouse pointer is over the ButtonLink or the tooltip, and it can be closed with `Escape`. After a click, it is hidden until the user leaves the ButtonLink and returns to it. Use `_tooltipAlign` to set the preferred position (`top` (default), `right`, `bottom`, `left`); if there is not enough space, the tooltip switches to another side.
+
+### Inline or standalone display
+
+With `_inline` (default: `true`), the ButtonLink adapts to the height and width of the surrounding text like a link. With `_inline={false}`, it is displayed as a standalone element and is at least 44 × 44 pixels in size – use this for ButtonLinks outside of body text so that they meet the target size defined in WCAG 2.5.5.
+
+<ButtonLinkPreview
+	context="feature"
+	initialProps={{ _label: 'Standalone ButtonLink', _inline: false }}
+	visibleProperties={['_inline']}
+/>
+
+### Button type
+
+The HTML button type is controlled via `_type`. `submit` and `reset` only work within a form; in the following example, a click therefore has no effect:
+
+<ButtonLinkPreview
+	context="feature"
+	initialProps={{ _label: 'Submit form', _type: 'submit' }}
+	visibleProperties={['_type']}
+/>
+
+**Available types:**
+- `button` – Standard button (default)
+- `submit` – Submits the form
+- `reset` – Triggers the `reset` event on the form
+
+Since the native `button` element is located in the shadow DOM of the component, KoliBri adds the connection to the form: with `submit` and `reset`, the ButtonLink looks for the surrounding `form` or `kol-form` element – even across shadow DOM boundaries – and triggers the submission or the `reset` event there. KoliBri does not reset the values of the fields on `reset`; the application does this by responding to the `reset` event.
+
+### Disabled state
+
+The ButtonLink is disabled with `_disabled`. Disabled ButtonLinks can neither be focused nor activated and do not trigger any events; the behavior corresponds to the native HTML button. If `_hideLabel` is set as well, the tooltip with the label can therefore not be opened with the keyboard.
 
 <ButtonLinkPreview
 	context="feature"
@@ -96,19 +161,32 @@ A disabled ButtonLink does not respond to interactions:
 	visibleProperties={['_disabled']}
 />
 
-### With Keyboard Shortcut
+### Keyboard shortcuts
 
-A visual hint for an available keyboard shortcut:
+Use `_accessKey` and `_shortKey` to point out a keyboard shortcut. Both are displayed as a hint after the label. Unlike with the [Button](./button.mdx), the matching letter is not highlighted because the entire label is underlined. Only one of the two properties can be set at a time.
+
+- `_accessKey`: Defines the key combination for triggering or focusing the ButtonLink. It is passed on to the native `accesskey` attribute; which modifier keys have to be pressed depends on the browser and operating system.
+- `_shortKey`: Defines a visual shortcut hint and has it read out by screen readers. The key combination itself must be implemented by the application.
 
 <ButtonLinkPreview
 	context="feature"
-	initialProps={{ _label: 'With Shortkey', _shortKey: 's' }}
-	visibleProperties={['_shortKey']}
+	initialProps={{ _label: 'Save', _shortKey: 's' }}
+	visibleProperties={['_accessKey', '_shortKey']}
 />
 
-### ARIA Attributes
+### Further properties
 
-ButtonLink with ARIA attributes for extended semantics:
+The ButtonLink also supports the following attributes:
+
+| Property           | Description                                                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `_name`            | Technical name of the ButtonLink; it is not submitted with the form data                                                          |
+| `_value`           | Value that is passed to the `click` event and the `onClick` callback on click                                                     |
+| `_variant`         | Custom name for styling by a theme; `_variant="compact"` results in the CSS class `kol-button--compact`. The variants of the button do not exist here; the Default theme offers `small` with a smaller font |
+| `_ariaControls`    | Defines which elements are controlled by this ButtonLink (`aria-controls`)                                                        |
+| `_ariaDescription` | Supplementary description that screen readers announce in addition to the label; it is not displayed visibly                      |
+| `_ariaExpanded`    | Indicates whether the ButtonLink controls an expanded element (`aria-expanded`)                                                   |
+| `_ariaSelected`    | Indicates whether the interactive element is selected (`aria-selected`); WAI-ARIA provides this attribute only for roles such as `tab` or `option`, not for buttons |
 
 <ButtonLinkPreview
 	context="feature"
@@ -117,22 +195,28 @@ ButtonLink with ARIA attributes for extended semantics:
 		_ariaExpanded: false,
 		_ariaControls: 'menu-content',
 	}}
-	visibleProperties={['_ariaControls', '_ariaExpanded', '_ariaSelected']}
+	visibleProperties={['_name', '_value', '_ariaControls', '_ariaDescription', '_ariaExpanded', '_ariaSelected']}
 />
 
-### Events
+## Playground
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event         | Trigger                                                                                          | Value             |
-| ------------- | ------------------------------------------------------------------------------------------------ | ----------------- |
-| `click`       | Element is clicked                                                                               | `_value` property |
-| `onMouseDown` | A pointing device key is pressed while the pointer is inside the element                         | –                 |
+<ButtonLinkPreview context="playground" initialProps={{ _label: 'ButtonLink', _inline: true }} />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event       | Trigger                                     | Value             |
+| ----------- | ------------------------------------------- | ----------------- |
+| `click`     | ButtonLink is clicked or activated          | `_value` property |
+| `mousedown` | Mouse button is pressed over the ButtonLink | -                 |
+| `focus`     | ButtonLink receives focus                   | -                 |
+| `blur`      | ButtonLink loses focus                      | -                 |
+
+The corresponding callbacks `onClick`, `onMouseDown`, `onFocus` and `onBlur` are available via `_on`. `onClick` is only called with `_type="button"`; with `submit` and `reset`, only the `click` event is triggered.
+
+<div lang="en">
 <Readme />
-
-### Further Information
-
-<ExampleLink component="button-link" />
+</div>

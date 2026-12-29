@@ -1,122 +1,155 @@
 ---
 title: Split-Button
-description: Description, specification and examples for the Split Button component.
+description: Description, specification and examples for the Split-Button component.
 ---
 
 import Readme from '@site/readmes/split-button/readme.md';
 import SplitButtonPreview from '@site/src/components/previews/components/SplitButton';
+import EventsIntro from './_shared/api/events-intro.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Split-Button
 
-**Synonyms:** Split Button, Action Button with Menu, Dropdown Button
+**Synonyms:** Split button, Action button with menu, Dropdown button, Menu button
 
-**Description:** The **Split-Button** is a two-part button consisting of a primary button for a main action and a secondary button for a context menu (Popover). The secondary button opens a dropdown menu with additional actions, while the primary button can optionally be configured for a specific main action. If no dedicated event handler is defined for the primary button, it also opens the menu.
+**Description:** The **Split-Button** is a two-part button consisting of a primary button for a main action and a secondary button that opens a context menu (popover) with additional actions. Both parts are native `button` elements; the menu uses the native HTML Popover API and accepts any content via the slot, e.g. a vertical toolbar.
+
+**Use cases:**
+- Download buttons with various file formats
+- Edit menus with options such as edit, duplicate, delete
+- Quick actions in table rows (e.g. "more actions" buttons)
+- Media player controls with playback options
+- Related actions in toolbars or navigation bars
 
 ## Example
 
-Standard Split-Button with context menu:
+Display of a Split-Button with a sample menu and without any optional fields set:
 
 <SplitButtonPreview context="example" />
 
 ## Accessibility
 
-- The Split-Button requires a visible label via `_label` to be correctly recognized by screen readers.
-- The dropdown menu is keyboard-accessible and is recognized by assistive technologies as an expandable element.
-- The state of the menu (open/closed) should be clearly indicated through visual and semantic cues.
-- `_ariaExpanded` can be used to communicate the current state of the menu to assistive technologies.
-- `_shortKey` can be used to add keyboard shortcuts that are read aloud by screen readers.
-- The `_accessKey` attribute allows the definition of key combinations for quick access.
+- The primary button and the menu button are two separate buttons that can be reached one after the other with the keyboard and each have their own accessible name.
+- The label from `_label` is the accessible name of the primary button. It is mandatory and is retained for screen readers even if the label is visually hidden (`_hideLabel`).
+- The menu button has a label translated by KoliBri (English default: "Show options"), which is announced by screen readers and displayed to sighted users as a tooltip.
+- Screen readers recognize the menu button as an expandable element and announce whether the menu is open or closed. KoliBri keeps this state up to date itself – even if the menu is closed with `Escape` or by clicking outside.
+- When the menu is opened, the focus remains on the menu button; the menu content follows immediately in the tab order.
+- In the Default theme, both buttons are at least 44 × 44 pixels in size.
 
-### Links and References
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/button/" _target="_blank" _label="WAI-ARIA APG - Button Pattern"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-expanded" _target="_blank" _label="MDN - aria-expanded attribute"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/API/Popover_API" _target="_blank" _label="MDN - Popover API"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Keyboard Navigation
+<NativeKeyboardIntro />
 
-| Key            | Function                                                                  |
-| -------------- | ------------------------------------------------------------------------- |
-| `Tab`          | Focuses the Split-Button.                                                 |
-| `Enter`        | Activates the primary button or opens the menu (if configured).           |
-| `Space`        | Opens the dropdown menu (secondary button).                               |
-| `Arrow Keys`   | Navigation in the dropdown menu when it is open.                          |
-| `Escape`       | Closes the dropdown menu.                                                 |
+| Key                                | Function                                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`                              | Moves focus to the primary button, then to the menu button. If the menu is open, the menu content follows next.               |
+| `Shift+Tab`                        | Moves focus to the previous focusable element.                                                                                |
+| `Enter` / `Space` (primary button) | Triggers the main action. With `_type="submit"` or `"reset"`, the primary button acts on the surrounding form.                |
+| `Enter` / `Space` (menu button)    | Opens or closes the menu. The focus remains on the menu button.                                                               |
+| `Escape`                           | Closes the open menu.                                                                                                         |
 
-### Best Practices / Recommendations
+Navigation within the menu is not provided by the Split-Button but by the content in the slot: a vertical toolbar (`KolToolbar`), for example, uses the arrow keys to move between its entries.
 
-- Use the Split-Button when you need both a primary action and additional related actions.
-- Place the most important/frequent action in the primary button and alternatives in the menu.
-- Use meaningful icons in the `_icons` property to make the function immediately understandable.
-- Define an event handler for the primary button only if it should have a separate action — otherwise it also opens the menu.
-- Limit the number of menu items to a manageable amount (typically 3–6 entries).
-- Use variants like `_variant="danger"` for destructive actions to visually warn users.
-- With `_hideLabel` you can visually hide the label and make it only visible as a tooltip and for screen readers.
+If the Split-Button is disabled (`_disabled`), both buttons are not part of the tab order.
 
-### Use Cases
+## FAQ
 
-- Download buttons with various file formats
-- Edit menus with options such as Edit, Duplicate, Delete
-- Quick actions in table rows (e.g. more-actions buttons)
-- Media player controls with playback options
-- Related actions in toolbars or navigation bars
+**When do I use a Split-Button?**  
+Use the Split-Button if you need both a primary action and additional related actions. Place the most important or most frequent action in the primary button and alternatives in the menu. Limit the number of menu items to a manageable amount (typically 3–6 entries).
 
-## Playground
+**Can the primary button also open the menu?**  
+No. The primary button always triggers the main action and does not open the menu even if no `onClick` callback is set. The menu is opened exclusively via the menu button. If you only need a menu without a main action, use the [PopoverButton](./popover-button.mdx).
 
-<SplitButtonPreview context="playground" />
+**Does the menu close after an entry has been selected?**  
+No. The menu closes on `Escape`, on a click outside the menu and when the menu button is pressed again. If it should be closed after an entry has been selected, call the `closePopup()` method in your application.
+
+**Do I have to specify the state of the menu via `_ariaExpanded`?**  
+No. KoliBri itself sets the state of the menu (open/closed) on the menu button. `_ariaExpanded` and `_ariaControls` refer to the primary button and are only necessary if that button itself expands or collapses another area.
+
+**How do I use icons meaningfully?**  
+Use meaningful icons in the `_icons` property to make the function understandable at first glance. An icon does not replace the label: even if the label is hidden (`_hideLabel`), `_label` must clearly describe the main action.
+
+**How do I mark destructive actions?**  
+Use variants such as `_variant="danger"` for destructive actions to warn users visually. The variant affects the primary button; the menu button keeps its default appearance. Do not convey the meaning through color alone, but also through the label.
+
+**Are custom keyboard shortcuts supported?**  
+With `_accessKey` and `_shortKey`, you can point out a keyboard shortcut for the primary button (see [Keyboard shortcuts](#keyboard-shortcuts)). The application itself must implement the key combination announced via `_shortKey`.
 
 ## Features
 
-### Label and Basic Configuration
+### Label and basic configuration
 
-Minimum configuration for a functional Split-Button: `_label`.
+Minimum information for a functional Split-Button: `_label` for the label of the primary button. The actions of the menu are placed in the slot as content, in the example a vertical toolbar.
 
 <SplitButtonPreview context="feature" visibleProperties={['_label']} />
 
 ### Variants
 
-The Split-Button supports various visual variants for different contexts:
+The Split-Button supports various visual variants for different contexts. The variant affects the primary button:
 
 <SplitButtonPreview context="feature" visibleProperties={['_variant']} initialProps={{ _variant: 'primary' }} />
 
 **Available variants:**
 - `normal`: Default design
-- `primary`: Primary / main action
+- `primary`: Primary/main action
 - `secondary`: Secondary action
-- `tertiary`: Tertiary / subtle action
+- `tertiary`: Tertiary/subtle action
 - `danger`: Warning for destructive actions
-- `ghost`: Subtle design without background
-- `custom`: Custom styling via `_custom-class`
+- `ghost`: Unobtrusive design without a background
+- custom class names: `_variant` also accepts names of your own, several separated by spaces (e.g. `_variant="primary cta"`)
 
-### Icons and Label Styling
+### Icons and label styling
 
-Icons can be added via `_icons` and the label can be hidden via `_hideLabel`:
+Icons can be added via `_icons`, and the label can be visually hidden via `_hideLabel`. The label is then displayed as a tooltip on mouse hover and keyboard focus; use `_tooltipAlign` to set its preferred position (`top` (default), `right`, `bottom`, `left`).
 
-<SplitButtonPreview context="feature" visibleProperties={['_icons', '_hideLabel']} />
+<SplitButtonPreview
+	context="feature"
+	visibleProperties={['_icons', '_hideLabel', '_tooltipAlign']}
+	initialProps={{ _icons: 'kolicon-house', _hideLabel: true }}
+/>
 
-### Tooltip and Keyboard Shortcuts
+### Disabled state
 
-Configure tooltip position and keyboard shortcuts:
-
-<SplitButtonPreview context="feature" visibleProperties={['_tooltipAlign', '_shortKey']} />
-
-### Disabled State
-
-The Split-Button can be disabled via `_disabled`:
+The Split-Button can be disabled via `_disabled`. This disables the primary button and the menu button together: they are not focusable and do not trigger any actions.
 
 <SplitButtonPreview context="feature" visibleProperties={['_disabled']} initialProps={{ _disabled: true }} />
 
-### Events
+### Keyboard shortcuts
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+Use `_accessKey` and `_shortKey` to point out a keyboard shortcut for the primary button. Both are displayed as a hint after the label. Only one of the two properties can be set at a time.
 
-| Event         | Trigger                                                                                     | Value             |
-| ------------- | ------------------------------------------------------------------------------------------- | ----------------- |
-| `click`       | Primary or secondary button is clicked                                                      | `_value` property |
-| `onMouseDown` | A pointing device key is pressed while the pointer is inside the element                    | -                 |
+- `_accessKey`: Defines the key combination for triggering or focusing the primary button. It is passed on to the native `accesskey` attribute; which modifier keys have to be pressed depends on the browser and operating system.
+- `_shortKey`: Defines a visual shortcut hint and has it read out by screen readers. The key combination itself must be implemented by the application.
+
+<SplitButtonPreview context="feature" visibleProperties={['_accessKey', '_shortKey']} initialProps={{ _shortKey: 's' }} />
+
+## Playground
+
+<SplitButtonPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event       | Trigger                                                    | Value             |
+| ----------- | ---------------------------------------------------------- | ----------------- |
+| `click`     | Primary button is clicked or activated                     | `_value` property |
+| `click`     | Menu button is clicked or activated                        | -                 |
+| `mousedown` | Mouse button is pressed over the primary or menu button    | -                 |
+| `focus`     | Primary or menu button receives focus                      | -                 |
+| `blur`      | Primary or menu button loses focus                         | -                 |
+
+Only the `onClick` callback is called via `_on`, and only for the primary button with `_type="button"`. `onMouseDown`, `onFocus` and `onBlur` are not called; use the events of the same name instead.
+
+<div lang="en">
 <Readme />
+</div>

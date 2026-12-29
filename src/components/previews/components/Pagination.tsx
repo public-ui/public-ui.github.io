@@ -9,7 +9,7 @@ import {
 } from '../properties';
 import PageSizeOptionsProperty from '../properties/PageSizeOptionsProperty';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolPagination } from '@public-ui/react-v19';
+import { KolInputText, KolPagination } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';

@@ -1,4 +1,4 @@
-import { KolTableStateful } from '@public-ui/react-v19';
+import { KolTableStateful } from '@public-ui/react';
 import type { FC } from 'react';
 import React from 'react';
 import { dangerouslySetInnerHTML } from '../../shares/utils';
@@ -27,7 +27,7 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 							{
 								label: 'Quality',
 								key: 'quality',
-								width: 96,
+								width: 144,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, `<b>${(row as Tupel).quality}</b>`),
 							},
@@ -35,12 +35,13 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 								label: 'Priority',
 								key: 'prio',
 								textAlign: 'left',
-								width: 64,
+								width: 100,
 							},
 							{
 								label: 'Description',
 								textAlign: 'left',
 								key: 'desc',
+								width: 320,
 							},
 						],
 					],
@@ -54,7 +55,7 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 					{
 						quality: 'Usability',
 						prio: 'AAA',
-						desc: 'BITV- und Usability-Test',
+						desc: 'BITV and usability testing',
 					},
 					{
 						quality: 'Maintainability',
@@ -95,7 +96,7 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 							{
 								label: 'Qualität',
 								key: 'quality',
-								width: 96,
+								width: 144,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, `<b>${(row as Tupel).quality}</b>`),
 							},
@@ -103,12 +104,13 @@ export const WelcomeQualityTable: FC<Props> = ({ lang }) => {
 								label: 'Priorität',
 								key: 'prio',
 								textAlign: 'left',
-								width: 64,
+								width: 100,
 							},
 							{
 								label: 'Erläuterung',
 								textAlign: 'left',
 								key: 'desc',
+								width: 320,
 							},
 						],
 					],
@@ -174,21 +176,21 @@ export const WelcomeSupportTable: FC<Props> = ({ lang }) => {
 							{
 								label: 'Operating system',
 								key: 'os',
-								width: 80,
+								width: 140,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).os),
 							},
 							{
 								label: 'Browser',
 								key: 'browser',
-								width: 80,
+								width: 180,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).os),
 							},
 							{
 								label: 'Screen reader',
 								key: 'screenreader',
-								width: 80,
+								width: 200,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).screenreader),
 							},
@@ -234,21 +236,21 @@ export const WelcomeSupportTable: FC<Props> = ({ lang }) => {
 							{
 								label: 'Betriebssystem',
 								key: 'os',
-								width: 80,
+								width: 140,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).os),
 							},
 							{
 								label: 'Browser',
 								key: 'browser',
-								width: 80,
+								width: 180,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).browser),
 							},
 							{
 								label: 'Screenreader',
 								key: 'screenreader',
-								width: 80,
+								width: 200,
 								textAlign: 'left',
 								render: (el, _col, row) => dangerouslySetInnerHTML(el, (row as Tupel).screenreader),
 							},

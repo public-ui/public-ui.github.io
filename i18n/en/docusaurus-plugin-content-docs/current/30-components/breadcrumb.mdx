@@ -5,84 +5,122 @@ description: Description, specification and examples for the Breadcrumb componen
 
 import Readme from '@site/readmes/breadcrumb/readme.md';
 import BreadcrumbPreview from '@site/src/components/previews/components/Breadcrumb';
-import { ExampleLink } from '@site/src/components/ExampleLink';
-import { SampleAppLink } from '@site/src/components/SampleAppLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Breadcrumb
 
-With the help of the **Breadcrumb** component, the path to the current position of a web page can be displayed in a hierarchical structure.
+**Synonyms:** Navigation path, path navigation, breadcrumb navigation, breadcrumb trail
+
+**Description:** The **Breadcrumb** component visualizes the navigation path to the current position within a hierarchical page structure. It enables users to see their exact position and to return quickly to higher-level pages.
+
+The component is based on the **WAI-ARIA Breadcrumb Pattern**: It renders a native `nav` element with a list. All items except the last one are links to higher-level pages; the last item represents the current page.
+
+**Use cases:**
+- Displaying category hierarchies in news archives or blogs (e.g. Blog → Category → Article)
+- Navigating through product categories in e-commerce (e.g. Home → Category → Subcategory → Product)
+- Building documentation structures (e.g. Documentation → Chapter → Subchapter)
+- Orientation within extensive content structures of information portals
+
+## Example
+
+Display of the component with the basic properties and navigable links:
 
 <BreadcrumbPreview context="example" />
 
-## How it works
-
-The **Breadcrumb** component displays the current position of a web page in a horizontal navigation structure. The last element on the right represents the current page itself.
-This is not provided with a link. All elements to the left of the current page have a link to the linked page.
-
-## Usage
-
-### Definition of links
-
-The **\_links** attribute expects a JSON object to be passed, from which the structure of the breadcrumb paths to be displayed results. The JSON object passes any number of elements, each providing a number of properties and values.
-
-Each property and its associated value must be enclosed in double quotes.
-
-Individual elements are written in curly brackets and separated by **commas**.
-
-The entire JSON object must be passed to the **`_links`** attribute in square brackets.
-
-<b>Folgende Eigenschaften stehen zur Verfügung:</b>
-
-- **`_href`** passes the link to be used for this element.
-- **`_icons`** (optional) passes the name of the icon if an icon should be displayed in addition to the text of the element. <SampleAppLink route="icon/all-kolicons" _label="Kolicons" /> and <kol-link _href="https://fontawesome.com" _target="_blank" _label="Font Awesome"></kol-link> are available.
-- **`_hide-label`** (optional). If the value is set to **true**, only the icon appears in the link, without any other text. The `_icons` property must be set.
-- **`_label`** passes the text to be displayed for this element.
-
-Example of a JSON object passed to the **`_links`** attribute:
-
-```JSON
-[
-  { '_label': 'Startseite', '_href': '#/', '_icons': 'kolicon-house', '_hide-label': true },
-  { '_label': '1. Unterseite', '_href': '/unterseite_eins' },
-  { '_label': '2. Unterseite', '_href': '/unterseite_zwei' }
-]
-```
-
-<kol-breadcrumb _links='[{"_label":"Startseite","_href":"#/","_icons":"kolicon-house","hide-label": "true"},{"_label":"1. Unterseite","_href":"#/1_unterseite"},{"_label":"2. Unterseite","_href":"#/2_unterseite"}]'></kol-breadcrumb>
-
-### Best practices
-
-- The **Breadcrumb** component is an important element for effective search engine optimization of your website.
-- Breadcrumb navigation also provides additional overview for users of the website.
-- Position the breadcrumb as high as possible on your content pages to ensure that search engines can use it as an additional source of information about the structure of your website.
-- Position the breadcrumb component on each content page of your website. This ensures that visitors can find their way around at any time and recognize their current position.
-- Avoid placing breadcrumb navigation on the homepage.
-- Only use breadcrumb navigation if it offers real added value for users.
-- Breadcrumb navigation may not make sense on mobile versions of a website.
-
-### Use cases
-
-Breadcrumb navigation can be found on a large majority of current websites. The classic application case therefore describes the general installation of this component.
-
 ## Accessibility
 
-For optimal accessibility, make sure to label the `_label` attribute correctly. Please pay particular attention to this note if you use the `_hide-label` option and would therefore forego descriptive text in the link.
+- Screen readers recognize the breadcrumb as a navigation area (landmark) and announce it with the label set via `_label`. This allows it to be distinguished from other navigations on the page.
+- All items except the last one are links and can be reached with the keyboard.
+- The last item is announced by screen readers as the current page unless it is hidden via `breadcrumbCurrentPage`. It is not a link and therefore cannot be focused with the keyboard.
+- The separators between the items are purely decorative and are not read out by screen readers.
 
-Note that the last element in the breadcrumb component can also be accessed using the Tab key, even though there is no link there. This means that this element can also be accessed and read out by the screen reader.
+### Specific design decisions
 
-### Keyboard controls
+| Decision | Rationale |
+| -------- | --------- |
+| The label `_label` is mandatory. If it is missing or if another navigation on the page has the same label, KoliBri points this out in the console in development mode. | A page can contain several navigations (e.g. main and sub-navigation, breadcrumb, pagination). So that users of assistive technologies can distinguish between them, each navigation must be uniquely labeled. |
+| If there are more than seven items, KoliBri outputs a UI/UX hint in the console in development mode. | Within navigation structures, it is recommended to use no more than seven menu items ([Miller's law](https://de.wikipedia.org/wiki/Millersche_Zahl)). |
 
-| button | Function |
-| ------- | ---------------------------------------------------------------- |
-| `Tab` | Jumps to the individual elements of the breadcrumb navigation. |
-| `Enter` | Opens the link of the current item.                      |
+### Links and references
 
-## Links and references
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/" _target="_blank" _label="W3C WAI-ARIA Authoring Practices Guide (APG) – Breadcrumb Pattern"></kol-link>
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#breadcrumb" _target="_blank"></kol-link>
+## Keyboard control
 
+<NativeKeyboardIntro />
+
+| Key         | Function                                               |
+| ----------- | ------------------------------------------------------ |
+| `Tab`       | Jumps to the next link of the breadcrumb navigation.   |
+| `Shift+Tab` | Jumps to the previous link.                            |
+| `Enter`     | Opens the link of the currently focused item.          |
+
+The last item (current page) is not a link and is skipped when navigating with `Tab`.
+
+## FAQ
+
+**Where and when should I use the breadcrumb?**  
+Position the **Breadcrumb** component near the top of the page so that search engines and users can easily recognize it. The breadcrumb is an important element for search engine optimization and for navigation on your website. Use it consistently on all content pages of your website – this improves orientation.
+
+**Should I display the breadcrumb on the home page?**  
+No. Avoid breadcrumb navigation on your home page, as there is no hierarchical position there.
+
+**How do I label the items?**  
+Use meaningful labels (`_label`) for each element that make the position in the structure clear. Optionally, icons (e.g. a house icon for "Home") can make the navigation more intuitive. Always combine icons with text labels, except for very common symbols (see [Icons and hidden label](#icons-and-hidden-label)).
+
+**Is the breadcrumb useful on mobile devices?**  
+On mobile devices, breadcrumb navigation only offers added value if there is enough space and the links can be tapped.
+
+**Can the last item (current page) be hidden?**  
+Yes. With the theme-side feature flag `breadcrumbCurrentPage` (value `'hide'`), the last item is not rendered; the breadcrumb then ends with the link to the higher-level page and no longer marks a current page (except via the aria-current service, see the next question).
+
+**How do I mark link items as the current page?**  
+Inform KoliBri of the current page via the [aria-current service](./link.mdx#marking-the-current-page). Link items whose `_href` exactly matches the location passed are then announced by screen readers as current; you define the type of the current element per item with `_ariaCurrentValue` (default: `page`). Regardless of this, the last item is announced as the current page unless it is hidden via `breadcrumbCurrentPage`.
+
+## Features
+
+### Basic breadcrumb with links
+
+The breadcrumb navigation is configured via the `_links` attribute as an array of link objects. The last element is automatically treated as the current page (without a link).
+
+<BreadcrumbPreview context="feature" visibleProperties={['_links']} />
+
+Each item accepts the properties of the [Link component](./link.mdx). The most important ones are:
+
+| Property     | Type                 | Description                                                                                                                    |
+| ------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `_href`      | `string`             | The URL or link target of the item. For the last item (current page), no link is rendered.                                     |
+| `_label`     | `string`             | The visible label of the item.                                                                                                 |
+| `_icons`     | `string` \| `object` | (Optional) Icon(s) of the item, e.g. `kolicon-house` or Font Awesome classes.                                                  |
+| `_hideLabel` | `boolean`            | (Optional) If `true`, only the icon is displayed and the label is visually hidden. Should be set together with `_icons`.        |
+
+### Navigation label
+
+The label of the navigation area is set via `_label`. It is not displayed visibly but is announced by screen readers when the navigation is reached, and should describe the purpose of the navigation (e.g. "You are here").
+
+<BreadcrumbPreview context="feature" visibleProperties={['_label']} />
+
+### Icons and hidden label
+
+Icons can optionally be added to each element. A common use is a house icon for the home page. If `_hideLabel` is set for an item, only the icon is visible; the label of the item (`_label`) is retained as the accessible name for screen readers. For link items, it is additionally displayed to sighted users as a tooltip on mouse hover and keyboard focus; the last item (current page) has no tooltip, so its label is not available to sighted users. Therefore, do not use `_hideLabel` for the last item. For the same reason, always set a meaningful `_label` even if the label is hidden.
+
+<BreadcrumbPreview context="feature" visibleProperties={['_links']} />
+
+## Playground
+
+<BreadcrumbPreview context="playground" />
+
+## API
+
+### Events
+
+<EventsIntro />
+
+| Event   | Trigger                  | Value                                   |
+| ------- | ------------------------ | --------------------------------------- |
+| `click` | A link item is clicked.  | `_href` of the clicked item as `string` |
+
+<div lang="en">
 <Readme />
-
-## Examples
-
-<ExampleLink component="breadcrumb" />
+</div>

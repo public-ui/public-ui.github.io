@@ -1,0 +1,1 @@
+**Note:** Submitting with `Enter` is added by KoliBri because the native element is located in the component's shadow DOM: if the component is inside a `form` or `kol-form` element, it looks for that element – even across shadow DOM boundaries – and triggers the submission there.

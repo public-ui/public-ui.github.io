@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { KolInputText, KolInputCheckbox } from '@public-ui/react-v19';
+import { KolInputText, KolInputCheckbox } from '@public-ui/react';
 import type { PlantRecord } from '../components/TableStateful';
 
 type TableSelectionDef = {

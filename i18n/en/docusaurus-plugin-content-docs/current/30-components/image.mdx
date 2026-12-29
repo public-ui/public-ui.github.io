@@ -5,12 +5,20 @@ description: Description, specification and examples for the Image component.
 
 import Readme from '@site/readmes/image/readme.md';
 import ImagePreview from '@site/src/components/previews/components/Image';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Image
 
-**Synonyms:** Img, Thumbnail
+**Synonyms:** Picture, Graphic, Img, Photo, Thumbnail
 
-**Description:** The **Image** component renders images and supports responsive display with different resolutions, pixel densities, and file formats. It provides optimized loading through lazy loading and ensures full accessibility with alternative texts.
+**Description:** The **Image** component displays images via the native HTML element `img`. It supports responsive images in different resolutions and pixel densities, controls the loading behavior (lazy loading by default) and requires an alternative text.
+
+**Use cases:**
+- Product images and galleries in e-commerce applications
+- Profile photos and avatars (in combination with other components)
+- Illustrations and icons to visualize content
+- Hero images, banner graphics and brand elements on landing pages
+- Responsive images in articles, blog posts or documentation
 
 ## Example
 
@@ -20,88 +28,95 @@ Basic display of an image with the required alternative text:
 
 ## Accessibility
 
-- **Alternative text required**: The `_alt` attribute is mandatory and is read by screen readers. For purely decorative images it can be empty (`_alt=""`), which causes assistive technologies to ignore it.
-- **Fallback for missing images**: The alternative text is displayed by browsers if the image cannot be loaded or is unavailable.
-- **Semantically correct**: The component uses native HTML5 `<img>` elements and supports all standard image formats and browser features.
+- The component renders a native `img` element. Screen readers announce it as a graphic and read the alternative text from `_alt` aloud as the image description.
+- With `_alt=""`, the image is considered decorative and is skipped by screen readers.
+- If `_alt` is not set, the component uses an empty alternative text. The image is then also skipped as decorative – therefore, set `_alt` for every image that carries information.
+- If the image cannot be loaded, the browser displays the alternative text in its place.
 
-### Links and References
+### Specific design decisions
 
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/text-alternatives.html" _target="_blank" _label="WCAG 2.1 – Text Alternatives for Images"></kol-link>
+| Decision                                                   | Rationale                                                                                                                                                                                       |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `_alt` is a required property, an empty value is allowed   | Alternative texts are essential for the accessibility of images: Screen readers read them aloud ([WCAG 1.1.1 Non-text Content]( https://www.w3.org/WAI/WCAG21/Understanding/non-text-content.html)). An empty value marks purely decorative images that assistive technologies skip. |
+| The default loading behavior is `lazy`                     | Images outside the visible area are loaded only when they come close to the viewport. This improves the initial loading performance of the page.                                                |
+
+### Links and references
+
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/text-alternatives.html" _target="_blank" _label="WCAG 2.1 – Text Alternatives for images"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img" _target="_blank" _label="MDN Web Docs – img Element"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/tutorials/images/" _target="_blank" _label="Web Accessibility Tutorials – Images"></kol-link>
 
-## Usage
+## FAQ
 
-### Best Practices / Recommendations
+**How do I write a good alternative text?**  
+Write concise descriptions that convey the content and purpose of the image. Avoid "Image of …" or generic descriptions. Leave `_alt` empty only for purely decorative images that carry no content-related information.
 
-- **Meaningful alternative texts**: Write concise descriptions that convey the content and purpose of the image. Avoid "Image of..." or generic descriptions.
-- **Decorative images**: Leave `_alt` empty for purely decorative images that carry no semantic information.
-- **Responsive images**: Use `_srcset` and `_sizes` for different device resolutions and pixel densities to save bandwidth and deliver sharp images on high-resolution displays.
-- **Modern file formats**: Use `_srcset` with different file formats (e.g. WebP for modern browsers, JPEG as fallback) to optimize performance.
-- **Use lazy loading**: Set `_loading="lazy"` for images outside the initial viewport to improve page loading performance.
-- **Eager loading for critical images**: Use `_loading="eager"` only for images in the visible area (e.g. logo, hero image) that should be loaded immediately.
+**When should I use `_srcset` and `_sizes`?**  
+Use `_srcset` if you want to provide the same image in different resolutions or sizes. This allows browsers to select the best variant based on device resolution and viewing size – which saves bandwidth and delivers sharp images on high-resolution displays. With `_sizes`, you specify how wide the image is displayed at which viewport size (see [Responsive images with srcset and sizes](#responsive-images-with-srcset-and-sizes)).
 
-### Use Cases
+**What is the difference between `_loading="eager"` and `_loading="lazy"`?**  
+`eager` loads the image immediately when the page loads. `lazy` delays loading until shortly before the image appears in the viewport. `lazy` is the default and improves page loading performance. Set `_loading="eager"` only for images that are visible immediately when the page is opened (e.g. logo, hero image).
 
-- Product images and galleries in e-commerce applications
-- User photos and avatars (in combination with other components)
-- Illustrations and icons to visualize content
-- Hero images and banner graphics on landing pages
-- Responsive images in articles, blog posts or documentation
-- Background images and branding elements
-
-### FAQ
-
-**When should I use `_srcset`?**
-Use `_srcset` when you want to provide the same image in different resolutions or sizes. This allows browsers to select the best variant based on device resolution and viewport size.
-
-**What is the difference between `_loading="eager"` and `_loading="lazy"`?**
-`eager` loads the image immediately when the page loads. `lazy` delays loading until just before the image appears in the viewport. `lazy` is the default and improves page loading performance.
-
-**Can I use arbitrary image formats?**
-Yes, all common formats are supported (PNG, JPEG, WebP, SVG, GIF etc.). Use `_srcset` with different formats for maximum browser compatibility and performance.
-
-## Playground
-
-<ImagePreview context="playground" />
+**Can I use any image format?**  
+All formats that the browser can display in the `img` element are supported (PNG, JPEG, WebP, SVG, GIF etc.). Selection by file format with a substitute format (e.g. WebP with JPEG as a fallback) is not possible with `_srcset`: The browser selects the candidates from `_srcset` only by width or pixel density, not by format. Therefore, use formats that all browsers supported by your application can display.
 
 ## Features
 
 ### Image source
 
-The image source is set via the required `_src` attribute. This is the fallback URL used when `_srcset` is not supported or no suitable variant is available.
+The image source is set via the required `_src` attribute. This is the fallback URL that is used if `_srcset` is not supported or no suitable variant is available.
 
 <ImagePreview context="feature" visibleProperties={['_src']} initialProps={{ _src: '/assets/sample-image.png' }} />
 
 ### Alternative text
 
-The required `_alt` attribute provides a text description or alternative for the image. For decorative images it can be empty.
+The required `_alt` attribute provides a text description or alternative for the image. For decorative images, it can be empty.
 
-<ImagePreview context="feature" visibleProperties={['_alt']} initialProps={{ _alt: 'Example image description' }} />
+<ImagePreview context="feature" visibleProperties={['_alt']} initialProps={{ _alt: 'Sample image description' }} />
 
-### Responsive images with Srcset and Sizes
+### Responsive images with srcset and sizes
 
-With `_srcset` different image versions can be specified for different resolutions, pixel densities and file formats. The `_sizes` attribute helps the browser understand what widths the image will have at different viewport sizes.
+With `_srcset`, different image versions can be specified for different resolutions and pixel densities. The `_sizes` attribute helps the browser understand which widths the image will have at different viewport sizes. The browser uses the first condition in `_sizes` that applies.
+
+Caution: The browser switches the image only from smaller to larger and not back again!
 
 <ImagePreview
 	context="feature"
 	visibleProperties={['_srcset', '_sizes']}
 	initialProps={{
 		_srcset: '/assets/image-small.png 600w, /assets/image-large.png 1200w',
-		_sizes: '(max-width: 600px) 100vw, 50vw',
+		_sizes: '(min-width: 1200px) 1200px, (min-width: 600px) 600px, 100vw',
 	}}
 />
 
 ### Loading behavior
 
-The `_loading` attribute controls when the browser loads the image. `lazy` is the default and improves performance, `eager` should only be used for images in the visible area.
+The `_loading` attribute controls when the image is loaded by the browser. `lazy` is the default and improves performance; `eager` should only be used for images in the visible area.
 
 <ImagePreview context="feature" visibleProperties={['_loading']} initialProps={{ _loading: 'lazy' }} />
 
 **Available values:**
+
 - `lazy`: Defers loading until the viewport is reached (default)
-- `eager`: Immediate loading when entering the page
+- `eager`: Loads immediately when the page is entered
+
+## Playground
+
+<ImagePreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event   | Trigger                   | Value |
+| ------- | ------------------------- | ----- |
+| `load`  | Image has been loaded     | -     |
+| `error` | Image could not be loaded | -     |
+
+The corresponding callbacks `onLoad` and `onError` are available via `_on`; they receive the native event of the image. For the DOM event, the native event is in `detail`.
+
+<div lang="en">
 <Readme />
+</div>

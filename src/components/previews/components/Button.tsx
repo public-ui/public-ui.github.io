@@ -8,7 +8,7 @@ import {
 	variantButtonOptions,
 } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolButton, KolSelect } from '@public-ui/react-v19';
+import { KolInputText, KolButton, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';
@@ -42,7 +42,6 @@ const ButtonPreview = (props: PreviewDefaults<JSX.KolButton>) => {
 				_accessKey: <KolInputText _label="Access Key" />,
 				_ariaControls: <KolInputText _label="ARIA Controls" />,
 				_ariaDescription: <KolInputText _label="ARIA Description" />,
-				_customClass: <KolInputText _label="Custom Class" />,
 				_name: <KolInputText _label="Name" />,
 				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_value: <KolInputText _label="Value" />,

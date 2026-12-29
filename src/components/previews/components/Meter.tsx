@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolInputNumber, KolInputText, KolMeter, KolSelect } from '@public-ui/react-v19';
+import { KolInputNumber, KolInputText, KolMeter, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';

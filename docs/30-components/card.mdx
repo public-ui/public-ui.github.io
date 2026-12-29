@@ -134,6 +134,16 @@ Mit `_hasCloser` wird eine Schließen-Schaltfläche ergänzt. Sie zeigt nur ein 
 	initialProps={{ _hasCloser: true }}
 />
 
+### Bild im Header
+
+Mit `_image` wird ein Bild über dem Titel eingefügt. Es besteht aus den Pflichtfeldern `uri` und `alt`.
+
+<CardPreview
+	context="feature"
+	visibleProperties={['_image']}
+	initialProps={{ _label: 'Card mit Image', _slot: 'Inhaltsbereich', _image: {uri: '/assets/sample-image.png', alt: 'Beispielbild'} }}
+/>
+
 ## Playground
 
 <CardPreview context="playground" />

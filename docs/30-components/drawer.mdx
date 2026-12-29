@@ -5,71 +5,112 @@ description: Beschreibung, Spezifikation und Beispiele für die Drawer-Komponent
 
 import Readme from '@site/readmes/drawer/readme.md';
 import DrawerPreview from '@site/src/components/previews/components/Drawer';
-import { ExampleLink } from '@site/src/components/ExampleLink';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Drawer
 
-**Synonyme:** Seitenpanel, Navigationsschublade, Side Panel
+**Synonyme:** Seitenpanel, Navigationsschublade, Side Panel, Off-Canvas
 
-**Beschreibung:** Die **Drawer**-Komponente ist ein ausklappbares Seitenfenster, das zusätzliche Informationen oder Navigationselemente anzeigt. Sie wird typischerweise von der Seite in den Viewportbereich eingeklappt und kann durch Benutzer oder programmgesteuert geöffnet und geschlossen werden.
+**Beschreibung:** Die **Drawer**-Komponente ist ein ausklappbares Seitenfenster, das zusätzliche Informationen oder Navigationselemente anzeigt. Sie fährt von einem Rand des Viewports herein und kann durch Nutzende oder programmgesteuert geöffnet und geschlossen werden. Technisch ist der Drawer ein natives `dialog`-Element, das modal oder nicht modal geöffnet werden kann; der Inhalt wird über den Slot übergeben und mit der Beschriftung als Überschrift in einer Karte dargestellt.
 
-## Beispiel
-
-Standard-Drawer mit Label und Inhalt:
-
-<DrawerPreview context="example" initialProps={{ _label: 'Drawer', _align: 'left', _hasCloser: true }} />
-
-## Barrierefreiheit
-
-- Das **`_label`**-Attribut bietet eine semantische Beschriftung für die Komponente, die von Screenreadern als `aria-label` verwendet wird.
-- Beim Öffnen des Drawers wird der Fokus automatisch in den Drawer-Inhalt verschoben, um Screenreader-Nutzer zu benachrichtigen, dass ein neuer UI-Bereich verfügbar ist.
-- Beim Schließen wird der Fokus zum ursprünglichen Element zurückgeführt.
-- Alle fokussierbaren Elemente außerhalb des Drawers werden deaktiviert, um unbeabsichtigte Interaktionen mit dem Hintergrund zu verhindern.
-- Die Komponente unterstützt vollständige Tastaturnavigation.
-
-### Links und Referenzen
-
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank" _label="MDN - HTML dialog Element"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/" _target="_blank" _label="WAI-ARIA - Dialog (Modal) Pattern"></kol-link>
-
-## Verwendung
-
-### Tastatursteuerung
-
-| Taste | Funktion |
-| ----- | -------- |
-| `Tab` | Navigiert durch die fokussierbaren Elemente innerhalb des Drawers. |
-| `Shift + Tab` | Navigiert rückwärts durch die fokussierbaren Elemente. |
-| `ESC` | Schließt den geöffneten Drawer. |
-
-### Best Practices / Empfehlungen
-
-- Setzen Sie immer das **`_label`**-Attribut, um die Komponente zugänglich und für Benutzer verständlich zu machen.
-- Verwenden Sie die **`_align`**-Option zur Ausrichtung, um den Drawer an den Kontext anzupassen (z.&nbsp;B. `left` für Navigationsmenüs, `right` für sekundäre Inhalte).
-- Aktivieren Sie **`_hasCloser`**, um Benutzern einen visuellen Schließ-Button anzubieten.
-- Nutzen Sie die Methoden `open()` und `close()` oder das Attribut `_open` zur programmgesteuerten Steuerung.
-- Verwenden Sie **`_on`** mit `onClose`-Callback, um Aktionen nach dem Schließen auszuführen.
-- Der Drawer sollte nicht für kritische Primärinhalte genutzt werden, sondern für sekundäre Informationen oder Navigationshilfen.
-- Begrenzen Sie die Inhalte auf wesentliche Informationen, um Ablenkung zu vermeiden.
-
-### Anwendungsfälle
-
+**Anwendungsfälle:**
 - Navigationsmenüs und Menü-Toggle in responsiven Designs
 - Filter- und Suchoptionen in Listen oder Tabellen
 - Zusätzliche Aktionen und Einstellungen
 - Kontextabhängige Informationen und Details
 - Seitliche Navigationshilfen (z.&nbsp;B. Inhaltsverzeichnis, Kategorien)
 
-## Playground
+## Beispiel
 
-<DrawerPreview context="playground" />
+Standard-Drawer mit Beschriftung und Inhalt. Der Drawer wird über die Schaltfläche geöffnet.
+
+<DrawerPreview context="example" />
+
+## Barrierefreiheit
+
+- Die Beschriftung (`_label`) wird als sichtbare Überschrift des Drawers angezeigt und von Screenreadern als Name des Dialogs angesagt.
+- Beim Öffnen des Drawers wird der Fokus automatisch in den Drawer verschoben, um Screenreader-Nutzende zu benachrichtigen, dass ein neuer UI-Bereich verfügbar ist. Beim Schließen kehrt der Fokus zum zuvor fokussierten Element zurück, z.&nbsp;B. zur Schaltfläche, die den Drawer geöffnet hat.
+- Ist der Drawer modal geöffnet, sind alle Elemente außerhalb des Drawers weder per Tastatur noch per Screenreader erreichbar, um unbeabsichtigte Interaktionen mit dem Hintergrund zu verhindern. Die Seite im Hintergrund scrollt nicht mit.
+- Ein nicht modal geöffneter Drawer lässt den Hintergrund bedienbar; der Fokus wechselt per `Tab` aus dem Drawer heraus in die übrige Seite.
+- Die Komponente ist vollständig per Tastatur bedienbar (siehe [Tastatursteuerung](#tastatursteuerung)).
+
+### Konkrete Designentscheidungen
+
+| Entscheidung                                       | Begründung                                                                                                                                                                                                                 |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Umsetzung auf Basis des nativen `dialog`-Elements | Ein Drawer ist ein Dialog, dessen Inhalt von einem Rand des Viewports hereinfährt. Das native Element liefert die modale Darstellung, die oberste Darstellungsebene und den abgedunkelten Hintergrund. |
+
+### Links und Referenzen
+
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog" _target="_blank" _label="MDN - HTML dialog Element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/" _target="_blank" _label="WAI-ARIA - Dialog (Modal) Pattern"></kol-link>
+
+## Tastatursteuerung
+
+<NativeKeyboardIntro />
+
+| Taste               | Funktion                                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tab`               | Springt zum nächsten fokussierbaren Element. Bei einem modalen Drawer erreicht der Fokus keine Elemente der Seite außerhalb des Drawers, bei einem nicht modalen Drawer geht er in die Seite über. |
+| `Shift+Tab`         | Springt zum vorherigen fokussierbaren Element.                                                                                                                 |
+| `Enter`/`Leertaste` | Schließt den Drawer, wenn der Schließen-Button fokussiert ist.                                                                                                 |
+| `Escape`            | Schließt einen modal geöffneten Drawer. Ist gerade ein Tooltip geöffnet (z.&nbsp;B. am fokussierten Schließen-Button), schließt der erste Druck nur den Tooltip. |
+
+Ein nicht modal geöffneter Drawer lässt sich nicht mit `Escape` schließen, sondern nur über den Schließen-Button oder programmgesteuert.
+
+## FAQ
+
+**Wann ist ein Drawer nicht geeignet?**  
+Der Drawer sollte nicht für kritische Primärinhalte genutzt werden, sondern für sekundäre Informationen oder Navigationshilfen. Begrenzen Sie die Inhalte auf wesentliche Informationen, um Ablenkung zu vermeiden.
+
+**Welche Ausrichtung sollte ich wählen?**  
+Passen Sie die Ausrichtung über `_align` an den Kontext an, z.&nbsp;B. `left` für Navigationsmenüs und `right` für sekundäre Inhalte (siehe [Ausrichtung](#ausrichtung)).
+
+**Brauche ich einen Schließen-Button?**  
+Aktivieren Sie `_hasCloser`, um Nutzenden einen sichtbaren Schließen-Button anzubieten. Ohne ihn lässt sich ein modaler Drawer nur mit `Escape` und ein nicht modaler Drawer überhaupt nicht durch Nutzende schließen – in diesem Fall muss der Inhalt selbst eine Möglichkeit zum Schließen bieten (siehe [Schließen-Button](#schließen-button)).
+
+**Wie öffne und schließe ich den Drawer programmgesteuert?**  
+Nutzen Sie die Methoden `showModal()` bzw. `show()` und `close()` oder das Attribut `_open`. Die Methode `open()` ist veraltet. Mit dem Callback `_on.onClose` bzw. dem Event `close` führen Sie Aktionen nach dem Schließen aus. Details siehe [Öffnen und Schließen](#öffnen-und-schließen).
+
+**Wie animiere ich das Ein- und Ausfahren des Drawers im Theme?**  
+Animationen werden im Theme über Keyframes auf dem Element mit der Klasse `kol-drawer__wrapper` definiert. Beim Schließen erhält dieses Element zusätzlich die Klasse `kol-drawer__wrapper--is-closing`. Hat es in diesem Zustand eine Animation, schließt der Drawer erst, wenn eine Animation endet, deren Name `slideOut` enthält. Ohne Animation schließt der Drawer sofort.
+
+```scss
+.kol-drawer__wrapper {
+	&--left {
+		animation: slideInLeft $duration forwards;
+		&.kol-drawer__wrapper--is-closing {
+			animation: slideOutLeft $duration forwards;
+		}
+	}
+	&--right {
+		animation: slideInRight $duration forwards;
+		&.kol-drawer__wrapper--is-closing {
+			animation: slideOutRight $duration forwards;
+		}
+	}
+	&--top {
+		animation: slideInTop $duration forwards;
+		&.kol-drawer__wrapper--is-closing {
+			animation: slideOutTop $duration forwards;
+		}
+	}
+	&--bottom {
+		animation: slideInBottom $duration forwards;
+		&.kol-drawer__wrapper--is-closing {
+			animation: slideOutBottom $duration forwards;
+		}
+	}
+}
+```
 
 ## Funktionalitäten
 
 ### Basis-Drawer mit Label und Inhalt
 
-Der Drawer zeigt einen definierten Inhaltsbereich über den Slot an:
+Die Beschriftung wird über `_label` gesetzt (Pflichtfeld) und als Überschrift des Drawers angezeigt. Der Inhaltsbereich wird über den Slot mit beliebigem HTML befüllt.
 
 <DrawerPreview
 	context="feature"
@@ -77,19 +118,29 @@ Der Drawer zeigt einen definierten Inhaltsbereich über den Slot an:
 	initialProps={{ _label: 'Drawer Titel', _align: 'left', _hasCloser: true }}
 />
 
+### Überschriftenstruktur
+
+Die Überschriftenebene der Beschriftung wird über `_level` gesteuert. Mit den Werten `1` bis `6` wird die Beschriftung als Überschrift der entsprechenden Ebene ausgegeben und erscheint damit in der Überschriftennavigation von Screenreadern. Mit `0` (Standardwert) wird keine Überschrift ausgegeben, sondern fett dargestellter Text.
+
+<DrawerPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{ _label: 'Drawer mit Überschrift', _level: 2, _align: 'left', _hasCloser: true }}
+/>
+
 ### Ausrichtung
 
-Die Position des Drawers wird über das **`_align`**-Attribut gesteuert:
+Über `_align` wird festgelegt, von welchem Rand des Viewports der Drawer hereinfährt: `top` (Standardwert), `right`, `bottom` oder `left`.
 
 <DrawerPreview
 	context="feature"
 	visibleProperties={['_align']}
-	initialProps={{ _label: 'Drawer', _align: 'left', _hasCloser: true }}
+	initialProps={{ _label: 'Drawer', _align: 'right', _hasCloser: true }}
 />
 
-### Schließ-Button
+### Schließen-Button
 
-Aktivieren Sie **`_hasCloser`**, um einen visuellen Schließ-Button anzuzeigen:
+Mit `_hasCloser` wird ein Schließen-Button angezeigt. Er ist ein Icon-Button, dessen Beschriftung „Schließen“ als Tooltip erscheint und von Screenreadern angesagt wird. Beim Öffnen erhält er als erstes fokussierbares Element den Fokus.
 
 <DrawerPreview
 	context="feature"
@@ -97,59 +148,33 @@ Aktivieren Sie **`_hasCloser`**, um einen visuellen Schließ-Button anzuzeigen:
 	initialProps={{ _label: 'Drawer', _align: 'left', _hasCloser: true }}
 />
 
-### Programmgesteuerte Kontrolle
+### Öffnen und Schließen
 
-Verwenden Sie das **`_open`**-Attribut zur React-State-basierten Steuerung oder die Methoden `open()` und `close()`:
+Der Drawer kann modal oder nicht modal geöffnet werden:
+
+- `showModal()` bzw. `show(true)` öffnet den Drawer modal: Der Hintergrund ist nicht bedienbar, die Seite scrollt nicht mit und `Escape` schließt den Drawer.
+- `show()` öffnet den Drawer nicht modal: Der Hintergrund bleibt bedienbar und scrollbar.
+- `_open` öffnet bzw. schließt den Drawer über ein Attribut, z.&nbsp;B. zur React-State-basierten Steuerung. Wird er initial über `_open` geöffnet, ist er modal. Schließen Nutzende den Drawer, wird `_open` nicht zurückgesetzt – synchronisieren Sie den Zustand über `_on.onClose` bzw. `_on.onToggle`.
+- `close()` schließt den Drawer.
+
+Die Beispiele auf dieser Seite öffnen den Drawer über die Schaltfläche modal.
+
+## Playground
+
+<DrawerPreview context="playground" />
+
+## API
 
 ### Events
 
-Zur Behandlung von Events bzw. Callbacks siehe <kol-link _label="Events" _href="../concepts/events" />.
+<EventsIntro />
 
-| Event | Auslöser | Value |
-| ----- | -------- | ----- |
-| `close` | Der Drawer wird geschlossen (durch Benutzer oder Programm) | `undefined` |
-
-## Animationen
-
-Optional können Animationen mit Keyframes hinzugefügt werden. Dabei ist es wichtig, dass die Keyframe-Namen `slideIn` bzw. `slideOut` enthalten und auf der Klasse `drawer__wrapper` definiert sind.
-
-**Beispiel:**
-
-```scss
-.drawer__wrapper {
-	&--left {
-		animation: slideInLeft $duration forwards;
-		&.is-closing {
-			animation: slideOutLeft $duration forwards !important;
-		}
-	}
-	&--right {
-		animation: slideInRight $duration forwards;
-		&.is-closing {
-			animation: slideOutRight $duration forwards;
-		}
-	}
-	&--top {
-		animation: slideInTop $duration forwards;
-		&.is-closing {
-			animation: slideOutTop $duration forwards;
-		}
-	}
-	&--bottom {
-		animation: slideInBottom $duration forwards;
-		&.is-closing {
-			animation: slideOutBottom $duration forwards;
-		}
-	}
-}
-```
-
-## API
+| Event    | Auslöser                                                                                          | Value                                                                                                       |
+| -------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `toggle` | Der Drawer wird geöffnet oder geschlossen (durch Nutzende oder programmgesteuert)                 | Keiner; der Callback `_on.onToggle` erhält den neuen Zustand (`true` = geöffnet) als `boolean`              |
+| `close`  | Der Drawer wird geschlossen (durch Nutzende oder programmgesteuert)                               | Keiner                                                                                                      |
+| `cancel` | `Escape` wird in einem modal geöffneten Drawer gedrückt, bevor er sich schließt                    | Keiner; mit `preventDefault()` auf dem Event bzw. im Callback `_on.onCancel(event)` bleibt der Drawer geöffnet |
 
 <div lang="en">
 <Readme />
 </div>
-
-## Beispiele
-
-<ExampleLink component="drawer" />

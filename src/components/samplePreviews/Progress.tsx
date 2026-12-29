@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolProgress } from '@public-ui/react-v19';
+import { KolProgress } from '@public-ui/react';
 
 const Progress = () => <KolProgress _variant="bar" _max={100} _value={50} />;
 

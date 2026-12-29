@@ -2,7 +2,7 @@ import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX, KoliBriTableHeaderCell, KoliBriTableSelectionKeys } from '@public-ui/components';
 import type { KoliBriSortDirection, SortEventPayload } from '@public-ui/components/dist/types/schema';
-import { KolHeading, KolInputText, KolTableStateless, KolTextarea } from '@public-ui/react-v19';
+import { KolHeading, KolInputText, KolTableStateless, KolTextarea } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { BooleanProperty } from '../properties';
 import TableSelectionProperty from '../properties/TableSelectionProperty';

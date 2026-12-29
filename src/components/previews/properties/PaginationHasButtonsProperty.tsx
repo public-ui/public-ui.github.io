@@ -1,5 +1,5 @@
 import type { PaginationHasButton } from '@public-ui/components';
-import { KolInputCheckbox } from '@public-ui/react-v19';
+import { KolInputCheckbox } from '@public-ui/react';
 import React, { useState } from 'react';
 
 

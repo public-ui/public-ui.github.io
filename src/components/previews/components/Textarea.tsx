@@ -2,7 +2,7 @@ import React from 'react';
 import Preview from '../Preview';
 import { BooleanProperty, IconsProperty, InfoPopoverProperty, MsgProperty, ResizeProperty } from '../properties';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolInputNumber, KolTextarea, KolSelect } from '@public-ui/react-v19';
+import { KolInputText, KolInputNumber, KolTextarea, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
 import { getPreviewDefaults } from '../utils';

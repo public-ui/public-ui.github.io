@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolBreadcrumb, KolInputText } from '@public-ui/react-v19';
+import { KolBreadcrumb, KolInputText } from '@public-ui/react';
 import LinksProperty from '../properties/LinksProperty';
 import { translate } from '@docusaurus/Translate';
 import type { PreviewDefaults } from '../utils';
@@ -12,11 +12,25 @@ const BreadcrumbPreview = (props: PreviewDefaults<JSX.KolBreadcrumb>) => {
 		() => ({
 			_label: translate({ id: 'preview.component.breadcrumb.label' }),
 			_links: [
-				{ _label: 'Startseite', _href: '#/', _icons: 'kolicon-kolibri', _hideLabel: true },
-				{ _label: 'Dokumentation', _href: '#/docs' },
-				{ _label: 'Komponenten', _href: '#/docs/components' },
+				{
+					_label: translate({ id: 'preview.component.breadcrumb.links.home', message: 'Startseite' }),
+					_href: '#/',
+					_icons: 'kolicon-kolibri',
+					_hideLabel: true,
+				},
+				{
+					_label: translate({ id: 'preview.component.breadcrumb.links.docs', message: 'Dokumentation' }),
+					_href: '#/docs',
+				},
+				{
+					_label: translate({ id: 'preview.component.breadcrumb.links.components', message: 'Komponenten' }),
+					_href: '#/docs/components',
+				},
 				{ _label: 'Breadcrumb', _href: '#/docs/components/breadcrumb' },
-				{ _label: 'Beispiele', _href: '#/docs/components/breadcrumb/beispiele' },
+				{
+					_label: translate({ id: 'preview.component.breadcrumb.links.examples', message: 'Beispiele' }),
+					_href: '#/docs/components/breadcrumb/examples',
+				},
 			],
 		}),
 		[]

@@ -6,13 +6,20 @@ description: Description, specification and examples for the Meter component.
 import Readme from '@site/readmes/meter/readme.md';
 import MeterPreview from '@site/src/components/previews/components/Meter';
 
-
 # Meter
 
-**Synonyms:** Meter value display, Gauge, Measuring device
+**Synonyms:** Gauge, Measured value display, Fill level indicator, Measuring device
 
-**Description:** The **Meter** component visualizes a numeric measured value within a defined range. It supports
-classification of that value using optional thresholds and an optimum value.
+**Description:** The **Meter** component visualizes a numeric measured value within a defined
+value range. It supports the classification of the value via optional thresholds and an optimum value. It is based on the
+native HTML element `meter`, supplemented by a visible label, the display of value and unit, and a
+textual indication of the state.
+
+**Use cases:**
+- System utilization (e.g. CPU, RAM, storage)
+- Battery level or fill levels
+- Measured values with limit ranges (e.g. temperature, humidity)
+- Quality or health indicators with an optimum range
 
 ## Example
 
@@ -20,73 +27,74 @@ The example shows a meter with a defined value range, thresholds and a unit.
 
 <MeterPreview
 	context="example"
-	initialProps={{ _label: 'Load', _min: 0, _max: 100, _value: 65, _low: 30, _optimum: 70, _high: 80, _unit: '%' }}
+	initialProps={{ _label: 'Utilization', _min: 0, _max: 100, _value: 65, _low: 30, _optimum: 70, _high: 80, _unit: '%' }}
 />
 
 ## Accessibility
 
-- **Label required:** Each meter component needs `_label` so the value can be correctly identified.
-- **Semantic output:** A semantic `<meter>` element provides the value information for assistive technologies.
-- **Value updates:** Changes in value can be detected and announced by assistive technologies.
-- **Non-interactive:** The component is for display purposes and has no own input interaction.
+- **Label required:** Every Meter component needs `_label`. The label is visibly displayed above the meter and announced by screen readers as the name of the meter.
+- **State not conveyed by color alone:** If thresholds (`_low`/`_high`) are set, the state ("Optimum", "Suboptimal", "Critical") is additionally displayed as text next to the label and announced by screen readers together with the value.
+- **Not interactive:** The component is for display purposes and offers no input interaction of its own; it is not focusable by keyboard.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of the native `meter` element | An approach in which a separate element took on the role of the meter and the native element was hidden from assistive technologies was rejected in order to preserve the native semantics of the `meter` element. |
+| Screen reader announcement with value, maximum and unit | Screen readers convert the value of the native `meter` element into a percentage regardless of the actual unit (e.g. "50 percent" instead of "21 of 42 kg"). KoliBri therefore provides its own announcement text with a unit: value, maximum and unit (e.g. "512 of 1024 MB"), or the percentage for the unit `%` (e.g. "65 %"), in each case supplemented by the state if thresholds are set. |
+| No automatic announcement on value changes | Meter displays a measurement and is not a progress indicator. Screen readers announce the current value as soon as users navigate to the meter; an announcement on every value change is not intended. |
 
 ### Links and references
 
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter" _target="_blank" _label="MDN Web Docs - meter Element"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter" _target="_blank" _label="MDN Web Docs - meter element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/form-elements.html#the-meter-element" _target="_blank" _label="HTML Living Standard - The meter element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" _target="_blank" _label="WCAG 2.2 - Use of Color"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1 - Labels or Instructions"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG22/quickref/" _target="_blank" _label="WCAG 2.2 Quick Reference"></kol-link>
 
-## Usage
+## FAQ
 
-### Best Practices / Recommendations
+**What should I not use Meter for?**  
+Use Meter for status and measurement displays. For editable input, an input component is suitable. To display the progress of a process, use the <kol-link _href="./progress" _label="Progress"></kol-link> component.
 
-- Use a precise `_label` that clearly describes the measurement context (e.g. load, level, temperature).
-- Set `_min` and `_max` according to the domain so users can interpret the value correctly.
-- Use `_low`, `_high` and `_optimum` to classify the value into meaningful ranges.
-- Provide a clear `_unit` if the value would be ambiguous without it.
-- Use `Meter` for status and measurement displays. Use an input component for editable values.
+**How do I label the meter clearly?**  
+Use a precise `_label` that describes the measurement context (e.g. utilization, fill level, temperature). Use `_unit` to specify an unambiguous unit if the value would be misleading without one. Without `_unit`, `%` is used and the value is displayed as a percentage of the value range (see [Value range and unit](#value-range-and-unit)).
 
-### Use cases
+**How do I define the value range and thresholds?**  
+Set `_min` and `_max` correctly for the domain so that the classification of the value is comprehensible. As with the native element, `_min = 0` and `_max = 1` apply if not specified. Use `_low`, `_high` and `_optimum` to classify the measured value into meaningful ranges (see [Meter with state ranges](#meter-with-state-ranges)).
 
-- System load (e.g. CPU, RAM, storage)
-- Battery level or fill level
-- Measured values with threshold ranges (e.g. temperature, humidity)
-- Quality or health indicators with an optimum range
+## Features
 
-## Playground
+### Value range and unit
 
-<MeterPreview context="playground" />
-
-## Functionalities
-
-### Basic meter with value range
-
-Simple meter display with minimum, maximum, current value and unit.
+Simple meter with minimum, maximum, current value and unit. The value is limited to the range between `_min` and `_max`. The unit from `_unit` is displayed next to the value; the default is `%`. With the unit `%`, the rounded percentage of the value range is displayed instead of the raw value – a value of 512 with `_max: 1024` then appears as "50 %".
 
 <MeterPreview
 	context="feature"
 	visibleProperties={['_label', '_value', '_min', '_max', '_unit']}
-	initialProps={{ _label: 'Storage load', _min: 0, _max: 1024, _value: 512, _unit: 'MB' }}
+	initialProps={{ _label: 'Memory usage', _min: 0, _max: 1024, _value: 512, _unit: 'MB' }}
 />
 
-### Meter with threshold ranges
+### Meter with state ranges
 
-`_low`, `_high` and `_optimum` can be used to classify value ranges semantically.
+Measurement ranges can be classified semantically with `_low`, `_high` and `_optimum`.
 
 - `_min` to `_low`: low range
-- `_low` to `_high`: medium range
+- `_low` to `_high`: middle range
 - `_high` to `_max`: high range
-- `_optimum` defines the preferred target range
+- `_optimum` determines which of these ranges is optimal: if `_optimum` is in the low or high range, that range is optimal, the middle range is suboptimal and the opposite range is critical. If `_optimum` is in the middle range, that range is optimal and the two outer ranges are suboptimal.
+
+As soon as `_low` or `_high` is set, the component additionally displays the state of the current value ("Optimum", "Suboptimal", "Critical") as text next to the label and also conveys it to screen readers.
 
 <MeterPreview
 	context="feature"
 	visibleProperties={['_value', '_min', '_max', '_low', '_high', '_optimum']}
-	initialProps={{ _label: 'CPU load', _min: 0, _max: 100, _value: 15, _low: 20, _optimum: 10, _high: 70 }}
+	initialProps={{ _label: 'CPU utilization', _min: 0, _max: 100, _value: 15, _low: 20, _optimum: 10, _high: 70 }}
 />
 
 ### Vertical meter
 
-The orientation can be switched between horizontal and vertical using `_orientation`.
+The orientation can be switched between horizontal and vertical via `_orientation`.
 
 <MeterPreview
 	context="feature"
@@ -94,6 +102,12 @@ The orientation can be switched between horizontal and vertical using `_orientat
 	initialProps={{ _label: 'Liquid level', _min: 0, _max: 1000, _value: 650, _orientation: 'vertical', _unit: 'l' }}
 />
 
+## Playground
+
+<MeterPreview context="playground" />
+
 ## API
 
+<div lang="en">
 <Readme />
+</div>

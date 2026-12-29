@@ -1,5 +1,5 @@
 import type { RadioOption } from '@public-ui/components';
-import { KolInputRadio } from '@public-ui/react-v19';
+import { KolInputRadio } from '@public-ui/react';
 import React from 'react';
 
 /**
@@ -32,6 +32,7 @@ export const variantButtonOptions: SingleChoiceOption[] = [
 ];
 export const variantLinkOptions: SingleChoiceOption[] = ['normal', 'small'];
 export const variantDialogOptions: SingleChoiceOption[] = ['card', 'blank'];
+export const variantTabsOptions = ['sticky', 'none'];
 
 /**
  * Eigenschaft mit genau einem Wert aus einer festen Liste (z. B. `_align`, `_variant`).

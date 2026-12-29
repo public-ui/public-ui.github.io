@@ -5,106 +5,206 @@ description: Description, specification and examples for the InputDate component
 
 import Readme from '@site/readmes/input-date/readme.md';
 import InputDatePreview from '@site/src/components/previews/components/InputDate';
+import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
+import LabelNote from './_shared/a11y-properties/label.md';
+import SuggestionsNote from './_shared/a11y-properties/suggestions.md';
+import EventsIntro from './_shared/api/events-intro.md';
+import ReadOnlyInsteadOfDisabledFaq from './_shared/faq/read-only-instead-of-disabled.md';
+import DisabledProp from './_shared/feature-properties/disabled.md';
+import ReadOnlyProp from './_shared/feature-properties/read-only.md';
+import RequiredProp from './_shared/feature-properties/required.md';
+import BasicFeature from './_shared/features/basic.md';
+import FormAttributesFeature from './_shared/features/form-attributes.md';
+import HideLabelFeature from './_shared/features/hide-label.md';
+import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
+import IconsFeature from './_shared/features/icons.md';
+import SmartButtonFeature from './_shared/features/smart-button.md';
+import SuggestionsFeature from './_shared/features/suggestions.md';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import SubmitOnEnterNote from './_shared/keyboard/submit-on-enter.md';
 
 # InputDate
 
-**Synonyms:** Date Picker, Datetime Picker, Week Picker, Month Picker, Time Picker, Calendar
+**Synonyms:** Date Picker, Date Field, Date Input, Date Selection, Time Field
 
-**Description:** The **InputDate** component is an input field for date values in various formats: specific dates, weeks, months, or time values. Depending on the browser and device type, it provides specialized selection dialogs (e.g. calendar, time picker) or input masking functions for intuitive date input.
+**Description:** With **InputDate**, date and time values can be entered and edited directly in the input field or via the browser's picker dialog. The component is based on the native HTML5 input types `date`, `datetime-local`, `month`, `time` and `week`.
+
+**Use cases:**
+- Entering a date of birth in registration or contact forms
+- Selecting a date for appointments or reservations
+- Capturing times, for example opening, start or end times
+- Selecting a month or calendar week for planning and reporting periods
+- Capturing a date with a time, for example for appointments or events
 
 ## Example
 
-Standard date field with type `date`. Input is done via direct digit entry with automation or via the device-specific selection helper.
+Default date field with the type `date`:
 
 <InputDatePreview context="example" initialProps={{ _label: 'Date of birth' }} />
 
 ## Accessibility
 
-- **Focus management**: The input field is reached via the `Tab` key. Selection helpers (e.g. calendar module) can be opened via the **Space** or **Enter** key.
-- **Keyboard navigation**: Within the selection dialog, **arrow keys** allow navigation between dates, **Enter** confirms the selection.
-- **Manual entry**: Allows users to type values directly, which is particularly important for keyboard users without access to the graphical selection helper.
-- **Non-functional icons**: Icons are not reachable via the Tab key; selection helpers are opened exclusively via the input field.
-- **Browser-dependent limitations**: In Firefox, the types `month`, `time`, and `week` do not work with graphical selection dialogs.
+* <LabelNote />
+* <ErrorMessageNote />
+* <SuggestionsNote />
+* Some screen readers do not announce empty date fields or the read-only state as expected. Since the browser generates these announcements, KoliBri cannot influence them. For details, see [Known issues: kol-input-date](/docs/known-issues#kol-input-number-and-kol-input-date).
+
+### Specific design decisions
+
+| Decision | Rationale |
+| ------------ | ---------- |
+| Use of native HTML5 input types | The component deliberately uses the native HTML5 input types and thus benefits from their standardized support by browsers and assistive technologies. |
+| No custom date or time picker | The component deliberately does without its own implementation and uses the native picker dialogs of the browser or operating system instead. Users thus benefit from familiar operation and good support by assistive technologies. The appearance, keyboard support and screen reader support of the dialog depend on the respective platform. |
+| Submitting with `Enter` | Pressing the Enter key in the input field submits the surrounding form. If the browser's calendar icon has focus, the form is not submitted; there, the key continues to operate the picker dialog. This way, opening the picker dialog with the keyboard does not submit the form at the same time (<kol-link _href="https://github.com/public-ui/kolibri/issues/8444" _target="_blank" _label="GitHub Issue #8444"></kol-link>). |
+| Read-only state | With `_readOnly`, the Space key does not open the picker dialog. Otherwise, Chrome opens the picker dialog even for read-only fields, and a different date could be set through it (<kol-link _href="https://github.com/public-ui/kolibri/issues/8784" _target="_blank" _label="GitHub Issue #8784"></kol-link>). |
+| Format check of the values | `_value`, `_min` and `_max` are checked against the ISO 8601 format that matches the `_type`. Values in a different format are not applied. |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/TR/2012/WD-html-markup-20120329/input.date.html" _target="_blank" _label="W3C: Input Type Date"></kol-link>
-- <kol-link _href="https://a11ysupport.io/tech/html/input(type-date)_element" _target="_blank" _label="a11ySupport: Input Type Date"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/labels-or-instructions.html" _target="_blank" _label="WCAG 2.1: Labels or Instructions"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/" _target="_blank" _label="WAI-ARIA APG"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date" _target="_blank" _label="MDN Web Docs: Input Type Date"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/input.html#date-state-(type=date)" _target="_blank" _label="HTML Living Standard: The input element - type date"></kol-link>
+- <kol-link _href="https://a11ysupport.io/tech/html/input(type-date)_element" _target="_blank" _label="Accessibility Support: Input Type Date Element"></kol-link>
+- [Known issues: kol-input-date](/docs/known-issues#kol-input-number-and-kol-input-date)
 
-## Usage
+## Keyboard control
 
-### Keyboard controls
+<NativeKeyboardIntro />
 
-| Key                              | Function                                                                                                                                                                                                                                                  |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Tab`                            | Focuses the input field. After receiving focus, `Tab` switches through input areas (day/month/year), then to the next element.                                                                                                                            |
-| `Space` / `Enter`                | Opens the device-specific selection helper (e.g. calendar module, time picker) if available. Closes the selection helper after confirmation.                                                                                                              |
-| `Arrow keys (left/right)`        | Switches between input areas (day, month, year) when the input field is focused.                                                                                                                                                                          |
-| `Arrow keys (up/down)`           | Increases or decreases the value in the currently focused input area.                                                                                                                                                                                     |
-| `Esc`                            | Closes an open selection dialog.                                                                                                                                                                                                                          |
+| Key                            | Function                                                                                |
+| ------------------------------ | --------------------------------------------------------------------------------------- |
+| `Tab`                          | Moves focus to the input field, the next segment or the next focusable element.         |
+| `Shift+Tab`                    | Moves focus to the previous segment or the previous focusable element.                  |
+| `Arrow keys (left/right)`      | Switches between the segments of the value (e.g. day, month, year).                     |
+| `Arrow keys (up/down)`         | Increases or decreases the value of the focused segment.                                |
+| `Enter` / `Space`              | Confirms the selection in the open picker dialog.                                       |
+| `Esc`                          | Closes the open picker dialog.                                                          |
+| `Enter` (in the input field)   | Submits the surrounding form, unless the calendar icon has focus.                       |
 
-### Best practices / Recommendations
+<SubmitOnEnterNote />
 
-- **Mark required fields clearly**: Use `_required` to clearly mark mandatory fields.
-- **Validation with `_min` and `_max`**: Limit the valid date range e.g. for dates of birth or appointment bookings - only takes effect when selected via the control elements, not with manual text input.
-- **Correct naming**: Ensure `_name` and `_id` are set correctly for form submission.
-- **Use hint texts**: Use `_hint` for information about the expected format or restrictions.
-- **Communicate browser differences**: Inform users about Firefox behavior with `month`, `time`, and `week` if these types are used.
-- **Allow fallback input**: Verify that manual digit input works when the graphical selection helper is unavailable.
+If the browser's calendar icon has focus, the form is not submitted, so that the Enter key continues to operate the picker dialog there (see [Specific design decisions](#specific-design-decisions)). With `_readOnly`, the `Space` key has no function.
 
-### Use cases
+## FAQ
 
-- **Date of birth**: Capturing date of birth with type `date`
-- **Appointment booking**: Selecting a date and optionally a time with type `datetime-local`
-- **Invoice month**: Selecting a month with type `month`
-- **Shift planning**: Selecting a calendar week with type `week`
-- **Time range**: Selecting start and end times with type `time`
+**How do I prefill InputDate with a value?**  
+Use `_value` to pass an ISO 8601 string in the format of the selected type, for example `2025-06-30` for the type `date`. The same format applies to `_min` and `_max`:
 
-### FAQ
+| `_type`          | Format                                        | Example            |
+| ---------------- | --------------------------------------------- | ------------------ |
+| `date`           | `YYYY-MM-DD`                                  | `2025-06-30`       |
+| `datetime-local` | `YYYY-MM-DDThh:mm` or `YYYY-MM-DDThh:mm:ss`   | `2025-06-30T14:30` |
+| `month`          | `YYYY-MM`                                     | `2025-06`          |
+| `time`           | `hh:mm` or `hh:mm:ss`                         | `14:30`            |
+| `week`           | `YYYY-Www`                                    | `2025-W27`         |
 
-**Why does the `week` type not work in Firefox?**  
-Firefox does not provide a graphical selection module for weeks. In this case, only manual text input is possible.
+**Why is my value not displayed?**  
+The format probably does not match the selected `_type`, for example a full date with `_type` `month`. Values in a different format are not applied; the field keeps its previous value.
 
-**Can I set predefined values?**  
-Yes, via the `_value` attribute with the corresponding format (e.g. `"2024-01-15"` for type `date`).
+**Can I pass `Date` objects?**  
+`Date` objects are still accepted for `_value`, `_min` and `_max` and are converted into an ISO 8601 string that matches the `_type`. However, this variant is deprecated and should no longer be used – pass values as an ISO 8601 string instead. If `_value` was passed as a `Date`, events and `getValue()` also return a `Date`, otherwise a string.
 
-**How can I clear the date field?**  
-Set `_value` to `null` or `undefined` to clear the field.
+**How can InputDate be cleared?**  
+Set `_value` to `null` or `undefined`, or call the `reset()` method. `reset()` clears the input field and the form value, while the `_value` property keeps its previous value. An empty field returns the value `null` in events and from `getValue()`.
 
-## Playground
+**How do I make clear which value is expected?**  
+Use a meaningful label (`_label`) so that the expected date or time value is clearly recognizable. If necessary, add hints via `_hint`, for example about the permitted period or domain-specific restrictions.
 
-<InputDatePreview context="playground" />
+**Do `_min`, `_max` and `_step` prevent invalid input?**  
+No. `_min`, `_max` and `_step` do not prevent manual input outside the permitted range or step size (see [Value range](#value-range) and [Step size](#step-size)). The entered values must be validated at application level.
 
-## Functionality
+**How do I set time intervals of 15 minutes?**  
+The step size for `time` and `datetime-local` is specified in seconds. Therefore, set `_step` to `900`.
 
-### Label and hint texts
+**Should I add additional ARIA roles or ARIA attributes?**  
+No. Do not add any additional ARIA roles or ARIA attributes to change the behavior of the native input types.
 
-The input field is given a label via `_label`. Additional information can be provided via `_hint`.
+**Why does InputDate look different depending on the browser?**  
+The component uses the browser's native HTML5 input types. The appearance and operation of the picker dialogs are therefore determined by the respective browser and operating system. Take into account that they differ depending on the browser, operating system and device.
+
+**Is an automatic correction of invalid input announced?**  
+No. If someone enters an invalid day value for the type `date`, for example (e.g. "33" instead of "03"), the browser corrects this value natively, and KoliBri currently does not announce this change via speech output. Screen reader users can therefore easily miss the silent correction. For this reason, also validate entered values at application level. For details, see <kol-link _href="https://github.com/public-ui/kolibri/issues/10542" _target="_blank" _label="GitHub Issue #10542"></kol-link>.
+
+<ReadOnlyInsteadOfDisabledFaq />
+
+## Features
+
+### Basic input field
+
+<BasicFeature />
 
 <InputDatePreview
 	context="feature"
-	visibleProperties={['_label', '_hint']}
-	initialProps={{ _label: 'Date of birth', _hint: 'Please enter your date of birth.' }}
+	visibleProperties={['_label']}
+	initialProps={{
+		_label: 'Date of birth',
+	}}
 />
 
 ### Input types
 
-The `_type` attribute determines the format and selection dialog:
+Use `_type` to specify which kind of date or time value is captured. The type determines the format of the value and the browser's picker dialog:
 
-<InputDatePreview context="feature" visibleProperties={['_type']} initialProps={{ _label: 'Date', _type: 'date' }} />
-
-**Available types:**
 - `date`: Full date (default)
-- `datetime-local`: Date and time without timezone
-- `month`: Month and year only
-- `time`: Time only (HH:MM)
+- `datetime-local`: Date and time without time zone
+- `month`: Month and year
+- `time`: Time
 - `week`: Calendar week and year
 
-### Range restriction
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_type']}
+	initialProps={{
+		_label: 'Date',
+		_type: 'date',
+	}}
+/>
 
-The `_min` and `_max` attributes define the valid date range. They only reliably take effect when a date is selected via the calendar dialog (datepicker). With manual text input, a value outside the defined range can be entered without automatic correction or an error message. Validation of manual input is the responsibility of the consuming application.
+### Form attributes
+
+<FormAttributesFeature />
+
+- <DisabledProp />
+- <ReadOnlyProp />
+- <RequiredProp />
+
+The properties are passed 1:1 to the native HTML attributes of the same name on the `input` element.
+
+**Note:** Browsers implement `readonly` differently for date fields. An alternative approach for the read-only state is being discussed in <kol-link _href="https://github.com/public-ui/kolibri/issues/8832" _target="_blank" _label="GitHub Issue #8832"></kol-link>.
+
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_disabled', '_readOnly', '_required']}
+	initialProps={{
+		_label: 'Date',
+		_value: '2025-06-30',
+	}}
+/>
+
+### Hints and error messages
+
+<HintAndMsgFeature />
+
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_hint', '_msg', '_touched', '_hideMsg', '_infoPopover']}
+	initialProps={{
+		_label: 'Reservation date',
+		_hint: 'Reservations are possible until December 31, 2025.',
+		_msg: { _description: 'The date entered is outside the permitted period.' },
+		_infoPopover: { _label: 'additional info', _content: 'additional information about the input', _icons: 'kolicon-kolibri' },
+		_touched: true,
+		_hideMsg: false,
+	}}
+/>
+
+### Value range
+
+Use `_min` and `_max` to limit the permitted period. The limits affect the picker dialog and operation with the arrow keys. With manual input, a value outside the range can still be entered without any automatic correction or error message. Validation is therefore the responsibility of the consuming application.
+
+- `_min`: Earliest permitted value
+- `_max`: Latest permitted value
+
+**Note:** Whether there should be feedback in the future for manual input outside `_min` and `_max` is being discussed in <kol-link _href="https://github.com/public-ui/kolibri/issues/10271" _target="_blank" _label="GitHub Issue #10271"></kol-link>.
 
 <InputDatePreview
 	context="feature"
@@ -113,12 +213,13 @@ The `_min` and `_max` attributes define the valid date range. They only reliably
 		_label: 'Reservation date',
 		_min: '2025-01-01',
 		_max: '2025-12-31',
+		_value: '2025-06-30',
 	}}
 />
 
-### Step size for time input
+### Step size
 
-For type `time`, the step size can be set via `_step`:
+Use `_step` to specify the steps in which the value can be changed. The unit depends on the type: days for `date`, weeks for `week`, months for `month` and seconds for `time` and `datetime-local`. In the example, only quarter hours are intended for the time (`_step` = `900`).
 
 <InputDatePreview
 	context="feature"
@@ -126,51 +227,91 @@ For type `time`, the step size can be set via `_step`:
 	initialProps={{
 		_label: 'Time',
 		_type: 'time',
-		_step: '15',
+		_step: 900,
+		_value: '09:00',
 	}}
 />
 
-### Form attributes
+### Hiding the label
 
-Standard form attributes for validation and interaction:
-
-<InputDatePreview
-	context="feature"
-	visibleProperties={['_label', '_disabled', '_readOnly', '_required']}
-	initialProps={{ _label: 'Date', _required: true }}
-/>
-
-**Available attributes:**
-- `_disabled`: Disables the input field (use with justification!)
-- `_readOnly`: Prevents editing but allows focus
-- `_required`: Marks required fields
-- `_hideLabel`: Visually hides the label (remains visible to assistive technologies)
-
-### Error messages
-
-Validation errors or hint messages are displayed via the `_msg` attribute:
+<HideLabelFeature />
 
 <InputDatePreview
 	context="feature"
-	visibleProperties={['_msg']}
+	visibleProperties={['_label', '_hideLabel']}
 	initialProps={{
-		_label: 'Date',
-		_msg: 'The entered date is outside the permitted range.',
+		_label: 'Date of birth',
+		_hideLabel: false,
 	}}
 />
 
-### Events
+### Icons
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
+<IconsFeature />
 
-| Event    | Trigger                                               | Value                                  |
-| -------- | ----------------------------------------------------- | -------------------------------------- |
-| `click`  | Input field is clicked                                | -                                      |
-| `focus`  | Input field is focused                                | -                                      |
-| `blur`   | Input field loses focus                               | -                                      |
-| `input`  | Value is changed by input or selection                | Current value in ISO8601 format        |
-| `change` | Input completed by focus loss or Enter                | Current value in ISO8601 format        |
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_icons']}
+	initialProps={{
+		_label: 'Appointment',
+		_icons: {
+			left: 'kolicon-kolibri',
+		},
+	}}
+/>
+
+### SmartButton
+
+<SmartButtonFeature />
+
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_smartButton']}
+	initialProps={{
+		_label: 'With SmartButton',
+		_smartButton: { _label: 'Action' },
+	}}
+/>
+
+### Suggestions
+
+<SuggestionsFeature />
+
+<InputDatePreview
+	context="feature"
+	visibleProperties={['_suggestions']}
+	initialProps={{
+		_label: 'Preferred date',
+		_suggestions: ['2025-07-01', '2025-07-15', '2025-08-01'],
+	}}
+/>
+
+## Playground
+
+Try out the various properties of the InputDate field:
+
+<InputDatePreview
+	context="playground"
+	initialProps={{
+		_type: 'date',
+	}}
+/>
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event     | Trigger                                   | Value                                                                       |
+| --------- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| `click`   | Input field is clicked                    | -                                                                           |
+| `focus`   | Input field receives focus                | -                                                                           |
+| `blur`    | Input field loses focus                   | -                                                                           |
+| `keydown` | A key is pressed in the input field       | -                                                                           |
+| `input`   | Value is changed by input or selection    | Current value as an ISO 8601 string (or `Date`); `null` if the field is empty |
+| `change`  | Input has been completed                  | Current value as an ISO 8601 string (or `Date`); `null` if the field is empty |
+
+<div lang="en">
 <Readme />
+</div>

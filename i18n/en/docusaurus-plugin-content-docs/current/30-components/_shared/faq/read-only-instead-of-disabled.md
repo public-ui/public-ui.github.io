@@ -1,0 +1,2 @@
+**How do I display a value that must not be changed?**  
+Preferably with `_readOnly`. The field cannot be edited, but it remains reachable by keyboard and is read out when it receives focus. `_disabled` has a similar effect but comes with drawbacks: disabled fields are skipped when tabbing and are often displayed with low contrast. Relevant information therefore does not belong in disabled fields.

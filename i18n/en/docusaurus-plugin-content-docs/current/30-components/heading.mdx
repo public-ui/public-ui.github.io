@@ -1,6 +1,6 @@
 ---
 title: Heading
-description: Description, specification and examples for the heading component.
+description: Description, specification and examples for the Heading component.
 ---
 
 import Readme from '@site/readmes/heading/readme.md';
@@ -8,77 +8,85 @@ import HeadingPreview from '@site/src/components/previews/components/Heading';
 
 # Heading
 
-**Synonyms:** Heading, Title, Heading Level, H1–H6
+**Synonyms:** Title, Headline, Heading level, H1–H6
 
-**Description:** The **Heading** component is used for semantically structured organization of page content. It allows combining different heading levels (1–6) and separates styling from semantic meaning. This supports accessibility and search engine optimization.
+**Description:** The **Heading** component is used to structure page content semantically. It renders a heading as a native HTML heading element (`h1`–`h6`) of the selected level; with a secondary headline, heading and subtitle are grouped in an `hgroup` element. This supports accessibility and search engine optimization.
+
+**Use cases:**
+- Main heading of a page or content area
+- Structuring longer content into thematic sections
+- Headings for modal windows and dialogs
+- Titles of articles, blog posts or news items
+- Organizing complex content on several levels
 
 ## Example
 
-Renders a heading at level 1 without any optional properties set. Code can be expanded.
+Display of a level 1 heading without any further optional fields. Code can be shown.
 
 <HeadingPreview context="example" initialProps={{ _label: 'Heading Level 1' }} />
 
 ## Accessibility
 
-- **Semantic structure**: The component uses native HTML heading elements (H1–H6) to correctly represent the document structure for assistive technologies.
-- **Logical nesting**: Headings should be logically nested (H1 → H2 → H3 etc.) to ensure a consistent document outline.
-- **Label attribute**: The required `_label` attribute contains the heading text and is read aloud by screen readers.
-- **Search engine optimization**: Properly structured headings support SEO and improve the discoverability of content.
-- **Flexible rendering**: Using `_level="0"` renders the component as visually bold text while keeping the semantics neutral.
+- With `_level` from `1` to `6`, the component renders a real HTML heading element of the corresponding level. The heading thus represents the document structure for assistive technologies and appears with its level in the heading navigation of screen readers.
+- Without `_level` (default value `0`), no heading is rendered, but emphasized, bold text that does not appear in the heading navigation. If the text is to be perceived as a heading, `_level` must be set.
+- The required `_label` attribute contains the heading text that is read aloud by screen readers. If it contains passages in different languages, it can be split into sections with their own language (`lang`), so that screen readers pronounce each passage in the correct language.
 
-### Links and References
+### Specific design decisions
+
+| Decision                                                              | Rationale                                                                                                                                                                                                                             |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The secondary headline is rendered as a paragraph within an `hgroup` | According to the HTML standard, the subheading in an `hgroup` does not form an outline level of its own. Previously, it was rendered as a heading of the next level and thus created an additional entry in the heading structure. |
+
+### Links and references
 
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Techniques/aria/ARIA12" _target="_blank" _label="WCAG 2.1 - ARIA12: Using role=heading to identify headings"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/tutorials/page-structure/headings/" _target="_blank" _label="WAI Web Accessibility Tutorials - Headings"></kol-link>
 - <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements" _target="_blank" _label="MDN Web Docs - Heading Elements"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/hgroup" _target="_blank" _label="MDN Web Docs - hgroup"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/sections.html#the-hgroup-element" _target="_blank" _label="HTML Living Standard - The hgroup element"></kol-link>
 
-## Usage
+## FAQ
 
-### Best Practices / Recommendations
+**How do I build a correct heading structure?**  
+Start with one H1 heading per page and use H2, H3 etc. for subcategories. Headings should be nested logically (H1 → H2 → H3 etc.) to ensure a consistent document outline. Avoid jumps in the hierarchy (e.g. H1 directly to H3).
 
-- **Hierarchical structure**: Start with a single H1 heading per page and use H2, H3 etc. for sub-categories. Avoid skipping levels (e.g. H1 directly to H3).
-- **Meaningful text**: Use clear, concise heading text that precisely describes the content of the following section.
-- **Not for styling**: Do not use headings solely for their visual size. Use CSS or other components for purely decorative purposes instead.
-- **Secondary headings**: The optional `_secondaryHeadline` can be used for subtitles or supplementary information.
-- **Support search engines**: Relevant keywords in headings can support SEO, but should not feel forced.
+**What makes a good heading text?**  
+Use clear, concise heading texts that precisely describe the content of the following section.
 
-### Use Cases
+**May I use Heading to display text in a larger size?**  
+No. Do not use headings merely because of their visual size. Instead, use CSS or other components for purely design purposes. The heading level depends on the outline of the page, not on the desired look.
 
-- **Page header**: Main heading of a page or content area
-- **Section structure**: Organizing longer content into thematic sections
-- **Dialog and modal titles**: Headings for modal windows and dialogs
-- **Article headings**: Titles of articles, blog posts, or news items
-- **Subsections**: Structuring complex content across multiple levels
+**What role do headings play for search engines?**  
+Correctly structured headings support search engine optimization and make content easier to find. Relevant keywords in headings can support search engine optimization, but should not seem forced.
 
-## Playground
-
-<HeadingPreview context="playground" />
+**Can I insert my own HTML (e.g. icons or formatted text) into the heading?**  
+Yes. If `_label` is set to an empty string (`''`), the component instead renders the content of the [expert slot](/docs/concepts/expert-slot) in the heading element. The consuming application is responsible for the accessibility of this content.
 
 ## Features
 
-### Standard headings
+### Heading levels
 
-Headings at different levels from level 1 to 6:
+`_level` sets the level of the heading from `1` to `6`. In the theme, the appearance depends on the selected level.
 
 <HeadingPreview
 	context="feature"
-	initialProps={{ _label: 'Level 1 Heading', _level: 1 }}
+	initialProps={{ _label: 'Level 1 heading', _level: 1 }}
 	visibleProperties={['_level']}
 />
 
-### With secondary headline
+### Secondary headline
 
-A main heading can be combined with a secondary headline:
+With `_secondaryHeadline`, a main heading can be combined with a secondary headline for subtitles or supplementary information. The secondary headline is not a heading of its own and does not appear in the heading navigation of screen readers.
 
 <HeadingPreview
 	context="feature"
-	initialProps={{ _label: 'Main Heading', _secondaryHeadline: 'Subheading or Subtitle', _level: 1 }}
+	initialProps={{ _label: 'Main heading', _secondaryHeadline: 'Subheading or subtitle', _level: 1 }}
 	visibleProperties={['_label', '_secondaryHeadline', '_level']}
 />
 
-### Heading without semantic level
+### Text without heading semantics
 
-Using `_level="0"` renders the component without a semantic heading element and appears visually as bold text:
+With `_level` `0` (default value), no heading element is rendered. The text appears as emphasized, bold text (`strong`) and is not included in the heading structure of the page.
 
 <HeadingPreview
 	context="feature"
@@ -86,6 +94,12 @@ Using `_level="0"` renders the component without a semantic heading element and 
 	visibleProperties={['_level']}
 />
 
+## Playground
+
+<HeadingPreview context="playground" />
+
 ## API
 
+<div lang="en">
 <Readme />
+</div>

@@ -1,0 +1,1 @@
+`_readOnly`: Prevents the field from being edited. The field remains focusable and readable. The additional note "(read-only)" appears after the label; it is hidden from assistive technologies because the state is already conveyed by the native `readonly` attribute.

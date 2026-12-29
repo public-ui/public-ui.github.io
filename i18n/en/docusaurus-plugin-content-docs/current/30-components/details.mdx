@@ -5,74 +5,95 @@ description: Description, specification and examples for the Details component.
 
 import Readme from '@site/readmes/details/readme.md';
 import DetailsPreview from '@site/src/components/previews/components/Details';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
+import EventsIntro from './_shared/api/events-intro.md';
 
 # Details
 
-**Synonyms:** Disclosure, Collapse, Summary
+**Synonyms:** Disclosure, collapse, summary, expandable text, collapsible section
 
-**Description:** The **Details** component allows additional information to be initially hidden and only made visible after the
-user clicks on it. It consists of a heading with an arrow icon (which changes orientation from right to down) and an
-expandable content area, enabling space-saving presentation of supplementary information.
+**Description:** The **Details** component initially keeps additional information hidden so that it does not distract from the main content, and only makes it visible when users operate the header by click or keyboard. It consists of a header with a label and an arrow icon and an expandable content area, which allows supplementary information to be presented in a space-saving way.
+
+The component is based on the native HTML elements `details` and `summary` and follows the **WAI-ARIA Disclosure Pattern**. The content area accepts any HTML via the slot.
+
+**Use cases:**
+- FAQ sections with many questions and answers
+- Additional or further explanations of important concepts
+- Supplementary information in technical documentation
+- Context-sensitive help and additional information in forms
+- Detailed views of product properties or variants
 
 ## Example
 
-Component with sample content:
+The component with sample text:
 
-<DetailsPreview context="example" initialProps={{ _label: 'More Information' }} />
+<DetailsPreview context="example" initialProps={{ _label: 'More information' }} />
 
 ## Accessibility
 
-- The **Details** component enables accessible presentation of supplementary information without distracting from the main content.
-- Opening and closing is handled via the semantic HTML structure of the `<details>` element series.
-- Screen readers automatically recognise the state (open or closed) of the component.
-- The arrow icon serves as a visual indicator of the state; the semantic structure also conveys the state to assistive technologies.
+- The header can be reached by keyboard and is announced by screen readers as a control with its current state (expanded/collapsed). The arrow icon is only an additional visual cue; the state is not conveyed by the icon alone.
+- For screen readers, the open content area can be navigated to as a separate region that is named after the label of the header.
+- When closed, the content can be reached neither by screen readers nor with `Tab`.
+- The focus remains on the header when opening and closing.
+- Opening and closing automatically respects the system setting "Reduce motion" (`prefers-reduced-motion`): if it is enabled, the animation does not run. The consuming application does not have to configure anything for this.
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| Use of the native elements `details` and `summary` | The header is implemented directly as a standard browser control. Functions such as keyboard control, navigating with the Tab key and switching between "expanded" and "collapsed" therefore work automatically, without KoliBri having to laboriously recreate them with additional attributes (ARIA). |
 
 ### Links and references
 
-- <kol-link _href="https://www.w3.org/TR/wai-aria-practices/#disclosure" _target="_blank" _label="WAI-ARIA Disclosure (Details) Pattern"></kol-link>
-- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/minimize-error-context-help.html" _target="_blank" _label="WCAG 2.1 - Context Help"></kol-link>
-- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details" _target="_blank" _label="MDN Web Docs - Details Element"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/" _target="_blank" _label="W3C WAI-ARIA Authoring Practices Guide (APG) – Disclosure Pattern"></kol-link>
+- <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/help.html" _target="_blank" _label="WCAG 2.1 – Understanding Success Criterion 3.3.5: Help"></kol-link>
+- <kol-link _href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details" _target="_blank" _label="MDN Web Docs: Details Element"></kol-link>
+- <kol-link _href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element" _target="_blank" _label="HTML Living Standard: The details element"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Keyboard controls
+<NativeKeyboardIntro />
 
-| Key     | Function                                            |
-| ------- | --------------------------------------------------- |
-| `Tab`   | Focuses the Details component.                      |
-| `Enter` | Opens or closes the content of the component.       |
+| Key             | Function                                                                                       |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| `Tab`           | Moves to the next focusable element: the header or an element in the open content.             |
+| `Shift+Tab`     | Moves to the previous focusable element.                                                       |
+| `Enter`/`Space` | Opens or closes the content of the focused component.                                          |
 
-### Best practices / Recommendations
+A disabled component (`_disabled`) is not part of the tab order.
 
-- Use the **Details** component to arrange supplementary or secondary information in a space-saving way.
-- Do not place important, legally relevant, or primary content exclusively in collapsed areas.
-- The component is particularly well suited for FAQ pages, with the question in `_label` and the answer in the content area.
-- Use descriptive labels that clearly indicate the content of the collapsed information.
-- Avoid using too many **Details** components without structure, as this impairs clarity.
+## FAQ
 
-### Use cases
+**When should I use the Details component, and when not?**  
+Use the **Details** component to arrange supplementary or secondary information in a space-saving way. Do not place important, legally relevant or primary content exclusively in collapsed areas. Also avoid using too many **Details** components without structure, as this makes the page harder to scan.
 
-- FAQ sections with many questions and answers
-- Additional or supplementary explanations of important concepts
-- Supplementary information in technical documentation
-- Context-sensitive help and additional information in forms
-- Detail views for product properties or variants
+**How do I word the label?**  
+Use meaningful labels that make the content of the collapsed information clear. The label is the only thing users see or hear before opening.
 
-## Playground
+**Is the Details component suitable for FAQ pages?**  
+Yes. The question is placed in `_label` and the answer in the content area. If necessary, set `_level` so that the questions appear in the heading structure of the page (see [Heading structure](#heading-structure)).
 
-<DetailsPreview context="playground" />
+**How does the Details component differ from the Accordion?**  
+Both components are based on the same implementation with `details` and `summary` and offer the same properties, the same keyboard control and the same events. They differ only in appearance. See also [Accordion](/docs/components/accordion).
 
-## Functionality
+**How do I respond programmatically to opening/closing?**  
+Use the `toggle` event, which is triggered each time users open or close the component and provides the new state (`true` = open). You can set or query the state via `_open`.
+
+## Features
 
 ### Label and content
 
-The label is defined via `_label`; the content area is populated via the slot.
+The visible label of the header is set via `_label` (required field). The content area is filled with any HTML via the slot.
 
-<DetailsPreview context="feature" visibleProperties={['_label']} initialProps={{ _label: 'Show details' }} />
+<DetailsPreview
+	context="feature"
+	visibleProperties={['_label', '_slot']}
+	initialProps={{ _label: 'Show details', _open: true }}
+/>
 
-### Open state
+### State control
 
-`_open` renders the component initially expanded. In the disabled state (`_disabled`) the component is non-interactive.
+With `_open`, the component is initially displayed open; when the header is operated, the component updates `_open`. `_disabled` disables the header: it is then not focusable, is announced by screen readers as unavailable, and users can no longer open or close the component.
 
 <DetailsPreview
 	context="feature"
@@ -82,18 +103,29 @@ The label is defined via `_label`; the content area is populated via the slot.
 
 ### Heading structure
 
-The heading level is controlled via `_level` (0–6). A value of `0` renders the text as bold text without a semantic heading structure.
+The heading level of the header is controlled via `_level`. With the values `1` to `6`, the label is rendered as a heading of the corresponding level and thus appears in the heading navigation of screen readers. With `0` (default value), no heading is rendered, but bold text instead.
 
-<DetailsPreview context="feature" visibleProperties={['_level']} initialProps={{ _label: 'Show details', _level: 2 }} />
+<DetailsPreview
+	context="feature"
+	visibleProperties={['_level']}
+	initialProps={{ _label: 'Show details', _level: 2 }}
+/>
 
-### Event handling
+## Playground
 
-For event handling and callbacks see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event      | Trigger                                    | Value     |
-| ---------- | ------------------------------------------ | --------- |
-| `onToggle` | Component is opened or closed              | `boolean` |
+<DetailsPreview context="playground" />
 
 ## API
 
+### Events
+
+<EventsIntro />
+
+| Event    | Trigger                       | Value                                         |
+| -------- | ----------------------------- | --------------------------------------------- |
+| `click`  | Header is clicked or operated | New open state (`true` = open) as a `boolean` |
+| `toggle` | Header is clicked or operated | New open state (`true` = open) as a `boolean` |
+
+<div lang="en">
 <Readme />
+</div>

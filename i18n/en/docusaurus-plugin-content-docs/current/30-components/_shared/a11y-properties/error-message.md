@@ -1,0 +1,1 @@
+In the event of an error, the error message is displayed directly at the component and automatically associated with it, so that it is also available to assistive technologies.

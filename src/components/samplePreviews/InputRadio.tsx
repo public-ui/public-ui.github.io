@@ -1,5 +1,5 @@
 import React from 'react';
-import { KolInputRadio } from '@public-ui/react-v19';
+import { KolInputRadio } from '@public-ui/react';
 
 const InputRadio = () => (
 	<KolInputRadio

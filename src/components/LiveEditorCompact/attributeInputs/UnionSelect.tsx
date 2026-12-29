@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import React from 'react';
-import { KolSelect } from '@public-ui/react-v19';
+import { KolSelect } from '@public-ui/react';
 
 type Props = {
 	label: ReactNode;

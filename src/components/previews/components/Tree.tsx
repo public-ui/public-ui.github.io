@@ -1,7 +1,7 @@
 import React from 'react';
 import Preview, { PreviewLayout } from '../Preview';
 import type { JSX } from '@public-ui/components';
-import { KolInputText, KolTree, KolTreeItem } from '@public-ui/react-v19';
+import { KolInputText, KolTree, KolTreeItem } from '@public-ui/react';
 import TreeItemsProperty from '../properties/TreeItemsProperty';
 import type { TreeItemData } from '../properties/TreeItemsProperty';
 import { translate } from '@docusaurus/Translate';

@@ -13,6 +13,11 @@ const { PUBLIC_BASE_URL, baseUrl } = docsVersion;
  */
 const versionDropdownItems = [];
 for (const version of docsVersion.VERSIONS) {
+	// Neuere Versionen gehören nicht ins Dropdown dieser Version - der Wechsel
+	// dorthin erfolgt nur über das Dropdown der jeweils neuesten Dokumentation.
+	if (version.major > docsVersion.major) {
+		continue;
+	}
 	const label = docsVersion.getLabel(version);
 	if (version.major === docsVersion.major) {
 		versionDropdownItems.push({
@@ -52,7 +57,7 @@ const config = {
 			sampleAppUrl: docsVersion.sampleAppUrl,
 		},
 	},
-	stylesheets: [`${baseUrl}assets/fontawesome-free/css/all.min.css`, `${baseUrl}assets/kolicons/style.css`],
+	clientModules: [require.resolve('./src/clientModules/kolibri.ts')],
 	onBrokenLinks: 'throw',
 	trailingSlash: false,
 	favicon: 'assets/favicon.ico',
@@ -289,6 +294,10 @@ const config = {
 					{
 						from: '/docs/get-started/erste-schritte',
 						to: '/docs/get-started/first-steps',
+					},
+					{
+						from: '/docs/concepts/testprocedure',
+						to: '/docs/concepts/test',
 					},
 				],
 			},

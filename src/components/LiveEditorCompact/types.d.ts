@@ -31,7 +31,6 @@ export type Params = {
 	_collapsible?: boolean;
 	_color?: string | KoliBriColor;
 	_compact?: boolean;
-	'_custom-class'?: string;
 	_data?: KoliBriDataType[] | string;
 	_disabled?: boolean;
 	_error?: string;

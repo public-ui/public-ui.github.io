@@ -1,0 +1,70 @@
+---
+title: Test results
+description: The current accessibility test results for all KoliBri components, tested against WCAG and EN 301 549.
+---
+
+import {KolLink} from '@public-ui/react';
+
+# Test results
+
+On this page we publish the current test results for our components.
+
+## Test procedure
+
+The tests are based on the requirements of WCAG and EN 301 549. From these we derived a test procedure that concentrates on what can be tested on an individual component. An external, independent test team applies this procedure to every component in the default theme. Testing takes place in Chrome, Firefox and Edge, and additionally in Safari. NVDA is the main screen reader used, along with JAWS and VoiceOver. Any defects found are documented immediately as issues on GitHub.
+
+## Test 2026
+
+Accessibility must be verifiable. That is why we had every single component tested again by an external test team in 2026. KoliBri was tested in version 4.x. We publish the results in full, even where requirements are not yet met. This allows you to see for each component how accessible it is and how far the work on the findings has progressed.
+
+| Component      | Test status | Status      | Open issues | Tickets |
+| -------------- | ----------- | ----------- | ----------: | ------- |
+| abbr           | completed   | met         |           0 | – |
+| accordion      | completed   | met         |           0 | – |
+| alert          | completed   | met         |           0 | – |
+| avatar         | completed   | met         |           0 | – |
+| badge          | completed   | met         |           0 | – |
+| breadcrumb     | completed   | met         |           0 | – |
+| button         | completed   | met         |           0 | – |
+| button-link    | completed   | met         |           0 | – |
+| card           | completed   | met         |           0 | – |
+| combobox       | completed   | met         |           0 | – |
+| details        | completed   | met         |           0 | – |
+| dialog         | completed   | met         |           0 | – |
+| drawer         | completed   | in progress |           1 | <KolLink _label="Unstyled and therefore faulty in some themes (kolibri #10468)" _href="https://github.com/public-ui/kolibri/issues/10468" _target="_blank" /> |
+| form           | completed   | met         |           0 | – |
+| heading        | completed   | met         |           0 | – |
+| icon           | completed   | met         |           0 | – |
+| image          | completed   | met         |           0 | – |
+| input-checkbox | completed   | in progress |           1 | <KolLink _label="Error message is read out twice in some themes (kolibri #10488)" _href="https://github.com/public-ui/kolibri/issues/10488" _target="_blank" /> |
+| input-color    | completed   | met         |           0 | – |
+| input-date     | completed   | met         |           0 | – |
+| input-email    | completed   | met         |           0 | – |
+| input-file     | completed   | met         |           0 | – |
+| input-number   | completed   | met         |           0 | – |
+| input-password | completed   | met         |           0 | – |
+| input-radio    | completed   | met         |           0 | – |
+| input-range    | completed   | met         |           0 | – |
+| input-text     | completed   | met         |           0 | – |
+| kolibri        | completed   | met         |           0 | – |
+| link           | completed   | met         |           0 | – |
+| link-button    | completed   | met         |           0 | – |
+| meter          | completed   | met         |           0 | – |
+| nav            | completed   | in progress |           1 | <KolLink _label="Submenu cannot be expanded (kolibri #10241)" _href="https://github.com/public-ui/kolibri/issues/10241" _target="_blank" /> |
+| pagination     | completed   | met         |           0 | – |
+| popover-button | completed   | met         |           0 | – |
+| progress       | completed   | in progress |           1 | <KolLink _label="Label is ignored by the screen reader (interne-todos #292)" _href="https://github.com/public-ui/interne-todos/issues/292" _target="_blank" /> |
+| quote          | completed   | met         |           0 | – |
+| select         | completed   | in progress |           2 | <KolLink _label="Display error in custom colors (Firefox) (kolibri #10760)" _href="https://github.com/public-ui/kolibri/issues/10760" _target="_blank" /><br /><KolLink _label="Error message is read out on a field without errors (kolibri #10790)" _href="https://github.com/public-ui/kolibri/issues/10790" _target="_blank" /> |
+| single-select  | completed   | in progress |           3 | <KolLink _label="Closing requires pressing Escape twice (interne-todos #291)" _href="https://github.com/public-ui/interne-todos/issues/291" _target="_blank" /><br /><KolLink _label="Info can only be operated with the mouse (interne-todos #293)" _href="https://github.com/public-ui/interne-todos/issues/293" _target="_blank" /><br /><KolLink _label="No indication of entries that cannot be selected (interne-todos #295)" _href="https://github.com/public-ui/interne-todos/issues/295" _target="_blank" /> |
+| skip-nav       | completed   | met         |           0 | – |
+| spin           | completed   | met         |           0 | – |
+| split-button   | completed   | in progress |           1 | <KolLink _label="Focus not optimal after closing the context menu (kolibri #11321)" _href="https://github.com/public-ui/kolibri/issues/11321" _target="_blank" /> |
+| table          | completed   | met         |           0 | – |
+| tabs           | completed   | in progress |           1 | <KolLink _label="New tab is not read out automatically in Chrome (kolibri #10758)" _href="https://github.com/public-ui/kolibri/issues/10758" _target="_blank" /> |
+| textarea       | completed   | met         |           0 | –
+| toolbar        | completed   | met         |           0 | – |
+| tree           | completed   | met         |           0 | – |
+| version        | completed   | met         |           0 | – |
+
+In addition, the following cross-component item is in progress: <KolLink _label="Contrast problem in the default theme (interne-todos #326)" _href="https://github.com/public-ui/interne-todos/issues/326" _target="_blank" />.

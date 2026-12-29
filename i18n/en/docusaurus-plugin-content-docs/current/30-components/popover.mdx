@@ -1,42 +1,44 @@
 ---
 title: Popover
-description: Description, specification, and examples for the Popover component.
+description: Description, specification and examples for the Popover component.
 ---
 
-import Readme from '@site/readmes/popover-button/readme.md';
+import PopoverButtonPreview from '@site/src/components/previews/components/PopoverButton';
+import NativeKeyboardIntro from './_shared/keyboard/native-intro.md';
 
 # Popover
 
-**Synonyms:** Overlay, Popup, dynamic overlay
+**Synonyms:** Overlay, Popup, Dynamic overlay, Flyout
 
-**Description:** The **Popover** component provides a lightweight, non-modal overlay solution that temporarily displays additional content next to a trigger element. It uses the native HTML Popover API for optimised performance.
+**Description:** The **Popover** component offers a lightweight, non-modal overlay solution that temporarily displays additional content next to a trigger element. It uses the native HTML Popover API for optimized performance.
 
 <kol-alert _type="info" _variant="card">
-	The **Popover** component is used internally within KoliBri (e.g. in the{' '}
-	<kol-link _href="../components/popover-button" _label="PopoverButton"></kol-link>) and is not intended for direct use in
-	application development. Use the <kol-link _href="../components/popover-button" _label="PopoverButton component"></kol-link>{' '}
-	instead.
+The **Popover** component is used internally within KoliBri – in the <kol-link _href="../components/popover-button" _label="PopoverButton"></kol-link> and for the dropdown menu of the <kol-link _href="../components/split-button" _label="SplitButton"></kol-link> – and is not intended for direct use in application development. There is no separate HTML element for it. Use the <kol-link _href="../components/popover-button" _label="PopoverButton component"></kol-link> instead.
 </kol-alert>
+
+**Use cases:**
+- Internal use in the PopoverButton and SplitButton components
+- Flexible, lightweight overlay solutions for special requirements
+- Context-sensitive help information or action menus
 
 ## Example
 
-Simple popover with default configuration:
+Since the Popover component cannot be integrated directly, the example shows it in the PopoverButton. Clicking the button opens the popover.
 
-```html
-<button popovertarget="my-popover">Trigger</button>
-<div id="my-popover" popover>
-	<p>This is the popover content.</p>
-</div>
-```
+<PopoverButtonPreview context="example" />
 
 ## Accessibility
 
 - The Popover component uses the native HTML Popover API for improved support by assistive technologies.
-- The trigger element and the popover content should be semantically linked.
-- The popover content should have sufficient size and contrast for readability.
-- With nested or multiple popovers, focus management can become complex; in such cases, using{' '}
-  <kol-link _href="../components/dialog" _label="Dialog"></kol-link> or{' '}
-  <kol-link _href="../components/modal" _label="Modal"></kol-link> is recommended.
+- Screen readers announce on the triggering button whether the associated popover is open or closed. The announced state remains correct even if the popover has been closed with `Escape` or by clicking outside.
+- When the popover is opened, the focus remains on the triggering button. With `Tab`, keyboard users move directly to the focusable elements in the popover content.
+- The popover can be closed without a mouse at any time; keyboard users do not depend on a close button (see [Keyboard control](#keyboard-control)).
+
+### Specific design decisions
+
+| Decision | Rationale |
+| -------- | --------- |
+| The popover is opened and closed by script, not via the declarative HTML attribute `popovertarget`. | With the declarative attribute, problems with focus and tab order occurred in Chrome and Safari. |
 
 ### Links and references
 
@@ -44,43 +46,57 @@ Simple popover with default configuration:
 - <kol-link _href="https://html.spec.whatwg.org/multipage/popover.html" _target="_blank" _label="HTML Standard - Popover"></kol-link>
 - <kol-link _href="https://www.w3.org/WAI/WCAG21/Understanding/focus-visible.html" _target="_blank" _label="WCAG 2.1 - Focus Visible"></kol-link>
 
-## Usage
+## Keyboard control
 
-### Best practices / Recommendations
+<NativeKeyboardIntro />
 
-- Use this component primarily for internal KoliBri implementations.
-- Ensure that the popover content is not too large and can be adapted to different screen sizes.
-- Make sure the popover can be closed, e.g. by clicking outside or via an explicit close button.
-- Use meaningful labels and descriptions for the trigger element (`_label`, `_ariaDescription`).
-- Consider the position of the popover content (`_popoverAlign`) to avoid visibility issues.
+| Key             | Function                                                                 |
+| --------------- | ------------------------------------------------------------------------ |
+| `Enter`/`Space` | Opens or closes the popover if the triggering button is focused.         |
+| `Tab`           | Moves to the next focusable element. If the popover is open, the triggering button is followed by the focusable elements in the popover content. |
+| `Shift+Tab`     | Moves to the previous focusable element.                                 |
+| `Escape`        | Closes the open popover.                                                 |
 
-### Use cases
+## FAQ
 
-- Internal use in the PopoverButton component
-- Flexible, lightweight overlay solutions for special requirements
-- Context-sensitive help information or action menus
+**Can I use the Popover component directly?**  
+No. There is no separate HTML element for the popover. For your own overlays, use the <kol-link _href="../components/popover-button" _label="PopoverButton component"></kol-link>, whose slot content is displayed in the popover.
 
-## Construction / Technical
+**How do I make sure that the popover can be closed?**  
+Without any further action on your part, the popover closes with `Escape`, by clicking outside and when the triggering button is clicked again (see [Opening and closing](#opening-and-closing)). An explicit close button in the popover content is also possible; the PopoverButton provides the `hidePopover()` method for this purpose.
+
+**What should I consider regarding the popover content?**  
+Make sure that the popover content is not too large and can adapt to different screen sizes. The content should have sufficient size and contrast to be readable.
+
+**How do I label the trigger element?**  
+Use meaningful labels and descriptions for the trigger element (`_label`, `_ariaDescription` on the PopoverButton) so that it is clear before opening which content appears in the popover.
+
+**When should I use a dialog or a modal instead of a popover?**  
+With nested or multiple popovers, focus management can become complex; in such cases, using <kol-link _href="../components/dialog" _label="Dialog"></kol-link> or <kol-link _href="../components/modal" _label="Modal"></kol-link> is recommended.
+
+## Features
+
+### Opening and closing
+
+The popover opens when the triggering button is clicked and closes when it is clicked again. It also closes with `Escape`, by clicking outside the popover and when another popover is opened. The open state on the button always follows the actual state of the popover.
+
+<PopoverButtonPreview context="feature" visibleProperties={['_slot']} />
 
 ### Positioning
 
-The popover position is controlled via `_popoverAlign`:
+For the PopoverButton, the preferred position of the popover is controlled via `_popoverAlign`. The dropdown menu of the SplitButton always appears below the button.
 
-| Value    | Description                                              |
-| -------- | -------------------------------------------------------- |
-| `top`    | The popover is placed above the trigger element.         |
-| `bottom` | The popover is placed below the trigger element (default). |
-| `left`   | The popover is placed to the left of the trigger element. |
-| `right`  | The popover is placed to the right of the trigger element. |
+| Value    | Description                                                  |
+| -------- | ------------------------------------------------------------ |
+| `top`    | The popover is placed above the trigger element.             |
+| `bottom` | The popover is placed below the trigger element (default).   |
+| `left`   | The popover is placed to the left of the trigger element.    |
+| `right`  | The popover is placed to the right of the trigger element.   |
 
-### Events
+If there is not enough space on the selected side, the popover switches to the opposite side and is shifted within the visible area. It remains aligned with the trigger element when scrolling and when sizes change. Consider the position of the popover content (`_popoverAlign`) to avoid visibility issues.
 
-For the handling of events or callbacks, see <kol-link _label="Events" _href="../concepts/events" />.
-
-| Event   | Trigger                                               | Value |
-| ------- | ----------------------------------------------------- | ----- |
-| `close` | The popover is closed [Not found in source – please verify] | -     |
+<PopoverButtonPreview context="feature" visibleProperties={['_popoverAlign']} initialProps={{ _popoverAlign: 'right' }} />
 
 ## API
 
-<Readme />
+The Popover component has no public API of its own and does not trigger any events of its own. Properties, methods and events can be found in the API reference of the <kol-link _href="../components/popover-button#api" _label="PopoverButton component"></kol-link> and the <kol-link _href="../components/split-button#api" _label="SplitButton component"></kol-link>.
