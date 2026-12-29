@@ -12,7 +12,7 @@ import { KolAlert, KolInputText, KolSelect } from '@public-ui/react';
 import { translate } from '@docusaurus/Translate';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
-import { getPreviewDefaults } from '../utils';
+import { ClosableElement, getPreviewDefaults } from '../utils';
 
 interface AlertPreviewProps extends JSX.KolAlert {
 	_slot?: string;
@@ -64,9 +64,13 @@ const AlertPreview = (props: PreviewDefaults<AlertPreviewProps>) => {
 				const { _slot, ...alertProps } = componentProps;
 				const sanitizedHtml = sanitizeHtml(_slot ?? '');
 				return (
-					<KolAlert {...alertProps}>
-						<span dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
-					</KolAlert>
+					<ClosableElement reopenLabel={translate({ id: 'preview.component.alert.reopen-button' })}>
+						{(close) => (
+							<KolAlert {...alertProps} _on={{ ...alertProps._on, onClose: close }}>
+								<span dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+							</KolAlert>
+						)}
+					</ClosableElement>
 				);
 			}}
 		</Preview>
