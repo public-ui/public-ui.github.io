@@ -8,6 +8,8 @@ import SingleSelectPreview from '@site/src/components/previews/components/Single
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectSingleSelectOrComboboxFaq from './_shared/faq/select-single-select-or-combobox.md';
+import SelectionListOrOptionsFaq from './_shared/faq/selection-list-or-options.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import BasicFeature from './_shared/features/basic.md';
@@ -94,11 +96,9 @@ Default SingleSelect with a list of options:
 
 ## FAQ
 
-**When do I use SingleSelect and when a different selection component?**  
-Use SingleSelect when exactly one option is to be chosen from a predefined list. If there are only a few options, radio buttons ([InputRadio](../components/input-radio)) can be clearer, since all options are visible without opening a list. For very complex and extensive options, consider a different component such as a table. If free input should be possible in addition to predefined values, use the [Combobox](../components/combobox).
+<SelectSingleSelectOrComboboxFaq />
 
-**How does SingleSelect differ from Select?**  
-[Select](../components/select) is based on the native `select` element. SingleSelect is a custom widget that additionally offers filtering by text input and is therefore particularly suitable for extensive lists.
+<SelectionListOrOptionsFaq />
 
 **Can I enter my own value that is not in the list?**  
 No. The text entered is only used to filter the options. Only the `value` of a selected option is accepted as the value. For free input with suggestions, use the [Combobox](../components/combobox).
@@ -116,7 +116,7 @@ Clicking the input field or the arrow opens or closes the selection list. During
 Use clear, understandable labels (`_label`) that make the purpose of the selection obvious. Word the labels of the options unambiguously and make them easy to distinguish – they are used both for filtering and for the character search. Use the placeholder (`_placeholder`) only as supplementary help, not as a substitute for the label or hint.
 
 **How long may the list of options be?**  
-Do not make the list of options too long. SingleSelect itself does not support option groups – [Select](../components/select) is suitable for grouped options. Use `_rows` to define how many options are visible without scrolling (see [Visible options](#visible-options)).
+Do not make the list of options too long. For very complex and extensive options, consider a different form of presentation such as a table. SingleSelect itself does not support option groups – [Select](../components/select) is suitable for grouped options. Use `_rows` to define how many options are visible without scrolling (see [Visible options](#visible-options)).
 
 **How do I make the selection user-friendly in a form?**  
 Consider whether a sensible default value should be set to minimize user errors. Provide meaningful validation error messages via `_msg`. Use disabled options only sparingly and – if necessary for understanding – explain via `_hint` why an option is not available. If needed, provide an explicit submit button to give users confidence.

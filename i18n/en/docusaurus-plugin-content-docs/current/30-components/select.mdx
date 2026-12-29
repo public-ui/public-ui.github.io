@@ -16,6 +16,8 @@ import HintAndMsgFeature from './_shared/features/hint-and-msg.md';
 import HideLabelFeature from './_shared/features/hide-label.md';
 import IconsFeature from './_shared/features/icons.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectSingleSelectOrComboboxFaq from './_shared/faq/select-single-select-or-combobox.md';
+import SelectionListOrOptionsFaq from './_shared/faq/selection-list-or-options.md';
 
 # Select
 
@@ -88,17 +90,12 @@ Default selection list without any optional fields set:
 
 ## FAQ
 
-**What is the Select component suited for?**  
-For selecting one or more options from a predefined set of values, for example for structured form input and standardized data collection. Use the Select component exclusively for predefined choices.
+<SelectSingleSelectOrComboboxFaq />
 
-**When is a Combobox the better choice?**  
-When free input should be possible, when a search or filter function is needed for single selection, when a large number of options is available, or when users should be able to search for specific entries. For extensive selection lists, therefore check whether a **Combobox** is the more suitable component.
-
-**When is a Radio Group the better choice?**  
-When exactly one option is to be selected from a small number (approx. 1–5 options) and all options can be visible at the same time.
+<SelectionListOrOptionsFaq />
 
 **When should I use multiple selection?**  
-Use `_multiple` only if multiple selection is functionally required. Multiple selection requires key combinations that many users are not familiar with (see [Keyboard control](#keyboard-control)). Check whether a **Checkbox Group** is a better fit instead.
+Use `_multiple` only if multiple selection is functionally required. Multiple selection requires key combinations that many users are not familiar with (see [Keyboard control](#keyboard-control)). Check whether several checkboxes ([InputCheckbox](../components/input-checkbox)) are a better fit instead.
 
 **Which values does `_value` expect?**  
 For single selection, `_value` expects a single value; for multiple selection (`_multiple`), it expects an array. If the shape does not match, the value is not applied and an error is logged to the browser console. Values that do not occur in `_options` are discarded. If no valid value is set for single selection, the first option that is not disabled is selected automatically, as with the native `<select>`.
@@ -112,7 +109,7 @@ That depends on whether there is a sensible default value:
 - If there is **a sensible, undisputed default value**, preselect it via `_value` and do without an empty option. This saves time and clicks and avoids ambiguity.
 - If there is **no sensible default value**, or if the **selection has legal or financial consequences**, provide an explicit, **clearly labeled empty option** (e.g. "Please select"). This way, users make a conscious decision, are not influenced and can reset their input.
 
-Do not automatically preselect options relating to personal data (e.g. salutations) unless there is a functional reason to do so. Instead, use a neutral option so that users make their selection consciously, or use a **Radio Group**.
+Do not automatically preselect options relating to personal data (e.g. salutations) unless there is a functional reason to do so. Instead, use a neutral option so that users make their selection consciously, or use radio buttons ([InputRadio](../components/input-radio)).
 
 **How do I implement an empty option and how does it behave with `_required`?**  
 Create the empty option as the first option in `_options`, e.g. `{ label: 'Please select', value: '' }`. Without a valid `_value`, a component with single selection selects the first option that is not disabled, i.e. the empty option; `getValue()` and the events then return its `value`. Do not disable the empty option – otherwise it is skipped and the first actual option is preselected. The empty option also needs a non-empty `label`; an option with an empty `label` makes the entire option list invalid.
