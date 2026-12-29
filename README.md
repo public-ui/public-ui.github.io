@@ -17,6 +17,19 @@ $ npm start -- --locale en
 
 This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
 
+## VS Code with several projects
+
+Open this repository folder itself in VS Code. If you open a parent folder that holds several projects, Prettier takes that folder as the root, does not find `.prettierignore` and formats ignored files (such as `.md` and `.mdx`) on save. To work on several projects in one window, create a [multi-root workspace](https://code.visualstudio.com/docs/editor/multi-root-workspaces): save a `.code-workspace` file next to the project folders and open it in VS Code.
+
+```json
+{
+	"folders": [{ "path": "kolibri" }, { "path": "public-ui.github.io" }],
+	"settings": {}
+}
+```
+
+Each project is then a workspace folder of its own, with its own `.prettierignore`.
+
 ## Build
 
 ```bash
