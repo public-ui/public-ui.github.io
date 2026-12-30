@@ -6,7 +6,7 @@ Docusaurus v3 documentation site for the KoliBri web component library (`@public
 
 - Package manager is **pnpm** (`pnpm install`). The postinstall copies assets from `@public-ui/*` into `static/assets`.
 - `pnpm run startonly` starts the dev server on http://localhost:3000 without regenerating the API readmes; `npm start` runs `gen:doc` first.
-- `pnpm run lint` = `tsc` + ESLint on `src` + `scripts/check.preview.context.js` + `scripts/check.internal.links.js`. MDX is covered by neither `tsc` nor ESLint – these two checks are the only automated MDX checks, so also open changed pages in the dev server.
+- `pnpm run lint` = `tsc` + ESLint on `src` + `scripts/check.preview.context.js` + `scripts/check.internal.links.js` + `scripts/check.translations.js`. MDX is covered by neither `tsc` nor ESLint – these three checks are the only automated MDX checks, so also open changed pages in the dev server.
 - `pnpm run format` checks Prettier for `blog`, `docs`, `src`.
 - `pnpm run build` is slow (several minutes). Run it before merging, not for every edit.
 - `readmes/` is generated from `node_modules/@public-ui/components/doc` by `gen:doc` and is git-ignored. It reflects the **installed** KoliBri version – after bumping `@public-ui/*` in `package.json`, run `pnpm install` and `pnpm run gen:doc`.
@@ -20,6 +20,7 @@ Each KoliBri major has its own branch: `main` = the latest released major (site 
 - Conventional Commits (enforced by commitlint).
 - Prettier: 120 characters, single quotes, tabs. `.md` files use spaces (`.editorconfig`).
 - File names in English (they become the URL). No `slug` in frontmatter (only `docs/00-welcome.mdx` has one), no `tags`.
+- Every change to a German page (`docs/`, `blog/`, including `_shared/` snippets) is also made in its English counterpart under `i18n/en/`, with the same headings, code blocks, images and components. CI enforces this: `scripts/check.translations.js` compares the structure (part of `lint`), the workflow `translations.yml` requires the English file to change in the same PR. For changes that need no translation (e.g. a German typo) maintainers set the PR label `no-translation-needed`.
 - Translations: use the `translate()` function, not the `<Translate>` component. Keys are English kebab-case, the default `message` is German. No custom descriptions.
 - Doc prose is German with correct umlauts; code, property names and technical terms stay English. Write property names in camelCase (`_hideMsg`, not `_hide-msg`). No gender forms (`Nutzer:innen`) – use neutral forms like `Nutzende`. Multi-part abbreviations get a non-breaking space written as entity (`z.&nbsp;B.`, `d.&nbsp;h.`) – not in inline code, code blocks or JSX props.
 

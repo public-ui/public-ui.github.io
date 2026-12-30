@@ -17,6 +17,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { blankCodeBlocks, walk } = require('./utils/markdown');
 
 const ROOT = path.join(__dirname, '..');
 const DIRS = ['blog', 'docs', 'i18n', 'src'];
@@ -37,44 +38,11 @@ const RULES = [
 	},
 ];
 
-/** @param {string} dir */
-function* walk(dir) {
-	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-		const full = path.join(dir, entry.name);
-		if (entry.isDirectory()) {
-			if (entry.name !== 'node_modules') yield* walk(full);
-		} else if (EXTENSIONS.test(entry.name)) {
-			yield full;
-		}
-	}
-}
-
-/**
- * Leert die Zeilen von Code-Blöcken, ohne die Zeilennummern zu verschieben. Ein Block endet erst
- * an einem Zaun aus demselben Zeichen mit mindestens gleicher Länge (CommonMark), auch in Zitaten.
- * @param {string[]} lines
- * @returns {string[]}
- */
-function blankCodeBlocks(lines) {
-	/** @type {string | null} */
-	let fence = null;
-	return lines.map((line) => {
-		const match = /^(?:\s*>)*\s*(`{3,}|~{3,})(.*)$/.exec(line);
-		if (fence === null) {
-			if (match) fence = match[1];
-			return fence === null ? line : '';
-		}
-		const closes = match && match[1][0] === fence[0] && match[1].length >= fence.length && match[2].trim() === '';
-		if (closes) fence = null;
-		return '';
-	});
-}
-
 const errors = [];
 for (const dir of DIRS) {
-	for (const file of walk(path.join(ROOT, dir))) {
+	for (const file of walk(path.join(ROOT, dir), EXTENSIONS)) {
 		let lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-		if (/\.mdx?$/.test(file)) lines = blankCodeBlocks(lines);
+		if (/\.mdx?$/.test(file)) lines = blankCodeBlocks(lines).lines;
 		// Über den ganzen Text suchen, damit auch `_href=` mit dem Wert in der nächsten Zeile auffällt.
 		const text = lines.join('\n');
 		for (const rule of RULES) {

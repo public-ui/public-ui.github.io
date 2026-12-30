@@ -76,3 +76,12 @@ Basic rules for translate the website:
 - All code samples should be in English.
 - All technical terms should be in English.
 - Use no tags: replace `/tags:(\n.+)+/` - `---`
+
+### Keeping German and English in sync
+
+German is the lead version. Whoever changes a page in `docs/` or `blog/` also updates its counterpart in `i18n/en/docusaurus-plugin-content-docs/current/` or `i18n/en/docusaurus-plugin-content-blog/`. Two checks make sure this isn't forgotten:
+
+- `pnpm run check:translations` (part of `pnpm run lint`) compares all pages: each file must exist in both languages with the same heading levels, code blocks, images and components.
+- The workflow [`translations.yml`](.github/workflows/translations.yml) fails if a pull request changes, adds, renames or deletes a German page without doing the same to the English one. Locally: `node scripts/check.translations.js --changed-since origin/main` (committed changes only).
+
+If a change needs no translation, e.g. a typo in the German text, set the label `no-translation-needed` on the pull request. It only skips the workflow, not the structure check. Neither check can tell whether a translation is correct – that remains part of the review.
