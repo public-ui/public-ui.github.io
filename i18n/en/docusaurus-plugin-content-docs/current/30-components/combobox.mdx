@@ -8,6 +8,7 @@ import ComboboxPreview from '@site/src/components/previews/components/Combobox';
 import ErrorMessageNote from './_shared/a11y-properties/error-message.md';
 import LabelNote from './_shared/a11y-properties/label.md';
 import EventsIntro from './_shared/api/events-intro.md';
+import SelectSingleSelectOrComboboxFaq from './_shared/faq/select-single-select-or-combobox.md';
 import DisabledProp from './_shared/feature-properties/disabled.md';
 import RequiredProp from './_shared/feature-properties/required.md';
 import BasicFeature from './_shared/features/basic.md';
@@ -87,14 +88,7 @@ Default combobox with a suggestion list:
 
 ## FAQ
 
-**When should I use Combobox, SingleSelect or Select?**  
-Use the Combobox when users may enter a value freely but should be supported by suggestions – for example with extensive suggestion lists containing many thematically similar entries, or when users do not know the full name of the entry they are looking for. The Combobox is the only one of the three components that allows free input. If exactly one predefined value must be chosen, a [SingleSelect](../components/single-select) (with filtering) is suitable for extensive lists and a [Select](../components/select) for manageable lists.
-
-| Criterion                | Combobox                         | SingleSelect                     | Select          |
-| ------------------------ | -------------------------------- | -------------------------------- | --------------- |
-| Free input               | yes                              | no                               | no              |
-| Filtering by text input  | yes                              | yes                              | no              |
-| Technical basis          | native `input` with ARIA listbox | native `input` with ARIA listbox | native `select` |
+<SelectSingleSelectOrComboboxFaq />
 
 **How should I structure the suggestions?**  
 Pass the suggestions via `_suggestions` as a list of strings. Provide only relevant, clearly named and distinguishable suggestions, and place frequently used suggestions at the beginning of the list where possible.
