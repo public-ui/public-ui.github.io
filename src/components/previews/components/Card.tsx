@@ -7,7 +7,7 @@ import { translate } from '@docusaurus/Translate';
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { sanitizeHtml } from '../../../shares/sanitize';
 import type { PreviewDefaults } from '../utils';
-import { getPreviewDefaults } from '../utils';
+import { ClosableElement, getPreviewDefaults } from '../utils';
 
 interface CardPreviewProps extends JSX.KolCard {
 	_slot?: string;
@@ -59,9 +59,13 @@ const CardPreview = (props: PreviewDefaults<CardPreviewProps>) => {
 				const { _slot, ...cardProps } = componentProps;
 				const sanitizedHtml = sanitizeHtml(_slot ?? '');
 				return (
-					<KolCard className="block w-[28rem] max-w-full" {...cardProps}>
-						<div dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
-					</KolCard>
+					<ClosableElement reopenLabel={translate({ id: 'preview.component.card.reopen-button' })}>
+						{(close) => (
+							<KolCard className="block w-[28rem] max-w-full" {...cardProps} _on={{ ...cardProps._on, onClose: close }}>
+								<div dangerouslySetInnerHTML={{ __html: sanitizedHtml }} />
+							</KolCard>
+						)}
+					</ClosableElement>
 				);
 			}}
 		</Preview>
