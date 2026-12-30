@@ -32,10 +32,10 @@ const InputPasswordPreview = (props: PreviewDefaults<JSX.KolInputPassword>) => {
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" _maxLength={1} />,
 				_name: <KolInputText _label="Name" />,
-				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
+				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_maxLength: <KolInputNumber _label="Max Length" _min={0} />,
 				_maxLengthBehavior: (
 					<KolSelect

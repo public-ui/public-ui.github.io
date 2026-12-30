@@ -35,7 +35,6 @@ const InputCheckboxPreview = (props: PreviewDefaults<JSX.KolInputCheckbox>) => {
 				_indeterminate: <BooleanProperty label="Indeterminate" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_required: <BooleanProperty label="Required" />,
-				_touched: <BooleanProperty label="Touched" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_hint: <KolInputText _label="Hint" />,
 				_accessKey: <KolInputText _label="Access Key" />,
@@ -44,6 +43,7 @@ const InputCheckboxPreview = (props: PreviewDefaults<JSX.KolInputCheckbox>) => {
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
+				_touched: <BooleanProperty label="Touched" />,
 				_labelAlign: (
 					<KolSelect
 						_label="Label Align"
