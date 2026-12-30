@@ -29,14 +29,17 @@ const InputEmailPreview = (props: PreviewDefaults<JSX.KolInputEmail>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
+				_multiple: <BooleanProperty label="Multiple" />,
 				_placeholder: <KolInputText _label="Placeholder" />,
 				_value: <KolInputText _label="Value" />,
+				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
+				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_name: <KolInputText _label="Name" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
+				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_maxLength: <KolInputNumber _label="Max Length" _min={0} />,
 				_maxLengthBehavior: (
 					<KolSelect
@@ -48,22 +51,19 @@ const InputEmailPreview = (props: PreviewDefaults<JSX.KolInputEmail>) => {
 						]}
 					/>
 				),
+				_hasCounter: <BooleanProperty label="Has Counter" />,
+				_pattern: <KolInputText _label="Pattern" />,
 				_autoComplete: <KolInputText _label="Auto Complete" />,
-				_multiple: <BooleanProperty label="Multiple" />,
 				_suggestions: <SuggestionsProperty label="Suggestions" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_readOnly: <BooleanProperty label="Read Only" />,
 				_required: <BooleanProperty label="Required" />,
-				_hasCounter: <BooleanProperty label="Has Counter" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_hideMsg: <BooleanProperty label="Hide Message" />,
-				_pattern: <KolInputText _label="Pattern" />,
-				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
-				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 				_touched: <BooleanProperty label="Touched" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 			}}
 			componentName="KolInputEmail"
 			layout={PreviewLayout.CENTERED}

@@ -33,17 +33,18 @@ const InputCheckboxPreview = (props: PreviewDefaults<JSX.KolInputCheckbox>) => {
 				),
 				_checked: <BooleanProperty label="Checked" />,
 				_indeterminate: <BooleanProperty label="Indeterminate" />,
-				_disabled: <BooleanProperty label="Disabled" />,
-				_required: <BooleanProperty label="Required" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_hint: <KolInputText _label="Hint" />,
+				_icons: <IconsCheckboxProperty label="Icons"></IconsCheckboxProperty>,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_name: <KolInputText _label="Name" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
+				_disabled: <BooleanProperty label="Disabled" />,
+				_required: <BooleanProperty label="Required" />,
 				_touched: <BooleanProperty label="Touched" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_labelAlign: (
 					<KolSelect
 						_label="Label Align"
@@ -53,7 +54,6 @@ const InputCheckboxPreview = (props: PreviewDefaults<JSX.KolInputCheckbox>) => {
 						]}
 					/>
 				),
-				_icons: <IconsCheckboxProperty label="Icons"></IconsCheckboxProperty>,
 			}}
 			componentName="KolInputCheckbox"
 			layout={PreviewLayout.CENTERED}

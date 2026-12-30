@@ -38,15 +38,15 @@ const SelectPreview = (props: PreviewDefaults<JSX.KolSelect>) => {
 				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
+				_shortKey: <KolInputText _label="Short Key" />,
 				_name: <KolInputText _label="Name" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_required: <BooleanProperty label="Required" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_shortKey: <KolInputText _label="Short Key" />,
 				_touched: <BooleanProperty label="Touched" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
 			}}
 			componentName="KolSelect"
 			layout={PreviewLayout.CENTERED}

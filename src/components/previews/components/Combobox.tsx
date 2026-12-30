@@ -24,20 +24,20 @@ const ComboboxPreview = (props: PreviewDefaults<JSX.KolCombobox>) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_placeholder: <KolInputText _label="Placeholder" />,
-				_suggestions: <SuggestionsProperty label="Suggestions" />,
+				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
+				_shortKey: <KolInputText _label="Short Key" />,
 				_name: <KolInputText _label="Name" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
+				_hideMsg: <BooleanProperty label="Hide Message" />,
+				_suggestions: <SuggestionsProperty label="Suggestions" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_required: <BooleanProperty label="Required" />,
-				_hasClearButton: <BooleanProperty label="Has Clear Button" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_touched: <BooleanProperty label="Touched" />,
-				_shortKey: <KolInputText _label="Short Key" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
+				_hasClearButton: <BooleanProperty label="Has Clear Button" />,
 			}}
 			componentName="KolCombobox"
 			layout={PreviewLayout.CENTERED}

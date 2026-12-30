@@ -41,12 +41,15 @@ const InputDatePreview = (props: PreviewDefaults<JSX.KolInputDate>) => {
 					/>
 				),
 				_hint: <KolInputText _label="Hint" />,
+				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_name: <KolInputText _label="Name" />,
-				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
+				_min: <KolInputDate _label="Min"></KolInputDate>,
+				_max: <KolInputDate _label="Max"></KolInputDate>,
+				_step: <KolInputNumber _label="Step" _min={0} />,
 				_suggestions: <SuggestionsProperty label="Suggestions" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_readOnly: <BooleanProperty label="Read Only" />,
@@ -56,9 +59,6 @@ const InputDatePreview = (props: PreviewDefaults<JSX.KolInputDate>) => {
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),
-				_min: <KolInputDate _label="Min"></KolInputDate>,
-				_max: <KolInputDate _label="Max"></KolInputDate>,
-				_step: <KolInputNumber _label="Step" _min={0} />,
 			}}
 			componentName="KolInputDate"
 			layout={PreviewLayout.CENTERED}
