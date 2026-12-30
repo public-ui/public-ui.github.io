@@ -20,6 +20,7 @@ const InputFilePreview = (props: PreviewDefaults<JSX.KolInputFile>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
+				_multiple: <BooleanProperty label="Multiple" />,
 				_accept: (
 					<KolSelect
 						_label="Accept"
@@ -34,14 +35,13 @@ const InputFilePreview = (props: PreviewDefaults<JSX.KolInputFile>) => {
 						]}
 					/>
 				),
+				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_name: <KolInputText _label="Name" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
-				_multiple: <BooleanProperty label="Multiple" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_required: <BooleanProperty label="Required" />,
 				_touched: <BooleanProperty label="Touched" />,

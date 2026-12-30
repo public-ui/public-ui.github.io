@@ -23,14 +23,13 @@ const TextAreaPreview = (props: PreviewDefaults<JSX.KolTextarea>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
+				_rows: <KolInputNumber _label="Rows" _min={1} _max={20} />,
 				_placeholder: <KolInputText _label="Placeholder" />,
 				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
-				_touched: <BooleanProperty label="Touched" />,
-				_rows: <KolInputNumber _label="Rows" _min={1} _max={20} />,
 				_maxLength: <KolInputNumber _label="Max Length" _min={1} _max={1000} />,
 				_maxLengthBehavior: (
 					<KolSelect
@@ -42,13 +41,14 @@ const TextAreaPreview = (props: PreviewDefaults<JSX.KolTextarea>) => {
 						]}
 					/>
 				),
+				_hasCounter: <BooleanProperty label="Has Counter" />,
+				_resize: <ResizeProperty label="Resizable" />,
+				_adjustHeight: <BooleanProperty label="Adjust Height" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_readOnly: <BooleanProperty label="Read Only" />,
 				_required: <BooleanProperty label="Required" />,
-				_resize: <ResizeProperty label="Resizable" />,
+				_touched: <BooleanProperty label="Touched" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_hasCounter: <BooleanProperty label="Has Counter" />,
-				_adjustHeight: <BooleanProperty label="Adjust Height" />,
 			}}
 			componentName="KolTextarea"
 		>

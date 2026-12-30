@@ -29,13 +29,14 @@ const InputPasswordPreview = (props: PreviewDefaults<JSX.KolInputPassword>) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_placeholder: <KolInputText _label="Placeholder" />,
+				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" _maxLength={1} />,
+				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_name: <KolInputText _label="Name" />,
-				_hideMsg: <BooleanProperty label="Hide Message" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
+				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_maxLength: <KolInputNumber _label="Max Length" _min={0} />,
 				_maxLengthBehavior: (
 					<KolSelect
@@ -47,20 +48,19 @@ const InputPasswordPreview = (props: PreviewDefaults<JSX.KolInputPassword>) => {
 						]}
 					/>
 				),
-				_disabled: <BooleanProperty label="Disabled" />,
+				_hasCounter: <BooleanProperty label="Has Counter" />,
 				_pattern: <KolInputText _label="Pattern" />,
+				_autoComplete: <KolInputText _label="Auto Complete" />,
+				_disabled: <BooleanProperty label="Disabled" />,
 				_readOnly: <BooleanProperty label="Read Only" />,
 				_required: <BooleanProperty label="Required" />,
-				_hasCounter: <BooleanProperty label="Has Counter" />,
+				_touched: <BooleanProperty label="Touched" />,
 				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_shortKey: <KolInputText _label="Short Key" _maxLength={1} />,
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),
-				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 				_visibilityToggle: <BooleanProperty label="Visibility Toggle" />,
-				_touched: <BooleanProperty label="Touched" />,
-				_autoComplete: <KolInputText _label="Auto Complete" />,
+				_tooltipAlign: <SingleChoiceProperty label="Tooltip Align" defaultValue="top" options={alignOptions} />,
 			}}
 			componentName="KolInputPassword"
 			layout={PreviewLayout.CENTERED}

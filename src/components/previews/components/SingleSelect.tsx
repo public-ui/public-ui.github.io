@@ -24,20 +24,20 @@ const SingleSelectPreview = (props: PreviewDefaults<JSX.KolSingleSelect>) => {
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
 				_options: <SelectOptionsProperty label="Options" />,
+				_rows: <KolInputRange _label="Rows" _max={3}></KolInputRange>,
 				_placeholder: <KolInputText _label="Placeholder" />,
+				_hint: <KolInputText _label="Hint" />,
 				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_name: <KolInputText _label="Name" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
+				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_required: <BooleanProperty label="Required" />,
-				_hasClearButton: <BooleanProperty label="Has Clear Button" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
-				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_touched: <BooleanProperty label="Touched" />,
-				_rows: <KolInputRange _label="Rows" _max={3}></KolInputRange>,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
+				_hasClearButton: <BooleanProperty label="Has Clear Button" />,
 			}}
 			componentName="KolSingleSelect"
 			layout={PreviewLayout.CENTERED}

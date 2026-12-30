@@ -38,8 +38,8 @@ const InputColorPreview = (props: PreviewDefaults<JSX.KolInputColor>) => {
 				_hideMsg: <BooleanProperty label="Hide Message" />,
 				_suggestions: <SuggestionsProperty label="Suggestions" />,
 				_disabled: <BooleanProperty label="Disabled" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_touched: <BooleanProperty label="Touched" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),

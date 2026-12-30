@@ -21,9 +21,6 @@ const InputTextPreview = (props: PreviewDefaults<JSX.KolInputText>) => {
 			{...getPreviewDefaults(props, defaultProps)}
 			propertyComponents={{
 				_label: <KolInputText _label="Label" />,
-				_placeholder: <KolInputText _label="Placeholder" />,
-				_value: <KolInputText _label="Value" />,
-				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_type: (
 					<KolSelect
 						_label="Type"
@@ -35,14 +32,15 @@ const InputTextPreview = (props: PreviewDefaults<JSX.KolInputText>) => {
 						]}
 					/>
 				),
+				_placeholder: <KolInputText _label="Placeholder" />,
+				_value: <KolInputText _label="Value" />,
+				_hint: <KolInputText _label="Hint" />,
+				_icons: <IconsProperty label="Icons" directions={['right', 'left']} />,
 				_accessKey: <KolInputText _label="Access Key" />,
 				_name: <KolInputText _label="Name" />,
-				_hint: <KolInputText _label="Hint" />,
 				_msg: <MsgProperty label="Message" />,
 				_infoPopover: <InfoPopoverProperty label="Info Popover"></InfoPopoverProperty>,
 				_hideMsg: <BooleanProperty label="Hide Message" />,
-				_autoComplete: <KolInputText _label="Auto Complete" />,
-				_spellCheck: <BooleanProperty label="Spell Check" />,
 				_maxLength: <KolInputNumber _label="Max Length" _min={0} />,
 				_maxLengthBehavior: (
 					<KolSelect
@@ -54,13 +52,15 @@ const InputTextPreview = (props: PreviewDefaults<JSX.KolInputText>) => {
 						]}
 					/>
 				),
+				_hasCounter: <BooleanProperty label="Has Counter" />,
+				_autoComplete: <KolInputText _label="Auto Complete" />,
+				_spellCheck: <BooleanProperty label="Spell Check" />,
 				_suggestions: <SuggestionsProperty label="Suggestions" />,
 				_disabled: <BooleanProperty label="Disabled" />,
 				_readOnly: <BooleanProperty label="Read Only" />,
 				_required: <BooleanProperty label="Required" />,
-				_hasCounter: <BooleanProperty label="Has Counter" />,
-				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_touched: <BooleanProperty label="Touched" />,
+				_hideLabel: <BooleanProperty label="Hide Label" />,
 				_smartButton: (
 					<SmartButtonProperty label="Smart Button" buttonLabel="Smart button label" buttonIcon="kolicon-kolibri" />
 				),
